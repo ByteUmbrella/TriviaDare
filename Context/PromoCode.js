@@ -51,6 +51,27 @@ const PRODUCT_IDS = {
     ios: 'ThemePark1',
     android: 'themepark1'
   }),
+  PACK_ANIME: Platform.select({
+    ios: 'Anime1',
+    android: 'anime1'
+  }),
+  // UPDATED: Added missing product IDs from RevenueCatManager
+  PACK_AREYOUSMARTERTHANA6THGRADER: Platform.select({
+    ios: 'AreYouSmarter1',
+    android: 'areyousmarter1'
+  }),
+  PACK_HHNORLANDO: Platform.select({
+    ios: 'HnnOrlando1',
+    android: 'hnnorlando1'
+  }),
+  PACK_TAYLORSWIFT: Platform.select({
+    ios: 'TaylorSwift1',
+    android: 'taylorswift1'
+  }),
+  PACK_STUDIOGHIBLI: Platform.select({
+    ios: 'StudioGhibli1',
+    android: 'studioghibli1'
+  }),
   EVERYTHING_BUNDLE: Platform.select({
     ios: 'EverythingBundle1',
     android: 'everythingbundle1'
@@ -77,16 +98,16 @@ const PRODUCT_IDS = {
 const PROMO_CODES = {
   // === TRIVIA PACKS ===
   [PRODUCT_IDS.PACK_HARRYPOTTER]: {
-    standardCode: 'HARRY20',
+    standardCode: 'VOLD20',
     standardMaxUses: 20,
-    alwaysCode: 'POTTER',
+    alwaysCode: 'HPOTTER',
     packName: 'Harry Potter Pack',
     packType: 'trivia'
   },
   [PRODUCT_IDS.PACK_MARVELCINAMATICUNIVERSE]: {
-    standardCode: 'MARVEL50',
-    standardMaxUses: 50,
-    alwaysCode: 'AVENGERS',
+    standardCode: 'CAPT10',
+    standardMaxUses: 10,
+    alwaysCode: 'AVENGERSASSEMBLE',
     packName: 'Marvel Cinematic Universe Pack',
     packType: 'trivia'
   },
@@ -140,17 +161,54 @@ const PROMO_CODES = {
     packType: 'trivia'
   },
   [PRODUCT_IDS.PACK_THEOFFICE]: {
-    standardCode: 'OFFICE30',
-    standardMaxUses: 30,
+    standardCode: 'DUNDER10',
+    standardMaxUses: 10,
     alwaysCode: 'SCRANTON',
     packName: 'The Office Pack',
     packType: 'trivia'
   },
   [PRODUCT_IDS.PACK_THEMEPARK]: {
-    standardCode: 'PARK20',
-    standardMaxUses: 20,
+    standardCode: 'PERK20',
+    standardMaxUses: 10,
     alwaysCode: 'RIDES',
     packName: 'Theme Park Pack',
+    packType: 'trivia'
+  },
+  [PRODUCT_IDS.PACK_ANIME]: {
+    standardCode: 'JUPITER',
+    standardMaxUses: 50, // High limit for popular pack
+    alwaysCode: 'OTAKU',
+    packName: 'Anime Pack',
+    packType: 'trivia'
+  },
+  
+  // UPDATED: Added promo codes for missing packs
+  [PRODUCT_IDS.PACK_AREYOUSMARTERTHANA6THGRADER]: {
+    standardCode: 'SMART10',
+    standardMaxUses: 15,
+    alwaysCode: 'GENIUS',
+    packName: 'Are You Smarter Than A 6th Grader Pack',
+    packType: 'trivia'
+  },
+  [PRODUCT_IDS.PACK_HHNORLANDO]: {
+    standardCode: 'SCARY20',
+    standardMaxUses: 25,
+    alwaysCode: 'HORROR',
+    packName: 'Halloween Horror Nights Orlando Pack',
+    packType: 'trivia'
+  },
+  [PRODUCT_IDS.PACK_TAYLORSWIFT]: {
+    standardCode: 'SWIFT30',
+    standardMaxUses: 50, // High limit for popular artist
+    alwaysCode: 'SWIFTIE',
+    packName: 'Taylor Swift Pack',
+    packType: 'trivia'
+  },
+  [PRODUCT_IDS.PACK_STUDIOGHIBLI]: {
+    standardCode: 'GHIBLI15',
+    standardMaxUses: 20,
+    alwaysCode: 'TOTORO',
+    packName: 'Studio Ghibli Pack',
     packType: 'trivia'
   },
   
@@ -183,11 +241,11 @@ const PROMO_CODES = {
     packName: 'Bar Dares Pack',
     packType: 'dares'
   },
-  
+
   // === EVERYTHING BUNDLE ===
   [PRODUCT_IDS.EVERYTHING_BUNDLE]: {
     standardCode: 'BUNDLE100',
-    standardMaxUses: 100,
+    standardMaxUses: 10, // Limited uses for the big bundle
     alwaysCode: 'EVERYTHING',
     packName: 'Everything Bundle',
     packType: 'bundle'
@@ -211,8 +269,10 @@ class PromoCodeManager {
   async savePromoData(data) {
     try {
       await AsyncStorage.setItem(PROMO_STORAGE_KEY, JSON.stringify(data));
+      return true;
     } catch (error) {
       console.error('Error saving promo data:', error);
+      return false;
     }
   }
 
@@ -231,14 +291,53 @@ class PromoCodeManager {
   async savePackVisibility(data) {
     try {
       await AsyncStorage.setItem(PACK_VISIBILITY_KEY, JSON.stringify(data));
+      return true;
     } catch (error) {
       console.error('Error saving pack visibility:', error);
+      return false;
     }
+  }
+
+  // IMPROVED: Enhanced validation with better error messages
+  validatePromoCode(inputCode) {
+    if (!inputCode || typeof inputCode !== 'string') {
+      return { isValid: false, error: 'Please enter a promo code' };
+    }
+    
+    const trimmedCode = inputCode.trim();
+    
+    if (trimmedCode.length === 0) {
+      return { isValid: false, error: 'Please enter a promo code' };
+    }
+    
+    if (trimmedCode.length < 3) {
+      return { isValid: false, error: 'Promo code too short' };
+    }
+    
+    if (trimmedCode.length > 20) {
+      return { isValid: false, error: 'Promo code too long' };
+    }
+    
+    // Check for invalid characters (only letters, numbers, and basic symbols)
+    if (!/^[A-Z0-9_-]+$/i.test(trimmedCode)) {
+      return { isValid: false, error: 'Invalid characters in promo code' };
+    }
+    
+    return { isValid: true, code: trimmedCode.toUpperCase() };
   }
 
   // Validate and redeem a promo code
   async redeemPromoCode(inputCode) {
-    const trimmedCode = inputCode.trim().toUpperCase();
+    // Validate input
+    const validation = this.validatePromoCode(inputCode);
+    if (!validation.isValid) {
+      return {
+        success: false,
+        error: validation.error
+      };
+    }
+    
+    const trimmedCode = validation.code;
     
     // Find which product this code belongs to
     let foundProductId = null;
@@ -301,7 +400,13 @@ class PromoCodeManager {
     };
 
     // Save the data
-    await this.savePromoData(promoData);
+    const saveSuccess = await this.savePromoData(promoData);
+    if (!saveSuccess) {
+      return {
+        success: false,
+        error: 'Failed to save unlock data'
+      };
+    }
 
     // Make pack visible
     await this.setPackVisibility(foundProductId, true);
@@ -317,59 +422,107 @@ class PromoCodeManager {
 
   // Check if a product is unlocked via promo code
   async isProductUnlocked(productId) {
-    const promoData = await this.getPromoData();
-    return !!promoData[productId];
+    try {
+      if (!productId) return false;
+      
+      const promoData = await this.getPromoData();
+      return !!promoData[productId];
+    } catch (error) {
+      console.error('Error checking product unlock:', error);
+      return false;
+    }
+  }
+
+  // IMPROVED: Check multiple products at once for better performance
+  async areProductsUnlocked(productIds) {
+    try {
+      if (!Array.isArray(productIds) || productIds.length === 0) {
+        return {};
+      }
+      
+      const promoData = await this.getPromoData();
+      const results = {};
+      
+      for (const productId of productIds) {
+        results[productId] = !!promoData[productId];
+      }
+      
+      return results;
+    } catch (error) {
+      console.error('Error checking multiple product unlocks:', error);
+      return {};
+    }
   }
 
   // Get all unlocked products
   async getUnlockedProducts() {
-    const promoData = await this.getPromoData();
-    const unlockedProducts = [];
-    
-    for (const [key, value] of Object.entries(promoData)) {
-      if (value && value.unlockedAt) {
-        unlockedProducts.push({
-          productId: key,
-          unlockedAt: value.unlockedAt,
-          codeUsed: value.codeUsed,
-          codeType: value.codeType,
-          packName: value.packName,
-          packType: value.packType
-        });
+    try {
+      const promoData = await this.getPromoData();
+      const unlockedProducts = [];
+      
+      for (const [key, value] of Object.entries(promoData)) {
+        if (value && value.unlockedAt) {
+          unlockedProducts.push({
+            productId: key,
+            unlockedAt: value.unlockedAt,
+            codeUsed: value.codeUsed,
+            codeType: value.codeType,
+            packName: value.packName,
+            packType: value.packType
+          });
+        }
       }
+      
+      return unlockedProducts;
+    } catch (error) {
+      console.error('Error getting unlocked products:', error);
+      return [];
     }
-    
-    return unlockedProducts;
   }
 
   // Set pack visibility
   async setPackVisibility(productId, isVisible) {
-    const visibilityData = await this.getPackVisibility();
-    visibilityData[productId] = isVisible;
-    await this.savePackVisibility(visibilityData);
+    try {
+      const visibilityData = await this.getPackVisibility();
+      visibilityData[productId] = isVisible;
+      return await this.savePackVisibility(visibilityData);
+    } catch (error) {
+      console.error('Error setting pack visibility:', error);
+      return false;
+    }
   }
 
   // Check if pack should be visible
   async isPackVisible(productId) {
-    const visibilityData = await this.getPackVisibility();
-    const isUnlocked = await this.isProductUnlocked(productId);
-    
-    // Pack is visible if:
-    // 1. It's explicitly set to visible, OR
-    // 2. It's unlocked via promo code
-    return visibilityData[productId] === true || isUnlocked;
+    try {
+      const visibilityData = await this.getPackVisibility();
+      const isUnlocked = await this.isProductUnlocked(productId);
+      
+      // Pack is visible if:
+      // 1. It's explicitly set to visible, OR
+      // 2. It's unlocked via promo code
+      return visibilityData[productId] === true || isUnlocked;
+    } catch (error) {
+      console.error('Error checking pack visibility:', error);
+      return false;
+    }
   }
 
   // Get remaining uses for a standard promo code
   async getRemainingUses(productId) {
-    const promoConfig = PROMO_CODES[productId];
-    if (!promoConfig) return 0;
+    try {
+      const promoConfig = PROMO_CODES[productId];
+      if (!promoConfig) return 0;
 
-    const promoData = await this.getPromoData();
-    const usageKey = `${productId}_standard_usage`;
-    const currentUsage = promoData[usageKey] || 0;
-    
-    return Math.max(0, promoConfig.standardMaxUses - currentUsage);
+      const promoData = await this.getPromoData();
+      const usageKey = `${productId}_standard_usage`;
+      const currentUsage = promoData[usageKey] || 0;
+      
+      return Math.max(0, promoConfig.standardMaxUses - currentUsage);
+    } catch (error) {
+      console.error('Error getting remaining uses:', error);
+      return 0;
+    }
   }
 
   // Get promo code info for a specific product
@@ -388,15 +541,22 @@ class PromoCodeManager {
     return filteredCodes;
   }
 
-  // Reset promo data (for testing/debugging)
+  // IMPROVED: Better cleanup with error handling
   async resetPromoData() {
     try {
-      await AsyncStorage.removeItem(PROMO_STORAGE_KEY);
-      await AsyncStorage.removeItem(PACK_VISIBILITY_KEY);
+      await AsyncStorage.multiRemove([PROMO_STORAGE_KEY, PACK_VISIBILITY_KEY]);
       return true;
     } catch (error) {
       console.error('Error resetting promo data:', error);
-      return false;
+      // Try individual removal as fallback
+      try {
+        await AsyncStorage.removeItem(PROMO_STORAGE_KEY);
+        await AsyncStorage.removeItem(PACK_VISIBILITY_KEY);
+        return true;
+      } catch (fallbackError) {
+        console.error('Error in fallback reset:', fallbackError);
+        return false;
+      }
     }
   }
 
@@ -410,51 +570,211 @@ class PromoCodeManager {
     return await this.isProductUnlocked(PRODUCT_IDS.EVERYTHING_BUNDLE);
   }
 
-  // Get promo unlock status for debugging
-  async getPromoUnlockStatus() {
-    const promoData = await this.getPromoData();
-    const visibilityData = await this.getPackVisibility();
-    
-    const status = {
-      unlockedProducts: [],
-      visibleProducts: [],
-      usageCounts: {}
-    };
+  // Check if specific pack is unlocked via promo
+  async isAnimePackUnlocked() {
+    return await this.isProductUnlocked(PRODUCT_IDS.PACK_ANIME);
+  }
 
-    // Get unlocked products
-    for (const [productId, data] of Object.entries(promoData)) {
-      if (data && data.unlockedAt) {
-        status.unlockedProducts.push({
-          productId,
-          packName: data.packName,
-          codeUsed: data.codeUsed,
-          codeType: data.codeType,
-          unlockedAt: new Date(data.unlockedAt).toLocaleDateString()
-        });
-      } else if (productId.includes('_usage')) {
-        // Extract product ID from usage key
-        const baseProductId = productId.replace('_standard_usage', '');
-        if (PROMO_CODES[baseProductId]) {
-          status.usageCounts[baseProductId] = {
-            used: data,
-            remaining: await this.getRemainingUses(baseProductId),
-            packName: PROMO_CODES[baseProductId].packName
+  // UPDATED: Added methods for new packs
+  async isTaylorSwiftPackUnlocked() {
+    return await this.isProductUnlocked(PRODUCT_IDS.PACK_TAYLORSWIFT);
+  }
+
+  async isStudioGhibliPackUnlocked() {
+    return await this.isProductUnlocked(PRODUCT_IDS.PACK_STUDIOGHIBLI);
+  }
+
+  async isAreYouSmarterPackUnlocked() {
+    return await this.isProductUnlocked(PRODUCT_IDS.PACK_AREYOUSMARTERTHANA6THGRADER);
+  }
+
+  async isHHNOrlandoPackUnlocked() {
+    return await this.isProductUnlocked(PRODUCT_IDS.PACK_HHNORLANDO);
+  }
+
+  // IMPROVED: Enhanced debug status with better organization
+  async getPromoUnlockStatus() {
+    try {
+      const promoData = await this.getPromoData();
+      const visibilityData = await this.getPackVisibility();
+      
+      const status = {
+        unlockedProducts: [],
+        visibleProducts: [],
+        usageCounts: {},
+        summary: {
+          totalUnlockedPacks: 0,
+          totalVisiblePacks: 0,
+          packsByType: {
+            trivia: 0,
+            dares: 0,
+            bundle: 0
+          }
+        }
+      };
+
+      // Get unlocked products
+      for (const [productId, data] of Object.entries(promoData)) {
+        if (data && data.unlockedAt) {
+          const unlockInfo = {
+            productId,
+            packName: data.packName,
+            codeUsed: data.codeUsed,
+            codeType: data.codeType,
+            unlockedAt: new Date(data.unlockedAt).toLocaleDateString(),
+            packType: data.packType
           };
+          
+          status.unlockedProducts.push(unlockInfo);
+          status.summary.totalUnlockedPacks++;
+          
+          if (data.packType && status.summary.packsByType[data.packType] !== undefined) {
+            status.summary.packsByType[data.packType]++;
+          }
+        } else if (productId.includes('_usage')) {
+          // Extract product ID from usage key
+          const baseProductId = productId.replace('_standard_usage', '');
+          if (PROMO_CODES[baseProductId]) {
+            status.usageCounts[baseProductId] = {
+              used: data,
+              remaining: await this.getRemainingUses(baseProductId),
+              packName: PROMO_CODES[baseProductId].packName
+            };
+          }
         }
       }
-    }
 
-    // Get visible products
-    for (const [productId, isVisible] of Object.entries(visibilityData)) {
-      if (isVisible && PROMO_CODES[productId]) {
-        status.visibleProducts.push({
+      // Get visible products
+      for (const [productId, isVisible] of Object.entries(visibilityData)) {
+        if (isVisible && PROMO_CODES[productId]) {
+          status.visibleProducts.push({
+            productId,
+            packName: PROMO_CODES[productId].packName
+          });
+          status.summary.totalVisiblePacks++;
+        }
+      }
+
+      return status;
+    } catch (error) {
+      console.error('Error getting promo unlock status:', error);
+      return {
+        unlockedProducts: [],
+        visibleProducts: [],
+        usageCounts: {},
+        summary: {
+          totalUnlockedPacks: 0,
+          totalVisiblePacks: 0,
+          packsByType: { trivia: 0, dares: 0, bundle: 0 }
+        },
+        error: error.message
+      };
+    }
+  }
+
+  // IMPROVED: Bulk operations for better performance
+  async unlockMultiplePacks(productIds, reason = 'bulk_unlock') {
+    try {
+      const promoData = await this.getPromoData();
+      const results = [];
+      
+      for (const productId of productIds) {
+        if (promoData[productId]) {
+          results.push({
+            productId,
+            success: false,
+            error: 'Already unlocked'
+          });
+          continue;
+        }
+        
+        const promoConfig = PROMO_CODES[productId];
+        if (!promoConfig) {
+          results.push({
+            productId,
+            success: false,
+            error: 'Invalid product ID'
+          });
+          continue;
+        }
+        
+        promoData[productId] = {
+          unlockedAt: Date.now(),
+          codeUsed: reason,
+          codeType: 'admin',
+          packName: promoConfig.packName,
+          packType: promoConfig.packType
+        };
+        
+        await this.setPackVisibility(productId, true);
+        
+        results.push({
           productId,
-          packName: PROMO_CODES[productId].packName
+          success: true,
+          packName: promoConfig.packName
         });
       }
+      
+      const saveSuccess = await this.savePromoData(promoData);
+      if (!saveSuccess) {
+        return {
+          success: false,
+          error: 'Failed to save bulk unlock data',
+          results: []
+        };
+      }
+      
+      return {
+        success: true,
+        results,
+        totalUnlocked: results.filter(r => r.success).length
+      };
+    } catch (error) {
+      console.error('Error in bulk unlock:', error);
+      return {
+        success: false,
+        error: error.message,
+        results: []
+      };
     }
+  }
 
-    return status;
+  // IMPROVED: Export/import functionality for backup/restore
+  async exportPromoData() {
+    try {
+      const promoData = await this.getPromoData();
+      const visibilityData = await this.getPackVisibility();
+      
+      return {
+        timestamp: Date.now(),
+        version: '2.0',
+        promoData,
+        visibilityData
+      };
+    } catch (error) {
+      console.error('Error exporting promo data:', error);
+      return null;
+    }
+  }
+
+  async importPromoData(exportedData) {
+    try {
+      if (!exportedData || !exportedData.promoData) {
+        return { success: false, error: 'Invalid export data' };
+      }
+      
+      const savePromoSuccess = await this.savePromoData(exportedData.promoData);
+      const saveVisibilitySuccess = await this.savePackVisibility(exportedData.visibilityData || {});
+      
+      if (savePromoSuccess && saveVisibilitySuccess) {
+        return { success: true };
+      } else {
+        return { success: false, error: 'Failed to save imported data' };
+      }
+    } catch (error) {
+      console.error('Error importing promo data:', error);
+      return { success: false, error: error.message };
+    }
   }
 }
 

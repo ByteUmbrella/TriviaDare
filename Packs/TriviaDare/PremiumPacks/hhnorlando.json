@@ -1,0 +1,3074 @@
+{
+  "Sheet1": [
+    {
+      "Question ID": "HHNORLANDO_1",
+      "Question Text": "In UO HHN33, how many demon queens are featured in the Hollywood Scarezone?",
+      "Option A": 3,
+      "Option B": 4,
+      "Option C": 5,
+      "Option D": 6,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_2",
+      "Question Text": "In UO HHN33, how many different monsters are featured in Monstrous house?",
+      "Option A": 2,
+      "Option B": 5,
+      "Option C": 3,
+      "Option D": 4,
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_3",
+      "Question Text": "In UO HHN33, in Museum: Deadly Exhibit, the exhibit Shadows of Mire was set in which continent?",
+      "Option A": "Asia",
+      "Option B": "South America",
+      "Option C": "Africa",
+      "Option D": "Europe",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_4",
+      "Question Text": "In UO HHN33, in Museum: Deadly Exhibit, what was the newest exhibit coming fall 2024?",
+      "Option A": "The Cursed Idol",
+      "Option B": "The Rotting Stone",
+      "Option C": "The Bleeding Canvas",
+      "Option D": "The Haunted Relic",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_5",
+      "Question Text": "In UO HHN33, in Slaughter Cinema 2, how many different movies do you encounter?",
+      "Option A": "6 Movies",
+      "Option B": "7 Movies",
+      "Option C": "8 Movies",
+      "Option D": "9 Movies",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_6",
+      "Question Text": "In UO HHN33, in the Sweets house, Mr. Sweets asks whom to take us on a tour of the factory?",
+      "Option A": "Mr. Taffy",
+      "Option B": "Mr. Gummy",
+      "Option C": "Mr. Chocolate",
+      "Option D": "Mr. Caramel",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_7",
+      "Question Text": "In UO HHN33, the Triplets' house is set in which state?",
+      "Option A": "Ohio",
+      "Option B": "Pennsylvania",
+      "Option C": "Indiana",
+      "Option D": "Michigan",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_8",
+      "Question Text": "In UO HHN33, in the Triplets' house, what is the house number where they live?",
+      "Option A": "3322",
+      "Option B": "3324",
+      "Option C": "3326",
+      "Option D": "3328",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_9",
+      "Question Text": "In UO HHN33, the banner throughout the Goblins house says \"_____ Goblins Feast.\"",
+      "Option A": "Greedy Goblins Feast",
+      "Option B": "Good Goblins Feast",
+      "Option C": "Ghoulish Goblins Feast",
+      "Option D": "Gruesome Goblins Feast",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_10",
+      "Question Text": "In UO HHN33, what is the last name of the Triplets?",
+      "Option A": "Barmy",
+      "Option B": "Grimly",
+      "Option C": "Madly",
+      "Option D": "Ghastly",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_11",
+      "Question Text": "In UO HHN33, what is the main antagonist of Eternal Bloodlines?",
+      "Option A": "Vampire Lord",
+      "Option B": "Dracula's Daughter",
+      "Option C": "The Dark Count",
+      "Option D": "Blood Queen",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_12",
+      "Question Text": "In UO HHN33, what is the name of the antagonist in A Quiet Place?",
+      "Option A": "Shadow Stalker",
+      "Option B": "Death Angel",
+      "Option C": "Silent Hunter",
+      "Option D": "Night Terror",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_13",
+      "Question Text": "In UO HHN33, what is the name of the drive-in that sets the scene for the Slaughter Cinema?",
+      "Option A": "Carey Drive-In",
+      "Option B": "Manor Drive-In",
+      "Option C": "Crimson Drive-In",
+      "Option D": "Horror Drive-In",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_14",
+      "Question Text": "In UO HHN33, what are the names of the two sisters who greet you into HHN 33?",
+      "Option A": "Wicked & Twisted",
+      "Option B": "Surreal & Sinister",
+      "Option C": "Eerie & Evil",
+      "Option D": "Macabre & Malicious",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_15",
+      "Question Text": "In UO HHN33, which house featured the iconic HHN Bear?",
+      "Option A": "Sweets",
+      "Option B": "Museum",
+      "Option C": "Triplets",
+      "Option D": "Goblins",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_16",
+      "Question Text": "In UO HHN33, which house features Red Lipstick Face Demons?",
+      "Option A": "Eternal Bloodlines",
+      "Option B": "Insideous",
+      "Option C": "Monstrous",
+      "Option D": "Slaughter Cinema",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_17",
+      "Question Text": "In UO HHN33, who are the two protagonists in Eternal Bloodlines?",
+      "Option A": "Van Helsing & The Mummy's Bride",
+      "Option B": "Saskia Van Helsing & the Bride of Frankenstein",
+      "Option C": "Helena Van Helsing & Dracula's Bride",
+      "Option D": "Viktor Van Helsing & The Vampire's Bride",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_18",
+      "Question Text": "In UO HHN33, who is the king of the Goblins according to the Goblins house?",
+      "Option A": "Grindlesnot",
+      "Option B": "Pusnubber",
+      "Option C": "Wartknuckle",
+      "Option D": "Snotgobbler",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_19",
+      "Question Text": "In UO HHN33, you enter the Ghostbusters house through which famous location from the Ghostbusters movie?",
+      "Option A": "Rays Occult Shop",
+      "Option B": "Dana's Apartment Building",
+      "Option C": "The Firehouse",
+      "Option D": "Columbia University",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_20",
+      "Question Text": "In UO HHN32, what was the number of the pier for the Shipyard scare zone?",
+      "Option A": 30,
+      "Option B": 31,
+      "Option C": 32,
+      "Option D": 33,
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_21",
+      "Question Text": "In UO HHN32, which city does the entire monster house take place?",
+      "Option A": "London",
+      "Option B": "Paris",
+      "Option C": "Vienna",
+      "Option D": "Prague",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_22",
+      "Question Text": "In UO HHN32, what is the Camp named in the Yeti House?",
+      "Option A": "Camp Shadow Creek",
+      "Option B": "Camp Dark Valley",
+      "Option C": "Camp Frozen Peak",
+      "Option D": "Camp Ice Ridge",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_23",
+      "Question Text": "In UO HHN32, what is the name of the town in Blood moon?",
+      "Option A": "Parish Town",
+      "Option B": "Salem Town",
+      "Option C": "Hollow Town",
+      "Option D": "Shadow Town",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_24",
+      "Question Text": "In UO HHN32, which city is the Last of Us house take place in?",
+      "Option A": "Pittsburgh",
+      "Option B": "Cleveland",
+      "Option C": "Detroit",
+      "Option D": "Philadelphia",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_25",
+      "Question Text": "In UO HHN32, in the Jungle of Doom, the explorer is searching for power and what?",
+      "Option A": "Immortality",
+      "Option B": "Treasure",
+      "Option C": "Glory",
+      "Option D": "Revenge",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_26",
+      "Question Text": "In UO HHN32, what scene do you enter when you exit Eddie's trailer in Stranger Things?",
+      "Option A": "Dustin's Backyard",
+      "Option B": "Max's Back Yard",
+      "Option C": "Will's Backyard",
+      "Option D": "Lucas's Backyard",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_27",
+      "Question Text": "In UO HHN32, fill in the blank: In the Darkest Deal, the last location is the ______ House Blues?",
+      "Option A": "Barrell",
+      "Option B": "Barrel",
+      "Option C": "Bourbon",
+      "Option D": "Branch",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_28",
+      "Question Text": "In UO HHN32, who's shadow can be seen ripping off the Phantom's mask by his piano?",
+      "Option A": "Raoul",
+      "Option B": "Christine",
+      "Option C": "Carlotta",
+      "Option D": "Meg",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_29",
+      "Question Text": "In UO HHN32, what are the girls' names that are possessed in the Exorcist: Believer House?",
+      "Option A": "Sarah & Michelle",
+      "Option B": "Katherine & Angela",
+      "Option C": "Rebecca & Jennifer",
+      "Option D": "Christina & Amanda",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_30",
+      "Question Text": "In UO HHN32, in Dueling Dragons, the Lady of the Lake bewitched Merlyn and transformed him into what?",
+      "Option A": "Ancient Willow",
+      "Option B": "Enchanted Oak",
+      "Option C": "Cursed Elm",
+      "Option D": "Twisted Pine",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_31",
+      "Question Text": "In UO HHN32, which decade does the Shipyard Scarezone take place?",
+      "Option A": "1930's",
+      "Option B": "1940's",
+      "Option C": "1950's",
+      "Option D": "1960's",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_32",
+      "Question Text": "In UO HHN32, how many EXTRA EXTRA's are there in Monsters?",
+      "Option A": 2,
+      "Option B": 3,
+      "Option C": 4,
+      "Option D": 5,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_33",
+      "Question Text": "In UO HHN32, throughout the Child's Play Queue, what is playing throughout on the TVs located in various parts?",
+      "Option A": "Chucky Movie Marathon",
+      "Option B": "Chucky Ultimate Kill Count",
+      "Option C": "Chucky Behind the Scenes",
+      "Option D": "Chucky Greatest Moments",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_34",
+      "Question Text": "In UO HHN32, what is the full name of Dr. Oddfellow's circus?",
+      "Option A": "Oddfellow's Grand Circus & Exposition",
+      "Option B": "Oddfellow's Twisted Circus & Show",
+      "Option C": "Oddfellow's Dark Circus & Exhibition",
+      "Option D": "Oddfellow's Macabre Circus & Display",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_35",
+      "Question Text": "In UO HHN32, what is the name of the band currently set up on the stage in the scare zone Vamp 69'?",
+      "Option A": "Kay & The Gemstones",
+      "Option B": "Ray & The Diamonds",
+      "Option C": "Jay & The Crystals",
+      "Option D": "May & The Pearls",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_36",
+      "Question Text": "In UO HHN32, in Dueling Dragons, what are the names of the leaders of fire and ice?",
+      "Option A": "Pyrock & Blizzrock",
+      "Option B": "Flamerock & Frostrock",
+      "Option C": "Infernorock & Icerock",
+      "Option D": "Burnrock & Chillrock",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_37",
+      "Question Text": "In UO HHN32, in Monsters, when you encounter the dark room with the various invisible men, how many are there in the room?",
+      "Option A": 4,
+      "Option B": 5,
+      "Option C": 6,
+      "Option D": 7,
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_38",
+      "Question Text": "In UO HHN32, in the Exorcist, in the room where the two girls are present, 1 of them is tied to the chair as which character is floating with blood spitting out their mouth?",
+      "Option A": "Katherine",
+      "Option B": "Angela",
+      "Option C": "Sarah",
+      "Option D": "Michelle",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_39",
+      "Question Text": "In UO HHN32, in Yeti, you go through a campground of someone celebrating what?",
+      "Option A": "Their Anniversary",
+      "Option B": "Their Retirement",
+      "Option C": "Their Birthday",
+      "Option D": "Their Promotion",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_40",
+      "Question Text": "In UO HHN32, shortly after the entrance of the scare zone, you see a scare actor playing a mother searching for her son named what?",
+      "Option A": "Tommy",
+      "Option B": "Billy",
+      "Option C": "Jimmy",
+      "Option D": "Danny",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_41",
+      "Question Text": "In UO HHN32, when re-entering Eddie's trailer, in the upside down, you encounter Steve, what other character can be seen in this room?",
+      "Option A": "Dustin",
+      "Option B": "Lucas",
+      "Option C": "Mike",
+      "Option D": "Will",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_42",
+      "Question Text": "In UO HHN32, when first entering the Darkest Deal, what is the name of the lounge you first enter?",
+      "Option A": "Bub's Lounge",
+      "Option B": "Red's Lounge",
+      "Option C": "Duke's Lounge",
+      "Option D": "Jack's Lounge",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_43",
+      "Question Text": "In UO HHN32, there is a pub located in the Blood Moon house named what?",
+      "Option A": "Settler's Towne Pub",
+      "Option B": "Frontier's Towne Pub",
+      "Option C": "Pioneer's Towne Pub",
+      "Option D": "Trader's Towne Pub",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_44",
+      "Question Text": "In UO HHN32, in Dr. Oddfellow's Twisted Origins, you first enter the house, you see a wanted dead or alive poster for a woman named Dorothy Richmond with a reward of how much?",
+      "Option A": "25k",
+      "Option B": "50k",
+      "Option C": "75k",
+      "Option D": "100k",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_45",
+      "Question Text": "In UO HHN32, in the Vamp 69' scare zone, there are multiple vendor stands on the street, how much does a hookah cost?",
+      "Option A": 10,
+      "Option B": 15,
+      "Option C": 20,
+      "Option D": 25,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_46",
+      "Question Text": "In UO HHN32, there is a truck in the Shipyard 32 scare zone. What does it say along the side?",
+      "Option A": "Oddfellows' Maritime Trading & Exports",
+      "Option B": "Oddfellows' Trademark Trading & Imports",
+      "Option C": "Oddfellows' Industrial Trading & Supplies",
+      "Option D": "Oddfellows' Commercial Trading & Goods",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_47",
+      "Question Text": "In UO HHN32, what was Chucky getting mad at Universal for Universal continuously doing what to him? This is found out during the Queue.",
+      "Option A": "Censoring Him \"They Didn't Suffer\"",
+      "Option B": "Replacing His Voice",
+      "Option C": "Changing His Appearance",
+      "Option D": "Shortening His Scenes",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_48",
+      "Question Text": "Throughout UO HHN history, which HHN number was Jack the Clown the icon for the first time?",
+      "Option A": "HHN9",
+      "Option B": "HHN10",
+      "Option C": "HHN11",
+      "Option D": "HHN12",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_49",
+      "Question Text": "Throughout UO HHN history, during \"Fright Nights\" Universal Florida's first Halloween event, it featured one house called what?",
+      "Option A": "The Chamber of Horrors",
+      "Option B": "The Dungeon of Terror",
+      "Option C": "The Crypt of Fear",
+      "Option D": "The Vault of Screams",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_50",
+      "Question Text": "Throughout UO HHN history, in 2013, Resident Evil was a featured house based on events in which city?",
+      "Option A": "Raccoon City",
+      "Option B": "Silent Hill",
+      "Option C": "Umbrella City",
+      "Option D": "Zombie Town",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_51",
+      "Question Text": "Throughout UO HHN history, which icon's real name is Paulo Ravinski and was the main event icon for HHN13?",
+      "Option A": "The Producer",
+      "Option B": "The Director",
+      "Option C": "The Writer",
+      "Option D": "The Actor",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_52",
+      "Question Text": "Throughout UO HHN history, in 2002, Halloween Horror Nights made its way to IOA. What was the event called?",
+      "Option A": "Islands of Fear",
+      "Option B": "Islands of Terror",
+      "Option C": "Islands of Horror",
+      "Option D": "Islands of Fright",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_53",
+      "Question Text": "Throughout UO HHN history, in 2001, Eddie's backstory was changed his name went from Edgar Sawyer to Eddie what?",
+      "Option A": "Eddie Schmidt",
+      "Option B": "Eddie Miller",
+      "Option C": "Eddie Johnson",
+      "Option D": "Eddie Wilson",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_54",
+      "Question Text": "Throughout UO HHN history, what was Chance's house named during HHN26?",
+      "Option A": "Lunatics Playground 3D: You Won't Stand A Chance",
+      "Option B": "Psycho's Playground 3D: You Won't Survive",
+      "Option C": "Maniacs Playground 3D: You Won't Escape",
+      "Option D": "Madmen's Playground 3D: You Won't Live",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_55",
+      "Question Text": "Throughout UO HHN history, in 2015, there was a house called RUN: Blood, Sweat, and Fears but was a sequel to a house 11 years prior called what?",
+      "Option A": "HellGate Prison",
+      "Option B": "DeathRow Penitentiary",
+      "Option C": "Nightmare Jail",
+      "Option D": "Terror Correctional",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_56",
+      "Question Text": "Throughout UO HHN history, Psychoscarapy Home for the Holidays was a house where guests could walk through a sanitarium named what?",
+      "Option A": "Darkbrook",
+      "Option B": "Shadybrook",
+      "Option C": "Grimbrook",
+      "Option D": "Blackbrook",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_57",
+      "Question Text": "Throughout UO HHN history, how many Scary Tales have been a part of HHN past and present (whether it be zone or house)?",
+      "Option A": "3",
+      "Option B": "4",
+      "Option C": "5",
+      "Option D": "6",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_58",
+      "Question Text": "Throughout UO HHN history, what was the last house to be involved in the Psychoscarapy series at Halloween Horror Nights?",
+      "Option A": "Soul Collectors",
+      "Option B": "Body Collectors",
+      "Option C": "Spirit Collectors",
+      "Option D": "Mind Collectors",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_59",
+      "Question Text": "Throughout UO HHN history, in 2013, one house made its debut at the event that was based on John Landis' 1981 horror movie where guests would go into the Slaughtered Lamb pub. Which house was this?",
+      "Option A": "American Werewolf in London",
+      "Option B": "British Werewolf in Paris",
+      "Option C": "European Werewolf in Rome",
+      "Option D": "Canadian Werewolf in Toronto",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_60",
+      "Question Text": "Throughout UO HHN history, in 2011, Halloween Horror Nights and Howl-O-Scream shared a house by Edgar Allan Poe both entitled what?",
+      "Option A": "The Raven",
+      "Option B": "Nevermore",
+      "Option C": "The Tell-Tale Heart",
+      "Option D": "The Pit and the Pendulum",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_61",
+      "Question Text": "Throughout UO HHN history, what is the name of the immersive game that allows fans to join The Collective and hunt out clues and solve puzzles at HHNs?",
+      "Option A": "Legendary Truth",
+      "Option B": "Hidden Horrors",
+      "Option C": "Terror Hunt",
+      "Option D": "Fear Quest",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_62",
+      "Question Text": "Throughout UO HHN history, which HHN house had the description of \"Enter an abandoned carnival attraction and find yourself in a nightmarish fairytale world where there's never a happy ending\"? It was also one of the 5 houses featured during HHN11.",
+      "Option A": "Twisted Tales",
+      "Option B": "Dark Fairytales",
+      "Option C": "Scary Tales",
+      "Option D": "Nightmare Carnival",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_63",
+      "Question Text": "Throughout UO HHN history, in 2016, Legendary Truth made a huge comeback in the form of what? (Name the attraction)",
+      "Option A": "The Archive",
+      "Option B": "The Repository",
+      "Option C": "The Vault",
+      "Option D": "The Collection",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_64",
+      "Question Text": "Throughout UO HHN history, during Islands of Fear in 2002, Dr. Seuss's widow Aubrey Geisel vetoed attempts to host a scare zone in the Seuss Landing area of the park, what did they ultimately settle on? (Name of zone)",
+      "Option A": "Who-ville",
+      "Option B": "Scare-ville",
+      "Option C": "Boo-ville",
+      "Option D": "Fright-ville",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_65",
+      "Question Text": "Throughout UO HHN history, which 2 individuals never became icons due to 1 would be considered too violent due to the light of the 9/11 attacks and one due to child murders that had been happening around the area at the time?",
+      "Option A": "Eddie and Cindy",
+      "Option B": "Jack and Mary",
+      "Option C": "Boris and Elsa",
+      "Option D": "Paulo and Albert",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_66",
+      "Question Text": "Throughout UO HHN history, besides \"Party on, Dudes!\" what does Bill & Ted always urge the audience to do at the end of their Halloween Adventure?",
+      "Option A": "Stay Bogus Forever",
+      "Option B": "Be Excellent to Each Other",
+      "Option C": "Rock On Together",
+      "Option D": "Keep It Wild",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_67",
+      "Question Text": "Throughout UO HHN history, in 1999, HHN 9, Last Gasp featured an icon that many guests would have been able to see starting in 2004 in an everyday attraction. What was this icon?",
+      "Option A": "The Mummy",
+      "Option B": "Anubis",
+      "Option C": "Imhotep",
+      "Option D": "Pharaoh",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_68",
+      "Question Text": "Throughout UO HHN history, during \"Fright Nights\", it was only 3 days, what were these 3 days?",
+      "Option A": "October 25th, 26th, and 31st",
+      "Option B": "October 29th, 30th, and 31st",
+      "Option C": "October 24th, 25th, and 31st",
+      "Option D": "October 26th, 30th, and 31st",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_69",
+      "Question Text": "Throughout UO HHN history, what was the giant mechanical monster named during HHN's Sweet 16 that the show had the description of \"The mechanical monster returns to wreak havoc on the new zombie overrun city of New York\"?",
+      "Option A": "Mechazilla",
+      "Option B": "Robosaurus",
+      "Option C": "Metalmonster",
+      "Option D": "Cyberterror",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_70",
+      "Question Text": "Throughout UO HHN history, during the Carnival of Carnage show at HHN25, Jack and Chance meet a lovely couple on their honeymoon. The husband just doesn't blend in with the rest, but his lovely wife gets strapped to the wheel of chance. What was the wife's name?",
+      "Option A": "Sarah",
+      "Option B": "Jennifer",
+      "Option C": "Amanda",
+      "Option D": "Michelle",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_71",
+      "Question Text": "Throughout UO HHN history, The Rocky Horror Picture Show: A Tribute was featured during how many HHNs? Bonus point (2) if you can name the 3rd year it was featured.",
+      "Option A": 4,
+      "Option B": 5,
+      "Option C": 6,
+      "Option D": 3,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_72",
+      "Question Text": "Throughout UO HHN history, when HHN made its debut after the first year being called Fright Nights it ran for 5 nights instead of the 3. Which days in October was it?",
+      "Option A": "22, 23, 28, 29, 30",
+      "Option B": "23, 24, 29, 30, 31",
+      "Option C": "24, 25, 30, 31, Nov 1",
+      "Option D": "21, 22, 27, 28, 29",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_73",
+      "Question Text": "Throughout UO HHN history, what was the scarezone AND house that was located on Marvel's Superhero Island?",
+      "Option A": "Hero Under Attack and Spider Carnage",
+      "Option B": "Island Under Siege and Maximum Carnage",
+      "Option C": "Marvel Under Fire and Ultimate Carnage",
+      "Option D": "Superhero Under Threat and Total Carnage",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_74",
+      "Question Text": "Throughout UO HHN history, Freddy and Jason made their \"return\" to Halloween Horror Nights during the Freddy vs. Jason house in 2015 and Leatherface in 2016's Texas Chain Saw Massacre (original) but before that they hadn't been seen since 2007's HHN event called what?",
+      "Option A": "Festival of the Deadliest",
+      "Option B": "Carnival of Carnage",
+      "Option C": "Nights of Terror",
+      "Option D": "Reign of Horror",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_75",
+      "Question Text": "Throughout UO HHN history, John \"Jack\" Schmidt was a carnival performer who loved to entertain children with his practical pranks and pratfalls during his stint with Dr. Oddfellow's what? (full name)",
+      "Option A": "Carnival of Thrills",
+      "Option B": "Circus of Wonders",
+      "Option C": "Show of Delights",
+      "Option D": "Fair of Amazement",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_76",
+      "Question Text": "Throughout UO HHN history, 2007 Bill & Ted featured Britney Spears' shaved head, Dr. Doom trying to speak to Bill & Ted but no one can understand him, Paris Hilton giving mouth to mouth to Dr. Doom, Mike Myers stabbing a reporter in the chest, Spiderman realizing Spiderman 3 sucks, and Justin Timberlake coming out for the final musical montage alongside, Britney, Avril, Fergie, the Beastie Boys, and Gerard Way to dance to what musical number?",
+      "Option A": "Welcome to the Black Parade",
+      "Option B": "Teenagers",
+      "Option C": "The Ghost of You",
+      "Option D": "I'm Not Okay",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_77",
+      "Question Text": "Throughout UO HHN history, usually after the event ends, the props and signage quickly leave the park's guest view. One visual from the 2008 event still stands today, the window of what?",
+      "Option A": "Harris & Sons Law Office",
+      "Option B": "Boris Shuster's Detective Agency",
+      "Option C": "Murphy & Associates Investigation",
+      "Option D": "Schmidt Brothers Private Eye",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_78",
+      "Question Text": "In UO HHN history, what is Jack the Clown's real name?",
+      "Option A": "Johnny Clown",
+      "Option B": "Jack Schmidt",
+      "Option C": "John Sawyer",
+      "Option D": "Jake Smith",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_79",
+      "Question Text": "In UO HHN history, Jack the Clown was the first original icon, but what number icon was he overall?",
+      "Option A": "Second",
+      "Option B": "Third",
+      "Option C": "Fourth",
+      "Option D": "Fifth",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_80",
+      "Question Text": "In UO HHN history, what is The Caretaker's real name?",
+      "Option A": "Dr. Albert Caine",
+      "Option B": "Dr. Arthur Crane",
+      "Option C": "Dr. Andrew Cole",
+      "Option D": "Dr. Anthony Clark",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_81",
+      "Question Text": "In UO HHN history, The Caretaker was the caretaker of which cemetery?",
+      "Option A": "Shady Oaks Cemetery",
+      "Option B": "Shadowy Pines Cemetery",
+      "Option C": "Dark Oaks Cemetery",
+      "Option D": "Shadow Grove Cemetery",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_82",
+      "Question Text": "In UO HHN history, what is The Director's real name?",
+      "Option A": "Peter Ravensky",
+      "Option B": "Paulo Ravinski",
+      "Option C": "Pavel Ravenska",
+      "Option D": "Patrick Ravenson",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_83",
+      "Question Text": "In UO HHN history, The Director is from which region?",
+      "Option A": "Western Europe",
+      "Option B": "Eastern Europe",
+      "Option C": "Northern Europe",
+      "Option D": "Southern Europe",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_84",
+      "Question Text": "In UO HHN history, The Director is the only icon to not use what kind of powers?",
+      "Option A": "Darkness or other magical powers",
+      "Option B": "Psychic or mental powers",
+      "Option C": "Physical or brute force",
+      "Option D": "Technological or mechanical powers",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_85",
+      "Question Text": "In UO HHN history, what is The Storyteller's real name?",
+      "Option A": "Ellen Stern",
+      "Option B": "Elsa Strict",
+      "Option C": "Eva Strong",
+      "Option D": "Emma Stone",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_86",
+      "Question Text": "In UO HHN history, The Storyteller introduced guests to which world?",
+      "Option A": "Terra Cruentus",
+      "Option B": "Terra Mortis",
+      "Option C": "Terra Maleficus",
+      "Option D": "Terra Horrificus",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_87",
+      "Question Text": "In UO HHN history, what is Bloody Mary's real name?",
+      "Option A": "Dr. Mary Adams",
+      "Option B": "Dr. Mary Agana",
+      "Option C": "Dr. Mary Anderson",
+      "Option D": "Dr. Mary Abbott",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_88",
+      "Question Text": "In UO HHN history, in what year was Dr. Mary Agana a psychiatrist?",
+      "Option A": "1956",
+      "Option B": "1957",
+      "Option C": "1958",
+      "Option D": "1959",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_89",
+      "Question Text": "In UO HHN history, what is The Usher's real name?",
+      "Option A": "James Browning",
+      "Option B": "Julian Browning",
+      "Option C": "Jeremy Browning",
+      "Option D": "Joseph Browning",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_90",
+      "Question Text": "In UO HHN history, The Usher worked at which theatre from 1922 to 1940?",
+      "Option A": "Universal Palace Theatre",
+      "Option B": "Orlando Grand Theatre",
+      "Option C": "Florida Royal Theatre",
+      "Option D": "Central State Theatre",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_91",
+      "Question Text": "In UO HHN history, Lady Luck is the personification of what?",
+      "Option A": "Good fortune",
+      "Option B": "Bad luck",
+      "Option C": "Fate",
+      "Option D": "Chance",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_92",
+      "Question Text": "In UO HHN history, Chance is described as whose insane girlfriend?",
+      "Option A": "The Director",
+      "Option B": "Jack the Clown",
+      "Option C": "The Caretaker",
+      "Option D": "Eddie Schmidt",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_93",
+      "Question Text": "In UO HHN history, what event did Bone headline?",
+      "Option A": "Nights of the Undead",
+      "Option B": "Festival of the Deadliest",
+      "Option C": "Carnival of Death",
+      "Option D": "Reign of the Reaper",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_94",
+      "Question Text": "In UO HHN history, which icon was featured prominently in the Horrors of Halloween scarezone?",
+      "Option A": "The Scarecrow King",
+      "Option B": "The Pumpkin Lord",
+      "Option C": "The Harvest Master",
+      "Option D": "The October King",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_95",
+      "Question Text": "In UO HHN history, which year featured dual icons for the first time?",
+      "Option A": "HHN 32",
+      "Option B": "HHN 33",
+      "Option C": "HHN 34",
+      "Option D": "HHN 31",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_96",
+      "Question Text": "In UO HHN history, what are the names of the dual icons from HHN 33?",
+      "Option A": "DARK3R and LIGHT3R",
+      "Option B": "SURR3AL and SINIST3R",
+      "Option C": "TWIST3D and TURN3D",
+      "Option D": "SHAD3D and BRIGHT3R",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_97",
+      "Question Text": "In UO HHN history, Edgar Sawyer's name was changed to what when his backstory was revised?",
+      "Option A": "Eddie Schmidt",
+      "Option B": "Edward Smith",
+      "Option C": "Edwin Sawyer",
+      "Option D": "Eric Sanders",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_98",
+      "Question Text": "In UO HHN history, Edgar Sawyer/Eddie Schmidt was dropped as the main icon due to what event?",
+      "Option A": "Oklahoma City bombing",
+      "Option B": "September 11, 2001 attacks",
+      "Option C": "Columbine shooting",
+      "Option D": "Anthrax attacks",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_99",
+      "Question Text": "In UO HHN history, SINdy/Cindy Caine is whose daughter?",
+      "Option A": "The Director",
+      "Option B": "The Caretaker",
+      "Option C": "Jack Schmidt",
+      "Option D": "Eddie Schmidt",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_100",
+      "Question Text": "In UO HHN history, SINdy/Cindy Caine was dropped from Islands of Fear due to what occurring in the Orlando area?",
+      "Option A": "Child kidnappings",
+      "Option B": "School shootings",
+      "Option C": "Missing persons cases",
+      "Option D": "Violent crimes",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_101",
+      "Question Text": "In UO HHN history, what mask does SINdy/Cindy Caine wear to hide her burnt face?",
+      "Option A": "Broken porcelain mask",
+      "Option B": "Broken china doll mask",
+      "Option C": "Cracked ceramic mask",
+      "Option D": "Shattered glass mask",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_102",
+      "Question Text": "In UO HHN history, who was originally conceived as the icon for Tales of Terror before The Storyteller was created?",
+      "Option A": "The Terra Queen",
+      "Option B": "The Tale Master",
+      "Option C": "The Story Keeper",
+      "Option D": "The Fable Mistress",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_103",
+      "Question Text": "In UO HHN history, what was Nathaniel Crowe's occupation before his transformation?",
+      "Option A": "Farmer who grew perfect pumpkins",
+      "Option B": "Owner of land where he sold rotting pumpkins",
+      "Option C": "Merchant who traded fresh pumpkins",
+      "Option D": "Gardner who cultivated prize pumpkins",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_104",
+      "Question Text": "In UO HHN history, although Nathaniel Crowe was scrapped as an icon, he appeared as a prop in which house during HHN 30?",
+      "Option A": "The Evil Growth: Domain of the Pumpkin King",
+      "Option B": "The Wicked Growth: Realm of the Pumpkin Lord",
+      "Option C": "The Dark Growth: Kingdom of the Pumpkin Master",
+      "Option D": "The Twisted Growth: Land of the Pumpkin Prince",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_105",
+      "Question Text": "In UO HHN history, which icon appeared in all five scarezones during HHN 32?",
+      "Option A": "Jack the Clown",
+      "Option B": "Dr. Oddfellow",
+      "Option C": "The Caretaker",
+      "Option D": "The Director",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_106",
+      "Question Text": "In UO HHN history, The Director appeared in which house during HHN 13?",
+      "Option A": "All Nite Die-In",
+      "Option B": "Horror Movie Madness",
+      "Option C": "Cinema Slaughter",
+      "Option D": "B-Movie Bloodbath",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_107",
+      "Question Text": "In UO HHN history, which icon is NOT one of the Heralds under Adaru's control?",
+      "Option A": "Jack the Clown",
+      "Option B": "The Caretaker",
+      "Option C": "Bloody Mary",
+      "Option D": "The Director",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_108",
+      "Question Text": "In UO HHN17 history, Jack the Clown hosted which show?",
+      "Option A": "Circus of Superstition",
+      "Option B": "Carnival of Carnage",
+      "Option C": "Festival of Fear",
+      "Option D": "Show of Screams",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_109",
+      "Question Text": "In UO HHN history, Jack the Clown appeared in which stage show during HHN 25?",
+      "Option A": "Jack's Back",
+      "Option B": "The Carnage Returns",
+      "Option C": "Clown's Revenge",
+      "Option D": "Mayhem's Return",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_110",
+      "Question Text": "In UO HHN history, which house featured Jack alongside The Caretaker, The Director, and Eddie during HHN XIV?",
+      "Option A": "Icon's Nightmare",
+      "Option B": "Horror Nights Nightmares",
+      "Option C": "Legend's Terror",
+      "Option D": "Master's Madness",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_111",
+      "Question Text": "In UO HHN history, Jack appeared in which house during Tales of Terror?",
+      "Option A": "Rat Run",
+      "Option B": "Maze Run",
+      "Option C": "Death Run",
+      "Option D": "Fear Run",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_112",
+      "Question Text": "In UO HHN history, during Sweet 16, Jack appeared in which PsychoScareapy-themed house?",
+      "Option A": "PsychoScareapy: Maximum Madness",
+      "Option B": "PsychoScareapy: Ultimate Insanity",
+      "Option C": "PsychoScareapy: Total Terror",
+      "Option D": "PsychoScareapy: Complete Chaos",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_113",
+      "Question Text": "In UO HHN history, during Twenty Years of Fear, Jack appeared with other icons in which house?",
+      "Option A": "Horror Nights: The Hallow'd Past",
+      "Option B": "Terror Nights: The Haunted History",
+      "Option C": "Fright Nights: The Ghastly Legacy",
+      "Option D": "Scare Nights: The Twisted Timeline",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_114",
+      "Question Text": "In UO HHN history, Jack's 25th anniversary house was called what?",
+      "Option A": "Jack's Silver Anniversary: 25 Years of Terror",
+      "Option B": "Jack Presents: 25 Years of Monsters & Mayhem",
+      "Option C": "Jack Celebrates: A Quarter Century of Scares",
+      "Option D": "Jack's Milestone: 25 Years of Nightmares",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_115",
+      "Question Text": "In UO HHN history, who resurrected Jack Schmidt to helm the 10th event?",
+      "Option A": "The Ancient One",
+      "Option B": "Adaru",
+      "Option C": "The Dark Lord",
+      "Option D": "The Shadow Master",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_116",
+      "Question Text": "In UO HHN history, The Caretaker first appeared in which house during Islands of Fear?",
+      "Option A": "Screamhouse",
+      "Option B": "Terror Mansion",
+      "Option C": "Horror Home",
+      "Option D": "Fright House",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_117",
+      "Question Text": "In UO HHN history, The Caretaker returned in which house during HHN 13?",
+      "Option A": "Screamhouse: Revisited",
+      "Option B": "Screamhouse: Returns",
+      "Option C": "Screamhouse: Reborn",
+      "Option D": "Screamhouse: Renewed",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_118",
+      "Question Text": "In UO HHN history, during Sweet 16, The Caretaker appeared in which Screamhouse-themed house?",
+      "Option A": "Screamhouse: The Revival",
+      "Option B": "Screamhouse: The Resurrection",
+      "Option C": "Screamhouse: The Return",
+      "Option D": "Screamhouse: The Rebirth",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_119",
+      "Question Text": "In UO HHN history, The Caretaker was given powers over what by Adaru?",
+      "Option A": "Darkness",
+      "Option B": "Death",
+      "Option C": "Decay",
+      "Option D": "Despair",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_120",
+      "Question Text": "In UO HHN history, The Caretaker became the second what under Adaru?",
+      "Option A": "Servant",
+      "Option B": "Herald",
+      "Option C": "Minion",
+      "Option D": "Disciple",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_121",
+      "Question Text": "In UO HHN history, The Director appeared in which show during HHN 13?",
+      "Option A": "Invasion",
+      "Option B": "Infestation",
+      "Option C": "Infection",
+      "Option D": "Infiltration",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_122",
+      "Question Text": "In UO HHN history, during Sweet 16, The Director returned in which sequel house?",
+      "Option A": "All Nite Die-In: Take 2",
+      "Option B": "All Nite Die-In: Part II",
+      "Option C": "All Nite Die-In: Sequel",
+      "Option D": "All Nite Die-In: Returns",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_123",
+      "Question Text": "In UO HHN history, The Director was chosen by Adaru as which number Herald?",
+      "Option A": "Second Herald",
+      "Option B": "Third Herald",
+      "Option C": "Fourth Herald",
+      "Option D": "Fifth Herald",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_124",
+      "Question Text": "In UO HHN history, Adaru backed up The Director's what?",
+      "Option A": "Vision",
+      "Option B": "Budget",
+      "Option C": "Script",
+      "Option D": "Project",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_125",
+      "Question Text": "In UO HHN history, The Storyteller was chosen by Adaru to be which number Herald?",
+      "Option A": "Third Herald",
+      "Option B": "Fourth Herald",
+      "Option C": "Fifth Herald",
+      "Option D": "Sixth Herald",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_126",
+      "Question Text": "In UO HHN history, during Sweet 16, The Storyteller appeared in which retold house?",
+      "Option A": "Chamber of Terror: Retold",
+      "Option B": "Dungeon of Terror: Retold",
+      "Option C": "Vault of Terror: Retold",
+      "Option D": "Cave of Terror: Retold",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_127",
+      "Question Text": "In UO HHN history, Bloody Mary was possessed by the spirit of whom?",
+      "Option A": "Her mother",
+      "Option B": "Her grandmother",
+      "Option C": "Her sister",
+      "Option D": "Her aunt",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_128",
+      "Question Text": "In UO HHN history, The Usher died in what year while dealing with a rowdy moviegoer?",
+      "Option A": 1938,
+      "Option B": 1939,
+      "Option C": 1940,
+      "Option D": 1941,
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_129",
+      "Question Text": "In UO HHN history, after becoming a Herald, The Usher was made which number Herald by Adaru?",
+      "Option A": "Fourth Herald",
+      "Option B": "Fifth Herald",
+      "Option C": "Sixth Herald",
+      "Option D": "Seventh Herald",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_130",
+      "Question Text": "In UO HHN history, The Usher now haunts the theatre, bringing what to life?",
+      "Option A": "The movies",
+      "Option B": "The actors",
+      "Option C": "The audience",
+      "Option D": "The sets",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_131",
+      "Question Text": "In UO HHN history, Lady Luck feeds off those who do what with her and lose?",
+      "Option A": "Bet",
+      "Option B": "Gamble",
+      "Option C": "Wager",
+      "Option D": "Play",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_132",
+      "Question Text": "In UO HHN history, Lady Luck reappeared in which scarezone during HHN 25?",
+      "Option A": "Icons: HHN",
+      "Option B": "Legends: HHN",
+      "Option C": "Masters: HHN",
+      "Option D": "Heroes: HHN",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_133",
+      "Question Text": "In UO HHN history, Lady Luck was which number original icon?",
+      "Option A": "Seventh",
+      "Option B": "Eighth",
+      "Option C": "Ninth",
+      "Option D": "Tenth",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_134",
+      "Question Text": "In UO HHN history, Chance appeared in which scarezone during HHN 26?",
+      "Option A": "A Chance In Hell",
+      "Option B": "A Shot In Hell",
+      "Option C": "A Risk In Hell",
+      "Option D": "A Bet In Hell",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_135",
+      "Question Text": "In UO HHN history, Chance was which number original icon?",
+      "Option A": "Eighth",
+      "Option B": "Ninth",
+      "Option C": "Tenth",
+      "Option D": "Eleventh",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_136",
+      "Question Text": "In UO HHN history, despite Universal denying it, Bone was which number original icon?",
+      "Option A": "Ninth",
+      "Option B": "Tenth",
+      "Option C": "Eleventh",
+      "Option D": "Twelfth",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_137",
+      "Question Text": "In UO HHN history, The Pumpkin Lord was which number original icon?",
+      "Option A": "Tenth",
+      "Option B": "Eleventh",
+      "Option C": "Twelfth",
+      "Option D": "Thirteenth",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_138",
+      "Question Text": "In UO HHN history, The Pumpkin Lord would grow the entire event using what?",
+      "Option A": "His roots",
+      "Option B": "His vines",
+      "Option C": "His branches",
+      "Option D": "His stems",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_139",
+      "Question Text": "In UO HHN history, Dr. Oddfellow was which number original icon?",
+      "Option A": "Eleventh",
+      "Option B": "Twelfth",
+      "Option C": "Thirteenth",
+      "Option D": "Fourteenth",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_140",
+      "Question Text": "In UO HHN history, SURR3AL and SINIST3R appeared together in which scarezone?",
+      "Option A": "Duality of Fear",
+      "Option B": "Twin Terrors",
+      "Option C": "Double Nightmares",
+      "Option D": "Paired Horrors",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_141",
+      "Question Text": "In UO HHN history, SURR3AL appeared in which individual scarezone?",
+      "Option A": "Demon Queens",
+      "Option B": "Dark Queens",
+      "Option C": "Evil Queens",
+      "Option D": "Shadow Queens",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_142",
+      "Question Text": "In UO HHN history, SINIST3R appeared in which individual scarezone?",
+      "Option A": "Terror Faire",
+      "Option B": "Torture Faire",
+      "Option C": "Horror Faire",
+      "Option D": "Nightmare Faire",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_143",
+      "Question Text": "In UO HHN history, Eddie Schmidt was meant to appear in which house during HHN XI?",
+      "Option A": "Chase",
+      "Option B": "Run",
+      "Option C": "Escape",
+      "Option D": "Flee",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_144",
+      "Question Text": "In UO HHN history, Eddie Schmidt was portrayed as loving what type of movies?",
+      "Option A": "Action movies",
+      "Option B": "Horror movies",
+      "Option C": "Thriller movies",
+      "Option D": "Slasher movies",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_145",
+      "Question Text": "In UO HHN history, during Sweet 16, Eddie Schmidt was the main character of which house?",
+      "Option A": "Run: Hostile Territory",
+      "Option B": "Chase: Enemy Ground",
+      "Option C": "Escape: Danger Zone",
+      "Option D": "Flee: War Zone",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_146",
+      "Question Text": "In UO HHN history, SINdy/Cindy Caine's home and her father's business were burned down by whom?",
+      "Option A": "The gang",
+      "Option B": "The mob",
+      "Option C": "The cult",
+      "Option D": "The family",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_147",
+      "Question Text": "In UO HHN history, during Twenty Years of Fear, SINdy/Cindy got her own house called what?",
+      "Option A": "The Orfanage: Ashes to Ashes",
+      "Option B": "The Orphanage: Fire to Fire",
+      "Option C": "The Institution: Dust to Dust",
+      "Option D": "The Home: Smoke to Smoke",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_148",
+      "Question Text": "In UO HHN history, in The Orfanage: Ashes to Ashes, Cindy's backstory was revamped to make her what?",
+      "Option A": "A patient who burned her hospital down",
+      "Option B": "An orphan who burned her orphanage down",
+      "Option C": "A student who burned her school down",
+      "Option D": "A child who burned her home down",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_149",
+      "Question Text": "In UO HHN history, during Sweet 16, The Caretaker's followers were looking for Cindy so Caine could do what?",
+      "Option A": "Reunite with his daughter",
+      "Option B": "Resurrect his daughter",
+      "Option C": "Rescue his daughter",
+      "Option D": "Revenge his daughter",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_150",
+      "Question Text": "In UO HHN history, Terra Queen would preside over what at the Terra Throne each night?",
+      "Option A": "A dark ritual",
+      "Option B": "A blood sacrifice",
+      "Option C": "A death ceremony",
+      "Option D": "A soul offering",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_151",
+      "Question Text": "In UO HHN history, on the final night, who was sacrificed at the Terra Throne?",
+      "Option A": "The Terra King",
+      "Option B": "The Terra Queen herself",
+      "Option C": "The Terra Prince",
+      "Option D": "The Terra Princess",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_152",
+      "Question Text": "In UO HHN history, Terra Queen was still featured as the ruler of what realm?",
+      "Option A": "Terra Mortis",
+      "Option B": "Terra Cruentas",
+      "Option C": "Terra Maleficus",
+      "Option D": "Terra Horrificus",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_153",
+      "Question Text": "In UO HHN history, Nathaniel Crowe would have connected which two years' events?",
+      "Option A": "2006 to 2007",
+      "Option B": "2007 to 2008",
+      "Option C": "2008 to 2009",
+      "Option D": "2005 to 2006",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_154",
+      "Question Text": "In UO HHN history, the past icons would have granted Nathaniel Crowe what?",
+      "Option A": "Dark and sinister powers",
+      "Option B": "Unearthly and terrifying powers",
+      "Option C": "Evil and malicious powers",
+      "Option D": "Wicked and horrific powers",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_155",
+      "Question Text": "In UO HHN history, Nathaniel Crowe would have become the guardian of what?",
+      "Option A": "Halloween's dark secrets",
+      "Option B": "Halloween's ancient traditions",
+      "Option C": "Halloween's evil spirits",
+      "Option D": "Halloween's twisted rituals",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_156",
+      "Question Text": "In UO HHN history, Nathaniel Crowe was dropped for which icon during Reflections of Fear?",
+      "Option A": "The Caretaker",
+      "Option B": "Bloody Mary",
+      "Option C": "The Storyteller",
+      "Option D": "The Usher",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_157",
+      "Question Text": "In UO HHN history, which icon's backstory suggests she and Jack may be against Adaru?",
+      "Option A": "The Storyteller",
+      "Option B": "Bloody Mary",
+      "Option C": "Lady Luck",
+      "Option D": "Chance",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_158",
+      "Question Text": "Which Halloween Horror Nights marked the final performance of the Bill & Ted's Excellent Halloween Adventure?",
+      "Option A": "HHN 26",
+      "Option B": "HHN 27",
+      "Option C": "HHN 28",
+      "Option D": "HHN 29",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_159",
+      "Question Text": "In what year did Bill & Ted's Excellent Halloween Adventure make its debut at Halloween Horror Nights?",
+      "Option A": 1991,
+      "Option B": 1992,
+      "Option C": 1993,
+      "Option D": 1994,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_160",
+      "Question Text": "For how many consecutive years was Bill & Ted's Excellent Halloween Adventure staged at Universal Studios Florida?",
+      "Option A": "25 years",
+      "Option B": "26 years",
+      "Option C": "27 years",
+      "Option D": "28 years",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_161",
+      "Question Text": "During UO HHN25, what anniversary show celebrated 25 years of scares by revisiting icons like The Forsaken and ScreamHouse?",
+      "Option A": "25 Years of Terror & Mayhem",
+      "Option B": "25 Years of Monsters & Mayhem",
+      "Option C": "25 Years of Horror & Mayhem",
+      "Option D": "25 Years of Scares & Mayhem",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_162",
+      "Question Text": "During UO HHN25, which classic 1981 John Landis horror film's moors and bone-crunching transformation were brought to life as a haunted house?",
+      "Option A": "An American Werewolf in London",
+      "Option B": "The Howling",
+      "Option C": "Silver Bullet",
+      "Option D": "Wolf",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_163",
+      "Question Text": "During UO HHN25, which epic horror crossover pitted Camp Crystal Lake against Elm Street for the ultimate prize of the guests?",
+      "Option A": "Jason vs. Michael",
+      "Option B": "Freddy vs. Jason",
+      "Option C": "Leatherface vs. Chucky",
+      "Option D": "Myers vs. Voorhees",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_164",
+      "Question Text": "During UO HHN25, in the Body Collectors: Recollections house, what wintery setting surrounds Shadybrook Asylum as the collectors hunt for human parts?",
+      "Option A": "A fierce snowstorm",
+      "Option B": "A raging blizzard",
+      "Option C": "A violent ice storm",
+      "Option D": "A harsh winter freeze",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_165",
+      "Question Text": "During UO HHN25, RUN: Blood Sweat and Fears placed guests in the shoes of contestants hunted by assassins. Where did this chase begin?",
+      "Option A": "The Disaster! queue",
+      "Option B": "The Jaws queue",
+      "Option C": "The Mummy queue",
+      "Option D": "The Twister queue",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_166",
+      "Question Text": "During UO HHN25, which surreal, 3D attraction led guests down the rabbit hole into a murderous Wonderland?",
+      "Option A": "Wonderland in Asylum 3D",
+      "Option B": "Asylum in Wonderland 3D",
+      "Option C": "Alice in Asylum 3D",
+      "Option D": "Mad Hatter's Asylum 3D",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_167",
+      "Question Text": "During UO HHN25, in The Purge house, what is legally sanctioned to descend upon you?",
+      "Option A": "Brutal criminals exercising their right to Kill",
+      "Option B": "Vicious vigilantes exercising their right to Purge",
+      "Option C": "Savage murderers exercising their right to Hunt",
+      "Option D": "Ruthless killers exercising their right to Destroy",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_168",
+      "Question Text": "During UO HHN25, which house invited guests to relive gut-wrenching moments from the most recent season of a popular zombie series?",
+      "Option A": "The Walking Dead: The Living and the Dead",
+      "Option B": "Fear the Walking Dead: The Living and the Dead",
+      "Option C": "The Walking Dead: The Dead and the Dying",
+      "Option D": "Z Nation: The Living and the Dead",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_169",
+      "Question Text": "During UO HHN25, which house transported guests into \"the Further,\" where denizens of the afterlife use the living to guide them back?",
+      "Option A": "Sinister",
+      "Option B": "Insidious",
+      "Option C": "The Conjuring",
+      "Option D": "Paranormal Activity",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_170",
+      "Question Text": "During UO HHN25, which scarezone transformed a New York Halloween block party into a killing contest led by escaped asylum inmates?",
+      "Option A": "PsychoScareapy: Unleashed",
+      "Option B": "PsychoScareapy: Escaped",
+      "Option C": "PsychoScareapy: Released",
+      "Option D": "PsychoScareapy: Unbound",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_171",
+      "Question Text": "During UO HHN25, which scarezone in Hollywood brought icons like The Caretaker and The Storyteller back to roam the streets?",
+      "Option A": "LEGENDS: HHN",
+      "Option B": "ICONS: HHN",
+      "Option C": "MASTERS: HHN",
+      "Option D": "HEROES: HHN",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_172",
+      "Question Text": "During UO HHN25, which scarezone at Plaza of the Stars showcased steampunk-inspired Scary Tales characters?",
+      "Option A": "Scary Tales: SteamPunk",
+      "Option B": "Scary Tales: ScreamPunk",
+      "Option C": "Scary Tales: DreamPunk",
+      "Option D": "Scary Tales: TeamPunk",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_173",
+      "Question Text": "During UO HHN25, which scarezone immersed guests in Halloween's most evil traditions, featuring airborne jack-o-lanterns and evil fairies?",
+      "Option A": "Evil's Origins",
+      "Option B": "Evil's Roots",
+      "Option C": "Evil's Core",
+      "Option D": "Evil's Heart",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_174",
+      "Question Text": "During UO HHN25, what San Francisco scarezone was named \"DIE IN\" after the gruesome murders that occurred in its theatre?",
+      "Option A": "All Nite Die-In: Double Feature",
+      "Option B": "All Day Die-In: Twin Feature",
+      "Option C": "All Night Die-In: Dual Feature",
+      "Option D": "All Time Die-In: Two Feature",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_175",
+      "Question Text": "During UO HHN26, which house combined scenes from Murder House, Freak Show, and Hotel?",
+      "Option A": "American Horror Story",
+      "Option B": "American Terror Story",
+      "Option C": "American Nightmare Story",
+      "Option D": "American Fright Story",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_176",
+      "Question Text": "During UO HHN26, which house brought Michael Myers back to Haddonfield?",
+      "Option A": "Halloween: Hell Comes to Haddonfield",
+      "Option B": "Halloween: Death Comes to Haddonfield",
+      "Option C": "Halloween: Terror Comes to Haddonfield",
+      "Option D": "Halloween: Evil Comes to Haddonfield",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_177",
+      "Question Text": "During UO HHN26, which house challenged guests to disturb immortal rulers from the ancient past?",
+      "Option A": "Crypt of the Ancients",
+      "Option B": "Tomb of the Ancients",
+      "Option C": "Vault of the Ancients",
+      "Option D": "Cave of the Ancients",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_178",
+      "Question Text": "During UO HHN26, which house recreated every bone-chilling moment of the original Texas Chainsaw Massacre film?",
+      "Option A": "The Texas Chainsaw Massacre",
+      "Option B": "Texas Chain Saw Massacre",
+      "Option C": "The Texas Chain Saw Massacre",
+      "Option D": "Texas Chainsaw Massacre",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_179",
+      "Question Text": "During UO HHN26, which house plunged guests into Chance's twisted gothic nightmares in 3D?",
+      "Option A": "Madman's Playground 3D: You Won't Survive",
+      "Option B": "Lunatic's Playground 3D: You Won't Stand A Chance",
+      "Option C": "Psycho's Playground 3D: You Won't Escape",
+      "Option D": "Maniac's Playground 3D: You Won't Live",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_180",
+      "Question Text": "During UO HHN26, which house invited guests into the possessed mind of a tormented girl?",
+      "Option A": "The Possession",
+      "Option B": "The Exorcist",
+      "Option C": "The Conjuring",
+      "Option D": "Poltergeist",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_181",
+      "Question Text": "During UO HHN26, which house told the story of doomed souls in Lightning Gulch seeking new victims?",
+      "Option A": "Dead Town: The Curse of Thunder Canyon",
+      "Option B": "Ghost Town: The Curse of Lightning Gulch",
+      "Option C": "Cursed Town: The Curse of Storm Valley",
+      "Option D": "Haunted Town: The Curse of Thunder Ridge",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_182",
+      "Question Text": "During UO HHN26, which house unleashed Krampus and his Dark Minions amid a raging blizzard?",
+      "Option A": "Krampus",
+      "Option B": "The Krampus",
+      "Option C": "Dark Krampus",
+      "Option D": "Evil Krampus",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_183",
+      "Question Text": "During UO HHN26, which house allowed guests to face walkers from the beginning of the zombie apocalypse through its latest season?",
+      "Option A": "Fear the Walking Dead",
+      "Option B": "The Walking Dead",
+      "Option C": "Z Nation",
+      "Option D": "Dead Rising",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_184",
+      "Question Text": "During UO HHN26, which separately-ticketed attraction merged virtual reality with live actors and real-world elements?",
+      "Option A": "The Archive",
+      "Option B": "The Repository",
+      "Option C": "The Collection",
+      "Option D": "The Vault",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_185",
+      "Question Text": "During UO HHN26, which scarezone depicted rival gangs battling for survival after a global apocalypse?",
+      "Option A": "Fight or Die: Apocalypse",
+      "Option B": "Survive or Die: Apocalypse",
+      "Option C": "Live or Die: Apocalypse",
+      "Option D": "Kill or Die: Apocalypse",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_186",
+      "Question Text": "During UO HHN26, which scarezone reimagined a 1950s Hollywood homecoming with bloodthirsty greasers?",
+      "Option A": "Vamp '55",
+      "Option B": "Blood '55",
+      "Option C": "Fang '55",
+      "Option D": "Bite '55",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_187",
+      "Question Text": "During UO HHN26, which scarezone was set in a dark forest haunted by banshees?",
+      "Option A": "Den of the Banshees",
+      "Option B": "Lair of the Banshees",
+      "Option C": "Home of the Banshees",
+      "Option D": "Nest of the Banshees",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_188",
+      "Question Text": "During UO HHN26, which scarezone featured vengeful spirits of fishermen on a haunted dock?",
+      "Option A": "Dead Man's Wharf",
+      "Option B": "Dead Sailor's Dock",
+      "Option C": "Dead Fisher's Port",
+      "Option D": "Dead Captain's Pier",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_189",
+      "Question Text": "During UO HHN26, which scarezone showed Chance recruiting cellmates for her theatre of the mind?",
+      "Option A": "A Risk in Hell",
+      "Option B": "A Chance in Hell",
+      "Option C": "A Bet in Hell",
+      "Option D": "A Shot in Hell",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_190",
+      "Question Text": "During UO HHN27, what theme did the website reveal on June 7th?",
+      "Option A": "Skull and bones",
+      "Option B": "Skeleton and roses",
+      "Option C": "Death and flowers",
+      "Option D": "Bones and thorns",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_191",
+      "Question Text": "During UO HHN27, what did the first teaser GIF declare?",
+      "Option A": "Our Time Will Come. Soon.",
+      "Option B": "All Our Times Will Come. Soon.",
+      "Option C": "Your Time Will Come. Soon.",
+      "Option D": "The Time Will Come. Soon.",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_192",
+      "Question Text": "During UO HHN27, what viral marketing campaign debuted alongside the June 30th teaser trailer?",
+      "Option A": "Body Collectors",
+      "Option B": "Soul Collectors",
+      "Option C": "Spirit Collectors",
+      "Option D": "Mind Collectors",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_193",
+      "Question Text": "During UO HHN27, after The Carnage Returns, where was Jack the Clown imprisoned?",
+      "Option A": "In his cage",
+      "Option B": "In his box",
+      "Option C": "In his cell",
+      "Option D": "In his tomb",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_194",
+      "Question Text": "During UO HHN27, after The Carnage Returns, where was Chance incarcerated?",
+      "Option A": "In a hospital",
+      "Option B": "In an asylum",
+      "Option C": "In a prison",
+      "Option D": "In a sanitarium",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_195",
+      "Question Text": "During UO HHN27, what term described the realm where Chance's nightmares became reality?",
+      "Option A": "Theater of the mind",
+      "Option B": "Theatre of the mind",
+      "Option C": "Stage of the mind",
+      "Option D": "Arena of the mind",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_196",
+      "Question Text": "During UO HHN27, which house featured three stories from Murder House, Freak Show, and Hotel?",
+      "Option A": "American Horror Story: Volume 1",
+      "Option B": "American Horror Story: Volume 2",
+      "Option C": "American Horror Story: Volume 3",
+      "Option D": "American Horror Story: Part 2",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_197",
+      "Question Text": "During UO HHN27, which house plunged guests into the haunted halls of the Overlook Hotel?",
+      "Option A": "The Shining",
+      "Option B": "The Overlook",
+      "Option C": "Room 237",
+      "Option D": "Here's Johnny",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_198",
+      "Question Text": "During UO HHN27, in which house did Ash battle demons and deadites with a chainsaw?",
+      "Option A": "Evil Dead vs. Ash",
+      "Option B": "Ash Vs. Evil Dead",
+      "Option C": "Army of Darkness vs. Ash",
+      "Option D": "Ash vs. The Deadites",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_199",
+      "Question Text": "During UO HHN27, which house placed guests in Jigsaw's twisted traps?",
+      "Option A": "Jigsaw: The Games Begin",
+      "Option B": "SAW: The Games of Jigsaw",
+      "Option C": "Jigsaw: Let's Play a Game",
+      "Option D": "SAW: Game Over",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_200",
+      "Question Text": "During UO HHN27, which house combined Insidious, Sinister, and The Purge into one experience?",
+      "Option A": "The Terrors of Blumhouse",
+      "Option B": "The Horrors of Blumhouse",
+      "Option C": "The Nightmares of Blumhouse",
+      "Option D": "The Scares of Blumhouse",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_201",
+      "Question Text": "During UO HHN27, which house took guests into a pestilent swamp ruled by a Voodoo Queen?",
+      "Option A": "Dark Waters",
+      "Option B": "Dead Waters",
+      "Option C": "Cursed Waters",
+      "Option D": "Black Waters",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_202",
+      "Question Text": "During UO HHN27, which house trapped guests in the crossfire of an eternal war of light versus dark?",
+      "Option A": "The Fallen",
+      "Option B": "The Damned",
+      "Option C": "The Lost",
+      "Option D": "The Forsaken",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_203",
+      "Question Text": "During UO HHN27, which house awakened bloodthirsty vampires in a crumbling house on Hemingway Lane?",
+      "Option A": "Nest",
+      "Option B": "Colony",
+      "Option C": "Hive",
+      "Option D": "Swarm",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_204",
+      "Question Text": "During UO HHN27, which house sent guests to a Depression-era farm where vengeance is reaped?",
+      "Option A": "Scarecrow: The Harvest",
+      "Option B": "Scarecrow: The Reaping",
+      "Option C": "Scarecrow: The Gathering",
+      "Option D": "Scarecrow: The Sowing",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_205",
+      "Question Text": "During UO HHN27, which scarezone gathered the most fearsome creatures and haunted-house characters in one nexus?",
+      "Option A": "Altars of Horror",
+      "Option B": "Shrines of Terror",
+      "Option C": "Temples of Fear",
+      "Option D": "Monuments of Dread",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_206",
+      "Question Text": "During UO HHN27, which scarezone threw a hellish Hollywood block party for the dead?",
+      "Option A": "Carnival of the Deadliest",
+      "Option B": "Festival of the Deadliest",
+      "Option C": "Celebration of the Deadliest",
+      "Option D": "Party of the Deadliest",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_207",
+      "Question Text": "During UO HHN27, which scarezone depicted a crashed UFO conducting experiments on victims?",
+      "Option A": "Invasion!",
+      "Option B": "Abduction!",
+      "Option C": "Contact!",
+      "Option D": "Encounter!",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_208",
+      "Question Text": "During UO HHN27, which scarezone overran New York with a legally sanctioned purge of its citizens?",
+      "Option A": "The Cleanse",
+      "Option B": "The Purge",
+      "Option C": "The Elimination",
+      "Option D": "The Culling",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_209",
+      "Question Text": "During UO HHN27, which scarezone brought five twisted Halloween tales to life in Central Park?",
+      "Option A": "Trick 'r Treat",
+      "Option B": "Halloween Tales",
+      "Option C": "Scary Stories",
+      "Option D": "Dark Fables",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_210",
+      "Question Text": "During UO HHN28, which maze transports you to Hawkins, where a creature from another dimension hunts you?",
+      "Option A": "Stranger Things",
+      "Option B": "The Upside Down",
+      "Option C": "Hawkins Horror",
+      "Option D": "Demogorgon's Hunt",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_211",
+      "Question Text": "During UO HHN28, which Parade Warehouse attraction breaks every rule of Halloween tradition?",
+      "Option A": "Halloween Rules",
+      "Option B": "Trick 'r Treat",
+      "Option C": "Broken Traditions",
+      "Option D": "Anti-Halloween",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_212",
+      "Question Text": "During UO HHN28, which Sprung Tent 1 maze plunges you into darkness as a fast-moving plague overtakes you?",
+      "Option A": "Dead Exposure: Patient Zero",
+      "Option B": "Plague Outbreak: Ground Zero",
+      "Option C": "Virus Spread: Patient One",
+      "Option D": "Infection Point: Zero Hour",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_213",
+      "Question Text": "During UO HHN28, which Sprung Tent 2 experience turns a drive-in movie night into a blood-soaked show?",
+      "Option A": "Drive-In Massacre",
+      "Option B": "Slaughter Sinema",
+      "Option C": "Cinema Carnage",
+      "Option D": "Movie Mayhem",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_214",
+      "Question Text": "During UO HHN28, which Soundstage 24 maze traps trespassers in an abandoned carnival salvage yard of rusted horrors?",
+      "Option A": "Carnival Graveyard: Rust in Pieces",
+      "Option B": "Abandoned Carnival: Rust and Ruin",
+      "Option C": "Scrap Yard Carnival: Pieces of Terror",
+      "Option D": "Junkyard Circus: Rust and Death",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_215",
+      "Question Text": "During UO HHN28, which second Parade Warehouse maze reveals humanity extinct after a meteor, replaced by monstrous flora?",
+      "Option A": "Seeds of Extinction",
+      "Option B": "Roots of Destruction",
+      "Option C": "Plants of Doom",
+      "Option D": "Flora of Fear",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_216",
+      "Question Text": "During UO HHN28, which Soundstage 25 attraction lures you between life and death with restless spirits?",
+      "Option A": "Ghostly Realm",
+      "Option B": "Poltergeist",
+      "Option C": "Phantom Manor",
+      "Option D": "Spirit House",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_217",
+      "Question Text": "During UO HHN28, which theater returns you to Haddonfield for a fresh hunt by an unstoppable masked killer?",
+      "Option A": "Halloween 4: The Return of Michael Myers",
+      "Option B": "Halloween: Michael Returns",
+      "Option C": "Halloween 5: Michael's Revenge",
+      "Option D": "Halloween: The Hunt Continues",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_218",
+      "Question Text": "During UO HHN28, which MIB Tent experience fuses nightmares from the minds behind Happy Death Day and The First Purge?",
+      "Option A": "The Nightmares of Blumhouse",
+      "Option B": "The Horrors of Blumhouse",
+      "Option C": "The Terrors of Blumhouse",
+      "Option D": "The Fears of Blumhouse",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_219",
+      "Question Text": "During UO HHN28, which Soundstage 24 maze curses beloved fairy tales under the rule of a wicked witch?",
+      "Option A": "Fairy Tales: Dark Ever After",
+      "Option B": "Scary Tales: Deadly Ever After",
+      "Option C": "Twisted Tales: Evil Ever After",
+      "Option D": "Wicked Tales: Cursed Ever After",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_220",
+      "Question Text": "During UO HHN28, which Plaza of the Stars scarezone corrals horrors in an old barn awaiting a harvest of blood?",
+      "Option A": "The Harvest",
+      "Option B": "Blood Harvest",
+      "Option C": "Crop of Terror",
+      "Option D": "Barn of Horrors",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_221",
+      "Question Text": "During UO HHN28, which New York scarezone reimagines New Year's Eve as a bloody vampire's feast?",
+      "Option A": "Vamp '85: New Year's Eve",
+      "Option B": "Blood '85: Midnight Feast",
+      "Option C": "Fang '85: New Year's Blood",
+      "Option D": "Bite '85: Countdown Terror",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_222",
+      "Question Text": "During UO HHN28, which Central Park scarezone corrupts Halloween with an ancient evil reborn?",
+      "Option A": "Ancient Evil",
+      "Option B": "Twisted Tradition",
+      "Option C": "Corrupted Halloween",
+      "Option D": "Dark Rebirth",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_223",
+      "Question Text": "During UO HHN28, which Hollywood scarezone animates a toy fair into a rampage led by a killer doll?",
+      "Option A": "Chucky's Toy Terror",
+      "Option B": "Revenge of Chucky",
+      "Option C": "Killer Doll Rampage",
+      "Option D": "Toy Fair Massacre",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_224",
+      "Question Text": "During UO HHN28, which South Street scarezone lands an interstellar circus where clowns wield deadly weapons?",
+      "Option A": "Circus From Space",
+      "Option B": "Killer Klowns From Outer Space",
+      "Option C": "Alien Carnival",
+      "Option D": "Space Clown Terror",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_225",
+      "Question Text": "During UO HHN28, which stage show fused neon lights, pounding synths, and acrobatics on the Fear Factor Stage?",
+      "Option A": "Academy of Villains: Neon Nightmare",
+      "Option B": "Academy of Villains: Cyberpunk",
+      "Option C": "Academy of Villains: Synth Terror",
+      "Option D": "Academy of Villains: Digital Death",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_226",
+      "Question Text": "During UO HHN28, what website theme debuted on June 7th to tease the event?",
+      "Option A": "Skull and crossbones",
+      "Option B": "Skeleton and roses",
+      "Option C": "Death and thorns",
+      "Option D": "Bones and flowers",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_227",
+      "Question Text": "During UO HHN28, what did the first teaser GIF proclaim was \"coming soon\"?",
+      "Option A": "Your Time Will Come. Soon.",
+      "Option B": "All Our Times Will Come. Soon.",
+      "Option C": "The Time Will Come. Soon.",
+      "Option D": "Our Time Will Come. Soon.",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_228",
+      "Question Text": "During UO HHN28, what warning did the second teaser GIF deliver on June 22nd?",
+      "Option A": "Your Time is Near Death.",
+      "Option B": "Your Time is Deadly Close.",
+      "Option C": "Your Time is Almost Here.",
+      "Option D": "Your Time is Drawing Near.",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_229",
+      "Question Text": "During UO HHN28, what viral marketing concept accompanied the June 30th teaser trailer?",
+      "Option A": "Soul Collectors",
+      "Option B": "Body Collectors",
+      "Option C": "Spirit Collectors",
+      "Option D": "Mind Collectors",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_230",
+      "Question Text": "During UO HHN29, which arena-based house warns \"With nothing to protect you, you're history\"?",
+      "Option A": "Gladiators: Blood Arena",
+      "Option B": "Nightingales: Blood Pit",
+      "Option C": "Warriors: Death Ring",
+      "Option D": "Fighters: Terror Dome",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_231",
+      "Question Text": "During UO HHN29, which house boasts a reunion of Frankenstein, Dracula, the Wolfman, and more with the promise \"It's the more, the scarier\"?",
+      "Option A": "Classic Monsters",
+      "Option B": "Universal Monsters",
+      "Option C": "Legendary Monsters",
+      "Option D": "Horror Monsters",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_232",
+      "Question Text": "During UO HHN29, which subterranean terror traps you in a flooded mining installation with no escape from a watery grave?",
+      "Option A": "Depths of Fear",
+      "Option B": "Depths of Terror",
+      "Option C": "Depths of Dread",
+      "Option D": "Depths of Horror",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_233",
+      "Question Text": "During UO HHN29, which remote-Canada setting finds you in the territory of a cold-climate cryptid preying on trappers and loggers?",
+      "Option A": "Bigfoot: Terror of the North",
+      "Option B": "Yeti: Terror of the Yukon",
+      "Option C": "Sasquatch: Terror of the Wilderness",
+      "Option D": "Wendigo: Terror of the Forest",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_234",
+      "Question Text": "During UO HHN29, which house invites you to don proton pack nostalgia as ectoplasmic phantoms materialize around every corner?",
+      "Option A": "Ghost Hunters",
+      "Option B": "Ghostbusters",
+      "Option C": "Phantom Patrol",
+      "Option D": "Spirit Squad",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_235",
+      "Question Text": "During UO HHN29, which haunted attraction unleashes interstellar jesters wielding inflatable dart blasters and cotton-candy disguises?",
+      "Option A": "Alien Clowns",
+      "Option B": "Killer Klowns From Outer Space",
+      "Option C": "Space Circus Terror",
+      "Option D": "Cosmic Carnival",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_236",
+      "Question Text": "During UO HHN29, which psychological nightmare pits a family against terrifying mirror-image versions of themselves?",
+      "Option A": "Them",
+      "Option B": "Us",
+      "Option C": "We",
+      "Option D": "Doppelgangers",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_237",
+      "Question Text": "During UO HHN29, which cemetery-set maze shocks disrespectful teens by awakening vengeful spirits after dark?",
+      "Option A": "Cemetery Games",
+      "Option B": "Graveyard Games",
+      "Option C": "Tomb Games",
+      "Option D": "Burial Games",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_238",
+      "Question Text": "During UO HHN29, which blood-soaked house drops you into the Firefly family's twisted Floridian abode?",
+      "Option A": "House of 1000 Corpses",
+      "Option B": "Den of 1000 Bodies",
+      "Option C": "Mansion of 1000 Deaths",
+      "Option D": "Home of 1000 Screams",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_239",
+      "Question Text": "During UO HHN29, which scarezone reminds you that in a zombie apocalypse, you must always double tap?",
+      "Option A": "Zombieland",
+      "Option B": "Zombieland Double Tap",
+      "Option C": "Double Tap Zone",
+      "Option D": "Zombie Double Kill",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_240",
+      "Question Text": "During UO HHN29, which heavy-metal horror zone turns Rob Zombie's music and imagery into a pulse-pounding street concert of terror?",
+      "Option A": "Rob Zombie Metal Mayhem",
+      "Option B": "Rob Zombie Hellbilly Deluxe",
+      "Option C": "Rob Zombie Devil's Rejects",
+      "Option D": "Rob Zombie House of Horrors",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_241",
+      "Question Text": "During UO HHN29, which neon-drenched arcade turns \"Game Over\" into a deadly reality with slashers on every screen?",
+      "Option A": "Death-Cade",
+      "Option B": "Anarch-Cade",
+      "Option C": "Kill-Cade",
+      "Option D": "Terror-Cade",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_242",
+      "Question Text": "During UO HHN29, which zone transforms physical beauty into brutal living art with blade-wielding performers?",
+      "Option A": "Beauty Ball",
+      "Option B": "Vanity Ball",
+      "Option C": "Glamour Ball",
+      "Option D": "Fashion Ball",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_243",
+      "Question Text": "During UO HHN29, which Central Park scarezone resurrects Viking warriors as gore-addicted undead invaders?",
+      "Option A": "Vikings Undead",
+      "Option B": "Norse Undead",
+      "Option C": "Warrior Undead",
+      "Option D": "Viking Zombies",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_244",
+      "Question Text": "During UO HHN29, which performance on the Fear Factor Stage wove neon lights and pounding synths into a dystopian dance spectacle?",
+      "Option A": "Academy of Villains: Neon Dreams",
+      "Option B": "Academy of Villains: Altered States",
+      "Option C": "Academy of Villains: Synth Wars",
+      "Option D": "Academy of Villains: Digital Dystopia",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_245",
+      "Question Text": "During UO HHN29, which lagoon-based show stitched together retro horror scenes into a larger-than-life mix tape of mayhem?",
+      "Option A": "Horror Marathon Mix",
+      "Option B": "Halloween Marathon of Mayhem",
+      "Option C": "Terror Tape Marathon",
+      "Option D": "Mayhem Mix Marathon",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_246",
+      "Question Text": "During UO HHN29, which house warns \"Fear will infect you\" as a plague of swarming, fast-moving undead descends?",
+      "Option A": "Dead Exposure: Patient Zero",
+      "Option B": "Plague Outbreak: Ground Zero",
+      "Option C": "Infection Point: Zero Hour",
+      "Option D": "Virus Spread: Patient One",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_247",
+      "Question Text": "During UO HHN29, which Sprung Tent 2 experience teases \"It's showtime at the local drive-in, where the movie catches you\"?",
+      "Option A": "Drive-In Terror",
+      "Option B": "Slaughter Sinema",
+      "Option C": "Cinema Slaughter",
+      "Option D": "Movie Massacre",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_248",
+      "Question Text": "During UO HHN30, which house threatens to turn you into a human puppet in its abandoned theater?",
+      "Option A": "Puppet Theatre: Captive Audience",
+      "Option B": "Marionette Theatre: Trapped Viewers",
+      "Option C": "String Theatre: Bound Guests",
+      "Option D": "Doll Theatre: Controlled Crowd",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_249",
+      "Question Text": "During UO HHN30, if you summon chaos by chanting a name three times, which maze are you in?",
+      "Option A": "Candyman",
+      "Option B": "Beetlejuice",
+      "Option C": "Bloody Mary",
+      "Option D": "Biggie Smalls",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_250",
+      "Question Text": "During UO HHN30, which haunted house is described as a structure more alive than its ghostly inhabitants?",
+      "Option A": "The Haunting of Bly Manor",
+      "Option B": "The Haunting of Hill House",
+      "Option C": "The Haunting of Blackwood Manor",
+      "Option D": "The Haunting of Ravenshollow",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_251",
+      "Question Text": "During UO HHN30, which maze opens with the last words \"We belong dead\"?",
+      "Option A": "Universal Monsters: Frankenstein Lives",
+      "Option B": "Universal Monsters: The Bride of Frankenstein Lives",
+      "Option C": "Universal Monsters: The Monster Lives",
+      "Option D": "Universal Monsters: The Creation Lives",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_252",
+      "Question Text": "During UO HHN30, which house welcomes you to a dilapidated farmhouse with razor-sharp blades and a roaring saw?",
+      "Option A": "The Texas Chainsaw Massacre",
+      "Option B": "Texas Chain Saw Massacre",
+      "Option C": "The Texas Chain Saw Massacre",
+      "Option D": "Texas Chainsaw Terror",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_253",
+      "Question Text": "During UO HHN30, which attraction assembles 30 years of HHN characters to battle for the title of ultimate evil?",
+      "Option A": "HHN Legends: Ultimate Battle",
+      "Option B": "HHN Icons: Captured",
+      "Option C": "HHN Masters: Final Fight",
+      "Option D": "HHN Heroes: Last Stand",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_254",
+      "Question Text": "During UO HHN30, which maze twists a childhood ritual into a brutal eye-for-an-eye horror?",
+      "Option A": "Revenge of the Tooth Fairy",
+      "Option B": "Wrath of the Tooth Fairy",
+      "Option C": "Return of the Tooth Fairy",
+      "Option D": "Curse of the Tooth Fairy",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_255",
+      "Question Text": "During UO HHN30, which small-town house traps you in an endless parade of bloodthirsty creatures?",
+      "Option A": "Welcome to Scary: Horror in the Heartland",
+      "Option B": "Welcome to SCarey: Horror in the Heartland",
+      "Option C": "Welcome to Terror: Horror in the Heartland",
+      "Option D": "Welcome to Fright: Horror in the Heartland",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_256",
+      "Question Text": "During UO HHN30, which investigative maze follows a private eye into a dark world of ghouls?",
+      "Option A": "Case Files Revealed: Legendary Truth",
+      "Option B": "Case Files Unearthed: Legendary Truth",
+      "Option C": "Case Files Exposed: Legendary Truth",
+      "Option D": "Case Files Discovered: Legendary Truth",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_257",
+      "Question Text": "During UO HHN30, which house ensnares victims in ever-spreading vines tended by a Pumpkin Lord?",
+      "Option A": "The Evil Growth: Domain of the Pumpkin",
+      "Option B": "The Wicked Growth: Realm of the Pumpkin",
+      "Option C": "The Dark Growth: Kingdom of the Pumpkin",
+      "Option D": "The Twisted Growth: Land of the Pumpkin",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_258",
+      "Question Text": "During UO HHN30, which scarezone brings your mobile monster feed to life on the streets of San Francisco?",
+      "Option A": "Monster TV",
+      "Option B": "Crypt TV",
+      "Option C": "Horror TV",
+      "Option D": "Terror TV",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_259",
+      "Question Text": "During UO HHN30, which Plaza of the Stars zone unleashes decades of HHN's most feared icons?",
+      "Option A": "30 Years 30 Fears",
+      "Option B": "30 Years 30 Scares",
+      "Option C": "30 Years 30 Terrors",
+      "Option D": "30 Years 30 Horrors",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_260",
+      "Question Text": "During UO HHN30, which New York scarezone forces you into an alien regime converting humans into fuel?",
+      "Option A": "Hunt and Destroy",
+      "Option B": "Seek and Destroy",
+      "Option C": "Find and Destroy",
+      "Option D": "Search and Destroy",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_261",
+      "Question Text": "During UO HHN30, which Central Park zone resurrects a queen demanding bloody sacrifices in her forest?",
+      "Option A": "Darkwood Forest",
+      "Option B": "Gorewood Forest",
+      "Option C": "Bloodwood Forest",
+      "Option D": "Grimwood Forest",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_262",
+      "Question Text": "During UO HHN30, which Hollywood scarezone turns a film set into Eddie's real-monster production?",
+      "Option A": "Lights Camera Terror: Eddie's Revenge",
+      "Option B": "Lights Camera Hacktion: Eddie's Revenge",
+      "Option C": "Lights Camera Horror: Eddie's Revenge",
+      "Option D": "Lights Camera Mayhem: Eddie's Revenge",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_263",
+      "Question Text": "During UO HHN30, which Studio Lagoon show operates as a factory churning out screams?",
+      "Option A": "Marathon of Mayhem: Scream Factory",
+      "Option B": "Marathon of Mayhem: Carnage Factory",
+      "Option C": "Marathon of Mayhem: Terror Factory",
+      "Option D": "Marathon of Mayhem: Horror Factory",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_264",
+      "Question Text": "During UO HHN30, which Fear Factor Stage performance ignites Halloween with fire, pyro, and aerial acts?",
+      "Option A": "Halloween Nightmare Fuel",
+      "Option B": "Halloween Terror Fuel",
+      "Option C": "Halloween Horror Fuel",
+      "Option D": "Halloween Fright Fuel",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_265",
+      "Question Text": "During UO HHN30, which attraction opens a horror-themed marketplace for exclusive event memorabilia?",
+      "Option A": "Halloween Horror Nights Tribute Store",
+      "Option B": "Halloween Horror Nights Memorial Store",
+      "Option C": "Halloween Horror Nights Legacy Store",
+      "Option D": "Halloween Horror Nights Collector Store",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_266",
+      "Question Text": "During UO HHN30, which Cabana Bay exclusive lets you climb through a Jack the Clown playground?",
+      "Option A": "Jack's Playground Experience",
+      "Option B": "Jack'd Up Experience",
+      "Option C": "Jack's Fun Zone Experience",
+      "Option D": "Jack's Carnival Experience",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_267",
+      "Question Text": "During UO HHN30, which photo op traps you inside the playset of a murderous doll?",
+      "Option A": "Chucky's Play Box Photo Op",
+      "Option B": "Chucky's Good Guys Toy Box Photo Op",
+      "Option C": "Chucky's Killer Toy Photo Op",
+      "Option D": "Chucky's Evil Doll Photo Op",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_268",
+      "Question Text": "During UO HHN31, which maze revolves around an epic amulet quest involving three classic creatures?",
+      "Option A": "Universal Monsters: Legends Collide",
+      "Option B": "Classic Monsters: Legends Unite",
+      "Option C": "Horror Monsters: Legends Clash",
+      "Option D": "Legendary Monsters: Icons Battle",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_269",
+      "Question Text": "During UO HHN31, which house sends you back to the very first outing of a silent, merciless killer in Haddonfield?",
+      "Option A": "Halloween",
+      "Option B": "Halloween: The Original",
+      "Option C": "Halloween: The Beginning",
+      "Option D": "Halloween: First Night",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_270",
+      "Question Text": "During UO HHN31, in which house do you swap bodies with a killer teen before facing a basement abductor?",
+      "Option A": "The Terrors of Blumhouse",
+      "Option B": "The Horrors of Blumhouse",
+      "Option C": "The Nightmares of Blumhouse",
+      "Option D": "The Fears of Blumhouse",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_271",
+      "Question Text": "During UO HHN31, which attraction turns an otherworldly rave into a plastic-surgery-obsessed nightmare?",
+      "Option A": "The Weeknd: Dawn FM Nightmare",
+      "Option B": "The Weeknd: After Hours Nightmare",
+      "Option C": "The Weeknd: Blinding Lights Nightmare",
+      "Option D": "The Weeknd: Starboy Nightmare",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_272",
+      "Question Text": "During UO HHN31, which maze uses a speakeasy setting to transform flapper beauties into brew-making hags?",
+      "Option A": "Witches of the Coven",
+      "Option B": "Spirits of the Coven",
+      "Option C": "Brews of the Coven",
+      "Option D": "Magic of the Coven",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_273",
+      "Question Text": "During UO HHN31, which house's 'home of the future' is overrun by many-legged terrors?",
+      "Option A": "Insects: Eaten Alive",
+      "Option B": "Bugs: Eaten Alive",
+      "Option C": "Creepers: Eaten Alive",
+      "Option D": "Crawlers: Eaten Alive",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_274",
+      "Question Text": "During UO HHN31, which maze's fiesta ends in crimson-lined streets hunting tourists?",
+      "Option A": "Festival de Chupacabras",
+      "Option B": "Fiesta de Chupacabras",
+      "Option C": "Carnival de Chupacabras",
+      "Option D": "Celebration de Chupacabras",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_275",
+      "Question Text": "During UO HHN31, which prison setting traps you among monstrous inmates on the brink of escape?",
+      "Option A": "Prison Horror",
+      "Option B": "Hellblock Horror",
+      "Option C": "Cell Block Terror",
+      "Option D": "Jail House Nightmare",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_276",
+      "Question Text": "During UO HHN31, which house features vengeful undead fishermen dragging guests into the waves?",
+      "Option A": "Dead Fisher's Pier: Winter's Wake",
+      "Option B": "Dead Man's Pier: Winter's Wake",
+      "Option C": "Dead Sailor's Pier: Winter's Wake",
+      "Option D": "Dead Captain's Pier: Winter's Wake",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_277",
+      "Question Text": "During UO HHN31, which maze plunges you into deserted subway tunnels haunted by mutants?",
+      "Option A": "Children of Destruction",
+      "Option B": "Descendants of Destruction",
+      "Option C": "Offspring of Destruction",
+      "Option D": "Heirs of Destruction",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_278",
+      "Question Text": "During UO HHN31, which scarezone is ruled by the Pumpkin Lord commanding hordes of fiendish creatures?",
+      "Option A": "Terrors of Halloween",
+      "Option B": "Horrors of Halloween",
+      "Option C": "Nightmares of Halloween",
+      "Option D": "Frights of Halloween",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_279",
+      "Question Text": "During UO HHN31, which New York scarezone turns candy into a weapon, creating killer kids?",
+      "Option A": "Candy Revenge",
+      "Option B": "Sweet Revenge",
+      "Option C": "Sugar Revenge",
+      "Option D": "Trick Revenge",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_280",
+      "Question Text": "During UO HHN31, which San Francisco scarezone summons dimension-crossing monstrosities fueled by guests' blood?",
+      "Option A": "Summon the Dark",
+      "Option B": "Conjure the Dark",
+      "Option C": "Invoke the Dark",
+      "Option D": "Call the Dark",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_281",
+      "Question Text": "During UO HHN31, which Central Park scarezone brings scarecrows risen from cursed soil?",
+      "Option A": "Scarecrow: Cursed Soil",
+      "Option B": "Scarecrow: Cursed Earth",
+      "Option C": "Scarecrow: Cursed Ground",
+      "Option D": "Scarecrow: Cursed Land",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_282",
+      "Question Text": "During UO HHN31, which Hollywood scarezone awakens restless spirits during a storm at a cemetery?",
+      "Option A": "Cemetery: Deadly Unrest",
+      "Option B": "Graveyard: Deadly Unrest",
+      "Option C": "Burial Ground: Deadly Unrest",
+      "Option D": "Tomb Yard: Deadly Unrest",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_283",
+      "Question Text": "During UO HHN31, which arena-based house warns \"With nothing to protect you, you're history\"?",
+      "Option A": "Warriors: Blood Arena",
+      "Option B": "Nightingales: Blood Pit",
+      "Option C": "Gladiators: Death Ring",
+      "Option D": "Fighters: Terror Dome",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_284",
+      "Question Text": "During UO HHN31, which killer is described as \"Silent. Merciless. Relentless.\"?",
+      "Option A": "Jason Voorhees",
+      "Option B": "Michael Myers",
+      "Option C": "Leatherface",
+      "Option D": "Freddy Krueger",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_285",
+      "Question Text": "During UO HHN31, which two Blumhouse films share a double-feature in a single house?",
+      "Option A": "Happy Death Day & The First Purge",
+      "Option B": "Freaky & The Black Phone",
+      "Option C": "Get Out & Split",
+      "Option D": "Sinister & Insidious",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_286",
+      "Question Text": "During UO HHN31, which creature emerges as the main threat in a New England fishing village?",
+      "Option A": "Sea monsters",
+      "Option B": "Undead fishermen",
+      "Option C": "Kraken spawn",
+      "Option D": "Ghost pirates",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_287",
+      "Question Text": "During UO HHN31, what monsters hunt you in the abandoned subway tunnels?",
+      "Option A": "Zombies",
+      "Option B": "Mutants",
+      "Option C": "Cannibals",
+      "Option D": "Vampires",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_288",
+      "Question Text": "During UO HHN32, which serial killer's toy turns its own maze into a gore-soaked survival test?",
+      "Option A": "Chucky: Ultimate Kill Count",
+      "Option B": "Chucky: Maximum Body Count",
+      "Option C": "Chucky: Final Death Count",
+      "Option D": "Chucky: Total Murder Count",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_289",
+      "Question Text": "During UO HHN32, in which house are you in where you navigate fungal horrors alongside a grizzled protector and a young survivor?",
+      "Option A": "The Walking Dead",
+      "Option B": "The Last of Us",
+      "Option C": "Days Gone",
+      "Option D": "State of Decay",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_290",
+      "Question Text": "During UO HHN32, which maze forces you to resist a telekinetic villain's runic curse?",
+      "Option A": "Stranger Things 3",
+      "Option B": "Stranger Things 4",
+      "Option C": "Stranger Things: Eleven",
+      "Option D": "Stranger Things: Vecna",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_291",
+      "Question Text": "During UO HHN32, which house dramatizes two missing girls and the return of demonic forces?",
+      "Option A": "The Exorcist: Believer",
+      "Option B": "The Exorcist: Returns",
+      "Option C": "The Exorcist: Reborn",
+      "Option D": "The Exorcist: Awakens",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_292",
+      "Question Text": "During UO HHN32, which descent into Paris's underworld pits you against Jekyll's darkest creations?",
+      "Option A": "Universal Monsters: Revealed",
+      "Option B": "Universal Monsters: Unmasked",
+      "Option C": "Universal Monsters: Exposed",
+      "Option D": "Universal Monsters: Unleashed",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_293",
+      "Question Text": "During UO HHN32, which twisted menagerie demands your soul as admission?",
+      "Option A": "Dr. Oddfellow's Dark Origins",
+      "Option B": "Dr. Oddfellow's Twisted Origins",
+      "Option C": "Dr. Oddfellow's Evil Origins",
+      "Option D": "Dr. Oddfellow's Wicked Origins",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_294",
+      "Question Text": "During UO HHN32, in which duel must you side with one of two dragon-guardian warlocks?",
+      "Option A": "Dragon Duel: Choose Your Side",
+      "Option B": "Dueling Dragons: Choose Thy Fate",
+      "Option C": "Warlock War: Pick Your Fighter",
+      "Option D": "Magic Battle: Select Your Champion",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_295",
+      "Question Text": "During UO HHN32, which retro campground is overrun by towering, fur-covered predators?",
+      "Option A": "BIGFOOT: Campground Terror",
+      "Option B": "YETI: Campground Kills",
+      "Option C": "SASQUATCH: Campground Horror",
+      "Option D": "WENDIGO: Campground Death",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_296",
+      "Question Text": "During UO HHN32, which bargain with a mysterious collector comes at the price of musical souls?",
+      "Option A": "The Devil's Deal",
+      "Option B": "The Darkest Deal",
+      "Option C": "The Final Deal",
+      "Option D": "The Deadly Deal",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_297",
+      "Question Text": "During UO HHN32, which colonial-era festival under a blood moon hunts down nonbelievers?",
+      "Option A": "Blood Moon: Dark Offerings",
+      "Option B": "Red Moon: Dark Sacrifices",
+      "Option C": "Crimson Moon: Dark Rituals",
+      "Option D": "Scarlet Moon: Dark Ceremonies",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_298",
+      "Question Text": "During UO HHN32, which front-lot installation lures you with promises of eternal life—and horror?",
+      "Option A": "Dr. Oddfellow's Museum of Horror",
+      "Option B": "Dr. Oddfellow's Collection of Horror",
+      "Option C": "Dr. Oddfellow's Gallery of Horror",
+      "Option D": "Dr. Oddfellow's Archive of Horror",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_299",
+      "Question Text": "During UO HHN32, which Hollywood scarezone twists zodiac signs into harbingers of doom?",
+      "Option A": "Evil Zodiac",
+      "Option B": "Dark Zodiac",
+      "Option C": "Cursed Zodiac",
+      "Option D": "Twisted Zodiac",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_300",
+      "Question Text": "During UO HHN32, which Central Park expedition unleashes jungle-born monstrosities from forbidden labs?",
+      "Option A": "Jungle of Terror: Expedition Horror",
+      "Option B": "Jungle of Doom: Expedition Horror",
+      "Option C": "Jungle of Fear: Expedition Horror",
+      "Option D": "Jungle of Death: Expedition Horror",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_301",
+      "Question Text": "During UO HHN32, which New York music fest ends with a vampiric summer bloodbath?",
+      "Option A": "Vamp '69: Summer of Blood",
+      "Option B": "Blood '69: Summer of Fangs",
+      "Option C": "Fang '69: Summer of Bites",
+      "Option D": "Bite '69: Summer of Terror",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_302",
+      "Question Text": "During UO HHN32, which San Francisco shipping yard's crates unleash escaped oddities?",
+      "Option A": "Shipyard 32: Terrors Unhinged",
+      "Option B": "Shipyard 32: Horrors Unhinged",
+      "Option C": "Shipyard 32: Nightmares Unhinged",
+      "Option D": "Shipyard 32: Monsters Unhinged",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_303",
+      "Question Text": "During UO HHN32, which stage show fuels nightmares with pyro, aerial stunts, metal, and electronica?",
+      "Option A": "Halloween Nightmare Fuel: Terror Dream",
+      "Option B": "Halloween Nightmare Fuel: Revenge Dream",
+      "Option C": "Halloween Nightmare Fuel: Horror Dream",
+      "Option D": "Halloween Nightmare Fuel: Death Dream",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_304",
+      "Question Text": "During UO HHN32, which roaming horde features a killer android stalking the park?",
+      "Option A": "CHUCKY",
+      "Option B": "M3GAN",
+      "Option C": "ANNABELLE",
+      "Option D": "ROBERT",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_305",
+      "Question Text": "During UO HHN32, which tribute store transforms a Macy's facade into a horror comic book shop?",
+      "Option A": "Halloween Horror Nights Tribute Store",
+      "Option B": "Halloween Horror Nights Memorial Store",
+      "Option C": "Halloween Horror Nights Legacy Store",
+      "Option D": "Halloween Horror Nights Collection Store",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_306",
+      "Question Text": "During UO HHN32, which themed lounge at Cabana Bay serves spooky specialty cocktails?",
+      "Option A": "Scary Cocktail Lounge",
+      "Option B": "Spooky Swizzle Lounge",
+      "Option C": "Creepy Drink Lounge",
+      "Option D": "Eerie Elixir Lounge",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "HHNORLANDO_307",
+      "Question Text": "During UO HHN32, which resort-wide photo hunt hides seven legendary monster portraits?",
+      "Option A": "Classic Monsters: Portrait Gallery",
+      "Option B": "Universal Monsters: Gallery of Legends",
+      "Option C": "Horror Monsters: Legend Collection",
+      "Option D": "Legendary Monsters: Portrait Hunt",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    }
+  ]
+}

@@ -11,4 +11,11 @@
 -keep class com.swmansion.reanimated.** { *; }
 -keep class com.facebook.react.turbomodule.** { *; }
 
+# ADD THESE IAP RULES:
+-keep class com.dooboolab.** { *; }
+-keep class com.android.billingclient.** { *; }
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.dooboolab.**
+-dontwarn com.android.billingclient.**
+
 # Add any project specific keep options here:

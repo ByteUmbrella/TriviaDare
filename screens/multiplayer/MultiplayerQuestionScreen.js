@@ -30,10 +30,10 @@ import {
   getPackStatistics
 } from '../../Context/triviaPacks';
 
-// Achievement tracking imports
 import { achievementTracker } from '../../Context/AchievementTracker';
 
-// Custom Gameshow-style Alert Component
+import { useWeeklyChallenge } from '../../hooks/useWeeklyChallenge';
+
 const GameshowAlert = ({ visible, title, message, onCancel, onConfirm, cancelText = "Cancel", confirmText = "OK", showCancel = true }) => {
   return (
     <Modal
@@ -77,40 +77,20 @@ const GameshowAlert = ({ visible, title, message, onCancel, onConfirm, cancelTex
   );
 };
 
-// Debug logger with platform-specific logging
-const DEBUG = __DEV__;
-const log = (...args) => {
-  if (DEBUG) {
-    if (Platform.OS === 'android') {
-      console.log('TriviaDare:MultiplayerQuestionScreen', ...args);
-    } else {
-      console.log(...args);
-    }
-  }
-};
-
-// Enhanced achievement tracking helper function
 const trackAchievementSafely = async (methodName, ...args) => {
   try {
-    console.log(`🏆 Tracking achievement: ${methodName}`, args);
     await achievementTracker[methodName](...args);
-    console.log(`✅ Achievement tracking successful: ${methodName}`);
   } catch (error) {
-    console.error(`❌ Achievement tracking error for ${methodName}:`, error);
-    // Don't throw - we don't want achievement tracking to break gameplay
   }
 };
 
-// Statistics tracking interface for multiplayer
 const StatsTracker = {
   async updatePackStats(packId, questionId, correct) {
     try {
       await markQuestionAsUsed(packId, questionId);
       const stats = await getPackStatistics(packId);
-      log('Updated pack statistics:', stats);
       return stats;
     } catch (error) {
-      console.error('Error updating pack statistics:', error);
       if (Platform.OS === 'android') {
         ToastAndroid.show('Error updating stats', ToastAndroid.SHORT);
       }
@@ -119,7 +99,6 @@ const StatsTracker = {
   }
 };
 
-// Question validation utility
 const validateQuestion = (question) => {
   if (!question) return false;
   
@@ -136,25 +115,6 @@ const validateQuestion = (question) => {
   return requiredFields.every(field => question[field]);
 };
 
-// Sound playback functions with platform-specific optimizations
-const playWrongAnswerSound = async (soundObject, isMuted) => {
-  if (!isMuted && soundObject) {
-    try {
-      await soundObject.stopAsync();
-      await soundObject.setPositionAsync(0);
-      
-      if (Platform.OS === 'android') {
-        await soundObject.setRateAsync(1.0, false);
-        await soundObject.setVolumeAsync(0.85);
-      }
-      
-      await soundObject.playAsync();
-    } catch (error) {
-      console.error('Error playing wrong answer sound:', error);
-    }
-  }
-};
-
 const MultiplayerQuestionScreen = () => {
   const navigation = useNavigation();
   const route = useRoute();
@@ -169,41 +129,34 @@ const MultiplayerQuestionScreen = () => {
   } = route.params || {};
 
   const {
-    timeLimit,
+    timeLimit: contextTimeLimit,
     currentScore,
     setCurrentScore,
     performingDare,
     setPerformingDare,
     TIMER_CONFIGS,
     setSpectatorMode,
-    // Dynamic dare scoring functions
     calculateDarePoints,
     updateDareStreak,
     resetDareStreak,
     getDareStreakInfo
   } = useGame();
 
-  // 🎮 Enhanced state for multiplayer questions from Firebase
+  const { trackAction } = useWeeklyChallenge();
+
+  const getActiveTimeLimit = useCallback(() => {
+    return firebase?.gameState?.gameData?.timeLimit || routeTimeLimit || contextTimeLimit || 30;
+  }, [firebase?.gameState?.gameData?.timeLimit, routeTimeLimit, contextTimeLimit]);
+
   const [currentQuestion, setCurrentQuestion] = useState(null);
   const [questions, setQuestions] = useState([]);
 
-  // 🎮 Move the console.log here, after TIMER_CONFIGS is available
-  console.log('🎮 MultiplayerQuestionScreen initialized with:', {
-    gameMode,
-    selectedPack: routeSelectedPack,
-    packName,
-    timeLimit: routeTimeLimit,
-    availableTimerConfigs: TIMER_CONFIGS ? Object.keys(TIMER_CONFIGS) : 'undefined'
-  });
-
-  // Enhanced state with multiplayer tracking
   const [state, setState] = useState({
     selectedOption: null,
     loadingError: null,
     retryCount: 0
   });
 
-  // UI State for multiplayer
   const [uiState, setUiState] = useState({
     showWinnerButton: false,
     isGameStarted: false,
@@ -216,11 +169,10 @@ const MultiplayerQuestionScreen = () => {
     isCorrectAnswerVisible: false,
   });
 
-  // Multiplayer Game State
   const [gameState, setGameState] = useState({
-    timeLeft: routeTimeLimit || timeLimit || 20,
+    timeLeft: getActiveTimeLimit(),
     intervalId: null,
-    isLoadingQuestions: true, // Start as loading until Firebase provides questions
+    isLoadingQuestions: true,
     isReadyForNextQuestion: true,
     isLowTimeWarningPlaying: false,
     packStats: null,
@@ -229,29 +181,23 @@ const MultiplayerQuestionScreen = () => {
     isNavigatingToResults: false
   });
 
-  // Achievement tracking state
   const [achievementState, setAchievementState] = useState({
     questionStartTime: null,
     currentGameWrongAnswers: 0,
     gameStartTracked: false
   });
 
-  // Dynamic dare scoring state
   const [dareState, setDareState] = useState({
     calculatedDarePoints: null,
     dareStreakInfo: null,
     showDynamicPoints: false
   });
 
-  // Multiplayer dare voting state
   const [dareVotingState, setDareVotingState] = useState({
-    votes: {},
     hasVoted: false,
-    voteResult: null,
     darePerformerId: null
   });
 
-  // Sound State
   const [soundState, setSoundState] = useState({
     tickSound: null,
     lowTimeSound: null,
@@ -259,7 +205,6 @@ const MultiplayerQuestionScreen = () => {
     backgroundMusic: null  
   });
 
-  // Custom Alert State
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertConfig, setAlertConfig] = useState({
     title: '',
@@ -271,7 +216,6 @@ const MultiplayerQuestionScreen = () => {
     showCancel: true
   });
 
-  // Function to show the custom alert
   const showCustomAlert = (config) => {
     setAlertConfig({
       title: config.title || 'Alert',
@@ -285,43 +229,41 @@ const MultiplayerQuestionScreen = () => {
     setAlertVisible(true);
   };
 
-  const { isGloballyMuted } = useSettings();
+  const screenId = 'multiplayerQuestionScreen';
+  const { 
+    audioVolume, 
+    isGloballyMuted, 
+    getEffectiveVolume, 
+    isAudioEnabled 
+  } = useSettings();
 
-  // Timer pause state
   const [isTimerPaused, setIsTimerPaused] = useState(false);
   const isTimerPausedRef = useRef(false);
   
-  // Report modal state tracking
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
 
   const selectedPack = routeSelectedPack;
 
-  // Helper function to safely get timer config
   const getTimerConfig = useCallback((timerValue = null) => {
-    const timeToUse = timerValue || routeTimeLimit || timeLimit || 20;
+    const timeToUse = timerValue || getActiveTimeLimit();
     
-    // 🔧 Add safety check for TIMER_CONFIGS
     if (!TIMER_CONFIGS) {
-      console.warn('⚠️ TIMER_CONFIGS not available, using fallback');
       return { baseScore: 500, label: "Standard" };
     }
     
     const config = TIMER_CONFIGS[timeToUse] || TIMER_CONFIGS[30] || TIMER_CONFIGS[Object.keys(TIMER_CONFIGS)[0]];
     
     if (!config) {
-      console.warn('⚠️ Timer config not found for:', timeToUse, 'falling back to default');
-      return { baseScore: 500, label: "Standard" }; // Fallback config
+      return { baseScore: 500, label: "Standard" };
     }
     
     return config;
-  }, [routeTimeLimit, timeLimit, TIMER_CONFIGS]);
+  }, [getActiveTimeLimit, TIMER_CONFIGS]);
 
-  // Helper function to check if dares should be shown
   const shouldShowDares = () => {
     return gameMode !== 'TriviaONLY';
   };
 
-  // Get players from Firebase
   const players = firebase?.players ? Object.values(firebase.players).map(p => p.name) : [];
   const playersData = firebase?.players || {};
   const currentPlayerData = firebase?.user ? playersData[firebase.user.uid] : null;
@@ -330,40 +272,108 @@ const MultiplayerQuestionScreen = () => {
     return playerEntries[index] ? playerEntries[index][1].score || 0 : 0;
   });
 
-  // 🚀 ENHANCED Firebase game state tracking - Questions from Firebase
+  useEffect(() => {
+    const activeTimeLimit = getActiveTimeLimit();
+    setGameState(prev => ({
+      ...prev,
+      timeLeft: activeTimeLimit
+    }));
+  }, [getActiveTimeLimit]);
+
+  useEffect(() => {
+    if (firebase?.dareVotes) {
+      const hasVoted = firebase.user?.uid in firebase.dareVotes;
+      setDareVotingState(prev => ({ ...prev, hasVoted }));
+      
+      if (firebase.isHost && players.length > 0) {
+        const totalVotes = Object.keys(firebase.dareVotes).length;
+        
+        if (totalVotes >= players.length) {
+          if (firebase.processDareVotes) {
+            firebase.processDareVotes();
+          }
+        }
+      }
+    }
+  }, [firebase?.dareVotes, firebase?.isHost, firebase?.user?.uid, players.length]);
+
+  const playWrongAnswerSound = async () => {
+    if (!isAudioEnabled(screenId) || !soundState.tickSound) return;
+    
+    const volume = getEffectiveVolume(screenId);
+    if (volume === 0) return;
+    
+    try {
+      await soundState.tickSound.stopAsync();
+      await soundState.tickSound.setPositionAsync(0);
+      await soundState.tickSound.setVolumeAsync(volume);
+      await soundState.tickSound.playAsync();
+    } catch (error) {
+    }
+  };
+
+  const playCorrectAnswerSound = async () => {
+    if (!isAudioEnabled(screenId) || !soundState.correctSound) return;
+    
+    const volume = getEffectiveVolume(screenId);
+    if (volume === 0) return;
+    
+    try {
+      await soundState.correctSound.stopAsync();
+      await soundState.correctSound.setPositionAsync(0);
+      await soundState.correctSound.setVolumeAsync(volume);
+      await soundState.correctSound.playAsync();
+    } catch (error) {
+    }
+  };
+
+  const playBackgroundMusic = async () => {
+    if (!isAudioEnabled(screenId) || !soundState.backgroundMusic) return;
+    
+    const volume = getEffectiveVolume(screenId);
+    if (volume === 0) return;
+    
+    try {
+      const sound = soundState.backgroundMusic;
+      await sound.stopAsync().catch(() => {});
+      await sound.setPositionAsync(0);
+      await sound.setVolumeAsync(volume * 0.5);
+      await sound.playAsync();
+    } catch (error) {
+    }
+  };
+
+  const stopBackgroundMusic = async () => {
+    if (soundState.backgroundMusic) {
+      try {
+        const status = await soundState.backgroundMusic.getStatusAsync().catch(() => ({ isLoaded: false }));
+        if (status.isLoaded && status.isPlaying) {
+          await soundState.backgroundMusic.stopAsync().catch(() => {});
+        }
+      } catch (error) {
+      }
+    }
+  };
+
   useEffect(() => {
     if (!firebase?.gameState) return;
 
     const gameStateData = firebase.gameState;
     
-    // 🎯 Load questions from Firebase gameData (set by host in lobby)
     if (gameStateData.gameData?.questions) {
       const firebaseQuestions = gameStateData.gameData.questions;
       
-      console.log('[MultiplayerQuestionScreen] 🎯 Received questions from Firebase:', {
-        count: firebaseQuestions.length,
-        currentIndex: gameStateData.currentQuestionIndex || 0
-      });
-      
-      // Set questions in local state
       setQuestions(firebaseQuestions);
       
-      // Get current question based on index
       const questionIndex = gameStateData.currentQuestionIndex || 0;
       const currentQ = firebaseQuestions[questionIndex];
       
       if (currentQ) {
-        console.log('[MultiplayerQuestionScreen] 🎯 Setting current question:', currentQ['Question Text']);
         setCurrentQuestion(currentQ);
-        
-        // Mark that we're no longer loading questions
         setGameState(prev => ({ ...prev, isLoadingQuestions: false }));
       }
-    } else {
-      console.log('[MultiplayerQuestionScreen] ⏳ Waiting for questions from Firebase...');
     }
 
-    // Determine if it's my turn
     const isMyTurn = firebase.user?.uid === gameStateData.currentPlayerId;
     const activePlayer = gameStateData.currentPlayerId ? 
       playersData[gameStateData.currentPlayerId]?.name || 'Unknown Player' : '';
@@ -374,70 +384,124 @@ const MultiplayerQuestionScreen = () => {
       activePlayerName: activePlayer
     }));
 
-    // Update spectator mode
     setSpectatorMode(!isMyTurn);
 
-    // Handle dare state changes
     if (gameStateData.performingDare !== undefined) {
       setPerformingDare(gameStateData.performingDare);
       
       if (gameStateData.performingDare && gameStateData.currentDarePlayerId) {
-        // Someone is performing a dare
         setDareVotingState(prev => ({
           ...prev,
           darePerformerId: gameStateData.currentDarePlayerId,
-          votes: {},
+          hasVoted: false
+        }));
+      } else if (!gameStateData.performingDare) {
+        setDareVotingState(prev => ({
+          ...prev,
+          darePerformerId: null,
           hasVoted: false
         }));
       }
     }
 
-    // Handle game completion
     if (gameStateData.gameStatus === 'finished' && !gameState.isNavigatingToResults) {
       handleGameEnd();
     }
 
-    log('Firebase game state updated:', {
-      isMyTurn,
-      activePlayer,
-      currentQuestionIndex: gameStateData.currentQuestionIndex,
-      performingDare: gameStateData.performingDare,
-      hasQuestions: !!gameStateData.gameData?.questions?.length
-    });
-
   }, [firebase?.gameState, firebase?.user?.uid, playersData]);
 
-  // Enhanced timer pause effect
   useEffect(() => {
-    let isMounted = true;
-    if (isMounted) {
-      if (uiState.showScoringInfo || isReportModalOpen) {
-        setIsTimerPaused(true);
-        isTimerPausedRef.current = true;
-        console.log('🛑 Timer paused - Scoring info:', uiState.showScoringInfo, 'Report modal:', isReportModalOpen);
-      } else {
-        setIsTimerPaused(false);
-        isTimerPausedRef.current = false;
-        console.log('▶️ Timer resumed - Both modals closed');
+    if (firebase?.gameState?.performingDare !== undefined) {
+      const isDareActive = firebase.gameState.performingDare;
+      
+      if (isDareActive && !uiState.isDareVisible) {
+        setUiState(prev => ({ ...prev, isDareVisible: true }));
+        setPerformingDare(true);
+      } else if (!isDareActive && uiState.isDareVisible) {
+        setUiState(prev => ({ ...prev, isDareVisible: false }));
+        setPerformingDare(false);
       }
     }
-    return () => {
-      isMounted = false;
-    };
+  }, [firebase?.gameState?.performingDare, uiState.isDareVisible]);
+
+  useEffect(() => {
+    if (uiState.showScoringInfo || isReportModalOpen) {
+      setIsTimerPaused(true);
+      isTimerPausedRef.current = true;
+    } else {
+      setIsTimerPaused(false);
+      isTimerPausedRef.current = false;
+    }
   }, [uiState.showScoringInfo, isReportModalOpen]);
 
-  // Report modal callbacks
   const handleReportModalOpen = useCallback(() => {
-    console.log('📝 Report modal opening - pausing timer');
     setIsReportModalOpen(true);
   }, []);
 
   const handleReportModalClose = useCallback(() => {
-    console.log('📝 Report modal closing - will resume timer if no other modals open');
     setIsReportModalOpen(false);
   }, []);
 
-  // Android back button handler
+  useEffect(() => {
+    return () => {
+      if (gameState.intervalId) {
+        clearInterval(gameState.intervalId);
+        setGameState(prev => ({ ...prev, intervalId: null }));
+      }
+      
+      stopBackgroundMusic();
+    };
+  }, [gameState.intervalId]);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      return () => {
+        if (gameState.intervalId) {
+          clearInterval(gameState.intervalId);
+          setGameState(prev => ({ 
+            ...prev, 
+            intervalId: null,
+            timeLeft: getActiveTimeLimit()
+          }));
+        }
+        
+        stopBackgroundMusic();
+        
+        setUiState(prev => ({
+          ...prev,
+          answerSubmitted: false,
+          isCorrectAnswerVisible: false,
+          showQuestion: false
+        }));
+      };
+    }, [gameState.intervalId, getActiveTimeLimit])
+  );
+
+  useEffect(() => {
+    const gameStatus = firebase?.gameState?.gameStatus;
+    
+    if (gameStatus === 'finished') {
+      if (gameState.intervalId) {
+        clearInterval(gameState.intervalId);
+        setGameState(prev => ({ 
+          ...prev, 
+          intervalId: null,
+          timeLeft: 0
+        }));
+      }
+      
+      stopBackgroundMusic();
+      
+      setUiState(prev => ({
+        ...prev,
+        answerSubmitted: false,
+        isCorrectAnswerVisible: false,
+        showQuestion: false,
+        isDareVisible: false
+      }));
+    }
+  }, [firebase?.gameState?.gameStatus, gameState.intervalId]);
+
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
@@ -448,6 +512,11 @@ const MultiplayerQuestionScreen = () => {
             confirmText: "Leave",
             cancelText: "Stay",
             onConfirm: async () => {
+              if (gameState.intervalId) {
+                clearInterval(gameState.intervalId);
+              }
+              stopBackgroundMusic();
+              
               if (firebase && firebase.leaveRoom) {
                 await firebase.leaveRoom();
               }
@@ -461,97 +530,18 @@ const MultiplayerQuestionScreen = () => {
 
       BackHandler.addEventListener('hardwareBackPress', onBackPress);
       return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-    }, [])
+    }, [gameState.intervalId])
   );
 
-  // Cleanup effect
   useEffect(() => {
     let isMounted = true;
-
-    const cleanup = async () => {
-      try {
-        if (gameState.intervalId) {
-          clearInterval(gameState.intervalId);
-        }
-
-        // Stop and unload background music
-        if (soundState.backgroundMusic) {
-          await soundState.backgroundMusic.stopAsync().catch(() => {});
-          await soundState.backgroundMusic.unloadAsync();
-        }
-
-        // Android requires more aggressive sound cleanup
-        if (Platform.OS === 'android') {
-          Audio.setAudioModeAsync({
-            allowsRecordingIOS: false,
-            interruptionModeIOS: 1,
-            playsInSilentModeIOS: true,
-            shouldDuckAndroid: true,
-            interruptionModeAndroid: 1,
-            playThroughEarpieceAndroid: false,
-          }).catch(console.error);
-        }
-
-        // Cleanup other sounds
-        ['tickSound', 'lowTimeSound', 'correctSound'].forEach(async (soundKey) => {
-          if (soundState[soundKey]) {
-            await soundState[soundKey].stopAsync().catch(() => {});
-            await soundState[soundKey].unloadAsync();
-          }
-        });
-
-        if (isMounted) {
-          setGameState(prev => ({
-            ...prev,
-            intervalId: null,
-            isLoadingQuestions: false,
-            isNavigatingToResults: false,
-            isLowTimeWarningPlaying: false
-          }));
-
-          setUiState(prev => ({
-            ...prev,
-            showWinnerButton: false,
-            isGameStarted: false,
-            isDareVisible: false,
-            isPrompting: false,
-            showScores: true,
-            showQuestion: false,
-            answerSubmitted: false,
-            showScoringInfo: false,
-            isCorrectAnswerVisible: false,
-          }));
-
-          setState(prev => ({
-            ...prev,
-            selectedOption: null,
-            loadingError: null
-          }));
-        }
-      } catch (error) {
-        console.error('Error in cleanup:', error);
-      }
-    };
-
-    return () => {
-      isMounted = false;
-      cleanup();
-    };
-  }, []);
-
-  // Load sounds effect
-  useEffect(() => {
-    let isMounted = true;
-    let warningSound = null;
-    let wrongAnswerSound = null;
-    let backgroundMusicSound = null;
 
     const loadSounds = async () => {
       try {
-        warningSound = new Audio.Sound();
-        wrongAnswerSound = new Audio.Sound();
+        const warningSound = new Audio.Sound();
+        const wrongAnswerSound = new Audio.Sound();
         const correctAnswerSound = new Audio.Sound();
-        backgroundMusicSound = new Audio.Sound();
+        const backgroundMusicSound = new Audio.Sound();
         
         if (Platform.OS === 'android') {
           await Audio.setAudioModeAsync({
@@ -564,20 +554,17 @@ const MultiplayerQuestionScreen = () => {
           });
         }
         
-        await warningSound.loadAsync(require('../../assets/Sounds/warningsound.mp3'));
-        await wrongAnswerSound.loadAsync(require('../../assets/Sounds/wronganswer.mp3'));
-        await correctAnswerSound.loadAsync(require('../../assets/Sounds/correctanswer.mp3'));
-        await backgroundMusicSound.loadAsync(require('../../assets/Sounds/questionbackground.mp3'));
+        await Promise.all([
+          warningSound.loadAsync(require('../../assets/Sounds/warningsound.mp3')),
+          wrongAnswerSound.loadAsync(require('../../assets/Sounds/wronganswer.mp3')),
+          correctAnswerSound.loadAsync(require('../../assets/Sounds/correctanswer.mp3')),
+          backgroundMusicSound.loadAsync(require('../../assets/Sounds/questionbackground.mp3'))
+        ]);
         
         await backgroundMusicSound.setIsLoopingAsync(true);
-        await backgroundMusicSound.setVolumeAsync(0.5);
         
-        if (Platform.OS === 'android') {
-          await warningSound.setRateAsync(1.0, false);
-          await wrongAnswerSound.setRateAsync(1.0, false);
-          await correctAnswerSound.setRateAsync(1.0, false);
-          await backgroundMusicSound.setRateAsync(1.0, false);
-        }
+        const initialVolume = getEffectiveVolume ? getEffectiveVolume(screenId) : 0.6;
+        await backgroundMusicSound.setVolumeAsync(initialVolume * 0.5);
         
         if (isMounted) {
           setSoundState({
@@ -588,10 +575,6 @@ const MultiplayerQuestionScreen = () => {
           });
         }
       } catch (error) {
-        console.error('Error loading sounds:', error);
-        if (Platform.OS === 'android') {
-          ToastAndroid.show('Error loading sounds', ToastAndroid.SHORT);
-        }
       }
     };
   
@@ -599,41 +582,15 @@ const MultiplayerQuestionScreen = () => {
   
     return () => {
       isMounted = false;
-      const cleanup = async () => {
-        try {
-          if (warningSound) {
-            await warningSound.stopAsync().catch(() => {});
-            await warningSound.unloadAsync();
-          }
-          if (wrongAnswerSound) {
-            await wrongAnswerSound.stopAsync().catch(() => {});
-            await wrongAnswerSound.unloadAsync();
-          }
-          if (soundState.correctSound) {
-            await soundState.correctSound.stopAsync().catch(() => {});
-            await soundState.correctSound.unloadAsync();
-          }
-          if (backgroundMusicSound) {
-            await backgroundMusicSound.stopAsync().catch(() => {});
-            await backgroundMusicSound.unloadAsync();
-          }
-        } catch (error) {
-          console.error('Error in sound cleanup:', error);
-        }
-      };
-      cleanup();
     };
   }, []);
 
-  // 🎯 Initial setup effect - simplified for Firebase questions
   useEffect(() => {
     let isMounted = true;
     
     const initializeGame = async () => {
       try {
         if (!isMounted) return;
-        
-        console.log('[MultiplayerQuestionScreen] 🎮 Initializing multiplayer game...');
         
         setUiState(prev => ({
           ...prev,
@@ -643,11 +600,7 @@ const MultiplayerQuestionScreen = () => {
           isCorrectAnswerVisible: false,
         }));
         
-        // Questions will be loaded from Firebase, so we just wait
-        console.log('[MultiplayerQuestionScreen] 🎮 Waiting for questions from Firebase...');
-        
       } catch (error) {
-        console.error('Error in initializeGame:', error);
         if (isMounted) {
           showCustomAlert({
             title: "Error",
@@ -667,13 +620,10 @@ const MultiplayerQuestionScreen = () => {
     };
   }, []);
 
-  // Achievement tracking for game start
   useEffect(() => {
     const trackGameStart = async () => {
       if (players && players.length > 0 && !achievementState.gameStartTracked && !gameState.isLoadingQuestions) {
         try {
-          console.log('🏆 Tracking multiplayer game start');
-          
           await trackAchievementSafely(
             'trackGameStart', 
             players,
@@ -681,128 +631,67 @@ const MultiplayerQuestionScreen = () => {
             packName || selectedPack || 'Unknown Pack'
           );
 
+          try {
+            await trackAction('GAME_START', {
+              players: players,
+              gameMode: gameMode || 'TriviaDare',
+              packName: packName || selectedPack || 'Unknown Pack'
+            });
+          } catch (weeklyError) {
+          }
+
           setAchievementState(prev => ({ ...prev, gameStartTracked: true }));
           
         } catch (error) {
-          console.error('❌ Error in game start tracking:', error);
         }
       }
     };
     
     trackGameStart();
-  }, [players, gameState.isLoadingQuestions, gameMode, packName, selectedPack, achievementState.gameStartTracked]);
+  }, [players, gameState.isLoadingQuestions, gameMode, packName, selectedPack, achievementState.gameStartTracked, trackAction]);
 
-  // Background music functions
-  const playBackgroundMusic = async () => {
-    if (isGloballyMuted || !soundState.backgroundMusic) {
-      console.log('Skipping background music (muted or not available)');
-      return;
-    }
-    
-    try {
-      const sound = soundState.backgroundMusic;
-      await sound.stopAsync().catch(() => {});
-      await sound.setPositionAsync(0);
-      console.log('Playing background music');
-      await sound.playAsync();
-    } catch (error) {
-      console.error('Error playing background music:', error);
-    }
-  };
-
-  const stopBackgroundMusic = async () => {
-    if (soundState.backgroundMusic) {
-      try {
-        const status = await soundState.backgroundMusic.getStatusAsync().catch(() => ({ isLoaded: false }));
-        if (status.isLoaded && status.isPlaying) {
-          await soundState.backgroundMusic.stopAsync().catch((error) => {
-            if (error.message && error.message.includes('Seeking interrupted')) {
-              console.log('🎵 Background music stop interrupted (normal during transitions)');
-            } else {
-              console.error('Error stopping background music:', error);
-            }
-          });
-          console.log('🎵 Background music stopped successfully');
-        }
-      } catch (error) {
-        if (error.message && error.message.includes('Seeking interrupted')) {
-          console.log('🎵 Background music stop interrupted (normal during transitions)');
-        } else {
-          console.error('Error stopping background music:', error);
-        }
-      }
-    }
-  };
-
-  // Handle option selection
   const handleOptionSelect = (option) => {
-    if (!gameState.isMyTurn) return; // Only active player can select
+    if (!gameState.isMyTurn) return;
     
     setState(prev => ({ ...prev, selectedOption: option }));
-    log('Option selected:', option);
     
-    // Android haptic feedback
     if (Platform.OS === 'android') {
       try {
         const Vibration = require('react-native').Vibration;
         Vibration.vibrate(50);
       } catch (e) {
-        console.log('Vibration not available');
       }
     }
   };
 
-  // Play correct answer sound
-  const playCorrectAnswerSound = async (soundObject, isMuted) => {
-    if (!isMuted && soundObject) {
-      try {
-        await soundObject.stopAsync();
-        await soundObject.setPositionAsync(0);
-        
-        if (Platform.OS === 'android') {
-          await soundObject.setRateAsync(1.0, false);
-          await soundObject.setVolumeAsync(0.8);
-        } else {
-          await soundObject.setVolumeAsync(0.9);
-        }
-        
-        await soundObject.playAsync();
-      } catch (error) {
-        console.error('Error playing correct answer sound:', error);
-      }
-    }
-  };
-
-  // Enhanced incorrect answer handling for multiplayer
   const handleIncorrectAnswer = async () => {
     let isMounted = true;
     
-    // Achievement tracking
     await trackAchievementSafely('trackIncorrectAnswer');
+    
+    try {
+      await trackAction('INCORRECT_ANSWER');
+    } catch (weeklyError) {
+    }
     
     setAchievementState(prev => ({
       ...prev,
       currentGameWrongAnswers: prev.currentGameWrongAnswers + 1
     }));
     
-    console.log('🏆 Wrong answer tracked, total wrong answers this game:', achievementState.currentGameWrongAnswers + 1);
-    
-    // Android haptic feedback
     if (Platform.OS === 'android') {
       try {
         const Vibration = require('react-native').Vibration;
         Vibration.vibrate(300);
       } catch (e) {
-        console.log('Vibration not available');
       }
     }
     
-    await playWrongAnswerSound(soundState.tickSound, isGloballyMuted);
+    await playWrongAnswerSound();
 
     if (isMounted) {
       setTimeout(() => {
         if (isMounted) {
-          console.log('Showing correct answer popup');
           setUiState(prev => ({ 
             ...prev, 
             isCorrectAnswerVisible: true,
@@ -819,51 +708,29 @@ const MultiplayerQuestionScreen = () => {
     };
   };
 
-  // Handle continue from CorrectAnswerPopUp for multiplayer
   const handleCorrectAnswerContinue = () => {
     let isMounted = true;
     
     setUiState(prev => ({ ...prev, isCorrectAnswerVisible: false }));
     
     if (shouldShowDares()) {
-      // TriviaDare mode - show dare popup
-      console.log('🎯 TriviaDare mode - calculating dynamic dare points for multiplayer');
-      
-      const currentPlayerIndex = players.findIndex(name => 
-        name === playersData[firebase.gameState?.currentPlayerId]?.name
-      );
-      
-      const darePointsCalculation = calculateDarePoints(currentPlayerIndex, scores, numberOfQuestions);
-      const streakInfo = getDareStreakInfo(currentPlayerIndex);
-      
-      console.log('🎯 Multiplayer dynamic dare calculation:', darePointsCalculation);
-      
-      setDareState({
-        calculatedDarePoints: darePointsCalculation,
-        dareStreakInfo: streakInfo,
-        showDynamicPoints: true
-      });
-      
-      // Update Firebase with dare state
-      if (firebase.isHost && firebase.updateGameState) {
-        firebase.updateGameState({
-          performingDare: true,
-          currentDarePlayerId: firebase.gameState?.currentPlayerId
+      if (gameState.isMyTurn) {
+        const currentPlayerIndex = players.findIndex(name => 
+          name === playersData[firebase.gameState?.currentPlayerId]?.name
+        );
+        
+        const darePointsCalculation = calculateDarePoints(currentPlayerIndex, scores, numberOfQuestions);
+        const streakInfo = getDareStreakInfo(currentPlayerIndex);
+        
+        setDareState({
+          calculatedDarePoints: darePointsCalculation,
+          dareStreakInfo: streakInfo,
+          showDynamicPoints: true
         });
       }
-      
-      setTimeout(() => {
-        if (isMounted) {
-          console.log('Showing dare popup (multiplayer TriviaDare mode)');
-          setPerformingDare(true);
-          setUiState(prev => ({ ...prev, isDareVisible: true }));
-        }
-      }, 500);
     } else {
-      // TriviaONLY mode - proceed to next question
       setTimeout(() => {
         if (isMounted) {
-          console.log('Skipping dare (TriviaONLY mode), advancing to next question');
           advanceToNextQuestion();
         }
       }, 500);
@@ -874,13 +741,27 @@ const MultiplayerQuestionScreen = () => {
     };
   };
 
-  // Enhanced answer confirmation for multiplayer
+  const handleShowDareToAll = useCallback(() => {
+    if (global.multiplayerGameFlow?.showDareToAll) {
+      global.multiplayerGameFlow.showDareToAll();
+    }
+    
+    setTimeout(() => {
+      setUiState(prev => ({ ...prev, isDareVisible: true }));
+      setPerformingDare(true);
+    }, 500);
+  }, []);
+
   const handleAnswerConfirmation = async () => {
-    if (!gameState.isMyTurn) return; // Only active player can confirm
+    if (!gameState.isMyTurn) return;
     
     let isMounted = true;
     
     if (!currentQuestion) return;
+
+    if (!state.selectedOption) {
+      return;
+    }
 
     try {
       const correctAnswerKey = currentQuestion['Correct Answer'];
@@ -888,6 +769,7 @@ const MultiplayerQuestionScreen = () => {
 
       if (gameState.intervalId) {
         clearInterval(gameState.intervalId);
+        setGameState(prev => ({ ...prev, intervalId: null }));
       }
       
       stopBackgroundMusic();
@@ -897,15 +779,7 @@ const MultiplayerQuestionScreen = () => {
       }
 
       const isCorrect = state.selectedOption === correctAnswer;
-      console.log('Multiplayer answer check:', { 
-        isCorrect, 
-        selectedOption: state.selectedOption, 
-        correctAnswer,
-        playerCount: players.length,
-        gameMode
-      });
 
-      // Update pack statistics if it's my question
       if (selectedPack && currentQuestion['Question ID']) {
         await StatsTracker.updatePackStats(
           selectedPack,
@@ -917,55 +791,44 @@ const MultiplayerQuestionScreen = () => {
       if (!isMounted) return;
 
       if (isCorrect) {
-        // Achievement tracking for correct answer
         const answerEndTime = Date.now();
         const questionStartTime = achievementState.questionStartTime || answerEndTime;
         const answerTimeMs = answerEndTime - questionStartTime;
         
-        console.log('🏆 Correct answer timing:', {
-          questionStartTime,
-          answerEndTime,
-          answerTimeMs,
-          timeLimitMs: gameState.timeLeft * 1000
-        });
-        
         await trackAchievementSafely('trackCorrectAnswer', answerTimeMs);
 
-        // Android haptic feedback
+        try {
+          await trackAction('CORRECT_ANSWER', { answerTime: answerTimeMs });
+        } catch (weeklyError) {
+        }
+
         if (Platform.OS === 'android') {
           try {
             const Vibration = require('react-native').Vibration;
             Vibration.vibrate([0, 100, 100, 100]);
           } catch (e) {
-            console.log('Vibration not available');
           }
         }
         
-        await playCorrectAnswerSound(soundState.correctSound, isGloballyMuted);
+        await playCorrectAnswerSound();
 
-        // Safe timer config access with fallback
-        const currentTimerLimit = routeTimeLimit || timeLimit || 30;
-        const timerConfig = getTimerConfig(currentTimerLimit);
+        const activeTimeLimit = getActiveTimeLimit();
+        const timerConfig = getTimerConfig(activeTimeLimit);
         const basePoints = timerConfig.baseScore;
         const timeBonus = Math.floor(gameState.timeLeft * 2);
         const totalPoints = basePoints + timeBonus;
 
-        console.log('Multiplayer score calculation:', {
-          basePoints,
-          timeBonus,
-          totalPoints,
-          currentUserId: firebase.user?.uid
-        });
-
-        // Update score in Firebase
+        let updatedScore = null;
         if (firebase.updatePlayerData && firebase.user) {
           const currentScore = playersData[firebase.user.uid]?.score || 0;
+          updatedScore = currentScore + totalPoints;
+          
           await firebase.updatePlayerData({
-            score: currentScore + totalPoints
+            score: updatedScore
           });
+          
+          await new Promise(resolve => setTimeout(resolve, 500));
         }
-
-        await new Promise(resolve => setTimeout(resolve, 500));
 
         if (!isMounted) return;
 
@@ -992,7 +855,8 @@ const MultiplayerQuestionScreen = () => {
                     showQuestion: false
                   }));
 
-                  // Advance to next question
+                  await new Promise(resolve => setTimeout(resolve, 300));
+                  
                   advanceToNextQuestion();
                 }
               }
@@ -1000,7 +864,6 @@ const MultiplayerQuestionScreen = () => {
           }
         }, 1000);
       } else {
-        console.log('Incorrect answer in multiplayer');
         await handleIncorrectAnswer();
       }
 
@@ -1008,7 +871,11 @@ const MultiplayerQuestionScreen = () => {
         setState(prev => ({ ...prev, selectedOption: null }));
       }
     } catch (error) {
-      console.error('Error handling answer:', error);
+      if (gameState.intervalId) {
+        clearInterval(gameState.intervalId);
+        setGameState(prev => ({ ...prev, intervalId: null }));
+      }
+      
       stopBackgroundMusic();
       if (isMounted) {
         showCustomAlert({
@@ -1025,47 +892,30 @@ const MultiplayerQuestionScreen = () => {
     };
   };
 
-  // Timer functions for multiplayer
   const startTimer = async () => {
-    if (!gameState.isMyTurn) return; // Only start timer for active player
+    if (!gameState.isMyTurn) return;
     
-    clearInterval(gameState.intervalId);
+    if (gameState.intervalId) {
+      clearInterval(gameState.intervalId);
+      setGameState(prev => ({ ...prev, intervalId: null }));
+    }
+    
     setGameState(prev => ({ ...prev, isLowTimeWarningPlaying: false }));
 
-    // Set achievement timing
     setAchievementState(prev => ({
       ...prev,
       questionStartTime: Date.now()
     }));
 
+    const activeTimeLimit = getActiveTimeLimit();
+
     const interval = setInterval(() => {
       if (!isTimerPausedRef.current) {
-        console.log('⏱️ Timer tick - not paused, decrementing time');
         setGameState(prev => {
           const newTime = prev.timeLeft - 1;
           
           if (newTime > 0) {
-            if (Platform.OS === 'android' && newTime <= 5 && !prev.isLowTimeWarningPlaying) {
-              try {
-                const Vibration = require('react-native').Vibration;
-                Vibration.vibrate(50);
-              } catch (e) {
-                console.log('Vibration not available');
-              }
-            }
-            
-            if (newTime <= 5 && !prev.isLowTimeWarningPlaying && !isGloballyMuted) {
-              soundState.lowTimeSound?.playAsync().catch(console.error);
-              return {
-                ...prev,
-                timeLeft: newTime,
-                isLowTimeWarningPlaying: true
-              };
-            }
-            
-            // Safe timer config access with fallback
-            const currentTimerLimit = routeTimeLimit || timeLimit || 30;
-            const timerConfig = getTimerConfig(currentTimerLimit);
+            const timerConfig = getTimerConfig(activeTimeLimit);
             const baseScore = timerConfig.baseScore;
             const timeBonus = Math.floor(newTime * 2);
             setCurrentScore(baseScore + timeBonus);
@@ -1077,49 +927,49 @@ const MultiplayerQuestionScreen = () => {
           }
           
           clearInterval(interval);
-          if (!isGloballyMuted && soundState.tickSound) {
-            soundState.tickSound.playAsync().catch(console.error);
-          }
+          setGameState(prevState => ({ ...prevState, intervalId: null }));
+          
+          playWrongAnswerSound();
           handleTimesUp();
           
           return {
             ...prev,
-            timeLeft: 0
+            timeLeft: 0,
+            intervalId: null
           };
         });
-      } else {
-        console.log('⏸️ Timer tick - paused, skipping decrement');
       }
     }, 1000);
 
     setGameState(prev => ({
       ...prev,
       intervalId: interval,
-      timeLeft: routeTimeLimit || timeLimit || 30
+      timeLeft: activeTimeLimit
     }));
 
-    // Start background music
     setTimeout(() => {
       playBackgroundMusic();
     }, 100);
   };
 
-  // Handle time's up for multiplayer
   const handleTimesUp = async () => {
     if (!gameState.isMyTurn) return;
     
     clearInterval(gameState.intervalId);
+    setGameState(prev => ({ ...prev, intervalId: null }));
     stopBackgroundMusic();
     
-    // Achievement tracking
     await trackAchievementSafely('trackIncorrectAnswer');
+    
+    try {
+      await trackAction('INCORRECT_ANSWER');
+    } catch (weeklyError) {
+    }
     
     setAchievementState(prev => ({
       ...prev,
       currentGameWrongAnswers: prev.currentGameWrongAnswers + 1
     }));
-    
-    console.log('🏆 Time out tracked as wrong answer, total wrong answers this game:', achievementState.currentGameWrongAnswers + 1);
     
     if (Platform.OS === 'android') {
       try {
@@ -1131,11 +981,8 @@ const MultiplayerQuestionScreen = () => {
           ToastAndroid.CENTER
         );
       } catch (e) {
-        console.log('Vibration not available');
       }
     }
-    
-    await playWrongAnswerSound(soundState.tickSound, isGloballyMuted);
 
     setUiState(prev => ({
       ...prev,
@@ -1151,20 +998,17 @@ const MultiplayerQuestionScreen = () => {
         false
       );
     }
-
-    log('Time up for active player');
   };
 
-  // Advance to next question in multiplayer
-  const advanceToNextQuestion = useCallback(() => {
-    if (firebase.isHost && global.multiplayerGameFlow?.nextQuestion) {
-      console.log('Host advancing to next question');
+  const advanceToNextQuestion = useCallback(async () => {
+    const canAdvanceTurn = firebase.isHost || gameState.isMyTurn;
+    
+    if (canAdvanceTurn && global.multiplayerGameFlow?.nextQuestion) {
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
       global.multiplayerGameFlow.nextQuestion();
-    } else {
-      console.log('Non-host waiting for game state update');
     }
     
-    // Reset local UI states
     setState(prev => ({
       ...prev,
       selectedOption: null
@@ -1177,74 +1021,74 @@ const MultiplayerQuestionScreen = () => {
       isCorrectAnswerVisible: false,
     }));
 
-    // Reset dare state
     setDareState({
       calculatedDarePoints: null,
       dareStreakInfo: null,
       showDynamicPoints: false
     });
 
-  }, [firebase.isHost]);
+  }, [firebase.isHost, firebase.user?.uid, firebase.gameState?.hostId, gameState.isMyTurn]);
 
-  // Handle game end for multiplayer
-  const handleGameEnd = useCallback(() => {
+  const handleGameEnd = useCallback(async () => {
     if (gameState.isNavigatingToResults) {
-      console.log('Already navigating to results');
       return;
     }
-
-    console.log('Multiplayer game ending');
+    
+    if (gameState.intervalId) {
+      clearInterval(gameState.intervalId);
+      setGameState(prev => ({ 
+        ...prev, 
+        intervalId: null,
+        timeLeft: 0
+      }));
+    }
+    
+    stopBackgroundMusic();
+    
     setGameState(prev => ({ ...prev, isNavigatingToResults: true }));
 
-    // Achievement tracking for game completion
     try {
-      console.log('🏆 Tracking multiplayer game completion');
-      trackAchievementSafely('trackGameComplete', gameMode || 'TriviaDare');
+      await trackAchievementSafely('trackGameComplete', gameMode || 'TriviaDare');
+
+      try {
+        await trackAction('GAME_COMPLETED', { 
+          gameMode: gameMode || 'TriviaDare'
+        });
+      } catch (weeklyError) {
+      }
 
       if (achievementState.currentGameWrongAnswers === 0) {
-        console.log('🏆 Perfect multiplayer game detected!');
       }
     } catch (error) {
-      console.error('❌ Error in game completion achievement tracking:', error);
     }
 
-    // Let MultiplayerGameFlow handle navigation
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
     if (global.multiplayerGameFlow?.endGame) {
       global.multiplayerGameFlow.endGame();
     }
-  }, [gameState.isNavigatingToResults, gameMode, achievementState.currentGameWrongAnswers]);
+  }, [gameState.isNavigatingToResults, gameState.intervalId, gameMode, achievementState.currentGameWrongAnswers, trackAction]);
 
-  // Handle dare voting for multiplayer
   const handleDareVote = (isCompleted) => {
-    if (dareVotingState.hasVoted) return;
-    
-    console.log('🎯 Submitting dare vote:', isCompleted);
-    
-    // Submit vote through Firebase
-    if (firebase.submitDareVote) {
-      firebase.submitDareVote(isCompleted);
+    if (dareVotingState.hasVoted) {
+      return;
     }
     
-    setDareVotingState(prev => ({
-      ...prev,
-      hasVoted: true,
-      votes: {
-        ...prev.votes,
-        [firebase.user?.uid]: isCompleted
-      }
-    }));
+    if (firebase?.submitDareVote) {
+      firebase.submitDareVote(isCompleted)
+        .then(() => {
+        })
+        .catch(error => {
+          setDareVotingState(prev => ({ ...prev, hasVoted: false }));
+        });
+    }
   };
 
-  // Handle dare completion for multiplayer
   const handleDareCompletion = async (dareCompleted) => {
     try {
-      console.log('🎯 Multiplayer dare completion:', dareCompleted);
-      
       if (dareCompleted) {
-        // Achievement tracking
         await trackAchievementSafely('trackDareCompleted');
         
-        // Update dare streak
         const currentPlayerIndex = players.findIndex(name => 
           name === playersData[firebase.gameState?.currentDarePlayerId]?.name
         );
@@ -1262,7 +1106,6 @@ const MultiplayerQuestionScreen = () => {
           );
         }
       } else {
-        // Reset streak for failed dare
         const currentPlayerIndex = players.findIndex(name => 
           name === playersData[firebase.gameState?.currentDarePlayerId]?.name
         );
@@ -1277,14 +1120,6 @@ const MultiplayerQuestionScreen = () => {
         }));
       }
 
-      // Update Firebase to end dare state
-      if (firebase.isHost && firebase.updateGameState) {
-        firebase.updateGameState({
-          performingDare: false,
-          currentDarePlayerId: null
-        });
-      }
-
       setUiState(prev => ({
         ...prev,
         isDareVisible: false,
@@ -1294,18 +1129,22 @@ const MultiplayerQuestionScreen = () => {
       
       setPerformingDare(false);
       
-      // Reset dare state
       setDareState({
         calculatedDarePoints: null,
         dareStreakInfo: null,
         showDynamicPoints: false
       });
 
-      // Advance to next question
-      advanceToNextQuestion();
+      setDareVotingState({
+        hasVoted: false,
+        darePerformerId: null
+      });
+
+      if (global.multiplayerGameFlow?.handleDareCompletion) {
+        global.multiplayerGameFlow.handleDareCompletion(dareCompleted);
+      }
       
     } catch (error) {
-      console.error('Error handling dare completion:', error);
     }
   };
 
@@ -1313,15 +1152,12 @@ const MultiplayerQuestionScreen = () => {
     setUiState(prev => ({ ...prev, showScores: !prev.showScores }));
   }, []);
 
-  // Start timer when it's my turn
   useEffect(() => {
     if (gameState.isMyTurn && uiState.showQuestion && !uiState.answerSubmitted) {
-      console.log('Starting timer for my turn');
       startTimer();
     }
   }, [gameState.isMyTurn, uiState.showQuestion, uiState.answerSubmitted]);
 
-  // Memoized components
   const QuestionNumber = memo(() => {
     const currentRound = firebase.gameState?.currentQuestionIndex ? 
       Math.floor((firebase.gameState.currentQuestionIndex + players.length) / players.length) : 1;
@@ -1358,15 +1194,6 @@ const MultiplayerQuestionScreen = () => {
     </View>
   ));
 
-  console.log('🎯 Rendering multiplayer question screen:', {
-    currentQuestion: currentQuestion?.['Question Text'],
-    isMyTurn: gameState.isMyTurn,
-    spectatorMode: !gameState.isMyTurn,
-    activePlayer: gameState.activePlayerName,
-    isLoadingQuestions: gameState.isLoadingQuestions,
-    hasQuestions: !!currentQuestion
-  });
-
   return (
     <ImageBackground 
       style={styles.container} 
@@ -1399,7 +1226,7 @@ const MultiplayerQuestionScreen = () => {
               name === gameState.activePlayerName
             )}
             timeLeft={gameState.timeLeft}
-            maxTime={routeTimeLimit || timeLimit || 30}
+            maxTime={getActiveTimeLimit()}
             currentScore={currentScore}
             isPaused={isTimerPaused}
             timerConfig={getTimerConfig()}
@@ -1423,7 +1250,6 @@ const MultiplayerQuestionScreen = () => {
                 onConfirm={handleAnswerConfirmation}
                 isAnswerSubmitted={uiState.answerSubmitted}
                 currentScore={currentScore}
-                showScoringInfo={uiState.showScoringInfo}
                 onInfoPress={() => {
                   setIsTimerPaused(true);
                   setUiState(prev => ({
@@ -1432,15 +1258,14 @@ const MultiplayerQuestionScreen = () => {
                   }));
                 }}
                 onTimerPause={setIsTimerPaused}
-                timerConfig={getTimerConfig()}
-                isAndroid={Platform.OS === 'android'}
                 onReportModalOpen={handleReportModalOpen}
                 onReportModalClose={handleReportModalClose}
-                // Multiplayer specific props
                 disabled={!gameState.isMyTurn}
                 isMultiplayer={true}
                 spectatorMode={!gameState.isMyTurn}
                 activePlayerName={gameState.activePlayerName}
+                removedAnswerIndices={[]} 
+                powerUpEffects={{}}
               />
             ) : (
               <View style={styles.waitingContainer}>
@@ -1456,7 +1281,6 @@ const MultiplayerQuestionScreen = () => {
             )}
           </View>
 
-          {/* CorrectAnswerPopUp Component */}
           <CorrectAnswerPopUp
             visible={uiState.isCorrectAnswerVisible}
             onContinue={handleCorrectAnswerContinue}
@@ -1465,9 +1289,13 @@ const MultiplayerQuestionScreen = () => {
             gameMode={gameMode}
             onReportModalOpen={handleReportModalOpen}
             onReportModalClose={handleReportModalClose}
+            isMultiplayer={true}
+            isActivePlayer={gameState.isMyTurn}
+            userId={firebase.user?.uid}
+            activePlayerId={firebase.gameState?.currentPlayerId}
+            onShowDare={handleShowDareToAll}
           />
  
-          {/* Conditionally render DarePopup for TriviaDARE mode */}
           {shouldShowDares() && (
             <DarePopup
               visible={uiState.isDareVisible}
@@ -1475,13 +1303,11 @@ const MultiplayerQuestionScreen = () => {
               currentPlayer={gameState.activePlayerName}
               timerConfig={getTimerConfig()}
               isAndroid={Platform.OS === 'android'}
-              // Multiplayer props
               isMultiplayer={true}
               isPerformingDare={firebase.gameState?.currentDarePlayerId === firebase.user?.uid}
               onVote={handleDareVote}
-              votes={dareVotingState.votes}
+              votes={firebase.dareVotes || {}}
               totalPlayers={players.length}
-              // Dynamic dare scoring props
               calculatedDarePoints={dareState.calculatedDarePoints?.finalDarePoints}
               streakInfo={dareState.dareStreakInfo}
               showDynamicPoints={dareState.showDynamicPoints}
@@ -1503,7 +1329,6 @@ const MultiplayerQuestionScreen = () => {
             isAndroid={Platform.OS === 'android'}
           />
 
-          {/* Custom Gameshow Alert */}
           <GameshowAlert
             visible={alertVisible}
             title={alertConfig.title}
@@ -1677,7 +1502,6 @@ const styles = StyleSheet.create({
     }),
   },
   
-  // Custom Gameshow Alert Styles
   alertOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.7)',

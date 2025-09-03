@@ -1,18 +1,20 @@
 const { getDefaultConfig } = require('expo/metro-config');
-
 const defaultConfig = getDefaultConfig(__dirname);
-
 const config = {
   ...defaultConfig,
   resolver: {
     ...defaultConfig.resolver,
+    alias: {
+      // Add crypto polyfill
+      crypto: 'react-native-get-random-values',
+    },
     extraNodeModules: {
       // You can add any additional node modules here if needed
     },
     assetExts: [
       ...defaultConfig.resolver.assetExts.filter(ext => ext !== 'svg'),
-      'json',  // Add JSON to asset extensions
-      'ttf',   // Explicitly add font formats for Android compatibility
+      'json', // Add JSON to asset extensions
+      'ttf', // Explicitly add font formats for Android compatibility
       'otf',
       'png',
       'jpg',
@@ -21,7 +23,7 @@ const config = {
     sourceExts: [
       ...defaultConfig.resolver.sourceExts,
       'json',
-      'svg'  // Add SVG support
+      'svg' // Add SVG support
     ],
     // Block specific directories without using exclusionList
     blacklistRE: /.*\.git\/.*/
@@ -38,5 +40,4 @@ const config = {
     }),
   }
 };
-
 module.exports = config;

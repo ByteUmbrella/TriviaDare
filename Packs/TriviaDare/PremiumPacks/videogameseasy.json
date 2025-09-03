@@ -3022,7 +3022,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_303",
-      "Question Text": "Which Pok√É¬©mon can learn the move Secret Power by leveling up?",
+      "Question Text": "Which Pokemon can learn the move Secret Power by leveling up?",
       "Option A": "Kecleon",
       "Option B": "Audino",
       "Option C": "Mew",
@@ -3312,7 +3312,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_332",
-      "Question Text": "Which water-type Pok√É¬©mon starter was introduced in the 4th generation of the series?",
+      "Question Text": "Which water-type Pokemon starter was introduced in the 4th generation of the series?",
       "Option A": "Squirtle",
       "Option B": "Totodile",
       "Option C": "Piplup",
@@ -3902,7 +3902,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_391",
-      "Question Text": "Which Elite Four member from the first generation of Pok√É¬©mon became the champion in the next generation?",
+      "Question Text": "Which Elite Four member from the first generation of Pokemon became the champion in the next generation?",
       "Option A": "Bruno",
       "Option B": "Agatha",
       "Option C": "Lance",
@@ -4292,7 +4292,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_430",
-      "Question Text": "Who is the leader of Team Valor in Pok√É¬©mon Go?",
+      "Question Text": "Who is the leader of Team Valor in Pokemon Go?",
       "Option A": "Candela",
       "Option B": "Blanche",
       "Option C": "Spark",
@@ -4392,11 +4392,11 @@
     },
     {
       "Question ID": "VIDEOGAMES_440",
-      "Question Text": "Which of the following Pok√É¬©mon games released first?",
-      "Option A": "Pok√É¬©mon Gold",
-      "Option B": "Pok√É¬©mon Silver",
-      "Option C": "Pok√É¬©mon Crystal",
-      "Option D": "Pok√É¬©mon Yellow",
+      "Question Text": "Which of the following Pokemon games released first?",
+      "Option A": "Pokemon Gold",
+      "Option B": "Pokemon Silver",
+      "Option C": "Pokemon Crystal",
+      "Option D": "Pokemon Yellow",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -4602,7 +4602,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_461",
-      "Question Text": "Which of the following Elite Four members from the 6th Generation of Pok√É¬©mon was a member of Team Flare?",
+      "Question Text": "Which of the following Elite Four members from the 6th Generation of Pokemon was a member of Team Flare?",
       "Option A": "Wikstrom",
       "Option B": "Siebold",
       "Option C": "Malva",
@@ -4992,7 +4992,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_500",
-      "Question Text": "Which of these Pok√É¬©mon cannot learn Surf?",
+      "Question Text": "Which of these Pokemon cannot learn Surf?",
       "Option A": "Arbok",
       "Option B": "Nidoking",
       "Option C": "Rhydon",
@@ -5262,7 +5262,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_527",
-      "Question Text": "In the Pok√É¬©mon series what is Palkia's hidden ability?",
+      "Question Text": "In the Pokemon series what is Palkia's hidden ability?",
       "Option A": "Telepathy",
       "Option B": "Pressure",
       "Option C": "Spatial Rend",
@@ -5592,7 +5592,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_560",
-      "Question Text": "The walls of the Goldenrod City Gym in Pok√É¬©mon Gold and Silver are arranged in the shape of which Pok√É¬©mon?",
+      "Question Text": "The walls of the Goldenrod City Gym in Pokemon Gold and Silver are arranged in the shape of which Pokemon?",
       "Option A": "Jigglypuff",
       "Option B": "Chansey",
       "Option C": "Wigglytuff",
@@ -6122,7 +6122,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_613",
-      "Question Text": "In the Pok√É¬©mon series which type is Sudowoodo the Imitation Pok√É¬©mon?",
+      "Question Text": "In the Pokemon series which type is Sudowoodo the Imitation Pokemon?",
       "Option A": "Grass",
       "Option B": "Rock",
       "Option C": "Ground",
@@ -6772,7 +6772,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_678",
-      "Question Text": "Who is the leader of Team Instinct in Pok√É¬©mon Go?",
+      "Question Text": "Who is the leader of Team Instinct in Pokemon Go?",
       "Option A": "Spark",
       "Option B": "Blanche",
       "Option C": "Candela",
@@ -7182,7 +7182,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_719",
-      "Question Text": "During the game's development what was the first ever created Pok√É¬©mon?",
+      "Question Text": "During the game's development what was the first ever created Pokemon?",
       "Option A": "Bulbasaur",
       "Option B": "Mew",
       "Option C": "Rhyhorn",
@@ -7362,7 +7362,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_737",
-      "Question Text": "In the game Pok√É¬©mon Conquest how many kingdoms make up the region of Ransei?",
+      "Question Text": "In the game Pokemon Conquest how many kingdoms make up the region of Ransei?",
       "Option A": "17",
       "Option B": "18",
       "Option C": "16",
@@ -7462,7 +7462,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_747",
-      "Question Text": "Who is the leader of Team Mystic in Pok√É¬©mon Go?",
+      "Question Text": "Who is the leader of Team Mystic in Pokemon Go?",
       "Option A": "Candela",
       "Option B": "Spark",
       "Option C": "Willow",
@@ -8242,7 +8242,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_825",
-      "Question Text": "What type of Pok√É¬©mon is Charizard?",
+      "Question Text": "What type of Pokemon is Charizard?",
       "Option A": "Fire",
       "Option B": "Fire/Dragon",
       "Option C": "Dragon/Flying",
@@ -8722,7 +8722,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_873",
-      "Question Text": "What Pok√É¬©mon's Base Stat Total does not change when it evolves?",
+      "Question Text": "Which Pokemon Base Stat Total does not change when it evolves?",
       "Option A": "Shedinja",
       "Option B": "Scyther",
       "Option C": "Pikachu",
@@ -8772,7 +8772,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_878",
-      "Question Text": "In the game Pok√É¬©mon Conquest which warlord is able to bond with Zekrom and a shiny Rayquazza?",
+      "Question Text": "In the game Pokemon Conquest which warlord is able to bond with Zekrom and a shiny Rayquazza?",
       "Option A": "Hideyoshi",
       "Option B": "Nobunaga",
       "Option C": "Ieyasu",
@@ -8852,7 +8852,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_886",
-      "Question Text": "Which of these is NOT a team available in the game Pok√É¬©mon Go?",
+      "Question Text": "Which of these is NOT a team available in the game Pokemon Go?",
       "Option A": "Team Instinct",
       "Option B": "Team Valor",
       "Option C": "Team Mystic",
@@ -8932,7 +8932,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_894",
-      "Question Text": "Which of these is NOT the name of a team leader in Pok√É¬©mon GO?",
+      "Question Text": "Which of these is NOT the name of a team leader in Pokemon GO?",
       "Option A": "Leif",
       "Option B": "Spark",
       "Option C": "Blanche",
@@ -9092,7 +9092,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_910",
-      "Question Text": "In what year was Pok√É¬©mon Diamond & Pearl released in Japan?",
+      "Question Text": "In what year was Pokemon Diamond & Pearl released in Japan?",
       "Option A": "2004",
       "Option B": "2005",
       "Option C": "2007",
@@ -9532,7 +9532,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_954",
-      "Question Text": "What is the name the location-based augmented reality game developed by Niantic before Pok√É¬©mon GO?",
+      "Question Text": "What is the name the location-based augmented reality game developed by Niantic before Pokemon GO?",
       "Option A": "Field Trip",
       "Option B": "Shadow Cities",
       "Option C": "Parallel Kingdom",
@@ -9672,7 +9672,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_968",
-      "Question Text": "Pok√É¬©mon Go is a location-based augmented reality game developed and published by which company?",
+      "Question Text": "Pokemon Go is a location-based augmented reality game developed and published by which company?",
       "Option A": "Nintendo",
       "Option B": "Niantic",
       "Option C": "The Pokemon Company",
@@ -9812,7 +9812,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_982",
-      "Question Text": "Which of the following is not a real Pok√É¬©mon?",
+      "Question Text": "Which of the following is not a real Pokemon?",
       "Option A": "Drampa",
       "Option B": "Luminid",
       "Option C": "Dhelmise",

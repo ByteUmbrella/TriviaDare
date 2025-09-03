@@ -1,0 +1,4344 @@
+{
+  "Sheet1": [
+    {
+      "Question ID": "ANIME_1",
+      "Question Text": "In the Anime, Blue Lock, how many players were selected to participate in Blue Lock?",
+      "Option A": 300,
+      "Option B": 250,
+      "Option C": 400,
+      "Option D": 500,
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_2",
+      "Question Text": "In the Anime, Blue Lock, how many stages are in the Second Selection?",
+      "Option A": "3",
+      "Option B": "5",
+      "Option C": "4",
+      "Option D": "6",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_3",
+      "Question Text": "In the Anime, Blue Lock, what did Isagi decide is his weapon?",
+      "Option A": "Goal-sensing instinct",
+      "Option B": "Speed and agility",
+      "Option C": "Powerful shooting",
+      "Option D": "Ball control",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_5",
+      "Question Text": "In the Anime, Blue Lock, what does Isagi decide is the most important thing for him to polish?",
+      "Option A": "Physique",
+      "Option B": "Mental strength",
+      "Option C": "Technical skills",
+      "Option D": "Teamwork",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_7",
+      "Question Text": "In the Anime, Blue Lock, what happens to people who are kicked out during the first selection?",
+      "Option A": "Return to their original teams",
+      "Option B": "Banned from the national team",
+      "Option C": "Get a second chance",
+      "Option D": "Join a lower division",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_8",
+      "Question Text": "In the Anime, Blue Lock, what is Rin's dream about soccer?",
+      "Option A": "Defeat his older brother",
+      "Option B": "Win the World Cup",
+      "Option C": "Become the world's best striker",
+      "Option D": "Play in Europe",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_9",
+      "Question Text": "In the Anime, Blue Lock, what is the 'Next up, it's me' plan?",
+      "Option A": "Switch formations every match",
+      "Option B": "Rotate positions every 10 minutes",
+      "Option C": "Take turns being captain",
+      "Option D": "Change strategies mid-game",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_10",
+      "Question Text": "In the Anime, Blue Lock, what is the facility's primary purpose?",
+      "Option A": "Train goalkeepers",
+      "Option B": "Create the best forward",
+      "Option C": "Develop team chemistry",
+      "Option D": "Scout young talent",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_11",
+      "Question Text": "In the Anime, Blue Lock, what is the name of the soccer facility?",
+      "Option A": "Red Zone",
+      "Option B": "Blue Lock",
+      "Option C": "Green Field",
+      "Option D": "Gold Rush",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_12",
+      "Question Text": "In the Anime, Blue Lock, what is used to decide the quality of each player's meals?",
+      "Option A": "Ranking",
+      "Option B": "Performance scores",
+      "Option C": "Team placement",
+      "Option D": "Training completion",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_13",
+      "Question Text": "In the Anime, Blue Lock, what nickname was Ryosuke Kira famously known as?",
+      "Option A": "Golden Boy of Japan",
+      "Option B": "Rising Star of Japan",
+      "Option C": "Crown Jewel of Japan",
+      "Option D": "Diamond Ace of Japan",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_15",
+      "Question Text": "In the Anime, Blue Lock, what ranking is Kurona Ranze during the 3rd Selection?",
+      "Option A": "2nd",
+      "Option B": "6th",
+      "Option C": "4th",
+      "Option D": "8th",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_16",
+      "Question Text": "In the Anime, Blue Lock, what was the score at the end of Isagi's first match against Team X during the first selection?",
+      "Option A": "3-2 (Team Z wins)",
+      "Option B": "4-3 (Team Z wins)",
+      "Option C": "5-1 (Team X wins)",
+      "Option D": "2-1 (Team X wins)",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_17",
+      "Question Text": "In the Anime, Blue Lock, what was the team of pro players called that Isagi played after the 2nd selection?",
+      "Option A": "Global Elite",
+      "Option B": "World Five",
+      "Option C": "International Stars",
+      "Option D": "Premier Squad",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_18",
+      "Question Text": "In the Anime, Blue Lock, what was unique about the admission exam room (Soccer Tag room)?",
+      "Option A": "Circle-shaped",
+      "Option B": "Penalty Area-sized",
+      "Option C": "Hexagon-shaped",
+      "Option D": "Basketball court-sized",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_19",
+      "Question Text": "In the Anime, Blue Lock, which character weapon was first shown during the Team W vs Team Z match?",
+      "Option A": "Bachira's monster",
+      "Option B": "Kunigami's shooting",
+      "Option C": "Chigiri's speed",
+      "Option D": "Gagamaru's reflexes",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_20",
+      "Question Text": "In the Anime, Blue Lock, which team was Isagi initially placed in?",
+      "Option A": "Team Z",
+      "Option B": "Team Y",
+      "Option C": "Team X",
+      "Option D": "Team W",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_21",
+      "Question Text": "In the Anime, Blue Lock, which trait does Jinpachi Ego want the players to gain?",
+      "Option A": "Ego",
+      "Option B": "Teamwork",
+      "Option C": "Discipline",
+      "Option D": "Respect",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_23",
+      "Question Text": "In the Anime, Blue Lock, who does Ego say is the best Striker in the world?",
+      "Option A": "Cristiano Ronaldo (Portugal)",
+      "Option B": "Noel Noa (France)",
+      "Option C": "Lionel Messi (Argentina)",
+      "Option D": "Robert Lewandowski (Poland)",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_24",
+      "Question Text": "In the Anime, Blue Lock, who was Team Z's top scorer in the First Selection?",
+      "Option A": "Kunigami Rensuke",
+      "Option B": "Isagi Yoichi",
+      "Option C": "Bachira Meguru",
+      "Option D": "Chigiri Hyoma",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_25",
+      "Question Text": "In the Anime, Jujutsu Kaisen, how does Gojo get Yuji to train to channel cursed energy into his fists?",
+      "Option A": "Watches movies; channels energy into a doll",
+      "Option B": "Meditation and breathing exercises",
+      "Option C": "Physical combat training",
+      "Option D": "Copying other sorcerers' techniques",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_26",
+      "Question Text": "In the Anime, Jujutsu Kaisen, how does Maki counter Kasumi's Simple Domain?",
+      "Option A": "Uses cursed tools",
+      "Option B": "Overwhelming speed",
+      "Option C": "Breaks spear and throws half + kunai as distraction",
+      "Option D": "Raw physical strength",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_27",
+      "Question Text": "In the Anime, Jujutsu Kaisen, how does Yuji throw a shot-put to break the world record?",
+      "Option A": "Uses cursed energy enhancement",
+      "Option B": "Throws shot-put like a baseball",
+      "Option C": "Spins it like a discus",
+      "Option D": "Uses perfect Olympic form",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_29",
+      "Question Text": "In the Anime, Jujutsu Kaisen, how many fingers does Sukuna have?",
+      "Option A": "15",
+      "Option B": "20",
+      "Option C": "25",
+      "Option D": "10",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_30",
+      "Question Text": "In the Anime, Jujutsu Kaisen, name all disaster curses.",
+      "Option A": "Mahito and Jogo only",
+      "Option B": "Hanami and Dagon only",
+      "Option C": "Mahito, Hanami, Jogo, Dagon",
+      "Option D": "Sukuna, Mahito, Jogo, Hanami",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_32",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what are the Cursed Womb: Death Paintings?",
+      "Option A": "Three special-grade cursed spirits",
+      "Option B": "Six cursed tools created by sorcerers",
+      "Option C": "Nine special-grade cursed objects (spirit/human mix)",
+      "Option D": "Twelve ancient binding vows",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_34",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what caused Nobara to leave her village and come to Tokyo?",
+      "Option A": "Wanted to become a sorcerer",
+      "Option B": "Her friend Saori was exiled",
+      "Option C": "Family moved for work",
+      "Option D": "Discovered her cursed technique",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_35",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what Cursed Technique did Sukuna use to defeat Jogo and Mahoraga?",
+      "Option A": "Domain Expansion",
+      "Option B": "Dismantle and Cleave",
+      "Option C": "Flame Arrow (Flame Bow)",
+      "Option D": "Reverse Cursed Technique",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_36",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what does Gojo use to demonstrate the difference between cursed energy and a cursed technique?",
+      "Option A": "Water bottles",
+      "Option B": "Pencils",
+      "Option C": "Cans",
+      "Option D": "Playing cards",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_37",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what does Principal Yaga use to attack Yuji during their introduction?",
+      "Option A": "A cursed doll",
+      "Option B": "His bare fists",
+      "Option C": "A wooden sword",
+      "Option D": "Cursed energy blasts",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_38",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what happens to Yuji after he swallows the second finger?",
+      "Option A": "Sukuna takes complete control",
+      "Option B": "Body rejects the finger",
+      "Option C": "Struggles with it but controls Sukuna",
+      "Option D": "Passes out immediately",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_39",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what happens when a user activates their Domain Expansion?",
+      "Option A": "Drains all cursed energy",
+      "Option B": "Creates an illusion",
+      "Option C": "Boosts abilities; ensures attacks hit",
+      "Option D": "Teleports to another location",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_40",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is a Simple Domain?",
+      "Option A": "Technique to counter enemy domains",
+      "Option B": "Basic domain expansion",
+      "Option C": "Defensive barrier technique",
+      "Option D": "Healing technique",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_41",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is Geto's first name?",
+      "Option A": "Satoru",
+      "Option B": "Suguru",
+      "Option C": "Sukuna",
+      "Option D": "Shoko",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_42",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is Kiyotaka Ijichi's role at Tokyo Jujutsu High?",
+      "Option A": "Instructor",
+      "Option B": "Principal",
+      "Option C": "Assistant Manager",
+      "Option D": "Security Guard",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_43",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is the annual event where sorcerers from different schools compete against each other?",
+      "Option A": "Tokyo Tournament",
+      "Option B": "Sorcerer Championships",
+      "Option C": "Kyoto Sister-School Goodwill Event",
+      "Option D": "Cursed Energy Competition",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_44",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is the cursed object used to trap Gojo in Shibuya?",
+      "Option A": "Sukuna's finger",
+      "Option B": "Prison Realm",
+      "Option C": "Cursed Mirror",
+      "Option D": "Binding Vow",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_45",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is the first cursed tool Gojo gives Yuji?",
+      "Option A": "Cursed sword",
+      "Option B": "Knife \"Slaughter Demon\"",
+      "Option C": "Blessed hammer",
+      "Option D": "Enchanted staff",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_46",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is the innate technique of Megumi Fushiguro?",
+      "Option A": "10 Shadows Technique",
+      "Option B": "Divine Dogs Summoning",
+      "Option C": "Shadow Manipulation",
+      "Option D": "Shikigami Control",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_47",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is the name of Aoi Todo's Cursed Technique?",
+      "Option A": "Clap Switch",
+      "Option B": "Boogie Woogie",
+      "Option C": "Position Swap",
+      "Option D": "Thunder Clap",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_50",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is the name of Mahito's Domain Expansion?",
+      "Option A": "Self Embodiment of Perfection",
+      "Option B": "Idle Transfiguration Realm",
+      "Option C": "Soul Manipulation Space",
+      "Option D": "Perfect Self Domain",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_51",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is the name of Takuma Ino's Cursed Technique?",
+      "Option A": "Beast Summoning",
+      "Option B": "Auspicious Beast Summon",
+      "Option C": "Spirit Animal Call",
+      "Option D": "Sacred Beast Technique",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_52",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is the name of the barrier sorcerers cast to conceal themselves from the outside world?",
+      "Option A": "Invisible Wall",
+      "Option B": "Veil (Curtain)",
+      "Option C": "Hidden Barrier",
+      "Option D": "Concealment Field",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_53",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is the name of the process through which Toji gained his overwhelming physical prowess?",
+      "Option A": "Cursed Enhancement",
+      "Option B": "Heavenly Restriction",
+      "Option C": "Divine Blessing",
+      "Option D": "Physical Transcendence",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_54",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is the name of the special-grade cursed spirit that has been called \"the queen of curses\"?",
+      "Option A": "Mahito",
+      "Option B": "Hanami",
+      "Option C": "Rika",
+      "Option D": "Sukuna",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_56",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what is the reason Yuji's grandfather wants him to use his gifts to save others?",
+      "Option A": "So he dies surrounded by people",
+      "Option B": "To become famous",
+      "Option C": "To make money",
+      "Option D": "To gain respect",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_58",
+      "Question Text": "In the Anime, Jujutsu Kaisen, what question does Aoi ask other men that 'says everything about them'?",
+      "Option A": "What's their favorite food?",
+      "Option B": "What's their fighting style?",
+      "Option C": "What's their taste in women?",
+      "Option D": "What's their greatest fear?",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_61",
+      "Question Text": "In the Anime, Jujutsu Kaisen, who are the big three jujutsu clans?",
+      "Option A": "Fushiguro, Itadori, & Kugisaki clans",
+      "Option B": "Nanami, Maki, & Inumaki clans",
+      "Option C": "Gojo, Zenin, & Kamo clans",
+      "Option D": "Todo, Mechamaru, & Mai clans",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_63",
+      "Question Text": "In the Anime, One Piece, how many full-length swords did Zoro own at the end of the Thriller Bark Arc?",
+      "Option A": "2 (Wado Ichimonji, Sandai Kitetsu)",
+      "Option B": "4 (all previous plus new ones)",
+      "Option C": "3 (Wado Ichimonji, Sandai Kitetsu, Shusui)",
+      "Option D": "1 (only Wado Ichimonji)",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_66",
+      "Question Text": "In the Anime, One Piece, what is Monkey D. Garp's favorite food?",
+      "Option A": "Rice crackers",
+      "Option B": "Donuts",
+      "Option C": "Meat",
+      "Option D": "Sake",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_71",
+      "Question Text": "In the Anime, One Piece, what is the name of the sea-born creatures that Jinbe is a part of?",
+      "Option A": "Fish-Men",
+      "Option B": "Mermaids",
+      "Option C": "Sea Kings",
+      "Option D": "Neptunians",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_73",
+      "Question Text": "In the Anime, One Piece, what is Whitebeard's real name?",
+      "Option A": "Marco Newgate",
+      "Option B": "Edward Newgate",
+      "Option C": "Thomas Newgate",
+      "Option D": "William Newgate",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_74",
+      "Question Text": "In the Anime, One Piece, what type of wood is the Thousand Sunny made from?",
+      "Option A": "Treasure Tree Wood",
+      "Option B": "Adam Wood",
+      "Option C": "Eve Wood",
+      "Option D": "Sacred Tree Wood",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_75",
+      "Question Text": "In the Anime, One Piece, what was the name of the island where the Straw Hat Pirates first met Nico Robin?",
+      "Option A": "Alabasta",
+      "Option B": "Little Garden",
+      "Option C": "Whiskey Peak",
+      "Option D": "Drum Island",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_76",
+      "Question Text": "In the Anime, One Piece, what was the name of the secret organization that was trying to take over Alabasta?",
+      "Option A": "Baroque Works",
+      "Option B": "Cipher Pol",
+      "Option C": "Donquixote Pirates",
+      "Option D": "Revolutionary Army",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_77",
+      "Question Text": "In the Anime, One Piece, who built the Thousand Sunny?",
+      "Option A": "Franky",
+      "Option B": "Tom",
+      "Option C": "Iceberg",
+      "Option D": "Paulie",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_78",
+      "Question Text": "In the Anime, One Piece, who caused the scar on Zoro's left eye, causing it to be permanently closed?",
+      "Option A": "Kuina",
+      "Option B": "Dracule Mihawk",
+      "Option C": "Kuma",
+      "Option D": "Kizaru",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_79",
+      "Question Text": "In the Anime, One Piece, who did Luffy defeat in Whole Cake to become the Fifth Emperor of the Seas?",
+      "Option A": "Big Mom",
+      "Option B": "Cracker",
+      "Option C": "Katakuri",
+      "Option D": "Perospero",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_80",
+      "Question Text": "In the Anime, One Piece, why does Boa Hancock dislike men?",
+      "Option A": "Traumatic childhood",
+      "Option B": "Because he enslaved her as a child",
+      "Option C": "Bad romantic experience",
+      "Option D": "Natural personality",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_81",
+      "Question Text": "In the Anime, My Hero Academia, how many people were originally in All For One's League of Villains?",
+      "Option A": 50,
+      "Option B": 100,
+      "Option C": 75,
+      "Option D": 25,
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_82",
+      "Question Text": "In the Anime, My Hero Academia, how many quirks does Gigantomachia have?",
+      "Option A": "5 quirks",
+      "Option B": "9 quirks",
+      "Option C": "7 quirks",
+      "Option D": "6 quirks",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_83",
+      "Question Text": "In the Anime, My Hero Academia, what are the names of the Big 3 heroes at UA High?",
+      "Option A": "Izuku, Bakugo, Todoroki",
+      "Option B": "Mirio, Tamaki, Nejire",
+      "Option C": "Kirishima, Denki, Sero",
+      "Option D": "Iida, Uraraka, Tsuyu",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_84",
+      "Question Text": "In the Anime, My Hero Academia, what did Izuku Midoriya do that convinced All Might to give him his quirk?",
+      "Option A": "Showed natural talent",
+      "Option B": "Tried to save Bakugou",
+      "Option C": "Defeated a villain",
+      "Option D": "Passed a test",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_85",
+      "Question Text": "In the Anime, My Hero Academia, what does Chisaki's quirk, Overhaul, do?",
+      "Option A": "Controls matter",
+      "Option B": "Controls time",
+      "Option C": "Controls minds",
+      "Option D": "Controls elements",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_86",
+      "Question Text": "In the Anime, My Hero Academia, what is a quirk?",
+      "Option A": "Special weapon",
+      "Option B": "Superhuman power",
+      "Option C": "Fighting technique",
+      "Option D": "Magic spell",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_87",
+      "Question Text": "In the Anime, My Hero Academia, what is All Might's real name?",
+      "Option A": "Yagi Toshinori",
+      "Option B": "Toshinori Yagi",
+      "Option C": "Might Toshinori",
+      "Option D": "All Toshinori",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_88",
+      "Question Text": "In the Anime, My Hero Academia, what is Kurogiri's real name?",
+      "Option A": "Shirakumo Oboro",
+      "Option B": "Tomura Shigaraki",
+      "Option C": "Oboro Shirakumo",
+      "Option D": "Tenko Shimura",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_89",
+      "Question Text": "In the Anime, My Hero Academia, what is Ochako Uraraka's quirk?",
+      "Option A": "Gravity Control",
+      "Option B": "Zero Gravity",
+      "Option C": "Anti-Gravity",
+      "Option D": "Weight Manipulation",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_90",
+      "Question Text": "In the Anime, My Hero Academia, what is Tomura Shigaraki's real name?",
+      "Option A": "Tenko Shimura",
+      "Option B": "Shigaraki Tomura",
+      "Option C": "Shimura Tenko",
+      "Option D": "Tomura Tenko",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_91",
+      "Question Text": "In the Anime, My Hero Academia, what percentage of people are not born with quirks?",
+      "Option A": 0.1,
+      "Option B": 0.2,
+      "Option C": 0.3,
+      "Option D": 0.4,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_92",
+      "Question Text": "In the Anime, My Hero Academia, what zone does Tokoyami get sent to during the USJ?",
+      "Option A": "Fire Zone",
+      "Option B": "Flood Zone",
+      "Option C": "Downpour Storm Zone",
+      "Option D": "Mountain Zone",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_93",
+      "Question Text": "In the Anime, My Hero Academia, which side of his body do Todoroki's fire abilities manifest?",
+      "Option A": "Left side",
+      "Option B": "Right side",
+      "Option C": "Both sides",
+      "Option D": "Neither side",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_94",
+      "Question Text": "In the Anime, My Hero Academia, who experienced the effects of the Quirk-Destroying Drug?",
+      "Option A": "Mirio Togata",
+      "Option B": "Eraserhead",
+      "Option C": "Sir Nighteye",
+      "Option D": "Rock Lock",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_95",
+      "Question Text": "In the Anime, My Hero Academia, who gave All Might the power of One for All?",
+      "Option A": "All For One",
+      "Option B": "Nana Shimura",
+      "Option C": "Gran Torino",
+      "Option D": "Recovery Girl",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_96",
+      "Question Text": "In the Anime, My Hero Academia, who gave Shouta Aizawa his hero name 'Eraserhead'?",
+      "Option A": "Present Mic",
+      "Option B": "Midnight",
+      "Option C": "All Might",
+      "Option D": "Principal Nezu",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_97",
+      "Question Text": "In the Anime, My Hero Academia, who said: \"Don't worry about what other people think. Hold your head up high and plunge forward.\"?",
+      "Option A": "All Might",
+      "Option B": "Bakugo",
+      "Option C": "Izuku Midoriya",
+      "Option D": "Endeavor",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_98",
+      "Question Text": "In the Anime, My Hero Academia, who was the first to try to become the symbol of peace after All Might?",
+      "Option A": "Hawks",
+      "Option B": "Endeavor",
+      "Option C": "Best Jeanist",
+      "Option D": "Edgeshot",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_99",
+      "Question Text": "In the Anime, My Hero Academia, who was the traitor of UA?",
+      "Option A": "Yuga Aoyama",
+      "Option B": "Denki Kaminari",
+      "Option C": "Toru Hagakure",
+      "Option D": "Minoru Mineta",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_100",
+      "Question Text": "In the Anime, My Hero Academia, who won the 1st U.A. Sports Festival Arc?",
+      "Option A": "Todoroki",
+      "Option B": "Bakugo",
+      "Option C": "Izuku",
+      "Option D": "Iida",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_101",
+      "Question Text": "In the Anime, Food Wars, how did Soma get his scar?",
+      "Option A": "Hit his head on a table corner",
+      "Option B": "Kitchen accident",
+      "Option C": "Fighting bullies",
+      "Option D": "Falling down stairs",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_102",
+      "Question Text": "In the Anime, Food Wars, what color is Megumi Tadokoro's hair?",
+      "Option A": "Black",
+      "Option B": "Blue",
+      "Option C": "Brown",
+      "Option D": "Blonde",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_103",
+      "Question Text": "In the Anime, Food Wars, what is a Mezzaluna?",
+      "Option A": "Italian knife",
+      "Option B": "French pan",
+      "Option C": "Japanese cleaver",
+      "Option D": "German spatula",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_104",
+      "Question Text": "In the Anime, Food Wars, what is the color of Ikumi Mutu's eyes?",
+      "Option A": "Blue",
+      "Option B": "Green",
+      "Option C": "Brown",
+      "Option D": "Hazel",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_105",
+      "Question Text": "In the Anime, Food Wars, what is the traditional name of the cooking competitions?",
+      "Option A": "Cuisine Battle",
+      "Option B": "Shokugeki",
+      "Option C": "Food Duel",
+      "Option D": "Cook-off",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_106",
+      "Question Text": "In the Anime, Food Wars, what type of school does Soma Yukihira enroll in?",
+      "Option A": "Culinary school",
+      "Option B": "Regular high school",
+      "Option C": "Art school",
+      "Option D": "Business school",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_107",
+      "Question Text": "In the Anime, Food Wars, what was the name of the cooking championship?",
+      "Option A": "GOLD",
+      "Option B": "RED",
+      "Option C": "BLUE",
+      "Option D": "WHITE",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_108",
+      "Question Text": "In the Anime, Food Wars, who is Polar Star Dorm's matron?",
+      "Option A": "Fumio",
+      "Option B": "Megumi",
+      "Option C": "Erina",
+      "Option D": "Alice",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_109",
+      "Question Text": "In the Anime, Food Wars, who is the shortest person in the Elite Ten council?",
+      "Option A": "Erina",
+      "Option B": "Momo",
+      "Option C": "Alice",
+      "Option D": "Rindo",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_110",
+      "Question Text": "In the Anime, Food Wars, who said: \"You're so pitiable, you don't know the true joy of cooking\"?",
+      "Option A": "Erina",
+      "Option B": "Soma",
+      "Option C": "Takumi",
+      "Option D": "Akira",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_111",
+      "Question Text": "In the Anime, Dr. Stone, how did Senku revive Tsukasa's sister?",
+      "Option A": "Miracle water",
+      "Option B": "Stone formula",
+      "Option C": "Revival fluid",
+      "Option D": "Special medicine",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_112",
+      "Question Text": "In the Anime, Dr. Stone, how did Senku stay conscious while he was petrified?",
+      "Option A": "Counting seconds",
+      "Option B": "Mathematical formulas",
+      "Option C": "Meditation",
+      "Option D": "Strong willpower",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_113",
+      "Question Text": "In the Anime, Dr. Stone, how did Senku survive Tsukasa's initial attack?",
+      "Option A": "Dodged quickly",
+      "Option B": "Stone piece on neck",
+      "Option C": "Fake death",
+      "Option D": "Chrome saved him",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_114",
+      "Question Text": "In the Anime, Dr. Stone, what are the names of the characters who didn't get petrified because they went up to space?",
+      "Option A": "Senku, Taiju, Yuzuriha",
+      "Option B": "Byakuya, Lilian, Connie, Shamil, Darya, Yakov",
+      "Option C": "Chrome, Kohaku, Ginro",
+      "Option D": "Tsukasa, Gen, Ukyo",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_115",
+      "Question Text": "In the Anime, Dr. Stone, what did Byakuya create to maintain modern knowledge and pass it on?",
+      "Option A": "Time capsule",
+      "Option B": "Knowledge vault",
+      "Option C": "100 Tales",
+      "Option D": "Science manual",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_116",
+      "Question Text": "In the Anime, Dr. Stone, what is Taiju's relationship with Yuzuriha?",
+      "Option A": "Siblings",
+      "Option B": "Childhood friends",
+      "Option C": "Friends and love interest",
+      "Option D": "Classmates",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_117",
+      "Question Text": "In the Anime, Dr. Stone, what is the name of the village Senku found?",
+      "Option A": "Stone Village",
+      "Option B": "Ishigami Village",
+      "Option C": "Miracle Village",
+      "Option D": "Science Village",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_118",
+      "Question Text": "In the Anime, Dr. Stone, what type of magician was Gen Asagiri?",
+      "Option A": "Illusionist",
+      "Option B": "Card magician",
+      "Option C": "Mentalist",
+      "Option D": "Stage magician",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_119",
+      "Question Text": "In the Anime, Dr. Stone, what was the goal of the Kingdom of Science?",
+      "Option A": "Rule the world",
+      "Option B": "Create weapons",
+      "Option C": "Rebuild civilization",
+      "Option D": "Find the truth",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_120",
+      "Question Text": "In the Anime, Dr. Stone, where can the revival fluid be found?",
+      "Option A": "Sacred spring",
+      "Option B": "Miracle Cave",
+      "Option C": "Underground lake",
+      "Option D": "Mountain peak",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_121",
+      "Question Text": "In the Anime, Dr. Stone, who from the village attempted to kill Gen?",
+      "Option A": "Kinro",
+      "Option B": "Ginro",
+      "Option C": "Magma",
+      "Option D": "Chrome",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_122",
+      "Question Text": "In the Anime, Dr. Stone, who spied on Tsukasa?",
+      "Option A": "Taiju and Yuzuriha",
+      "Option B": "Chrome and Kohaku",
+      "Option C": "Gen and Ukyo",
+      "Option D": "Senku and Taiju",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_123",
+      "Question Text": "In the Anime, Dr. Stone, who tried to stop Senku from reviving everyone, and why?",
+      "Option A": "Tsukasa—wanted to exclude corrupt people",
+      "Option B": "Chrome—feared chaos",
+      "Option C": "Gen—personal gain",
+      "Option D": "Hyoga—power hungry",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_124",
+      "Question Text": "In the Anime, Dr. Stone, who was the first scientist in the village?",
+      "Option A": "Senku",
+      "Option B": "Chrome",
+      "Option C": "Kaseki",
+      "Option D": "Ruri",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_125",
+      "Question Text": "In the Anime, Blue Exorcist, how did Shiro Fujimoto save Rin from being pulled into the gate of Gehenna?",
+      "Option A": "Used exorcism",
+      "Option B": "He commits suicide",
+      "Option C": "Sealed the gate",
+      "Option D": "Fought Satan",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_126",
+      "Question Text": "In the Anime, Blue Exorcist, what are the three options Mephisto gives Rin when they first met?",
+      "Option A": "Kill him, flee, or suicide",
+      "Option B": "Fight, hide, or surrender",
+      "Option C": "Join, leave, or die",
+      "Option D": "Accept, reject, or wait",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_127",
+      "Question Text": "In the Anime, Blue Exorcist, what bet did Mephisto once make with an elderly scholar?",
+      "Option A": "Immortality for his soul upon wishing to die",
+      "Option B": "Youth for wisdom",
+      "Option C": "Power for servitude",
+      "Option D": "Knowledge for freedom",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_128",
+      "Question Text": "In the Anime, Blue Exorcist, what creature do Rin and his classmates fight in their first mission as Exwires?",
+      "Option A": "Demon",
+      "Option B": "Ghoul",
+      "Option C": "Kraken",
+      "Option D": "Basilisk",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_129",
+      "Question Text": "In the Anime, Blue Exorcist, what does Rin say his ultimate goal is as an Exorcist?",
+      "Option A": "Beat Satan",
+      "Option B": "Protect humans",
+      "Option C": "Save his brother",
+      "Option D": "Become strongest",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_130",
+      "Question Text": "In the Anime, Blue Exorcist, what happened during the Blue Night?",
+      "Option A": "Demons invaded",
+      "Option B": "Satan killed clergymen",
+      "Option C": "Exorcists rebelled",
+      "Option D": "Gates opened",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_131",
+      "Question Text": "In the Anime, Blue Exorcist, what happens to Rin when his sword is opened?",
+      "Option A": "Gains power",
+      "Option B": "Turns into Demon form",
+      "Option C": "Loses control",
+      "Option D": "Becomes invisible",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_132",
+      "Question Text": "In the Anime, Blue Exorcist, what is the name of the school where students are trained to become Exorcists?",
+      "Option A": "Demon Academy",
+      "Option B": "Exorcist Institute",
+      "Option C": "True Cross Academy",
+      "Option D": "Holy Cross School",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_133",
+      "Question Text": "In the Anime, Blue Exorcist, what is the true identity of Rin?",
+      "Option A": "Half-demon",
+      "Option B": "Son of Satan",
+      "Option C": "Chosen one",
+      "Option D": "Artificial being",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_134",
+      "Question Text": "In the Anime, Blue Exorcist, what natural talent/skill does Rin possess?",
+      "Option A": "Cooking",
+      "Option B": "Fighting",
+      "Option C": "Magic",
+      "Option D": "Leadership",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_135",
+      "Question Text": "In the Anime, Blue Exorcist, what object does Fujimoto reveal to Rin that was used to seal his Demon powers?",
+      "Option A": "Holy cross",
+      "Option B": "Kurikara sword",
+      "Option C": "Sacred scroll",
+      "Option D": "Blessed ring",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_136",
+      "Question Text": "In the Anime, Blue Exorcist, where did Rin work before becoming an Exorcist?",
+      "Option A": "Supermarket",
+      "Option B": "Restaurant",
+      "Option C": "Gas station",
+      "Option D": "Bookstore",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_137",
+      "Question Text": "In the Anime, Blue Exorcist, who steals Rin's sword at Mepphyland amusement park?",
+      "Option A": "Amaimon",
+      "Option B": "Mephisto",
+      "Option C": "Yukio",
+      "Option D": "Shura",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_138",
+      "Question Text": "In the Anime, Blue Exorcist, whose voice greets Satan in the dark void?",
+      "Option A": "Shiro",
+      "Option B": "Yuri",
+      "Option C": "Mephisto",
+      "Option D": "Rin",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_139",
+      "Question Text": "In the Anime, Blue Exorcist, why is Ryuji's temple called the \"Cursed Temple\"?",
+      "Option A": "Built on cursed ground",
+      "Option B": "Haunted by spirits",
+      "Option C": "Ruined during Blue Night",
+      "Option D": "Cursed by demons",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_140",
+      "Question Text": "In the Anime, Attack on Titan, who was discovered inside the Wall during the operation to reclaim Wall Maria?",
+      "Option A": "Annie Leonhart",
+      "Option B": "Bertholdt Hoover",
+      "Option C": "Reiner Braun",
+      "Option D": "Zeke Yeager",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_141",
+      "Question Text": "In the Anime, Attack on Titan, how can you pass the power of the Nine Titans?",
+      "Option A": "Turn into Titan and eat holder",
+      "Option B": "Touch the current holder",
+      "Option C": "Perform a ritual",
+      "Option D": "Through bloodline",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_142",
+      "Question Text": "In the Anime, Attack on Titan, how many of the Top 10 graduates from the 104th Trainee Squad joined the Scouts?",
+      "Option A": 6,
+      "Option B": 10,
+      "Option C": 8,
+      "Option D": 4,
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_143",
+      "Question Text": "In the Anime, Attack on Titan, how many times did Grisha get married?",
+      "Option A": "Once",
+      "Option B": "Three times",
+      "Option C": "Twice",
+      "Option D": "Never",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_144",
+      "Question Text": "In the Anime, Attack on Titan, how tall is the Beast Titan?",
+      "Option A": "17 meters",
+      "Option B": "15 meters",
+      "Option C": "20 meters",
+      "Option D": "18 meters",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_145",
+      "Question Text": "In the Anime, Attack on Titan, what happens to Willy Tybur during his declaration of war against Paradis Island?",
+      "Option A": "Escapes safely",
+      "Option B": "Gets arrested",
+      "Option C": "Eren crushes him",
+      "Option D": "Dies in explosion",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_146",
+      "Question Text": "In the Anime, Attack on Titan, what is the name of Eren's mother?",
+      "Option A": "Dina Fritz",
+      "Option B": "Carla Yeager",
+      "Option C": "Historia Reiss",
+      "Option D": "Frieda Reiss",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_147",
+      "Question Text": "In the Anime, Attack on Titan, what is the name of Levi's mother?",
+      "Option A": "Kuchel Ackerman",
+      "Option B": "Kenny Ackerman",
+      "Option C": "Mikasa Ackerman",
+      "Option D": "Petra Ral",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_148",
+      "Question Text": "In the Anime, Attack on Titan, what is the name of Stohess's newspaper HQ?",
+      "Option A": "Wall Times",
+      "Option B": "Rose Herald",
+      "Option C": "Berg Newspapers",
+      "Option D": "Sina Daily",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_149",
+      "Question Text": "In the Anime, Attack on Titan, what is the smallest size that a Titan can be?",
+      "Option A": "2 meters",
+      "Option B": "4 meters",
+      "Option C": "3 meters",
+      "Option D": "5 meters",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_150",
+      "Question Text": "In the Anime, Attack on Titan, what nickname did Historia Reiss earn for running her farm?",
+      "Option A": "Cattle-Farming Goddess",
+      "Option B": "Queen of Farms",
+      "Option C": "Livestock Lady",
+      "Option D": "Farm Princess",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_151",
+      "Question Text": "In the Anime, Attack on Titan, which group of people live behind Wall Sina?",
+      "Option A": "Nobility & King",
+      "Option B": "Military Police",
+      "Option C": "Garrison Regiment",
+      "Option D": "Survey Corps",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_152",
+      "Question Text": "In the Anime, Attack on Titan, who did Erwin Smith name as the next commander of the Scouts?",
+      "Option A": "Hange Zoë",
+      "Option B": "Levi Ackerman",
+      "Option C": "Armin Arlert",
+      "Option D": "Jean Kirstein",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_153",
+      "Question Text": "In the Anime, Attack on Titan, who killed Grisha?",
+      "Option A": "Zeke",
+      "Option B": "Frieda",
+      "Option C": "Eren",
+      "Option D": "Rod Reiss",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_154",
+      "Question Text": "In the Anime, Attack on Titan, who killed Porco?",
+      "Option A": "Eren",
+      "Option B": "Reiner",
+      "Option C": "Falco",
+      "Option D": "Gabi",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_155",
+      "Question Text": "In the Anime, Attack on Titan, who stole the Coordinate from Frieda Reiss?",
+      "Option A": "Grisha",
+      "Option B": "Eren",
+      "Option C": "Rod Reiss",
+      "Option D": "Uri Reiss",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_156",
+      "Question Text": "In the Anime, Attack on Titan, who was the last human to fight the Smiling Titan?",
+      "Option A": "Grisha",
+      "Option B": "Carla",
+      "Option C": "Eren",
+      "Option D": "Hannes",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_157",
+      "Question Text": "In the Anime, Attack on Titan, who was the Scout that Eren sees in his father's memories?",
+      "Option A": "Erwin Smith",
+      "Option B": "Levi Ackerman",
+      "Option C": "Keith Sadies",
+      "Option D": "Hange Zoë",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_158",
+      "Question Text": "In the Anime, Attack on Titan, why does Nile Dawk want Eren killed despite his usefulness?",
+      "Option A": "Personal vendetta",
+      "Option B": "Royal orders",
+      "Option C": "Civil war brewing in the city",
+      "Option D": "Military protocol",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_159",
+      "Question Text": "In the Anime, Naruto, what are the names of the Five Great Nations?",
+      "Option A": "Stone, Cloud, Mist, Sand, Leaf",
+      "Option B": "Fire, Water, Lightning, Wind, Earth",
+      "Option C": "Rock, Lightning, Water, Fire, Wind",
+      "Option D": "Earth, Wind, Fire, Water, Lightning",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_160",
+      "Question Text": "In the Anime, Naruto, what does Naruto wear on his head before he passes the academy final exam?",
+      "Option A": "Headband",
+      "Option B": "Goggles",
+      "Option C": "Cap",
+      "Option D": "Helmet",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_161",
+      "Question Text": "In the Anime, Naruto, what is Naruto's favorite food?",
+      "Option A": "Ramen",
+      "Option B": "Dumplings",
+      "Option C": "Rice balls",
+      "Option D": "Barbecue",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_162",
+      "Question Text": "In the Anime, Naruto, what is the name of the bridge that veteran bridge builder Tazuna builds?",
+      "Option A": "Great Naruto Bridge",
+      "Option B": "Tazuna Bridge",
+      "Option C": "Wave Bridge",
+      "Option D": "Hidden Bridge",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_163",
+      "Question Text": "In the Anime, Naruto, what is the only type of Ninjutsu Rock Lee can use?",
+      "Option A": "Genjutsu",
+      "Option B": "Taijutsu",
+      "Option C": "Ninjutsu",
+      "Option D": "Senjutsu",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_164",
+      "Question Text": "In the Anime, Naruto, what land does the Village Hidden in the Cloud belong to?",
+      "Option A": "Land of Wind",
+      "Option B": "Land of Earth",
+      "Option C": "Land of Lightning",
+      "Option D": "Land of Water",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_165",
+      "Question Text": "In the Anime, Naruto, what land does the Village Hidden in the Leaves belong to?",
+      "Option A": "Land of Wind",
+      "Option B": "Land of Water",
+      "Option C": "Land of Fire",
+      "Option D": "Land of Earth",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_166",
+      "Question Text": "In the Anime, Naruto, what land does the Village Hidden in the Mist belong to?",
+      "Option A": "Land of Fire",
+      "Option B": "Land of Lightning",
+      "Option C": "Land of Water",
+      "Option D": "Land of Wind",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_167",
+      "Question Text": "In the Anime, Naruto, what land does the Village Hidden in the Rocks belong to?",
+      "Option A": "Land of Lightning",
+      "Option B": "Land of Earth",
+      "Option C": "Land of Fire",
+      "Option D": "Land of Water",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_168",
+      "Question Text": "In the Anime, Naruto, what land is the veteran bridge builder Tazuna from?",
+      "Option A": "Land of Fire",
+      "Option B": "Land of Waves",
+      "Option C": "Land of Tea",
+      "Option D": "Land of Rice",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_169",
+      "Question Text": "In the Anime, Naruto, what title is given to the leader from the Village Hidden in the Cloud?",
+      "Option A": "Raikage",
+      "Option B": "Hokage",
+      "Option C": "Kazekage",
+      "Option D": "Mizukage",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_170",
+      "Question Text": "In the Anime, Naruto, what title is given to the leader from the Village Hidden in the Mist?",
+      "Option A": "Raikage",
+      "Option B": "Mizukage",
+      "Option C": "Hokage",
+      "Option D": "Kazekage",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_171",
+      "Question Text": "In the Anime, Naruto, what title is given to the leader from the Village Hidden in the Sand?",
+      "Option A": "Hokage",
+      "Option B": "Kazekage",
+      "Option C": "Raikage",
+      "Option D": "Mizukage",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_172",
+      "Question Text": "In the Anime, Naruto, where does the second stage of the Chunin Exam take place?",
+      "Option A": "Training Ground",
+      "Option B": "Forest of Death",
+      "Option C": "Hidden Valley",
+      "Option D": "Academy Arena",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_173",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, what was the second element Aang learned?",
+      "Option A": "Fire",
+      "Option B": "Earth",
+      "Option C": "Water",
+      "Option D": "Air",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_174",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, how did Zuko get the scar on his face?",
+      "Option A": "Ozai burned his face",
+      "Option B": "Fighting in battle",
+      "Option C": "Training accident",
+      "Option D": "Birth defect",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_175",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, traditionally, when was Bloodbending only possible?",
+      "Option A": "During winter",
+      "Option B": "At midnight",
+      "Option C": "Under a full moon",
+      "Option D": "In the Spirit World",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_176",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, what are the names of Aang's two pets?",
+      "Option A": "Momo & Naga",
+      "Option B": "Appa & Momo",
+      "Option C": "Appa & Pabu",
+      "Option D": "Fang & Momo",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_177",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, what are the two spirits that reside in the Spirit Oasis?",
+      "Option A": "Raava & Vaatu",
+      "Option B": "Wan & Korra",
+      "Option C": "Tui & La",
+      "Option D": "Yin & Yang",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_178",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, what is the color of Azula's fire?",
+      "Option A": "Blue",
+      "Option B": "Red",
+      "Option C": "White",
+      "Option D": "Purple",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_179",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, what is the event that renders all firebenders powerless?",
+      "Option A": "Solar eclipse",
+      "Option B": "Day of Black Sun",
+      "Option C": "Lunar eclipse",
+      "Option D": "Spirit convergence",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_180",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, what siege equipment did the Fire Nation use at Ba Sing Se?",
+      "Option A": "Giant drill",
+      "Option B": "Catapult",
+      "Option C": "Battering ram",
+      "Option D": "Fire cannon",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_181",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, what song does Uncle Iroh sing at his son's grave?",
+      "Option A": "Brave Soldier Boy",
+      "Option B": "Leaves from the Vine",
+      "Option C": "Tea and Friendship",
+      "Option D": "Four Seasons",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_182",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, what title did Uncle Iroh receive?",
+      "Option A": "Dragon of the West",
+      "Option B": "Tiger of the East",
+      "Option C": "Phoenix of the South",
+      "Option D": "Lion of the North",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_183",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, which two games did Toph cheat at to win money?",
+      "Option A": "Dice & Strength Game",
+      "Option B": "Cards & Wrestling",
+      "Option C": "Pai Sho & Boxing",
+      "Option D": "Shell game & Arm wrestling",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_184",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, which group captured Appa?",
+      "Option A": "Sandbenders",
+      "Option B": "Fire Nation",
+      "Option C": "Dai Li",
+      "Option D": "Rough Rhinos",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_185",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, who is the Avatar that stopped Chin the Conqueror?",
+      "Option A": "Avatar Roku",
+      "Option B": "Avatar Kyoshi",
+      "Option C": "Avatar Kuruk",
+      "Option D": "Avatar Yangchen",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_186",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, why did Jeong Jeong accept to teach Aang firebending?",
+      "Option A": "Aang's persistence",
+      "Option B": "Avatar state",
+      "Option C": "Vision of Roku",
+      "Option D": "Iroh's request",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_187",
+      "Question Text": "In the Anime, Avatar: The Last Airbender, why does Toph hate flying?",
+      "Option A": "Fear of heights",
+      "Option B": "Motion sickness",
+      "Option C": "Disconnects her from earth",
+      "Option D": "Claustrophobia",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_188",
+      "Question Text": "In the Anime, Death Note, who shot Light's hand to prevent him from using the notebook?",
+      "Option A": "Matsuda",
+      "Option B": "L",
+      "Option C": "Near",
+      "Option D": "Soichiro",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_189",
+      "Question Text": "In the Anime, Death Note, how does a person's name need to be written in the Death Note for them to die?",
+      "Option A": "In red ink",
+      "Option B": "With a special pen",
+      "Option C": "While visualizing their face",
+      "Option D": "At midnight",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_190",
+      "Question Text": "In the Anime, Death Note, how does Light bypass L's cameras?",
+      "Option A": "Hidden compartment",
+      "Option B": "False notebook",
+      "Option C": "Mini TV in chip bag",
+      "Option D": "Decoy room",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_191",
+      "Question Text": "In the Anime, Death Note, what did L tell the Japanese Task Force to call him?",
+      "Option A": "Lawliet",
+      "Option B": "Ryuzaki",
+      "Option C": "Hideki",
+      "Option D": "Deneuve",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_192",
+      "Question Text": "In the Anime, Death Note, what is a Shinigami's favorite food?",
+      "Option A": "Chocolate",
+      "Option B": "Souls",
+      "Option C": "Apples",
+      "Option D": "Nothing",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_193",
+      "Question Text": "In the Anime, Death Note, what is Soichiro Yagami's job?",
+      "Option A": "Detective",
+      "Option B": "FBI agent",
+      "Option C": "Police superintendent",
+      "Option D": "Judge",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_194",
+      "Question Text": "In the Anime, Death Note, what is the name of L's successor?",
+      "Option A": "Mello",
+      "Option B": "Matt",
+      "Option C": "Near",
+      "Option D": "Beyond",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_195",
+      "Question Text": "In the Anime, Death Note, what is the name of the elite anti-Kira FBI/CIA group?",
+      "Option A": "Task Force",
+      "Option B": "NPA",
+      "Option C": "SPK",
+      "Option D": "ICPO",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_196",
+      "Question Text": "In the Anime, Death Note, what is the name of Light's Shinigami?",
+      "Option A": "Rem",
+      "Option B": "Sidoh",
+      "Option C": "Ryuk",
+      "Option D": "Gelus",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_197",
+      "Question Text": "In the Anime, Death Note, what is the name of Misa's Shinigami?",
+      "Option A": "Ryuk",
+      "Option B": "Rem",
+      "Option C": "Sidoh",
+      "Option D": "Gelus",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_198",
+      "Question Text": "In the Anime, Death Note, what is the name of the organization created by L to find Kira?",
+      "Option A": "Kira Task Force",
+      "Option B": "NPA Investigation",
+      "Option C": "L's Team",
+      "Option D": "Anti-Kira Unit",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_199",
+      "Question Text": "In the Anime, Death Note, who was the F.B.I. agent who spied on Light?",
+      "Option A": "Naomi Misora",
+      "Option B": "Ray Iwamatsu",
+      "Option C": "Raye Penber",
+      "Option D": "Steve Mason",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_200",
+      "Question Text": "In the Anime, Death Note, which region does L deduce Kira is in?",
+      "Option A": "Tokyo",
+      "Option B": "Osaka",
+      "Option C": "Kanto",
+      "Option D": "Kyoto",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_201",
+      "Question Text": "In the Anime, Death Note, who does Light choose to replace Misa as Second Kira?",
+      "Option A": "Takada",
+      "Option B": "Teru Mikami",
+      "Option C": "Higuchi",
+      "Option D": "Demegawa",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_202",
+      "Question Text": "In the Anime, Death Note, why do Shinigamis use Death Notes?",
+      "Option A": "For entertainment",
+      "Option B": "To extend their lives",
+      "Option C": "To maintain order",
+      "Option D": "By instinct",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_203",
+      "Question Text": "In the Anime, One Punch Man, how does Mumen Rider get around?",
+      "Option A": "Walking",
+      "Option B": "Bike",
+      "Option C": "Motorcycle",
+      "Option D": "Public transport",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_204",
+      "Question Text": "In the Anime, One Punch Man, how old is Atomic Samurai?",
+      "Option A": 37,
+      "Option B": 35,
+      "Option C": 40,
+      "Option D": 42,
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_205",
+      "Question Text": "In the Anime, One Punch Man, how old is Saitama?",
+      "Option A": 22,
+      "Option B": 28,
+      "Option C": 25,
+      "Option D": 30,
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_206",
+      "Question Text": "In the Anime, One Punch Man, what Hero rank is Mumen Rider?",
+      "Option A": "C-Class",
+      "Option B": "B-Class",
+      "Option C": "A-Class",
+      "Option D": "S-Class",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_207",
+      "Question Text": "In the Anime, One Punch Man, what is Genos's goal?",
+      "Option A": "Become strongest",
+      "Option B": "Find his master",
+      "Option C": "Defeat Mad Cyborg",
+      "Option D": "Protect city",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_208",
+      "Question Text": "In the Anime, One Punch Man, what is Genos's hero name?",
+      "Option A": "Cyborg Hero",
+      "Option B": "Demon Cyborg",
+      "Option C": "Machine Knight",
+      "Option D": "Steel Warrior",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_209",
+      "Question Text": "In the Anime, One Punch Man, what is Saitama's official hero name?",
+      "Option A": "One Punch",
+      "Option B": "Caped Baldy",
+      "Option C": "Bald Hero",
+      "Option D": "Strong Man",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_210",
+      "Question Text": "In the Anime, One Punch Man, what is Saitama's workout routine?",
+      "Option A": "Basic training",
+      "Option B": "100 Pushups, 100 Sit-Ups, 100 Squats, 10KM Run",
+      "Option C": "Weight lifting",
+      "Option D": "Martial arts",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_211",
+      "Question Text": "In the Anime, One Punch Man, what is the name of the Hero who gets credit for Saitama's accomplishments?",
+      "Option A": "Blast",
+      "Option B": "King",
+      "Option C": "Tatsumaki",
+      "Option D": "Metal Knight",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_212",
+      "Question Text": "In the Anime, One Punch Man, what was Saitama's occupation before becoming a hero?",
+      "Option A": "Student",
+      "Option B": "Salaryman",
+      "Option C": "Unemployed",
+      "Option D": "Security guard",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_213",
+      "Question Text": "In the Anime, One Punch Man, what were Boros's last words to Saitama?",
+      "Option A": "I was defeated",
+      "Option B": "This was fun",
+      "Option C": "You were too strong...",
+      "Option D": "Thank you",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_214",
+      "Question Text": "In the Anime, One Punch Man, which evil organization tried to recruit Garou?",
+      "Option A": "House of Evolution",
+      "Option B": "Dark Matter Thieves",
+      "Option C": "Monster Association",
+      "Option D": "Paradisers",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_215",
+      "Question Text": "In the Anime, One Punch Man, who \"killed\" Zombieman?",
+      "Option A": "Tatsumaki",
+      "Option B": "King",
+      "Option C": "Genos",
+      "Option D": "Atomic Samurai",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_216",
+      "Question Text": "In the Anime, One Punch Man, who are the two strongest members of the House of Evolution?",
+      "Option A": "Carnage Kabuto & Armored Gorilla",
+      "Option B": "Beast King & Mosquito Girl",
+      "Option C": "Zombieman & Carnage Kabuto",
+      "Option D": "Dr. Genus & Clone",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_217",
+      "Question Text": "In the Anime, One Punch Man, who is known as the Destroyer of the Universe?",
+      "Option A": "Boros",
+      "Option B": "Garou",
+      "Option C": "Orochi",
+      "Option D": "Psykos",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_218",
+      "Question Text": "In the Anime, One Punch Man, who is the 'Human Monster'?",
+      "Option A": "Orochi",
+      "Option B": "Psykos",
+      "Option C": "Garou",
+      "Option D": "Phoenix Man",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_219",
+      "Question Text": "In the Anime, One Punch Man, who is the number one ranked hero?",
+      "Option A": "Tatsumaki",
+      "Option B": "Blast",
+      "Option C": "King",
+      "Option D": "Atomic Samurai",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_220",
+      "Question Text": "In the Anime, One Punch Man, who turned Genos into a Cyborg?",
+      "Option A": "His father",
+      "Option B": "Dr. Genus",
+      "Option C": "Dr. Kuseno",
+      "Option D": "Metal Knight",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_221",
+      "Question Text": "In the Anime, One Punch Man, why is Saitama a hero?",
+      "Option A": "Justice",
+      "Option B": "Money",
+      "Option C": "For fun",
+      "Option D": "Fame",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_222",
+      "Question Text": "In the Anime, Solo Leveling, how long did Sung Jin-woo need to wait before his new rank was officially announced after retesting?",
+      "Option A": "1 Day",
+      "Option B": "3 Days",
+      "Option C": "5 Days",
+      "Option D": "1 Week",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_223",
+      "Question Text": "In the Anime, Solo Leveling, how many days does it take before a gate will break?",
+      "Option A": "5 Days",
+      "Option B": "7 Days",
+      "Option C": "10 Days",
+      "Option D": "14 Days",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_224",
+      "Question Text": "In the Anime, Solo Leveling, how many floors does The Demon Castle have?",
+      "Option A": 50,
+      "Option B": 100,
+      "Option C": 150,
+      "Option D": 200,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_225",
+      "Question Text": "In the Anime, Solo Leveling, how many hunters entered the red gate with Sung Jin-woo?",
+      "Option A": 10,
+      "Option B": 8,
+      "Option C": 12,
+      "Option D": 15,
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_226",
+      "Question Text": "In the Anime, Solo Leveling, how many hunters survived the red gate?",
+      "Option A": 2,
+      "Option B": 6,
+      "Option C": 4,
+      "Option D": 8,
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_227",
+      "Question Text": "In the Anime, Solo Leveling, how many items are needed to craft The Elixir of Life?",
+      "Option A": "2",
+      "Option B": "3",
+      "Option C": "4",
+      "Option D": "5",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_228",
+      "Question Text": "In the Anime, Solo Leveling, how many people survived the Cartenon Temple slaughter?",
+      "Option A": "5",
+      "Option B": "7",
+      "Option C": "9",
+      "Option D": "3",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_229",
+      "Question Text": "In the Anime, Solo Leveling, how many S-Class Hunters does Korea possess?",
+      "Option A": 8,
+      "Option B": 10,
+      "Option C": 12,
+      "Option D": 15,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_230",
+      "Question Text": "In the Anime, Solo Leveling, how many times must a Hunter participate in raids before they are eligible to become a guild master?",
+      "Option A": 20,
+      "Option B": 15,
+      "Option C": 25,
+      "Option D": 30,
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_231",
+      "Question Text": "In the Anime, Solo Leveling, what are the ranges of Hunter ranks?",
+      "Option A": "S → E",
+      "Option B": "National, S → E",
+      "Option C": "A → F",
+      "Option D": "Special → Normal",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_232",
+      "Question Text": "In the Anime, Solo Leveling, what classification was Sung Jin-woo given by the System?",
+      "Option A": "Shadow Lord",
+      "Option B": "Shadow Monarch",
+      "Option C": "Necromancer",
+      "Option D": "Death Knight",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_233",
+      "Question Text": "In the Anime, Solo Leveling, what did the Korean government want to use Essence Stones for?",
+      "Option A": "Weapons",
+      "Option B": "Power source",
+      "Option C": "Currency",
+      "Option D": "Research",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_234",
+      "Question Text": "In the Anime, Solo Leveling, what are the stones that light up dungeons?",
+      "Option A": "Mana Stones",
+      "Option B": "Energy Crystals",
+      "Option C": "Luminescence Stones",
+      "Option D": "Light Gems",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_235",
+      "Question Text": "In the Anime, Solo Leveling, what is the name of Yoo Jinho's father's construction company?",
+      "Option A": "Jinho Construction",
+      "Option B": "Yoojin Construction",
+      "Option C": "Jin Construction",
+      "Option D": "Yoo Corporation",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_236",
+      "Question Text": "In the Anime, Solo Leveling, what nickname did Hunters give Sung Jin-Woo before his reawakening?",
+      "Option A": "Weakest E-Rank",
+      "Option B": "World's Weakest Hunter",
+      "Option C": "The Failure",
+      "Option D": "Last Place Hunter",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_237",
+      "Question Text": "In the Anime, Solo Leveling, what was the level of the dungeon Sung Jin-woo entered when he met Yoo Jinho?",
+      "Option A": "D Rank",
+      "Option B": "E Rank",
+      "Option C": "C Rank",
+      "Option D": "B Rank",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_238",
+      "Question Text": "In the Anime, Solo Leveling, what disease afflicts Sung Jin-Woo's mother?",
+      "Option A": "Mana Poisoning",
+      "Option B": "Curse Sickness",
+      "Option C": "Eternal Slumber",
+      "Option D": "Soul Drain",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_239",
+      "Question Text": "In the Anime, Solo Leveling, which Hunter's Guild first approached Sung Jin-woo after his re-assessment?",
+      "Option A": "Korean Hunters Association",
+      "Option B": "White Tiger Guild",
+      "Option C": "Hunters Guild",
+      "Option D": "Ahjin Guild",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_240",
+      "Question Text": "In the Anime, Yu Yu Hakusho, how does Yuusuke die in the first episode?",
+      "Option A": "Hit by a car",
+      "Option B": "Demon attack",
+      "Option C": "Fell from building",
+      "Option D": "Disease",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_241",
+      "Question Text": "In the Anime, Yu Yu Hakusho, how long was the spirit realm without a spirit detective before Yuusuke?",
+      "Option A": "10 years",
+      "Option B": "5 years",
+      "Option C": "15 years",
+      "Option D": "20 years",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_242",
+      "Question Text": "In the Anime, Yu Yu Hakusho, how many official battles did Team Urameshi participate in during the Dark Tournament?",
+      "Option A": 5,
+      "Option B": 4,
+      "Option C": 6,
+      "Option D": 7,
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_243",
+      "Question Text": "In the Anime, Yu Yu Hakusho, how many people is each team required to have at the Dark Tournament?",
+      "Option A": 3,
+      "Option B": 4,
+      "Option C": 5,
+      "Option D": 6,
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_244",
+      "Question Text": "In the Anime, Yu Yu Hakusho, how many people make it to the semifinals of Genkai's training trials?",
+      "Option A": "2",
+      "Option B": "6",
+      "Option C": "4",
+      "Option D": "8",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_245",
+      "Question Text": "In the Anime, Yu Yu Hakusho, how old is Yuusuke at the start of Yu Yu Hakusho?",
+      "Option A": "13",
+      "Option B": "14",
+      "Option C": "15",
+      "Option D": "16",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_246",
+      "Question Text": "In the Anime, Yu Yu Hakusho, what does Yuusuke do in Kuwabara's body to prove who he is to Keiko?",
+      "Option A": "Kisses her",
+      "Option B": "Grabs her",
+      "Option C": "Says her name",
+      "Option D": "Shows scar",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_247",
+      "Question Text": "In the Anime, Yu Yu Hakusho, what fighting style does Sensui use?",
+      "Option A": "Martial arts",
+      "Option B": "Resshu-Ken",
+      "Option C": "Karate",
+      "Option D": "Boxing",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_248",
+      "Question Text": "In the Anime, Yu Yu Hakusho, what is created when Yukina cries?",
+      "Option A": "Pearls",
+      "Option B": "Diamonds",
+      "Option C": "Crystals",
+      "Option D": "Ice",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_249",
+      "Question Text": "In the Anime, Yu Yu Hakusho, what is the name of the bugs that possess humans?",
+      "Option A": "Demon insects",
+      "Option B": "Makaichu bugs",
+      "Option C": "Spirit bugs",
+      "Option D": "Soul parasites",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_250",
+      "Question Text": "In the Anime, Yu Yu Hakusho, where does Toguro request Koenma send him?",
+      "Option A": "Spirit World",
+      "Option B": "Demon World",
+      "Option C": "Realm of Darkest Hell",
+      "Option D": "Human World",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_251",
+      "Question Text": "In the Anime, Yu Yu Hakusho, who does Botan compare herself to?",
+      "Option A": "Grim Reaper",
+      "Option B": "Angel of Death",
+      "Option C": "Spirit Guide",
+      "Option D": "Ferry Woman",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_252",
+      "Question Text": "In the Anime, Trigun, how did Vash lose his left arm?",
+      "Option A": "Accident",
+      "Option B": "Training",
+      "Option C": "Fight with Knives",
+      "Option D": "Born without it",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_253",
+      "Question Text": "In the Anime, Trigun, how large is the bounty on Vash?",
+      "Option A": "$$60 Billion",
+      "Option B": "$$50 Billion",
+      "Option C": "$$70 Billion",
+      "Option D": "$$40 Billion",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_254",
+      "Question Text": "In the Anime, Trigun, how old is Vash?",
+      "Option A": "150 years",
+      "Option B": "131 years",
+      "Option C": "120 years",
+      "Option D": "140 years",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_255",
+      "Question Text": "In the Anime, Trigun, what is Milly's favorite food?",
+      "Option A": "Cake",
+      "Option B": "Pudding",
+      "Option C": "Ice cream",
+      "Option D": "Cookies",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_256",
+      "Question Text": "In the Anime, Trigun, what is the name of Milly and Meryl's insurance company?",
+      "Option A": "Thompson",
+      "Option B": "Bernardelli",
+      "Option C": "Morrison",
+      "Option D": "Anderson",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_257",
+      "Question Text": "In the Anime, Trigun, what is Vash's other nickname?",
+      "Option A": "Desert Storm",
+      "Option B": "Gunslinger",
+      "Option C": "Humanoid Typhoon",
+      "Option D": "Red Death",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_258",
+      "Question Text": "In the Anime, Trigun, what is Vash's favorite food?",
+      "Option A": "Bread",
+      "Option B": "Donuts",
+      "Option C": "Sandwiches",
+      "Option D": "Pie",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_259",
+      "Question Text": "In the Anime, Trigun, what was Milly and Meryl's occupation?",
+      "Option A": "Reporters",
+      "Option B": "Bounty hunters",
+      "Option C": "Insurance Agents",
+      "Option D": "Detectives",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_260",
+      "Question Text": "In the Anime, Trigun, which member of Gun Ho Guns has Vash's arm?",
+      "Option A": "Midvalley",
+      "Option B": "Dominique",
+      "Option C": "Legato Bluesummers",
+      "Option D": "Gray",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_261",
+      "Question Text": "In the Anime, Seven Deadly Sins, what was the purpose of the Holy War?",
+      "Option A": "Awaken demon blood",
+      "Option B": "Stop demons",
+      "Option C": "Protect humans",
+      "Option D": "Seal evil",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_262",
+      "Question Text": "In the Anime, Seven Deadly Sins, how many years did it take to free Elizabeth from her curse?",
+      "Option A": "3000 years",
+      "Option B": "2000 years",
+      "Option C": "4000 years",
+      "Option D": "5000 years",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_263",
+      "Question Text": "In the Anime, Seven Deadly Sins, what did Meliodas promise Gelda?",
+      "Option A": "Free vampires",
+      "Option B": "Protect her",
+      "Option C": "Release her as Demon King",
+      "Option D": "Make her queen",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_264",
+      "Question Text": "In the Anime, Seven Deadly Sins, what does Ban ask the Horn of Cernunnos to do?",
+      "Option A": "Revive Elaine, take him instead",
+      "Option B": "Give him power",
+      "Option C": "Make him immortal",
+      "Option D": "Grant a wish",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_265",
+      "Question Text": "In the Anime, Seven Deadly Sins, what does Monspeet do with his last will?",
+      "Option A": "Gives power",
+      "Option B": "Confesses love",
+      "Option C": "Saves Derieri, sacrifices himself",
+      "Option D": "Defeats enemy",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_266",
+      "Question Text": "In the Anime, Seven Deadly Sins, what is King's secret treasure called?",
+      "Option A": "Spirit Spear",
+      "Option B": "Sacred Tree",
+      "Option C": "Chastiefol",
+      "Option D": "Guardian",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_267",
+      "Question Text": "In the Anime, Seven Deadly Sins, what is Meliodas's Commandment?",
+      "Option A": "Wrath",
+      "Option B": "Love",
+      "Option C": "Pride",
+      "Option D": "Greed",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_268",
+      "Question Text": "In the Anime, Seven Deadly Sins, what is the associated animal of the Sin of Pride?",
+      "Option A": "Lion",
+      "Option B": "Eagle",
+      "Option C": "Tiger",
+      "Option D": "Dragon",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_269",
+      "Question Text": "In the Anime, Seven Deadly Sins, what power does Elizabeth's father possess?",
+      "Option A": "Mind reading",
+      "Option B": "Healing",
+      "Option C": "Sees future",
+      "Option D": "Super strength",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_270",
+      "Question Text": "In the Anime, Seven Deadly Sins, what power does Monspeet use to save Annie?",
+      "Option A": "Fire magic",
+      "Option B": "Trick Star",
+      "Option C": "Teleportation",
+      "Option D": "Shield",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_271",
+      "Question Text": "In the Anime, Seven Deadly Sins, what race does Meliodas belong to?",
+      "Option A": "Human",
+      "Option B": "Demon",
+      "Option C": "Angel",
+      "Option D": "Fairy",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_272",
+      "Question Text": "In the Anime, Seven Deadly Sins, what was Zeldris's Commandment?",
+      "Option A": "Wrath",
+      "Option B": "Love",
+      "Option C": "Piety",
+      "Option D": "Truth",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_273",
+      "Question Text": "In the Anime, Seven Deadly Sins, where is Meliodas transported during his trial?",
+      "Option A": "Danafor",
+      "Option B": "Liones",
+      "Option C": "Camelot",
+      "Option D": "Britannia",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_274",
+      "Question Text": "In the Anime, Seven Deadly Sins, which religion is associated with the Seven Deadly Sins?",
+      "Option A": "Buddhism",
+      "Option B": "Catholicism",
+      "Option C": "Hinduism",
+      "Option D": "Judaism",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_275",
+      "Question Text": "In the Anime, Seven Deadly Sins, who are the three Druid Chiefs?",
+      "Option A": "Jenna, Zaneri, Theo",
+      "Option B": "Merlin, Arthur, Diane",
+      "Option C": "King, Ban, Gowther",
+      "Option D": "Hawk, Elizabeth, Escanor",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_276",
+      "Question Text": "In the Anime, Seven Deadly Sins, who did the goddesses want Ban to kill?",
+      "Option A": "Escanor",
+      "Option B": "King",
+      "Option C": "Meliodas",
+      "Option D": "Gowther",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_277",
+      "Question Text": "In the Anime, Seven Deadly Sins, who is Ban's \"dad\"?",
+      "Option A": "Zhivago",
+      "Option B": "Elaine",
+      "Option C": "King",
+      "Option D": "Meliodas",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_278",
+      "Question Text": "In the Anime, Seven Deadly Sins, who is Merlin's apprentice?",
+      "Option A": "Arthur",
+      "Option B": "Vivian",
+      "Option C": "Diane",
+      "Option D": "Elizabeth",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_279",
+      "Question Text": "In the Anime, Seven Deadly Sins, who is the original leader of the Ten Commandments?",
+      "Option A": "Zeldris",
+      "Option B": "Estarossa",
+      "Option C": "Meliodas",
+      "Option D": "Fraudrin",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_280",
+      "Question Text": "In the Anime, Seven Deadly Sins, who is the weakest commandment?",
+      "Option A": "Fraudrin",
+      "Option B": "Galand",
+      "Option C": "Melascula",
+      "Option D": "Grayroad",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_281",
+      "Question Text": "In the Anime, Seven Deadly Sins, who possessed Hendrickson?",
+      "Option A": "Demon",
+      "Option B": "Fraudrin",
+      "Option C": "Zeldris",
+      "Option D": "Darkness",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_282",
+      "Question Text": "In the Anime, Seven Deadly Sins, who possessed Sunshine before Escanor?",
+      "Option A": "Ludoshel",
+      "Option B": "Tarmiel",
+      "Option C": "Mael",
+      "Option D": "Sariel",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_283",
+      "Question Text": "In the Anime, Seven Deadly Sins, who was the first fairy king?",
+      "Option A": "King",
+      "Option B": "Gloxinia",
+      "Option C": "Harlequin",
+      "Option D": "Elaine",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_284",
+      "Question Text": "In the Anime, Seven Deadly Sins, who was the seventh sin they needed to search for?",
+      "Option A": "Gowther",
+      "Option B": "King",
+      "Option C": "Escanor",
+      "Option D": "Merlin",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_285",
+      "Question Text": "In the Anime, Mob Psycho 100, what is Mob's real name?",
+      "Option A": "Ritsu Kageyama",
+      "Option B": "Arataka Reigen",
+      "Option C": "Shigeo Kageyama",
+      "Option D": "Teruki Hanazawa",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_286",
+      "Question Text": "In the Anime, Mob Psycho 100, who is Mob's self-proclaimed psychic mentor?",
+      "Option A": "Arataka Reigen",
+      "Option B": "Dimple",
+      "Option C": "Teruki",
+      "Option D": "Ritsu",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_287",
+      "Question Text": "In the Anime, Mob Psycho 100, what percentage does Mob reach before his emotions burst?",
+      "Option A": 100,
+      "Option B": 50,
+      "Option C": 1,
+      "Option D": "???",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_288",
+      "Question Text": "In the Anime, Mob Psycho 100, what club does Mob join to improve physically?",
+      "Option A": "Martial Arts Club",
+      "Option B": "The Body Improvement Club",
+      "Option C": "Track Club",
+      "Option D": "Weight Lifting Club",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_289",
+      "Question Text": "In the Anime, Mob Psycho 100, who is the girl Mob has a crush on?",
+      "Option A": "Mezato",
+      "Option B": "Tome",
+      "Option C": "Tsubomi Takane",
+      "Option D": "Emi",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_290",
+      "Question Text": "In the Anime, Mob Psycho 100, what spirit becomes Mob's ally after being defeated?",
+      "Option A": "Ekubo",
+      "Option B": "Dimple (or Ekubo)",
+      "Option C": "Mogami",
+      "Option D": "Evil Spirit",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_291",
+      "Question Text": "In the Anime, Mob Psycho 100, what physical feature appears on Dimple's possessed victims?",
+      "Option A": "Green marks",
+      "Option B": "Blue spots",
+      "Option C": "Red dimples",
+      "Option D": "Black lines",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_292",
+      "Question Text": "In the Anime, Mob Psycho 100, what massive broccoli plant grows in Seasoning City?",
+      "Option A": "The Great Tree",
+      "Option B": "The Sacred Plant",
+      "Option C": "The Divine Tree",
+      "Option D": "The World Tree",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_293",
+      "Question Text": "In the Anime, Mob Psycho 100, who is the powerful esper rivaling Mob?",
+      "Option A": "Teruki Hanazawa",
+      "Option B": "Ritsu Kageyama",
+      "Option C": "Tome Kurata",
+      "Option D": "Dimple",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_294",
+      "Question Text": "In the Anime, Mob Psycho 100, what happens to Claw's leader, Toichiro Suzuki?",
+      "Option A": "Escapes",
+      "Option B": "Dies",
+      "Option C": "He was defeated by Mob. The organization Claw also seems to be defunct.",
+      "Option D": "Reforms",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_295",
+      "Question Text": "In the Anime, Mob Psycho 100, what happens to Teru's hair after fighting Mob?",
+      "Option A": "Turns white",
+      "Option B": "Falls out completely",
+      "Option C": "The top of his scalp becomes bald.",
+      "Option D": "Grows longer",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_296",
+      "Question Text": "In the Anime, Mob Psycho 100, what does Tsubomi value more than natural talent?",
+      "Option A": "Hard work and effort.",
+      "Option B": "Intelligence",
+      "Option C": "Psychic powers",
+      "Option D": "Good looks",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_297",
+      "Question Text": "In the Anime, Saint Seiya, which anime-only arc features the God Warriors of Asgard?",
+      "Option A": "Poseidon arc",
+      "Option B": "Asgard arc",
+      "Option C": "Hades arc",
+      "Option D": "Sanctuary arc",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_298",
+      "Question Text": "In the Anime, Saint Seiya, who controls the God Warriors in the Asgard arc?",
+      "Option A": "Odin",
+      "Option B": "Freya",
+      "Option C": "Polaris Hilda",
+      "Option D": "Balder",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_299",
+      "Question Text": "In the Anime, Saint Seiya, which Gold Saint made a terrible mistake despite being a good person?",
+      "Option A": "Capricorn Shura",
+      "Option B": "Virgo Shaka",
+      "Option C": "Leo Aiolia",
+      "Option D": "Scorpio Milo",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_300",
+      "Question Text": "In the Anime, Saint Seiya, which Silver Saint uses a Medusa Shield to turn opponents to stone?",
+      "Option A": "Lizard Misty",
+      "Option B": "Perseus Algol",
+      "Option C": "Eagle Marin",
+      "Option D": "Whale Moses",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_301",
+      "Question Text": "In the Anime, Saint Seiya, who leads the Ghost Saints, an anime-only rogue bounty hunter group?",
+      "Option A": "Geist",
+      "Option B": "Jango",
+      "Option C": "Black Saints",
+      "Option D": "Docrates",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_302",
+      "Question Text": "In the Anime, Saint Seiya, what happens to Aldebaran in the Poseidon arc?",
+      "Option A": "Dies heroically",
+      "Option B": "Defeated by a filler character",
+      "Option C": "Wins easily",
+      "Option D": "Gets injured",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_303",
+      "Question Text": "In the Anime, Saint Seiya, what attack does Cassios use to defeat Shiryu and Shun?",
+      "Option A": "No named attack",
+      "Option B": "Great Horn",
+      "Option C": "Titan's Nova",
+      "Option D": "Lightning Bolt",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_304",
+      "Question Text": "In the Anime, Saint Seiya, who replaces Aldebaran in the fight against Sorrento?",
+      "Option A": "Krishna",
+      "Option B": "Shiva",
+      "Option C": "Baian of Sea Horse",
+      "Option D": "Io",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_305",
+      "Question Text": "In the Anime, Saint Seiya, why was Shun's gender changed in the Netflix series?",
+      "Option A": "Female representation",
+      "Option B": "Better story",
+      "Option C": "Modern audience",
+      "Option D": "Director's choice",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_306",
+      "Question Text": "In the Anime, Saint Seiya, who takes the trident aimed at Saori (Athena) in the Poseidon arc?",
+      "Option A": "Seiya (manga: Kanon)",
+      "Option B": "Shiryu",
+      "Option C": "Hyoga",
+      "Option D": "Ikki",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_307",
+      "Question Text": "In the Anime, Saint Seiya, how does the fight against evil Saga conclude?",
+      "Option A": "Saga reforms",
+      "Option B": "Seiya wins",
+      "Option C": "Final battle vs. evil Saga",
+      "Option D": "Athena defeats him",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_308",
+      "Question Text": "In the Anime, Saint Seiya, which God Warrior of Dubhe wields a massive axe?",
+      "Option A": "Dubhe Alpha Siegfried",
+      "Option B": "Merak Beta Hagen",
+      "Option C": "Phecda Gamma Thor",
+      "Option D": "Megrez Delta Alberich",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_309",
+      "Question Text": "In the Anime, Saint Seiya, which God Warrior is a musician and illusionist, playing the lyre?",
+      "Option A": "Benetnasch Eta Mime",
+      "Option B": "Alioth Epsilon Fenrir",
+      "Option C": "Mizar Zeta Syd",
+      "Option D": "Alcor Zeta Bud",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_310",
+      "Question Text": "In the Anime, The Apothecary Diaries, what is Maomao's primary profession?",
+      "Option A": "Servant",
+      "Option B": "Doctor",
+      "Option C": "Apothecary/Pharmacist",
+      "Option D": "Nurse",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_311",
+      "Question Text": "In the Anime, The Apothecary Diaries, what is Maomao's age when the series begins?",
+      "Option A": 16,
+      "Option B": 17,
+      "Option C": 18,
+      "Option D": 19,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_312",
+      "Question Text": "In the Anime, The Apothecary Diaries, who is the eunuch frequently interacting with Maomao?",
+      "Option A": "Gaoshun",
+      "Option B": "Lihaku",
+      "Option C": "Jinshi",
+      "Option D": "Basen",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_313",
+      "Question Text": "In the Anime, The Apothecary Diaries, where does Maomao initially work in the palace?",
+      "Option A": "The Rear Palace",
+      "Option B": "The Main Palace",
+      "Option C": "The Kitchen",
+      "Option D": "The Garden",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_314",
+      "Question Text": "In the Anime, The Apothecary Diaries, who are the other two Consorts besides Gyokuyou?",
+      "Option A": "Lihua and Loulan",
+      "Option B": "Lishu and Ah-Duo",
+      "Option C": "Fuyou and Xiaolan",
+      "Option D": "Pairin and Joka",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_315",
+      "Question Text": "In the Anime, The Apothecary Diaries, what is Maomao's relationship to Jinshi?",
+      "Option A": "He is her employer, and she serves as his assistant",
+      "Option B": "They are lovers",
+      "Option C": "He is her brother",
+      "Option D": "She is his bodyguard",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_316",
+      "Question Text": "In the Anime, The Apothecary Diaries, what illness affects the Rear Palace Consorts?",
+      "Option A": "Plague",
+      "Option B": "Various mysterious illnesses and poisonings",
+      "Option C": "Common cold",
+      "Option D": "Food poisoning",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_317",
+      "Question Text": "In the Anime, The Apothecary Diaries, what is Jinshi's true identity?",
+      "Option A": "He is a spy",
+      "Option B": "He is the Emperor",
+      "Option C": "He is the Emperor's son, but his mother is not the Empress",
+      "Option D": "He is a noble",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_318",
+      "Question Text": "In the Anime, The Apothecary Diaries, how are Gyokuyou, Lihua, and Loulan related to the Emperor?",
+      "Option A": "They are his consorts",
+      "Option B": "They are his sisters",
+      "Option C": "They are his servants",
+      "Option D": "They are his daughters",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_319",
+      "Question Text": "In the Anime, The Apothecary Diaries, which Consort is known for her virtue and not involved in succession?",
+      "Option A": "Gyokuyou",
+      "Option B": "Lihua",
+      "Option C": "Lishu",
+      "Option D": "Loulan",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_320",
+      "Question Text": "In the Anime, The Apothecary Diaries, what is the significance of the \"Four Consorts\" system?",
+      "Option A": "Shows wealth",
+      "Option B": "Allows the Emperor to have multiple heirs from different consorts",
+      "Option C": "Represents seasons",
+      "Option D": "Political alliances",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_321",
+      "Question Text": "In Avatar: The Last Airbender, \"Zuko alone\" what is written on Zuko's dagger?",
+      "Option A": "Never Give Up Without A Fight",
+      "Option B": "Honor Above All",
+      "Option C": "Made In Fire Nation",
+      "Option D": "Destiny Awaits",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_322",
+      "Question Text": "In Avatar: The Last Airbender, what was Omashu later named?",
+      "Option A": "New Ba Sing Se",
+      "Option B": "New Fire Nation",
+      "Option C": "New Ozai",
+      "Option D": "Ozai City",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_323",
+      "Question Text": "In Avatar: The Last Airbender, after seeing it in use, Aang travels up a volcano to retrieve what for Katara in \"the fortune teller\"?",
+      "Option A": "Fire Lily",
+      "Option B": "Flame Orchid",
+      "Option C": "Panda Lily",
+      "Option D": "Volcano Rose",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_324",
+      "Question Text": "In Avatar: The Last Airbender, at what age did Aang become an airbending master?",
+      "Option A": 12,
+      "Option B": 10,
+      "Option C": 14,
+      "Option D": 16,
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_325",
+      "Question Text": "In Avatar: The Last Airbender, at which Air Temple did Aang and Appa meet and become best friends?",
+      "Option A": "Southern Air Temple",
+      "Option B": "Eastern Air Temple",
+      "Option C": "Western Air Temple",
+      "Option D": "Northern Air Temple",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_326",
+      "Question Text": "In Avatar: The Last Airbender, Combustion Man was originally given what name by Sokka?",
+      "Option A": "Sparky Sparky Boom Man",
+      "Option B": "Explody Guy",
+      "Option C": "Fire Blaster",
+      "Option D": "Boom Boom Man",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_327",
+      "Question Text": "In Avatar: The Last Airbender, how does Jet find out Iroh and Zuko are the Fire Nation?",
+      "Option A": "Iroh Heating His Tea",
+      "Option B": "Zuko's Scar",
+      "Option C": "Fire Nation Coins",
+      "Option D": "Their Accents",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_328",
+      "Question Text": "In Avatar: The Last Airbender, how many sisters does Ty Lee have?",
+      "Option A": "5 Sisters",
+      "Option B": "6 Sisters",
+      "Option C": "7 Sisters",
+      "Option D": "4 Sisters",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_329",
+      "Question Text": "In Avatar: The Last Airbender, how many stomachs does Appa have?",
+      "Option A": 4,
+      "Option B": 5,
+      "Option C": 6,
+      "Option D": 3,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_330",
+      "Question Text": "In Avatar: The Last Airbender, how many types of jings are there according to king Bumi?",
+      "Option A": 85,
+      "Option B": 72,
+      "Option C": 63,
+      "Option D": 94,
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_331",
+      "Question Text": "In Avatar: The Last Airbender, how old is Aang (season1)?",
+      "Option A": 100,
+      "Option B": 112,
+      "Option C": 125,
+      "Option D": 108,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_332",
+      "Question Text": "In Avatar: The Last Airbender, hypothetically, if an Avatar was born in the Earth Kingdom, what is the last form of bending he or she would have to learn?",
+      "Option A": "waterbending",
+      "Option B": "airbending",
+      "Option C": "firebending",
+      "Option D": "metalbending",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_333",
+      "Question Text": "In Avatar: The Last Airbender, in Avatar the last Air bender, what are the four nations?",
+      "Option A": "Fire, Air, Earth, Metal",
+      "Option B": "Fire, Air, Spirit, Water",
+      "Option C": "Fire, Air, Earth, Water",
+      "Option D": "Fire, Wind, Earth, Water",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_334",
+      "Question Text": "In Avatar: The Last Airbender, in the Fire Nation play about the Avatar episode who are the only two people who aren't upset about the play?",
+      "Option A": "Aang And Katara",
+      "Option B": "Suki And Toph",
+      "Option C": "Sokka And Zuko",
+      "Option D": "Mai And Ty Lee",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_335",
+      "Question Text": "In Avatar: The Last Airbender, in the series there were 3 animals that were regular animals (cat, fish) what was the other animal?",
+      "Option A": "Bear",
+      "Option B": "Duck",
+      "Option C": "Pig",
+      "Option D": "Dog",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_336",
+      "Question Text": "In Avatar: The Last Airbender, in what episode does Zuko first redirect lightning?",
+      "Option A": "The Day of Black Sun, Pt. 2: The Eclipse",
+      "Option B": "The Firebending Masters",
+      "Option C": "Sozin's Comet Part 3",
+      "Option D": "The Avatar and the Fire Lord",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_337",
+      "Question Text": "In Avatar: The Last Airbender, in which tribe do the moon and ocean spirits, Tui and La, reside?",
+      "Option A": "Northern Water Tribe",
+      "Option B": "Southern Water Tribe",
+      "Option C": "Foggy Swamp Tribe",
+      "Option D": "Eastern Water Tribe",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_338",
+      "Question Text": "In Avatar: The Last Airbender, Iroh created lightning redirection by studying which of the elemental bending arts?",
+      "Option A": "earthbending",
+      "Option B": "waterbending",
+      "Option C": "airbending",
+      "Option D": "firebending",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_339",
+      "Question Text": "In Avatar: The Last Airbender, Iroh has flavors of tea that are his favorite, what are they?",
+      "Option A": "Ginseng And Jasmine",
+      "Option B": "White And Green",
+      "Option C": "Oolong And Earl Grey",
+      "Option D": "Chamomile And Mint",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_340",
+      "Question Text": "In Avatar: The Last Airbender, Katara became the first female student of which waterbending master?",
+      "Option A": "Yugoda",
+      "Option B": "Pakku",
+      "Option C": "Hama",
+      "Option D": "Kanna",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_341",
+      "Question Text": "In Avatar: The Last Airbender, legends say that the cave of two lovers was created by which two lovers?",
+      "Option A": "Oma and Shu",
+      "Option B": "Jin and Wei",
+      "Option C": "Lao and Poppy",
+      "Option D": "Haru and Ty Lee",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_342",
+      "Question Text": "In Avatar: The Last Airbender, name the persons birthday on \"the tales of Ba Sing Se\"?",
+      "Option A": "Iroh",
+      "Option B": "Momo",
+      "Option C": "Lu Ten",
+      "Option D": "Jin",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_343",
+      "Question Text": "In Avatar: The Last Airbender, Sokka and Zuko break into which extremely secure prison?",
+      "Option A": "The Cooler",
+      "Option B": "Fire Nation Prison",
+      "Option C": "The Boiling Rock",
+      "Option D": "Volcano Prison",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_344",
+      "Question Text": "In Avatar: The Last Airbender, the boy in the iceberg', a play by the ember island players, swapped the genders of which two characters?",
+      "Option A": "Katara and Suki",
+      "Option B": "Sokka and Zuko",
+      "Option C": "Aang and Toph",
+      "Option D": "Azula and Mai",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_345",
+      "Question Text": "In Avatar: The Last Airbender, the siege of Ba Sing Se, led by general Iroh, lasted how many days?",
+      "Option A": 500,
+      "Option B": 600,
+      "Option C": 700,
+      "Option D": 400,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_346",
+      "Question Text": "In Avatar: The Last Airbender, what Air Temple is Aang from?",
+      "Option A": "Eastern Air Temple",
+      "Option B": "Southern Air Temple",
+      "Option C": "Northern Air Temple",
+      "Option D": "Western Air Temple",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_347",
+      "Question Text": "In Avatar: The Last Airbender, what are the names of the ocean and moon spirits?",
+      "Option A": "Tui and La",
+      "Option B": "Push and Pull",
+      "Option C": "Yin and Yang",
+      "Option D": "Sun and Moon",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_348",
+      "Question Text": "In Avatar: The Last Airbender, how many chakras are there in total?",
+      "Option A": 5,
+      "Option B": 7,
+      "Option C": 9,
+      "Option D": 6,
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_349",
+      "Question Text": "In Avatar: The Last Airbender, what creature helps Team Avatar find uncle Iroh before the comet arrives?",
+      "Option A": "June's shirshu",
+      "Option B": "Appa",
+      "Option C": "Flying lemur",
+      "Option D": "Fire ferret",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_350",
+      "Question Text": "In Avatar: The Last Airbender, what did Katara give to wan shi tong to enter the library?",
+      "Option A": "waterbending scrolls",
+      "Option B": "earthbending scrolls",
+      "Option C": "firebending scrolls",
+      "Option D": "airbending scrolls",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_351",
+      "Question Text": "In Avatar: The Last Airbender, what does the lion turtle teach Aang?",
+      "Option A": "energybending",
+      "Option B": "spiritbending",
+      "Option C": "lifebending",
+      "Option D": "soulbending",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_352",
+      "Question Text": "In Avatar: The Last Airbender, what Fire Nation group is responsible for the death of Sokka and Katara's mother?",
+      "Option A": "Fire Nation Navy",
+      "Option B": "The Southern Raiders",
+      "Option C": "Royal Fire Guard",
+      "Option D": "Phoenix Warriors",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_353",
+      "Question Text": "In Avatar: The Last Airbender, what instrument is Aang not very good at?",
+      "Option A": "tsungi horn",
+      "Option B": "pipa",
+      "Option C": "erhu",
+      "Option D": "flute",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_354",
+      "Question Text": "In Avatar: The Last Airbender, what is Iroh also known as?",
+      "Option A": "General of the West",
+      "Option B": "Fire Lord's Brother",
+      "Option C": "Dragon Of The West",
+      "Option D": "Master of Tea",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_355",
+      "Question Text": "In Avatar: The Last Airbender, what is the name of Avatar Roku's dragon?",
+      "Option A": "Fang",
+      "Option B": "Druk",
+      "Option C": "Ran",
+      "Option D": "Shaw",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_356",
+      "Question Text": "In Avatar: The Last Airbender, what is the name of Sokka and Katara's father?",
+      "Option A": "Bato",
+      "Option B": "Hakoda",
+      "Option C": "Kuruk",
+      "Option D": "Arnook",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_357",
+      "Question Text": "In Avatar: The Last Airbender, what is the name of the first episode?",
+      "Option A": "The Boy in the Iceberg",
+      "Option B": "The Avatar Returns",
+      "Option C": "The Southern Air Temple",
+      "Option D": "Winter Solstice",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_358",
+      "Question Text": "In Avatar: The Last Airbender, what is the name of the prisoner who escapes with Zuko, Suki, Sokka, and his dad from the boiling rock?",
+      "Option A": "Chit Sang",
+      "Option B": "Ryu",
+      "Option C": "Yung",
+      "Option D": "Lee",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_359",
+      "Question Text": "In Avatar: The Last Airbender, what was the name of the tea shop that Iroh and Zuko opened in Ba Sing Se?",
+      "Option A": "The White Lotus",
+      "Option B": "The Dragon's Den",
+      "Option C": "The Jasmine Dragon",
+      "Option D": "The Tea Pot",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_360",
+      "Question Text": "In Avatar: The Last Airbender, where do Azula, Mai, Ty Lee and Zuko go for vacation? (beach house doesn't count)",
+      "Option A": "Ember Island",
+      "Option B": "Fire Nation Capital",
+      "Option C": "Boiling Rock",
+      "Option D": "Crescent Island",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_361",
+      "Question Text": "In Avatar: The Last Airbender, where exactly are Aang's scars?",
+      "Option A": "Chest And Right Arm",
+      "Option B": "Back And Right Foot",
+      "Option C": "Back And Left Foot",
+      "Option D": "Chest And Left Arm",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_362",
+      "Question Text": "In Avatar: The Last Airbender, which element did Aang have the hardest time learning?",
+      "Option A": "Fire",
+      "Option B": "Earth",
+      "Option C": "Water",
+      "Option D": "Air",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_363",
+      "Question Text": "In Avatar: The Last Airbender, which human member of Team Avatar never went on a 'field trip' with Zuko by the end of the series?",
+      "Option A": "Suki",
+      "Option B": "Toph",
+      "Option C": "Katara",
+      "Option D": "Sokka",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_364",
+      "Question Text": "In Avatar: The Last Airbender, which member of Team Avatar did not have their life dramatically changed by the hundred year war?",
+      "Option A": "Aang",
+      "Option B": "Katara",
+      "Option C": "Toph",
+      "Option D": "Sokka",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_365",
+      "Question Text": "In Avatar: The Last Airbender, which temple was Aang born in Avatar: the last Air bender?",
+      "Option A": "Southern Air Temple",
+      "Option B": "Eastern Air Temple",
+      "Option C": "Northern Air Temple",
+      "Option D": "Western Air Temple",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_366",
+      "Question Text": "In Avatar: The Last Airbender, who are the only known earthbenders to shift loyalty to the Fire Nation?",
+      "Option A": "The Mechanist's workers",
+      "Option B": "Dai Li",
+      "Option C": "Long Feng's guards",
+      "Option D": "Royal Earthbender Guards",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_367",
+      "Question Text": "In Avatar: The Last Airbender, who had the last line in the show with: 'well, i think you all look perfect!'?",
+      "Option A": "Katara",
+      "Option B": "Toph",
+      "Option C": "Suki",
+      "Option D": "Aang",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_368",
+      "Question Text": "In Avatar: The Last Airbender, who has met the original source of every bending art?",
+      "Option A": "Toph",
+      "Option B": "Katara",
+      "Option C": "Aang",
+      "Option D": "Zuko",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_369",
+      "Question Text": "In Avatar: The Last Airbender, who helps Aang return from the spirit world after talking to Koh?",
+      "Option A": "Roku's Dragon",
+      "Option B": "Avatar Roku",
+      "Option C": "Hei Bai",
+      "Option D": "Wan Shi Tong",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_370",
+      "Question Text": "In Avatar: The Last Airbender, who is the first person to speak in the series with: 'water, earth, fire, air'?",
+      "Option A": "Katara",
+      "Option B": "Sokka",
+      "Option C": "Aang",
+      "Option D": "Narrator",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_371",
+      "Question Text": "In Avatar: The Last Airbender, who is the longest lived Avatar in history?",
+      "Option A": "Roku",
+      "Option B": "Yangchen",
+      "Option C": "Kyoshi (who lived to the age of 230)",
+      "Option D": "Kuruk",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_372",
+      "Question Text": "In Avatar: The Last Airbender, who is the only person in the series to whom Azula ever apologised?",
+      "Option A": "Ty Lee",
+      "Option B": "Mai",
+      "Option C": "Zuko",
+      "Option D": "Ursa",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_373",
+      "Question Text": "In Avatar: The Last Airbender, who is the only person to be seen wearing nail polish?",
+      "Option A": "Mai",
+      "Option B": "Ty Lee",
+      "Option C": "Azula",
+      "Option D": "Suki",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_374",
+      "Question Text": "In Avatar: The Last Airbender, who once stated that they hate the papaya fruit?",
+      "Option A": "Sokka",
+      "Option B": "Aang",
+      "Option C": "Katara",
+      "Option D": "Toph",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_375",
+      "Question Text": "In Avatar: The Last Airbender, who ordered a group of pirates to assassinate Zuko?",
+      "Option A": "Zhao",
+      "Option B": "Ozai",
+      "Option C": "Azula",
+      "Option D": "Long Feng",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_376",
+      "Question Text": "In Avatar: The Last Airbender, who takes part in all three agni kais shown in the series?",
+      "Option A": "Ozai",
+      "Option B": "Zuko",
+      "Option C": "Azula",
+      "Option D": "Zhao",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_377",
+      "Question Text": "In Avatar: The Last Airbender, who teaches Katara a lesson in healing?",
+      "Option A": "Hama",
+      "Option B": "Pakku",
+      "Option C": "Yugoda",
+      "Option D": "Kanna",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_378",
+      "Question Text": "In Avatar: The Last Airbender, who was given a birthday party by the earth king?",
+      "Option A": "Bosco (his pet bear)",
+      "Option B": "Long Feng",
+      "Option C": "The Dai Li",
+      "Option D": "Joo Dee",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_379",
+      "Question Text": "In Avatar: The Last Airbender, who was one of seven identical sisters?",
+      "Option A": "Mai",
+      "Option B": "Ty Lee",
+      "Option C": "Azula",
+      "Option D": "Suki",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_380",
+      "Question Text": "In Avatar: The Last Airbender, who was responsible for naming their group Team Avatar?",
+      "Option A": "Aang",
+      "Option B": "Katara",
+      "Option C": "Sokka",
+      "Option D": "Toph",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_381",
+      "Question Text": "In Avatar: The Last Airbender, who was the first water- bender?",
+      "Option A": "The Moon",
+      "Option B": "Tui",
+      "Option C": "La",
+      "Option D": "The Ocean",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_382",
+      "Question Text": "In Avatar: The Last Airbender, who was the one to discover Iroh was secretly a firebender during book 2?",
+      "Option A": "Jet",
+      "Option B": "Long Feng",
+      "Option C": "Smellerbee",
+      "Option D": "Longshot",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_383",
+      "Question Text": "In Avatar: The Last Airbender, whose romantic partners have names that mean 'moon' in different languages?",
+      "Option A": "Aang",
+      "Option B": "Zuko",
+      "Option C": "Sokka",
+      "Option D": "Jet",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_384",
+      "Question Text": "In Avatar: The Last Airbender, what was the first thing Aang asks Katara after her and Sokka found him in the iceberg?",
+      "Option A": "Want to see my glider?",
+      "Option B": "Where am I?",
+      "Option C": "Wanna Go Penguin Sledding With Me?",
+      "Option D": "What year is it?",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_385",
+      "Question Text": "In Avatar: The Last Airbender, when Sozin's comet comes, what did firelord Ozai rename himself?",
+      "Option A": "Fire Emperor",
+      "Option B": "Phoenix King",
+      "Option C": "Flame Lord",
+      "Option D": "Comet King",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_386",
+      "Question Text": "In the anime Cowboy Bebop, what was the Bebop originally built as?",
+      "Option A": "Fishing Vessel",
+      "Option B": "Mining Ship",
+      "Option C": "Transport Ship",
+      "Option D": "Military Vessel",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_387",
+      "Question Text": "In the anime Cowboy Bebop, which syndicate did Spike Spiegal belong to?",
+      "Option A": "Blue Dragon",
+      "Option B": "Red Dragon",
+      "Option C": "White Tiger",
+      "Option D": "Black Serpent",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_388",
+      "Question Text": "In the anime Dragon Ball, why does Bulma originally want the Dragon Balls?",
+      "Option A": "To Get A Boyfriend",
+      "Option B": "To Be Rich",
+      "Option C": "To Be Famous",
+      "Option D": "To Live Forever",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_389",
+      "Question Text": "In the anime Dragon Ball, what is Goku's fathers name?",
+      "Option A": "Raditz",
+      "Option B": "Bardock",
+      "Option C": "Turles",
+      "Option D": "Nappa",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_390",
+      "Question Text": "In the anime Dragon Ball, what is the name of the flying cloud in the Dragon Ball franchise?",
+      "Option A": "Kinto-Un",
+      "Option B": "Nimbus",
+      "Option C": "Flying Cloud",
+      "Option D": "Sky Rider",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_391",
+      "Question Text": "In the anime Dragon Ball, who created the original Dragon Balls?",
+      "Option A": "King Piccolo",
+      "Option B": "Kami",
+      "Option C": "Dende",
+      "Option D": "Shenron",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_392",
+      "Question Text": "In the anime Dragon Ball, why does Bulma want the Dragon Balls originally?",
+      "Option A": "Wish For A Boyfriend",
+      "Option B": "Eternal Youth",
+      "Option C": "Unlimited Wealth",
+      "Option D": "World Peace",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_393",
+      "Question Text": "In the anime Dragon Ball GT, what is the name of the giant monkey that all Saiyan's transform into?",
+      "Option A": "Great Ape",
+      "Option B": "Oozaru",
+      "Option C": "King Kong",
+      "Option D": "Giant Saiyan",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_394",
+      "Question Text": "In the anime Dragon Ball GT, who are Pan's parents?",
+      "Option A": "Gohan And Videl",
+      "Option B": "Goten And Bulla",
+      "Option C": "Trunks And Mai",
+      "Option D": "Krillin And 18",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_395",
+      "Question Text": "In the anime Dragon Ball Super, how long did Frieza train in order to obtain his new golden form? a. 4 months. b. 4 days. c. 2 weeks. d. 6 months",
+      "Option A": "4 Months",
+      "Option B": "4 Days",
+      "Option C": "2 Weeks",
+      "Option D": "6 Months",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_396",
+      "Question Text": "In the anime Dragon Ball Super, who were the universes that were exempt from the tournament of power?",
+      "Option A": "Universe 2, 6, 9, And 11",
+      "Option B": "Universe 1, 5, 8, And 12",
+      "Option C": "Universe 3, 4, 7, And 10",
+      "Option D": "Universe 1, 4, 6, And 9",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_397",
+      "Question Text": "In the anime Dragon Ball Super, who defeats Vegeta in the universe 6 & 7 tournament?",
+      "Option A": "Frost",
+      "Option B": "Cabba",
+      "Option C": "Hit",
+      "Option D": "Magetta",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_398",
+      "Question Text": "In the anime Dragon Ball Super, who is android 20?",
+      "Option A": "Dr. Briefs",
+      "Option B": "Dr. Gero",
+      "Option C": "Dr. Wheelo",
+      "Option D": "Dr. Myuu",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_399",
+      "Question Text": "In the anime Dragon Ball Super, who is the god of destruction in universe 6?",
+      "Option A": "Beerus",
+      "Option B": "Champa",
+      "Option C": "Quitela",
+      "Option D": "Heles",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_400",
+      "Question Text": "In the anime Dragon Ball Super, who was really Goku black?",
+      "Option A": "Future Trunks",
+      "Option B": "Goku",
+      "Option C": "Zamasu",
+      "Option D": "King Kai",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_401",
+      "Question Text": "In the anime Dragon Ball Super, why does Majin Buu not fight for universe 7 in the tournament of power?",
+      "Option A": "He Gets Sick",
+      "Option B": "He Falls Asleep",
+      "Option C": "He Refuses",
+      "Option D": "He Gets Injured",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_402",
+      "Question Text": "In the anime Dragon Ball Z, \"it's over 9000!\" is a quote from the popular anime show \"Dragon Ball z' but in the manga, what is the number that's said?",
+      "Option A": 8000,
+      "Option B": 7000,
+      "Option C": 6000,
+      "Option D": 5000,
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_403",
+      "Question Text": "In the anime Dragon Ball Z, according to the tv series who is the second person to become super Saiyan?",
+      "Option A": "Gohan",
+      "Option B": "Trunks",
+      "Option C": "Vegeta",
+      "Option D": "Goten",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_404",
+      "Question Text": "In the anime Dragon Ball Z, during the Saiyan saga, how does Goku reach King Kai's planet after dying.",
+      "Option A": "Snake Way",
+      "Option B": "Rainbow Bridge",
+      "Option C": "Cloud Road",
+      "Option D": "Spirit Path",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_405",
+      "Question Text": "In the anime Dragon Ball Z, how does Guldo use his time freeze attack (Ginyu force)?",
+      "Option A": "Closes His Eyes",
+      "Option B": "Stops His Heart",
+      "Option C": "Holds His Breath",
+      "Option D": "Concentrates Hard",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_406",
+      "Question Text": "In the anime Dragon Ball Z, how long does it take for Namek to blow up?",
+      "Option A": "3 Mins",
+      "Option B": "5 Mins",
+      "Option C": "7 Mins",
+      "Option D": "10 Mins",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_407",
+      "Question Text": "In the anime Dragon Ball Z, Gohan got married to the daughter of whom?",
+      "Option A": "Chi-Chi",
+      "Option B": "Dr. Brief",
+      "Option C": "Hercule",
+      "Option D": "Master Roshi",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_408",
+      "Question Text": "In the anime Dragon Ball Z, during the cell saga, Gohan has a dream in the hyperbolic time chamber of cell killing whom?",
+      "Option A": "Goku",
+      "Option B": "Chi-Chi",
+      "Option C": "Piccolo",
+      "Option D": "Krillin",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_409",
+      "Question Text": "In the anime Dragon Ball Z, what is the name of the individual that fuses with old Kai (buu saga)?",
+      "Option A": "Elder Witch",
+      "Option B": "Old Witch",
+      "Option C": "Young Witch",
+      "Option D": "Ancient Witch",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_410",
+      "Question Text": "In the anime Dragon Ball Z, Majin Buu is soft at heart. he even adopts a dog. what is the dog's name?",
+      "Option A": "Buddy",
+      "Option B": "Bee",
+      "Option C": "Boo",
+      "Option D": "Bear",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_411",
+      "Question Text": "In the anime Dragon Ball Z, what is the alternative name of the great ape all Saiyan's turn into?",
+      "Option A": "Oozaru",
+      "Option B": "King Kong",
+      "Option C": "Giant Ape",
+      "Option D": "Mega Saiyan",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_412",
+      "Question Text": "In the anime Dragon Ball Z, what is the energy wave that Vegeta uses against Goku's Kaio-Ken x 3 kamehameha in their first fight?",
+      "Option A": "Big Bang Attack",
+      "Option B": "Galick Gun",
+      "Option C": "Final Flash",
+      "Option D": "Gamma Burst Flash",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_413",
+      "Question Text": "In the anime Dragon Ball Z, what is the name of Frieza's dad in the Dragon Ball franchise?",
+      "Option A": "King Cold",
+      "Option B": "King Frost",
+      "Option C": "King Ice",
+      "Option D": "King Chill",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_414",
+      "Question Text": "In the anime Dragon Ball Z, what is the name of the army that created the androids?",
+      "Option A": "Red Ribbon Army",
+      "Option B": "Blue Ribbon Army",
+      "Option C": "Black Ribbon Army",
+      "Option D": "White Ribbon Army",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_415",
+      "Question Text": "In the anime Dragon Ball Z, what is the new technique taught to Goku when he was on planet Yardrat?",
+      "Option A": "Kaio-Ken",
+      "Option B": "Instant Transmission",
+      "Option C": "Spirit Bomb",
+      "Option D": "Kamehameha",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_416",
+      "Question Text": "In the anime Dragon Ball Z, what is Vegeta's last name? (history of Trunks)",
+      "Option A": "Brief",
+      "Option B": "Breigh",
+      "Option C": "Vegeta",
+      "Option D": "Saiyan",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_417",
+      "Question Text": "In the anime Dragon Ball Z, what saga directly followed the Frieza saga?",
+      "Option A": "Cell",
+      "Option B": "Androids",
+      "Option C": "Buu",
+      "Option D": "Garlic Jr.",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_418",
+      "Question Text": "In the anime Dragon Ball Z, what are the names of King Kai's lil buddies?",
+      "Option A": "Bubbles And Gregory",
+      "Option B": "Popo And Dende",
+      "Option C": "King And Queen",
+      "Option D": "Pip And Squeak",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_419",
+      "Question Text": "In the anime Dragon Ball Z, what're the earrings called that are worn by the Kai's and their apprentice? they also allow an individual to be able to fuse together.",
+      "Option A": "Potara",
+      "Option B": "Kai Rings",
+      "Option C": "Fusion Earrings",
+      "Option D": "Sacred Jewelry",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_420",
+      "Question Text": "In the anime Dragon Ball Z, who cut off Vegeta's tail in the popular anime Dragon Ball z?",
+      "Option A": "Krillin",
+      "Option B": "Gohan",
+      "Option C": "Yajirobe",
+      "Option D": "Piccolo",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_421",
+      "Question Text": "In the anime Dragon Ball Z, who is the first villain Goku defeats on planet Namek?",
+      "Option A": "Ginyu",
+      "Option B": "Recoome",
+      "Option C": "Burter",
+      "Option D": "Jeice",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_422",
+      "Question Text": "In the anime Dragon Ball Z, who is the youngest super saiyan?",
+      "Option A": "Goten",
+      "Option B": "Gohan",
+      "Option C": "Trunks",
+      "Option D": "Pan",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_423",
+      "Question Text": "In the anime Dragonball Z, each saibaman has the power level roughly equivalent to that of which main character?",
+      "Option A": "Yamcha",
+      "Option B": "Tien",
+      "Option C": "Raditz",
+      "Option D": "Krillin",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_424",
+      "Question Text": "In the anime Dragonball Z, who is Goku's father?",
+      "Option A": "Raditz",
+      "Option B": "Turles",
+      "Option C": "Bardock",
+      "Option D": "Nappa",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_425",
+      "Question Text": "In the anime Full Metal Alchemist, what are colonel Mustang's gloves made of?",
+      "Option A": "Fire Cloth",
+      "Option B": "Ignition Cloth",
+      "Option C": "Flame Material",
+      "Option D": "Spark Fabric",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_426",
+      "Question Text": "In the anime One Piece, how many admirals appear at marineford?",
+      "Option A": "Three",
+      "Option B": "Four",
+      "Option C": "Five",
+      "Option D": "Two",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_427",
+      "Question Text": "In the anime One Piece, is Luffy's fruit a logia, paramecia or zoan type?",
+      "Option A": "Paramecia",
+      "Option B": "Logia",
+      "Option C": "Zoan",
+      "Option D": "Mythical Zoan",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_428",
+      "Question Text": "In the anime One Piece, what is Aokiji's real name?",
+      "Option A": "Sakazuki",
+      "Option B": "Kuzan",
+      "Option C": "Borsalino",
+      "Option D": "Issho",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_429",
+      "Question Text": "In the anime One Piece, what is Whitebeard's real name?",
+      "Option A": "Marshall D. Teach",
+      "Option B": "Edward Newgate",
+      "Option C": "Portgas D. Ace",
+      "Option D": "Marco Phoenix",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_430",
+      "Question Text": "In the anime One Piece, what title is given to red haired Shanks?",
+      "Option A": "Warlord",
+      "Option B": "Supernova",
+      "Option C": "Yonko",
+      "Option D": "Admiral",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_431",
+      "Question Text": "In the anime One Piece, what was the name of the pirate Sanji fed?",
+      "Option A": "Gin",
+      "Option B": "Don Krieg",
+      "Option C": "Pearl",
+      "Option D": "Patty",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_432",
+      "Question Text": "In the anime One Piece, which Arlong pirate reappears in Sabaody?",
+      "Option A": "Kuroobi",
+      "Option B": "Hatchan",
+      "Option C": "Choo",
+      "Option D": "Arlong",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_433",
+      "Question Text": "In the anime One Piece, which character is directly responsible for Ace's death?",
+      "Option A": "Blackbeard",
+      "Option B": "Sengoku",
+      "Option C": "Akainu",
+      "Option D": "Kizaru",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_434",
+      "Question Text": "In the anime One Piece, which of the 11 supernovas had a higher bounty than Luffy at first appearance?",
+      "Option A": "Eustass Kidd",
+      "Option B": "Trafalgar Law",
+      "Option C": "Basil Hawkins",
+      "Option D": "X Drake",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_435",
+      "Question Text": "In the anime One Piece, which two characters who appear during marineford have mythical zoan powers?",
+      "Option A": "Sengoku and Marco",
+      "Option B": "Whitebeard and Ace",
+      "Option C": "Akainu and Aokiji",
+      "Option D": "Garp and Tsuru",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_436",
+      "Question Text": "In the anime One Piece, who created One Piece?",
+      "Option A": "Akira Toriyama",
+      "Option B": "Eiichiro Oda",
+      "Option C": "Masashi Kishimoto",
+      "Option D": "Tite Kubo",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_437",
+      "Question Text": "In the anime One Piece, who is Helmeppo's father?",
+      "Option A": "Axe Hand Morgan",
+      "Option B": "Captain Kuro",
+      "Option C": "Don Krieg",
+      "Option D": "Buggy",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_438",
+      "Question Text": "In the anime One Piece, who was the main antagonist of the drum island arc?",
+      "Option A": "Dalton",
+      "Option B": "Chess",
+      "Option C": "Wapol",
+      "Option D": "Kureha",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_439",
+      "Question Text": "In the anime The Legend of Korra, what is the name of Korra's polar bear dog?",
+      "Option A": "Appa",
+      "Option B": "Momo",
+      "Option C": "Naga",
+      "Option D": "Pabu",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_440",
+      "Question Text": "In the anime The Legend of Korra, what is the name of the first episode of 'the Legend of Korra'?",
+      "Option A": "Welcome to Republic City",
+      "Option B": "A Leaf in the Wind",
+      "Option C": "The Revelation",
+      "Option D": "The Voice in the Night",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_441",
+      "Question Text": "In the anime The Legend of Korra, what was the first element that Avatar Wan gained?",
+      "Option A": "Fire",
+      "Option B": "Air",
+      "Option C": "Water",
+      "Option D": "Earth",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_442",
+      "Question Text": "In the anime The Legend of Korra, which air nomad guru inspired Zaheer to unlock the ability of flight?",
+      "Option A": "Monk Gyatso",
+      "Option B": "Guru Pathik",
+      "Option C": "Laghima",
+      "Option D": "Aang",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_443",
+      "Question Text": "In the anime The Legend of Korra, which gang did Mako and Bolin join after they lost their parents?",
+      "Option A": "Red Monsoons",
+      "Option B": "Agni Kais",
+      "Option C": "Triple Threat Triad",
+      "Option D": "White Falls Wolfbats",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_444",
+      "Question Text": "In the anime The Legend of Korra, which one of Suyin Beifong's children has no bending ability?",
+      "Option A": "Opal",
+      "Option B": "Wei",
+      "Option C": "Baatar Jr.",
+      "Option D": "Wing",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_445",
+      "Question Text": "In the anime The Legend of Korra, who ate their father's beloved pet bear, Bosco?",
+      "Option A": "Earth Queen Hou-Ting",
+      "Option B": "Long Feng",
+      "Option C": "Jet",
+      "Option D": "Azula",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_446",
+      "Question Text": "In the anime The Legend of Korra, who became Korra's guide into the spirit world?",
+      "Option A": "Tenzin",
+      "Option B": "Jinora",
+      "Option C": "Ikki",
+      "Option D": "Meelo",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_447",
+      "Question Text": "In the anime The Legend of Korra, who is the oldest child of Aang and Katara?",
+      "Option A": "Tenzin",
+      "Option B": "Bumi",
+      "Option C": "Kya",
+      "Option D": "Rohan",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_448",
+      "Question Text": "In the anime The Legend of Korra, who is the only member of team Avatar to have a known last name?",
+      "Option A": "Korra Water",
+      "Option B": "Mako Fire",
+      "Option C": "Asami Sato",
+      "Option D": "Bolin Earth",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_449",
+      "Question Text": "In the anime The Legend of Korra, who revealed that they were kidnapped in a potato sack and forced to enlist in the united forces?",
+      "Option A": "Tenzin",
+      "Option B": "Kya",
+      "Option C": "Bumi",
+      "Option D": "Iroh II",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_450",
+      "Question Text": "In the anime The Legend of Korra, who served as the mascot for the Fire Ferrets pro-bending team?",
+      "Option A": "Pabu",
+      "Option B": "Naga",
+      "Option C": "Appa",
+      "Option D": "Momo",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_451",
+      "Question Text": "In the anime The Legend of Korra, who was able to train an entire group of lemurs to make a co-ordinated aerial display?",
+      "Option A": "Tenzin",
+      "Option B": "Meelo",
+      "Option C": "Jinora",
+      "Option D": "Ikki",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_452",
+      "Question Text": "In the anime The Legend of Korra, who was the first airbender to be born after the air nomad genocide?",
+      "Option A": "Aang",
+      "Option B": "Tenzin",
+      "Option C": "Jinora",
+      "Option D": "Bumi",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_453",
+      "Question Text": "In the anime The Legend of Korra, who was the first person to have their bending restored by Korra?",
+      "Option A": "Asami",
+      "Option B": "Tenzin",
+      "Option C": "Lin Beifong",
+      "Option D": "Mako",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_454",
+      "Question Text": "In the anime The Legend of Korra, who was the one to kill Amon?",
+      "Option A": "Korra",
+      "Option B": "Lieutenant",
+      "Option C": "Tarrlok",
+      "Option D": "Lin",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ANIME_455",
+      "Question Text": "In the anime, Yu Yu Hakusho, How Did Yusuke Die?",
+      "Option A": "Hit By A Car",
+      "Option B": "Fell Off Building",
+      "Option C": "Drowned",
+      "Option D": "Food Poisoning",
+      "Correct Answer": "Option A",
+      "Difficulty": "Easy"
+    }
+  ]
+}

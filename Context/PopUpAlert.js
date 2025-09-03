@@ -68,7 +68,7 @@ const COLORS = {
   shadow: 'rgba(0,0,0,0.5)',
 };
 
-const STORAGE_KEY = 'HAS_LAUNCHED_V1.0.9'; // Update this when you want to show the popup again
+const STORAGE_KEY = 'HAS_LAUNCHED_V1.0.6'; // Update this when you want to show the popup again
 
 const PopUpAlert = ({ 
   title = "Welcome to TriviaDare!", 

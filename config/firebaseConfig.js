@@ -1,11 +1,10 @@
 // config/firebaseConfig.js
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth, initializeAuth, getReactNativePersistence } from 'firebase/auth';
+import { initializeApp, getApps } from 'firebase/app';
+import { initializeAuth, getAuth, getReactNativePersistence } from 'firebase/auth';
 import { getDatabase } from 'firebase/database';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Platform } from 'react-native';
 
-// Your web app's Firebase configuration
+// Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyCtZ0DM_AJ4xCthLsdxIXTYGdOmdTDyqlQ",
   authDomain: "triviadare-92612.firebaseapp.com",
@@ -16,29 +15,30 @@ const firebaseConfig = {
   appId: "1:387771805925:web:372e4a956fb8cfbdd9e40c"
 };
 
-// Initialize Firebase only if it hasn't been initialized yet
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+// Initialize Firebase app
+let app;
+if (getApps().length === 0) {
+  app = initializeApp(firebaseConfig);
+} else {
+  app = getApps()[0];
+}
 
-// Get auth instance if it exists, or initialize it
+// Initialize Auth with AsyncStorage persistence
 let auth;
 try {
-  auth = getAuth();
+  auth = initializeAuth(app, {
+    persistence: getReactNativePersistence(AsyncStorage)
+  });
 } catch (error) {
-  if (Platform.OS !== 'web') {
-    auth = initializeAuth(app, {
-      persistence: getReactNativePersistence(AsyncStorage)
-    });
-  } else {
+  if (error.code === 'auth/already-initialized') {
     auth = getAuth(app);
+  } else {
+    console.error('[Firebase Config] Auth initialization error:', error);
+    throw error;
   }
 }
 
-// Initialize Firebase database
+// Initialize Database
 const database = getDatabase(app);
-
-// Add debug logging for troubleshooting
-console.log('[Firebase Config] App initialized:', app.name);
-console.log('[Firebase Config] Auth initialized:', !!auth);
-console.log('[Firebase Config] Database initialized:', !!database);
 
 export { app, auth, database };

@@ -7,10 +7,10 @@ import {
   Animated, 
   ImageBackground, 
   ScrollView, 
-  SafeAreaView, 
   Dimensions,
   Platform,
-  BackHandler
+  BackHandler,
+  StatusBar
 } from 'react-native';
 import { GameContext } from '../Context/GameContext';
 import accoladesData from '../assets/accolades.json';
@@ -19,16 +19,16 @@ import { Image } from 'react-native';
 import { useSettings } from '../Context/Settings';
 import { useFocusEffect } from '@react-navigation/native';
 import * as Animatable from 'react-native-animatable';
+import { achievementTracker } from '../Context/AchievementTracker';
+import { useFirebase } from '../Context/multiplayer/FirebaseContext';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
-// Function to calculate responsive font sizes
 const scaleFontSize = (size) => {
   const scaleFactor = Math.min(SCREEN_WIDTH / 375, SCREEN_HEIGHT / 812);
   return Math.round(size * scaleFactor);
 };
 
-// BADGE OPTION 1: Gold Poker Chip Badge
 const GoldPokerChipBadge = () => {
   return (
     <View style={styles.chipBadge}>
@@ -37,7 +37,6 @@ const GoldPokerChipBadge = () => {
         <View style={styles.chipBadgeCenter}>
           <Text style={styles.chipBadgeText}>WINNER</Text>
         </View>
-        {/* Create notches around the chip */}
         {[...Array(8)].map((_, i) => (
           <View 
             key={i} 
@@ -52,7 +51,6 @@ const GoldPokerChipBadge = () => {
   );
 };
 
-// BADGE OPTION 2: Royal Flush Ribbon
 const RoyalFlushRibbon = () => {
   return (
     <View style={styles.ribbonBadge}>
@@ -73,9 +71,7 @@ const RoyalFlushRibbon = () => {
   );
 };
 
-// BADGE OPTION 3: Casino Jackpot Badge
 const CasinoJackpotBadge = () => {
-  // Create a star-shaped badge
   return (
     <View style={styles.jackpotBadge}>
       <View style={styles.jackpotStar}>
@@ -98,11 +94,9 @@ const CasinoJackpotBadge = () => {
   );
 };
 
-// BADGE OPTION 4: Vegas-Style Winner Marquee
 const VegasMarqueeBadge = () => {
   const [lightOn, setLightOn] = useState(true);
 
-  // Blinking lights effect
   useEffect(() => {
     const interval = setInterval(() => {
       setLightOn(prev => !prev);
@@ -113,7 +107,6 @@ const VegasMarqueeBadge = () => {
   return (
     <View style={styles.marqueeBadge}>
       <View style={styles.marqueeBackground}>
-        {/* Marquee lights */}
         <View style={styles.marqueeLightsContainer}>
           {[...Array(12)].map((_, i) => (
             <View 
@@ -132,7 +125,6 @@ const VegasMarqueeBadge = () => {
   );
 };
 
-// BADGE OPTION 5: Gold Card Badge
 const GoldCardBadge = () => {
   return (
     <View style={styles.cardBadge}>
@@ -159,7 +151,6 @@ const GoldCardBadge = () => {
   );
 };
 
-// Floating confetti component for winner celebration
 const FloatingConfetti = () => {
   const confetti = Array(20).fill(0).map(() => ({
     translateY: useRef(new Animated.Value(0)).current,
@@ -172,8 +163,6 @@ const FloatingConfetti = () => {
   useEffect(() => {
     confetti.forEach((piece, index) => {
       const startPositionX = (index % 2 === 0 ? -1 : 1) * (Math.random() * 150 + 50);
-      
-      // Adjust animation duration for Android
       const duration = Platform.OS === 'android' 
         ? 2500 + (index * 400) 
         : 3000 + (index * 500);
@@ -209,7 +198,6 @@ const FloatingConfetti = () => {
           }),
         ])
       );
-      // Stagger the start of animations
       setTimeout(() => animation.start(), index * (Platform.OS === 'android' ? 150 : 200));
     });
   }, []);
@@ -242,7 +230,6 @@ const FloatingConfetti = () => {
   );
 };
 
-// Casino chip animation component
 const AnimatedChip = ({ position, delay, size = 40, color = '#FFD700', spin = true }) => {
   const translateY = useRef(new Animated.Value(0)).current;
   const translateX = useRef(new Animated.Value(0)).current;
@@ -250,7 +237,6 @@ const AnimatedChip = ({ position, delay, size = 40, color = '#FFD700', spin = tr
   const scale = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    // Random starting position
     const startX = Math.random() * 100 - 50;
     
     Animated.sequence([
@@ -317,13 +303,11 @@ const AnimatedChip = ({ position, delay, size = 40, color = '#FFD700', spin = tr
   );
 };
 
-// Shimmer effect component for all cards
 const ShimmerEffect = () => {
   const shimmerAnim = useRef(new Animated.Value(0)).current;
   const translateX = useRef(new Animated.Value(-SCREEN_WIDTH)).current;
 
   useEffect(() => {
-    // Adjust animation timing for Android
     const duration = Platform.OS === 'android' ? 1200 : 1500;
     
     const shimmerOpacity = Animated.loop(
@@ -378,7 +362,6 @@ const ShimmerEffect = () => {
   );
 };
 
-// Casino lights animation component
 const CasinoLights = () => {
   const lightsOpacity = useRef(new Animated.Value(0)).current;
   
@@ -387,12 +370,12 @@ const CasinoLights = () => {
       Animated.sequence([
         Animated.timing(lightsOpacity, {
           toValue: 1,
-          duration: 10000,
+          duration: 3000,
           useNativeDriver: true,
         }),
         Animated.timing(lightsOpacity, {
-          toValue: 0.3,
-          duration: 10000,
+          toValue: 0.1,
+          duration: 3000,
           useNativeDriver: true,
         }),
       ])
@@ -406,7 +389,7 @@ const CasinoLights = () => {
         {
           opacity: lightsOpacity.interpolate({
             inputRange: [0, 0.5, 1],
-            outputRange: [0, 0.2, 0.4],
+            outputRange: [0, 0.05, 0.1],
           }),
         }
       ]}
@@ -421,11 +404,46 @@ const EndGameScreen = ({ navigation, route }) => {
   const [animations, setAnimations] = useState([]);
   const [chipPositions, setChipPositions] = useState([]);
   const spotlightAnim = useRef(new Animated.Value(0)).current;
-  
-  // Choose which badge to display (change number 0-4 to select different badge)
-  const badgeType = 0; // 0=PokerChip, 1=RoyalFlush, 2=Jackpot, 3=Marquee, 4=GoldCard
+  const firebase = useFirebase();
+  const badgeType = 0;
 
-  // Handle Android back button
+  useEffect(() => {
+    const trackDaresOnlyCompletion = async () => {
+      try {
+        if (firebase && firebase.user) {
+          const sharedFirebaseContext = {
+            user: firebase.user,
+            database: firebase.database || require('../config/firebaseConfig').database,
+            isAuthenticated: firebase.isAuthenticated,
+            userProfile: firebase.userProfile,
+            syncAchievementToFirebase: firebase.syncAchievementToFirebase
+          };
+          await achievementTracker.initializeWithFirebase(sharedFirebaseContext);
+        } else {
+          await achievementTracker.initializeWithFirebase(null);
+        }
+        
+        if (completedDares && Array.isArray(completedDares)) {
+          const totalDaresCompleted = completedDares.reduce((sum, playerDares) => sum + (playerDares || 0), 0);
+          for (let i = 0; i < totalDaresCompleted; i++) {
+            await achievementTracker.trackDareCompleted();
+            if (i < totalDaresCompleted - 1) {
+              await new Promise(resolve => setTimeout(resolve, 10));
+            }
+          }
+        }
+        
+        await achievementTracker.forceFullAchievementCheck();
+      } catch (error) {
+        console.error('Error tracking achievements:', error);
+      }
+    };
+
+    if (players && packName && completedDares !== undefined) {
+      trackDaresOnlyCompletion();
+    }
+  }, [players, packName, completedDares]);
+
   useFocusEffect(
     React.useCallback(() => {
       if (Platform.OS === 'android') {
@@ -440,7 +458,6 @@ const EndGameScreen = ({ navigation, route }) => {
     }, [])
   );
 
-  // Initialize spotlight animation
   useEffect(() => {
     Animated.loop(
       Animated.sequence([
@@ -460,13 +477,10 @@ const EndGameScreen = ({ navigation, route }) => {
 
   useEffect(() => {
     if (!players || !completedDares) {
-      console.error("Required data not available");
       return;
     }
 
     const availableAccolades = accoladesData[packName] || [];
-
-    // Track used accolades to prevent duplicates
     const usedAccolades = new Set();
     
     const playerAccolades = players.map((player, index) => {
@@ -475,18 +489,12 @@ const EndGameScreen = ({ navigation, route }) => {
       
       if (!range) return { player, totalCompleted, accolade: "Great effort at the table!" };
       
-      // Filter out already used accolades
       const availableAccoladesForPlayer = range.accolades.filter(a => !usedAccolades.has(a));
-      
-      // If all accolades have been used, fallback to using any accolade from the range
       const accoladePool = availableAccoladesForPlayer.length > 0 
         ? availableAccoladesForPlayer 
         : range.accolades;
-        
-      // Select a random accolade
       const accolade = accoladePool[Math.floor(Math.random() * accoladePool.length)];
       
-      // Mark this accolade as used
       usedAccolades.add(accolade);
       
       return { player, totalCompleted, accolade };
@@ -497,7 +505,6 @@ const EndGameScreen = ({ navigation, route }) => {
     setAccolades(playerAccolades);
     setAnimations(playerAccolades.map(() => new Animated.Value(0)));
     
-    // Generate random positions for chips
     const positions = [];
     for (let i = 0; i < 20; i++) {
       positions.push({
@@ -529,11 +536,9 @@ const EndGameScreen = ({ navigation, route }) => {
     navigation.navigate('DarePackSelectionScreen');
   };
 
-  // Generate a casino-style accolade with more exciting language
   const getCasinoAccolade = (accolade, totalCompleted) => {
     if (totalCompleted === 0) return "Better luck next time at the tables!";
     
-    // Add some casino flair to the accolades
     const casinoPrefix = [
       "High Roller: ",
       "Jackpot! ",
@@ -546,7 +551,6 @@ const EndGameScreen = ({ navigation, route }) => {
     return casinoPrefix + accolade;
   };
 
-  // Function to render the selected badge type
   const renderBadge = () => {
     switch(badgeType) {
       case 0: return <GoldPokerChipBadge />;
@@ -559,7 +563,13 @@ const EndGameScreen = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <View style={styles.container}>
+      <StatusBar
+        barStyle="light-content"
+        backgroundColor="rgba(0,0,0,0.3)"
+        translucent={true}
+        hidden={false}
+      />
       <ImageBackground 
         source={require('../assets/redfelt.jpg')} 
         style={styles.background} 
@@ -569,7 +579,6 @@ const EndGameScreen = ({ navigation, route }) => {
         <View style={styles.feltOverlay} />
         <CasinoLights />
         
-        {/* Casino spotlight effect */}
         <Animated.View 
           style={[
             styles.spotlight, 
@@ -585,7 +594,6 @@ const EndGameScreen = ({ navigation, route }) => {
           ]} 
         />
         
-        {/* Create a container with a lower z-index specifically for chips */}
         <View style={{ 
           position: 'absolute', 
           top: 0, 
@@ -594,7 +602,6 @@ const EndGameScreen = ({ navigation, route }) => {
           bottom: 0, 
           zIndex: 1 
         }}>
-          {/* Floating chips in background */}
           {chipPositions.map((position, idx) => (
             <AnimatedChip 
               key={idx} 
@@ -606,8 +613,7 @@ const EndGameScreen = ({ navigation, route }) => {
           ))}
         </View>
         
-        {/* Main content with higher z-index to appear above chips */}
-        <View style={[styles.container, { zIndex: 10 }]}>
+        <View style={styles.contentContainer}>
           <Animatable.View animation="fadeIn" duration={800} delay={300}>
             <Text style={styles.title}>FINAL SCORES</Text>
             <View style={styles.titleDecoration}>
@@ -747,35 +753,43 @@ const EndGameScreen = ({ navigation, route }) => {
           </Animatable.View>
         </View>
       </ImageBackground>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
+  container: {
     flex: 1,
     backgroundColor: '#1a1a1a',
-    paddingTop: Platform.OS === 'android' ? 20 : 0,
   },
   background: {
     flex: 1,
     width: SCREEN_WIDTH,
     height: SCREEN_HEIGHT,
   },
+  contentContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: Platform.OS === 'android' ? 30 : 50,
+    paddingBottom: 20,
+    zIndex: 10,
+  },
   feltOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(28, 115, 51, 0.2)', // Green felt overlay
+    backgroundColor: 'rgba(28, 115, 51, 0.2)',
     opacity: 0.8,
   },
   casinoLights: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#FFD700', // Gold lights
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
   },
   spotlight: {
     position: 'absolute',
     width: '150%',
     height: '150%',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
     borderRadius: 600,
     top: '50%',
     left: '50%',
@@ -785,16 +799,10 @@ const styles = StyleSheet.create({
     ],
     zIndex: 1,
   },
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
   title: {
     fontSize: scaleFontSize(40),
     fontWeight: 'bold',
-    color: '#FFD700', // Gold text
+    color: '#FFD700',
     textAlign: 'center',
     fontFamily: 'Poker',
     marginBottom: 5,
@@ -827,7 +835,7 @@ const styles = StyleSheet.create({
   accoladesContainer: {
     alignItems: 'center',
     marginBottom: 20,
-    paddingBottom: Platform.OS === 'android' ? 20 : 30, // Extra padding for Android
+    paddingBottom: Platform.OS === 'android' ? 20 : 30,
   },
   card: {
     padding: 20,
@@ -838,7 +846,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     position: 'relative',
     borderWidth: 2,
-    zIndex: 5, // Increased z-index to ensure cards appear above chips
+    zIndex: 5,
     ...Platform.select({
       android: {
         elevation: 8,
@@ -855,7 +863,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginVertical: 10,
-    zIndex: 6, // Ensure this is above other elements
+    zIndex: 6,
   },
   daresBackground: {
     width: 60,
@@ -892,14 +900,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 2,
     borderColor: '#FFD700',
-    zIndex: 7, // Ensure trophy appears above chips
+    zIndex: 7,
   },
   podium: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     width: SCREEN_WIDTH * 0.85,
     marginBottom: 5,
-    zIndex: 5, // Ensure podium appears above chips
+    zIndex: 5,
   },
   podiumPlayer: {
     width: SCREEN_WIDTH * 0.4,
@@ -924,21 +932,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     borderColor: '#FFD700',
-    zIndex: 7, // Ensure medal appears above chips
+    zIndex: 7,
   },
   horizontalLine: {
     width: SCREEN_WIDTH * 0.8,
     height: 2,
     backgroundColor: 'rgba(255, 215, 0, 0.5)',
     marginVertical: 10,
-    zIndex: 5, // Ensure line appears above chips
+    zIndex: 5,
   },
   remainingPlayers: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
     width: SCREEN_WIDTH * 0.85,
-    zIndex: 5, // Ensure remaining players appear above chips
+    zIndex: 5,
   },
   remainingPlayerCard: {
     width: SCREEN_WIDTH * 0.4,
@@ -950,7 +958,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#FFD700',
     fontFamily: 'Poker',
-    zIndex: 6, // Ensure text appears above background elements
+    zIndex: 6,
     ...Platform.select({
       ios: {
         textShadowColor: 'rgba(0, 0, 0, 0.5)',
@@ -970,7 +978,7 @@ const styles = StyleSheet.create({
     color: '#FFD700',
     fontFamily: 'Poker',
     textAlign: 'center',
-    zIndex: 6, // Ensure text appears above background elements
+    zIndex: 6,
     ...Platform.select({
       ios: {
         textShadowColor: 'rgba(0, 0, 0, 0.5)',
@@ -990,7 +998,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginVertical: 5,
     fontStyle: 'italic',
-    zIndex: 6, // Ensure text appears above background elements
+    zIndex: 6,
   },
   topAccolade: {
     fontSize: scaleFontSize(18),
@@ -998,7 +1006,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginVertical: 10,
     fontStyle: 'italic',
-    zIndex: 6, // Ensure text appears above background elements
+    zIndex: 6,
     ...Platform.select({
       ios: {
         textShadowColor: 'rgba(0, 0, 0, 0.5)',
@@ -1016,7 +1024,7 @@ const styles = StyleSheet.create({
     fontSize: scaleFontSize(24),
     color: '#000',
     fontWeight: 'bold',
-    zIndex: 6, // Ensure text appears above background elements
+    zIndex: 6,
     ...Platform.select({
       ios: {
         textShadowColor: 'rgba(255, 255, 255, 0.5)',
@@ -1031,9 +1039,9 @@ const styles = StyleSheet.create({
     width: '100%',
     marginTop: 10,
     paddingBottom: Platform.OS === 'android' ? 20 : 0,
-    paddingHorizontal: 10, // Add padding to prevent bleeding off screen
-    flexWrap: 'wrap', // Allow buttons to wrap on smaller screens
-    zIndex: 10, // Ensure buttons appear above everything
+    paddingHorizontal: 10,
+    flexWrap: 'wrap',
+    zIndex: 10,
   },
   button: {
     paddingVertical: 15,
@@ -1042,13 +1050,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginHorizontal: 5, // Reduced from 10 to 5
-    marginBottom: 10, // Add this for spacing if buttons wrap
+    marginHorizontal: 5,
+    marginBottom: 10,
     borderWidth: 2,
     borderColor: '#FFD700',
-    minWidth: 130, // Set minimum width
-    flex: 1, // Allow buttons to grow/shrink as needed
-    maxWidth: SCREEN_WIDTH * 0.45, // Prevent buttons from getting too wide
+    minWidth: 130,
+    flex: 1,
+    maxWidth: SCREEN_WIDTH * 0.45,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -1090,12 +1098,12 @@ const styles = StyleSheet.create({
     left: -100,
     right: -100,
     bottom: -50,
-    zIndex: 4, // Lower than cards but higher than chips
+    zIndex: 4,
     pointerEvents: 'none',
   },
   confetti: {
     position: 'absolute',
-    zIndex: 4, // Match the container
+    zIndex: 4,
     top: '50%',
     left: '50%',
     width: 10,
@@ -1110,7 +1118,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     overflow: 'hidden',
     borderRadius: 15,
-    zIndex: 3, // Above chips but below content
+    zIndex: 3,
   },
   shimmer: {
     position: 'absolute',
@@ -1123,17 +1131,16 @@ const styles = StyleSheet.create({
     width: '150%',
   },
   animatedChip: {
-    zIndex: 1, // Lowest z-index to ensure chips are behind everything
+    zIndex: 1,
     resizeMode: 'contain',
   },
   
-  // BADGE OPTION 1: Gold Poker Chip Badge Styles
   chipBadge: {
     position: 'absolute',
     top: -25,
     width: 90,
     height: 90,
-    zIndex: 10, // Keep high to ensure badge stays on top
+    zIndex: 10,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -1194,7 +1201,6 @@ const styles = StyleSheet.create({
     borderRadius: 2,
   },
   
-  // BADGE OPTION 2: Royal Flush Ribbon Styles
   ribbonBadge: {
     position: 'absolute',
     top: -20,
@@ -1279,7 +1285,6 @@ const styles = StyleSheet.create({
     marginTop: -2,
   },
   
-  // BADGE OPTION 3: Casino Jackpot Badge Styles
   jackpotBadge: {
     position: 'absolute',
     top: -25,
@@ -1335,7 +1340,6 @@ const styles = StyleSheet.create({
     marginVertical: 2,
   },
   
-  // BADGE OPTION 4: Vegas Marquee Badge Styles
   marqueeBadge: {
     position: 'absolute',
     top: -20,
@@ -1408,7 +1412,6 @@ const styles = StyleSheet.create({
     }),
   },
   
-  // BADGE OPTION 5: Gold Card Badge Styles
   cardBadge: {
     position: 'absolute',
     top: -25,

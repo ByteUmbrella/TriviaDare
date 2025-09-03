@@ -17,6 +17,9 @@ import * as Animatable from 'react-native-animatable';
 import { LinearGradient } from 'expo-linear-gradient';
 import { achievementTracker } from '../Context/AchievementTracker';
 
+// ENHANCED AUDIO SYSTEM: Import useSettings hook
+import { useSettings } from '../Context/Settings';
+
 const { width, height } = Dimensions.get('window');
 
 // Transition duration
@@ -172,6 +175,10 @@ const WinnerTransitionScreen = () => {
     gameMode,
     trackingData
   } = route.params || {};
+
+  // ENHANCED AUDIO SYSTEM: Get audio controls including settingsLoaded
+  const { getEffectiveVolume, isAudioEnabled, audioVolume, isGloballyMuted, settingsLoaded } = useSettings();
+  const screenId = 'winnerTransition';
   
   const [firstTextOpacity] = useState(new Animated.Value(0));
   const [secondTextOpacity] = useState(new Animated.Value(0));
@@ -209,11 +216,47 @@ const WinnerTransitionScreen = () => {
     }, [])
   );
 
+  // FIXED: Enhanced drumroll function with proper settings validation
   async function playDrumroll() {
     try {
+      // FIXED: Wait for settings to be loaded
+      if (!settingsLoaded) {
+        console.log('🔇 Settings not loaded yet, skipping drumroll');
+        return;
+      }
+
+      // Check if audio is enabled for this screen
+      if (!isAudioEnabled || !isAudioEnabled(screenId)) {
+        console.log('🔇 Audio disabled for winner transition screen');
+        return;
+      }
+
+      // FIXED: Better volume checking with safer fallbacks
+      let effectiveVolume = 0.3; // Default to 0.3 (30% volume)
+      
+      if (getEffectiveVolume && typeof getEffectiveVolume === 'function') {
+        effectiveVolume = getEffectiveVolume(screenId);
+      }
+      
+      // Additional safety check - ensure volume is a valid number > 0
+      if (typeof effectiveVolume !== 'number' || effectiveVolume <= 0 || isNaN(effectiveVolume)) {
+        console.log('🔇 Invalid or zero volume, not playing drumroll:', effectiveVolume);
+        return;
+      }
+
+      // Double-check global mute state as additional safety
+      if (isGloballyMuted) {
+        console.log('🔇 Globally muted, not playing drumroll');
+        return;
+      }
+
+      console.log('🥁 Loading drumroll with validated volume:', effectiveVolume);
+
       const { sound } = await Audio.Sound.createAsync(
         require('../assets/Sounds/drumroll.mp3'),
-        { volume: Platform.OS === 'android' ? 0.8 : 1.0 } // Slightly lower volume on Android
+        { 
+          volume: Platform.OS === 'android' ? effectiveVolume * 0.8 : effectiveVolume 
+        }
       );
       setSound(sound);
       
@@ -229,10 +272,11 @@ const WinnerTransitionScreen = () => {
         });
       }
       
+      console.log('🥁 Playing drumroll with volume:', effectiveVolume);
       await sound.playAsync();
       
-      // Add vibration on Android for drumroll
-      if (Platform.OS === 'android') {
+      // Add vibration on Android for drumroll (only if volume > 0)
+      if (Platform.OS === 'android' && effectiveVolume > 0) {
         try {
           // Create a drumroll vibration pattern
           const pattern = [];
@@ -248,6 +292,37 @@ const WinnerTransitionScreen = () => {
       console.error('Error playing drumroll:', error);
     }
   }
+
+  // ENHANCED AUDIO SYSTEM: Handle real-time volume and mute changes
+  useEffect(() => {
+    const handleAudioChange = async () => {
+      if (sound && getEffectiveVolume) {
+        try {
+          const volume = getEffectiveVolume(screenId);
+          
+          if (volume === 0) {
+            // Pause the drumroll when volume is 0 or globally muted
+            await sound.pauseAsync();
+            // Stop vibration on Android
+            if (Platform.OS === 'android') {
+              Vibration.cancel();
+            }
+          } else {
+            // Set new volume and resume if paused
+            await sound.setVolumeAsync(Platform.OS === 'android' ? volume * 0.8 : volume);
+            const status = await sound.getStatusAsync();
+            if (status.isLoaded && !status.isPlaying) {
+              await sound.playAsync();
+            }
+          }
+        } catch (error) {
+          console.error('Error handling drumroll volume change:', error);
+        }
+      }
+    };
+    
+    handleAudioChange();
+  }, [isGloballyMuted, audioVolume, getEffectiveVolume, sound]);
 
   useEffect(() => {
     return sound
@@ -355,7 +430,12 @@ const WinnerTransitionScreen = () => {
         useNativeDriver: true,
       }).start();
 
-      playDrumroll();
+      // FIXED: Use enhanced drumroll function only if settings are loaded
+      if (settingsLoaded) {
+        playDrumroll();
+      } else {
+        console.log('🔇 Settings not loaded, skipping drumroll during transition');
+      }
     }, drumrollDelay);
 
     // Navigate after drumroll/animations
@@ -414,7 +494,7 @@ const WinnerTransitionScreen = () => {
         Vibration.cancel();
       }
     };
-  }, []);
+  }, [settingsLoaded]); // FIXED: Added settingsLoaded to dependencies
 
   return (
     <ImageBackground 

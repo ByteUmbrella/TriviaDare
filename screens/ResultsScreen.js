@@ -14,7 +14,8 @@ import {
   TouchableNativeFeedback,
   Alert,
   Share,
-  Linking
+  Linking,
+  ToastAndroid
 } from 'react-native';
 import { useNavigation, useRoute, useFocusEffect } from '@react-navigation/native';
 import { useGame } from '../Context/GameContext';
@@ -24,30 +25,269 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Animatable from 'react-native-animatable';
 import { Audio } from 'expo-av';
 
+import { useSettings } from '../Context/Settings';
+import XPLevelingService from '../config/XPLevelingService';
+import { achievementTracker } from '../Context/AchievementTracker';
+import { loadAchievements, getUnacknowledgedAchievements } from '../Context/AchievementModal';
+import { useWeeklyChallenge } from '../hooks/useWeeklyChallenge';
+
 const { width } = Dimensions.get('window');
 const CROWN_SIZE = Platform.OS === 'android' ? 28 : 32;
 
-// Helper function to extract pack name from packStats
+// Temporary debug component (remove in production)
+const AuthDebugInfo = ({ firebase }) => {
+  if (!__DEV__) return null; // Only show in development
+
+  return (
+    <View style={styles.debugContainer}>
+      <Text style={styles.debugTitle}>🔍 Auth Debug Info:</Text>
+      <Text style={styles.debugText}>User ID: {firebase.user?.uid || 'None'}</Text>
+      <Text style={styles.debugText}>Is Anonymous: {firebase.user?.isAnonymous ? 'Yes' : 'No'}</Text>
+      <Text style={styles.debugText}>Is Authenticated: {firebase.isAuthenticated ? 'Yes' : 'No'}</Text>
+      <Text style={styles.debugText}>Has Profile: {firebase.userProfile ? 'Yes' : 'No'}</Text>
+      <Text style={styles.debugText}>User Email: {firebase.user?.email || 'None'}</Text>
+      <Text style={styles.debugText}>Profile XP: {firebase.userProfile?.profile?.totalXP || 0}</Text>
+      <Text style={styles.debugText}>Profile Level: {firebase.userProfile?.profile?.currentLevel || 1}</Text>
+    </View>
+  );
+};
+
+const XPProgressBar = ({ currentXP, xpForLevel, xpGained = 0, animated = true }) => {
+  const progressAnim = useRef(new Animated.Value(0)).current;
+  const gainAnim = useRef(new Animated.Value(0)).current;
+  
+  useEffect(() => {
+    if (animated) {
+      const currentProgress = currentXP / xpForLevel;
+      const targetProgress = Math.min((currentXP + xpGained) / xpForLevel, 1);
+      
+      Animated.timing(progressAnim, {
+        toValue: currentProgress,
+        duration: 500,
+        useNativeDriver: false,
+      }).start();
+      
+      if (xpGained > 0) {
+        setTimeout(() => {
+          Animated.timing(gainAnim, {
+            toValue: targetProgress - currentProgress,
+            duration: 800,
+            useNativeDriver: false,
+          }).start();
+        }, 600);
+      }
+    }
+  }, [currentXP, xpForLevel, xpGained, animated]);
+  
+  return (
+    <View style={styles.xpProgressContainer}>
+      <View style={styles.xpProgressBackground}>
+        <Animated.View 
+          style={[
+            styles.xpProgressFill,
+            {
+              width: progressAnim.interpolate({
+                inputRange: [0, 1],
+                outputRange: ['0%', '100%'],
+                extrapolate: 'clamp',
+              }),
+            }
+          ]} 
+        />
+        <Animated.View 
+          style={[
+            styles.xpProgressGain,
+            {
+              width: gainAnim.interpolate({
+                inputRange: [0, 1],
+                outputRange: ['0%', '100%'],
+                extrapolate: 'clamp',
+              }),
+            }
+          ]} 
+        />
+      </View>
+    </View>
+  );
+};
+
+const LevelUpModal = ({ visible, levelInfo, onClose }) => {
+  const scaleAnim = useRef(new Animated.Value(0)).current;
+  const rotateAnim = useRef(new Animated.Value(0)).current;
+  
+  useEffect(() => {
+    if (visible) {
+      Animated.parallel([
+        Animated.spring(scaleAnim, {
+          toValue: 1,
+          friction: 3,
+          tension: 100,
+          useNativeDriver: true,
+        }),
+        Animated.timing(rotateAnim, {
+          toValue: 1,
+          duration: 1000,
+          useNativeDriver: true,
+        }),
+      ]).start();
+      
+      setTimeout(() => {
+        onClose();
+      }, 3000);
+    } else {
+      scaleAnim.setValue(0);
+      rotateAnim.setValue(0);
+    }
+  }, [visible]);
+  
+  if (!visible || !levelInfo?.leveledUp) return null;
+  
+  return (
+    <View style={styles.levelUpOverlay}>
+      <Animated.View 
+        style={[
+          styles.levelUpModal,
+          {
+            transform: [
+              { scale: scaleAnim },
+              {
+                rotate: rotateAnim.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: ['0deg', '360deg'],
+                }),
+              },
+            ],
+          }
+        ]}
+      >
+        <Text style={styles.levelUpTitle}>LEVEL UP!</Text>
+        <Text style={styles.levelUpBadge}>
+          {XPLevelingService.getLevelBadge(levelInfo.newLevel)}
+        </Text>
+        <Text style={styles.levelUpLevel}>Level {levelInfo.newLevel}</Text>
+        <Text style={styles.levelUpSubtitle}>
+          {XPLevelingService.getLevelTitle(levelInfo.newLevel)}
+        </Text>
+      </Animated.View>
+    </View>
+  );
+};
+
+const XPGainDisplay = ({ xpResult, levelData, gameResult, isMultiplayer, playerCount }) => {
+  if (!xpResult || !xpResult.totalXP) return null;
+  
+  const getXPTypeMessage = () => {
+    if (isMultiplayer) {
+      return {
+        title: "Personal Performance XP",
+        icon: "trophy",
+        description: `Based on your individual score`
+      };
+    } else {
+      return {
+        title: "Host Organizer XP", 
+        icon: "people",
+        description: `For organizing this ${playerCount}-player game`
+      };
+    }
+  };
+
+  const xpTypeInfo = getXPTypeMessage();
+  
+  return (
+    <Animatable.View 
+      style={styles.xpGainContainer}
+      animation="slideInUp"
+      delay={800}
+      duration={600}
+    >
+      <LinearGradient
+        colors={isMultiplayer ? ['#FF6B6B', '#E53E3E'] : ['#4CAF50', '#2E7D32']}
+        style={styles.xpGainGradient}
+      >
+        <View style={styles.xpGainHeader}>
+          <Ionicons name={xpTypeInfo.icon} size={20} color="#FFFFFF" />
+          <Text style={styles.xpGainTitle}>{xpTypeInfo.title}</Text>
+        </View>
+        
+        <Text style={styles.xpGainAmount}>
+          +{xpResult.totalXP} XP
+        </Text>
+
+        <Text style={styles.xpGainDescription}>
+          {xpTypeInfo.description}
+        </Text>
+        
+        <View style={styles.xpBreakdown}>
+          {xpResult.breakdown.baseXP > 0 && (
+            <Text style={styles.xpBreakdownItem}>
+              {isMultiplayer ? 'Score' : 'Group Total'}: +{xpResult.breakdown.baseXP}
+            </Text>
+          )}
+          {xpResult.breakdown.packBonusXP > 0 && (
+            <Text style={styles.xpBreakdownItem}>
+              Pack Bonus: +{xpResult.breakdown.packBonusXP}
+            </Text>
+          )}
+          {xpResult.breakdown.perfectGameBonusXP > 0 && (
+            <Text style={styles.xpBreakdownItem}>
+              Perfect Game: +{xpResult.breakdown.perfectGameBonusXP} 🎯
+            </Text>
+          )}
+          {xpResult.breakdown.speedBonusXP > 0 && (
+            <Text style={styles.xpBreakdownItem}>
+              Speed Bonus: +{xpResult.breakdown.speedBonusXP} ⚡
+            </Text>
+          )}
+          {xpResult.breakdown.firstTimePackBonusXP > 0 && (
+            <Text style={styles.xpBreakdownItem}>
+              New Pack: +{xpResult.breakdown.firstTimePackBonusXP} ✨
+            </Text>
+          )}
+          {!isMultiplayer && (
+            <Text style={styles.xpBreakdownItem}>
+              🎪 Organizer Bonus Applied
+            </Text>
+          )}
+        </View>
+        
+        {levelData && (
+          <View style={styles.levelProgressSection}>
+            <View style={styles.levelProgressHeader}>
+              <Text style={styles.levelProgressText}>
+                {XPLevelingService.getLevelBadge(levelData.currentLevel)} Level {levelData.currentLevel}
+              </Text>
+              <Text style={styles.levelProgressXP}>
+                {levelData.xpInCurrentLevel}/{levelData.xpForCurrentLevel} XP
+              </Text>
+            </View>
+            <XPProgressBar 
+              currentXP={levelData.xpInCurrentLevel - (xpResult?.totalXP || 0)}
+              xpForLevel={levelData.xpForCurrentLevel}
+              xpGained={xpResult?.totalXP || 0}
+              animated={true}
+            />
+          </View>
+        )}
+      </LinearGradient>
+    </Animatable.View>
+  );
+};
+
 const getPackName = (packStatsObj, routeParams) => {
-  // First check direct route params (highest priority)
   if (routeParams?.packName) return routeParams.packName;
   if (routeParams?.selectedPack) return routeParams.selectedPack;
   
-  // Check if packStatsObj is a direct string (the pack name itself)
   if (typeof packStatsObj === 'string') return packStatsObj;
   
-  // Check if packStatsObj is missing or null
   if (!packStatsObj) return "Trivia Pack";
   
-  // Check packStatsObj properties
   if (packStatsObj.packName) return packStatsObj.packName;
   if (packStatsObj.name) return packStatsObj.name;
   if (packStatsObj.selectedPack) return packStatsObj.selectedPack;
   
-  // Check for packId and then match it to name
   const packId = packStatsObj.packId || packStatsObj.selectedPackId || packStatsObj.id;
   if (packId) {
-    // Match the ID to the name using a lookup table
     const packIdToName = {
       'entertainment': 'Entertainment',
       'science': 'Science',
@@ -57,23 +297,22 @@ const getPackName = (packStatsObj, routeParams) => {
       'geography': 'Geography',
       'music': 'Music',
       'technology': 'Technology',
-      'harrypotter': 'Harry Potter Movies',
+      'harrypotter': 'Harry Potter',
       'marvelcinamaticuniverse': 'Marvel Cinematic Universe',
       'starwars': 'Star Wars',
       'disneyanimatedmovies': 'Disney Animated Movies',
       'thelordoftherings': 'The Lord of the Rings',
-      'pixar': 'Pixar Movies',
-      'friends': 'Friends Sitcom',
+      'pixar': 'Pixar',
+      'friends': 'Friends',
       'videogames': 'Video Games',
       'howimetyourmother': 'How I Met Your Mother',
       'theoffice': 'The Office',
-      'themepark': 'Theme Parks'
+      'themepark': 'Theme Park'
     };
     
     if (packIdToName[packId]) return packIdToName[packId];
   }
   
-  // Check nested objects
   if (packStatsObj.pack) {
     if (typeof packStatsObj.pack === 'string') return packStatsObj.pack;
     if (packStatsObj.pack && packStatsObj.pack.name) return packStatsObj.pack.name;
@@ -84,24 +323,60 @@ const getPackName = (packStatsObj, routeParams) => {
     if (packStatsObj.packInfo && packStatsObj.packInfo.name) return packStatsObj.packInfo.name;
   }
   
-  // Default fallback
   return "Trivia Pack";
 };
 
-// Create shortened app store links with icons
+const findUserScore = (playerData, firebase) => {
+  if (!firebase.isAuthenticated || !playerData || playerData.length === 0) {
+    return null;
+  }
+
+  if (firebase.user?.uid) {
+    const userPlayer = playerData.find(player => 
+      player.userId === firebase.user.uid || 
+      player.firebaseId === firebase.user.uid ||
+      player.uid === firebase.user.uid
+    );
+    if (userPlayer) {
+      return userPlayer.score || 0;
+    }
+  }
+
+  const userNickname = firebase.userProfile?.profile?.nickname || firebase.userProfile?.username;
+  if (userNickname) {
+    const matchingPlayer = playerData.find(player => {
+      const playerName = player.player || player.name || player.playerName;
+      return playerName && playerName.toLowerCase() === userNickname.toLowerCase();
+    });
+    if (matchingPlayer) {
+      return matchingPlayer.score || 0;
+    }
+  }
+
+  return null;
+};
+
+const calculateTotalScore = (playerData) => {
+  if (!playerData || playerData.length === 0) {
+    return 0;
+  }
+
+  return playerData.reduce((total, player) => {
+    return total + (player.score || 0);
+  }, 0);
+};
+
 const getAppStoreLinks = () => {
-  // Use short links for both stores
-  const appStoreLink = "https://apple.co/triviadare"; // Replace with your actual short link
-  const playStoreLink = "https://bit.ly/triviadare-android"; // Replace with your actual short link
+  const appStoreLink = "https://apps.apple.com/us/app/triviadare/id6741808172"; 
+  const playStoreLink = "https://bit.ly/triviadare-android"; 
   
-  return {
+  return { 
     ios: `📱 iOS: ${appStoreLink}`,
     android: `🤖 Android: ${playStoreLink}`,
     both: `📱 iOS: ${appStoreLink} | 🤖 Android: ${playStoreLink}`
   };
 };
 
-// Floating stars component for winner celebration
 const FloatingStars = () => {
   const stars = Array(Platform.OS === 'android' ? 4 : 6).fill(0).map(() => ({
     translateY: useRef(new Animated.Value(0)).current,
@@ -190,12 +465,10 @@ const FloatingStars = () => {
   );
 };
 
-// Helper function to format numbers with commas
 const formatNumber = (num) => {
   return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
 
-// Helper function to get podium styles based on placement
 const getPodiumStyles = (rank, totalPlayers) => {
   const baseHeight = Platform.OS === 'android' ? 65 : 75;
   const baseFontSize = Platform.OS === 'android' ? 20 : 24;
@@ -203,7 +476,7 @@ const getPodiumStyles = (rank, totalPlayers) => {
   const basePadding = Platform.OS === 'android' ? 10 : 12;
   
   switch (rank) {
-    case 0: // 1st place
+    case 0:
       return {
         minHeight: baseHeight + 30,
         fontSize: baseFontSize + 6,
@@ -212,7 +485,7 @@ const getPodiumStyles = (rank, totalPlayers) => {
         marginVertical: 6,
         scale: 1.0,
       };
-    case 1: // 2nd place
+    case 1:
       return {
         minHeight: baseHeight + 20,
         fontSize: baseFontSize + 3,
@@ -221,7 +494,7 @@ const getPodiumStyles = (rank, totalPlayers) => {
         marginVertical: 4,
         scale: 0.98,
       };
-    case 2: // 3rd place
+    case 2:
       return {
         minHeight: baseHeight + 10,
         fontSize: baseFontSize + 1,
@@ -230,7 +503,7 @@ const getPodiumStyles = (rank, totalPlayers) => {
         marginVertical: 3,
         scale: 0.96,
       };
-    default: // 4th and below
+    default:
       return {
         minHeight: baseHeight,
         fontSize: baseFontSize - 1,
@@ -245,47 +518,230 @@ const getPodiumStyles = (rank, totalPlayers) => {
 const ResultsScreen = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const { hardReset } = useGame();
+  const { hardReset, setPlayers, resetGame } = useGame();
+
+  const { getEffectiveVolume, isAudioEnabled, audioVolume, isGloballyMuted, settingsLoaded } = useSettings();
+  const screenId = 'resultsScreen';
   
-  // Enhanced destructuring to catch all pack name sources
+  const { trackAction } = useWeeklyChallenge();
+  
   const { 
     playerData = [], 
     packStats, 
     isMultiplayer = false,
     packName: directPackName,
-    selectedPack: directSelectedPack
+    selectedPack: directSelectedPack,
+    gameStartTime,
+    gameEndTime,
+    questionsCorrect,
+    questionsTotal,
+    timeLimit = 30,
+    gameMode,
+    trackingData
   } = route.params || {};
-  
-  // Log all possible sources of pack name
-  useEffect(() => {
-    console.log('ResultsScreen received params:', {
-      packStats,
-      directPackName,
-      directSelectedPack,
-      routeParams: route.params
-    });
-    
-    // Try to find pack name from all sources
-    const packName = getPackName(packStats, route.params);
-    console.log('ResultsScreen determined pack name:', packName);
-  }, []);
   
   const scaleAnim = useRef(new Animated.Value(0)).current;
   
-  // Use Firebase context
   const firebase = useFirebase();
-  const { resetGame } = useGame();
 
-  // State for multiplayer rematch voting
+  const [xpResult, setXpResult] = useState(null);
+  const [levelInfo, setLevelInfo] = useState(null);
+  const [newLevelData, setNewLevelData] = useState(null);
+  const [showLevelUpModal, setShowLevelUpModal] = useState(false);
+  const [progressionLoading, setProgressionLoading] = useState(false);
+
   const [rematchVotes, setRematchVotes] = useState({});
   const [showRematchOption, setShowRematchOption] = useState(true);
   
-  // State for background music
   const [resultsMusic, setResultsMusic] = useState(null);
   const [musicIsPlaying, setMusicIsPlaying] = useState(false);
   const [isFocused, setIsFocused] = useState(true);
 
-  // Handle screen focus state
+  useEffect(() => {
+    const saveGameAndCalculateXP = async () => {
+      if (progressionLoading) {
+        return;
+      }
+
+      setProgressionLoading(true);
+
+      try {
+        const sharedFirebaseContext = {
+          user: firebase.user,
+          database: firebase.database || require('../config/firebaseConfig').database,
+          isAuthenticated: firebase.isAuthenticated,
+          userProfile: firebase.userProfile,
+          syncAchievementToFirebase: firebase.syncAchievementToFirebase
+        };
+        
+        await achievementTracker.initializeWithFirebase(sharedFirebaseContext);
+        
+        // Determine correct game mode for achievement tracking
+        const getGameModeForAchievements = () => {
+          if (gameMode && ['TriviaDare', 'TriviaONLY', 'DaresONLY'].includes(gameMode)) {
+            return gameMode;
+          }
+          if (route.params?.gameType) {
+            return route.params.gameType;
+          }
+          return 'TriviaDare';
+        };
+
+        // Check if we came from WinnerTransitionScreen (which already tracked completion)
+        const fromWinnerTransition = route.params?.timestamp && 
+          (Date.now() - route.params.timestamp) < 10000; // Within 10 seconds
+        
+        // Only track game completion if we didn't come from WinnerTransitionScreen
+        if (!fromWinnerTransition) {
+          await achievementTracker.trackGameComplete(getGameModeForAchievements());
+        }
+        
+        const achievementStats = await achievementTracker.getCurrentStats();
+        
+        let scoreForXP = 0;
+        let gameModeForXP = 'single';
+
+        if (isMultiplayer) {
+          gameModeForXP = 'multiplayer';
+          const userScore = findUserScore(playerData, firebase);
+          
+          if (userScore !== null) {
+            scoreForXP = userScore;
+          } else {
+            setProgressionLoading(false);
+            return;
+          }
+        } else {
+          gameModeForXP = 'single';
+          scoreForXP = calculateTotalScore(playerData);
+        }
+
+        const packName = getPackName(packStats, route.params);
+        
+        const gameResult = {
+          score: scoreForXP,
+          packName: packName,
+          questionsCorrect: achievementStats.currentGameWrongAnswers === 0 ? playerData.length : playerData.length - achievementStats.currentGameWrongAnswers,
+          questionsTotal: playerData.length,
+          gameStartTime: gameStartTime || Date.now() - 60000,
+          gameEndTime: gameEndTime || Date.now(),
+          timeLimit: timeLimit,
+          gameMode: gameModeForXP,
+          playerCount: playerData.length,
+          isChallenge: false
+        };
+
+        // FIXED: Always try to save to Firebase if user is authenticated (not anonymous)
+        if (firebase.isAuthenticated && firebase.user && !firebase.user.isAnonymous) {
+          try {
+            console.log('🎯 Saving game result to Firebase...', gameResult);
+            const result = await firebase.saveGameResult(gameResult);
+            
+            if (result) {
+              console.log('✅ Firebase save successful:', result);
+              setXpResult(result.xpBreakdown);
+              setLevelInfo(result.levelInfo);
+              setNewLevelData(result.newLevelData);
+              
+              if (result.levelInfo?.leveledUp) {
+                setTimeout(() => {
+                  setShowLevelUpModal(true);
+                  
+                  if (Platform.OS === 'android') {
+                    try {
+                      Vibration.vibrate(200);
+                    } catch (e) {}
+                  }
+                }, 1500);
+              }
+            } else {
+              console.warn('⚠️ Firebase save returned null, showing mock XP');
+              // Fallback to mock XP if save failed
+              const mockXPResult = XPLevelingService.calculateXP(
+                XPLevelingService.createGameResult({
+                  ...gameResult,
+                  userProfile: firebase.userProfile || { profile: { totalXP: 0, currentLevel: 1 } }
+                })
+              );
+              
+              setXpResult(mockXPResult);
+              
+              const currentTotalXP = firebase.userProfile?.profile?.totalXP || 0;
+              const mockLevelData = XPLevelingService.calculateLevel(currentTotalXP + mockXPResult.totalXP);
+              setNewLevelData(mockLevelData);
+            }
+          } catch (error) {
+            console.error('❌ Firebase save failed:', error);
+            // Still show mock XP even if save failed
+            const mockXPResult = XPLevelingService.calculateXP(
+              XPLevelingService.createGameResult({
+                ...gameResult,
+                userProfile: firebase.userProfile || { profile: { totalXP: 0, currentLevel: 1 } }
+              })
+            );
+            
+            setXpResult(mockXPResult);
+            
+            const currentTotalXP = firebase.userProfile?.profile?.totalXP || 0;
+            const mockLevelData = XPLevelingService.calculateLevel(currentTotalXP + mockXPResult.totalXP);
+            setNewLevelData(mockLevelData);
+          }
+        } else {
+          console.log('👤 User not authenticated, showing mock XP only');
+          // Show mock XP for anonymous users
+          const mockXPResult = XPLevelingService.calculateXP(
+            XPLevelingService.createGameResult({
+              ...gameResult,
+              userProfile: firebase.userProfile || { profile: { totalXP: 0, currentLevel: 1 } }
+            })
+          );
+          
+          setXpResult(mockXPResult);
+          
+          const currentTotalXP = firebase.userProfile?.profile?.totalXP || 0;
+          const mockLevelData = XPLevelingService.calculateLevel(currentTotalXP + mockXPResult.totalXP);
+          setNewLevelData(mockLevelData);
+        }
+        
+        // Track weekly challenge action
+        try {
+          await trackAction('GAME_COMPLETED', { 
+            gameMode: gameModeForXP || (isMultiplayer ? 'multiplayer' : 'single-device')
+          });
+        } catch (weeklyError) {
+          console.error('Weekly challenge tracking failed:', weeklyError);
+        }
+
+        await achievementTracker.checkAndUnlockAchievements();
+
+      } catch (error) {
+        console.error('Error in game completion flow:', error);
+      } finally {
+        setProgressionLoading(false);
+      }
+    };
+
+    saveGameAndCalculateXP();
+  }, [isMultiplayer, playerData, gameMode, trackAction]);
+
+  useEffect(() => {
+    const syncFirebaseContext = async () => {
+      if (firebase.isAuthenticated && firebase.user) {
+        const sharedFirebaseContext = {
+          user: firebase.user,
+          database: firebase.database || require('../config/firebaseConfig').database,
+          isAuthenticated: firebase.isAuthenticated,
+          userProfile: firebase.userProfile,
+          syncAchievementToFirebase: firebase.syncAchievementToFirebase
+        };
+        
+        await achievementTracker.initializeWithFirebase(sharedFirebaseContext);
+      }
+    };
+    
+    syncFirebaseContext();
+  }, [firebase.user?.uid, firebase.isAuthenticated]);
+
   useFocusEffect(
     React.useCallback(() => {
       setIsFocused(true);
@@ -297,13 +753,12 @@ const ResultsScreen = () => {
     }, [])
   );
 
-  // Handle Android back button
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
         if (Platform.OS === 'android') {
           handleReturnHome();
-          return true; // Prevent default behavior
+          return true;
         }
         return false;
       };
@@ -313,44 +768,74 @@ const ResultsScreen = () => {
     }, [])
   );
 
-  // Initialize and play background music
   useEffect(() => {
     let isMounted = true;
     let backgroundMusic = null;
+    let audioCleanupTimer = null;
 
     const loadAndPlayMusic = async () => {
       try {
-        // Create a new sound instance
+        if (!settingsLoaded) {
+          return;
+        }
+
+        if (!isAudioEnabled || !isAudioEnabled(screenId)) {
+          return;
+        }
+
+        let effectiveVolume = 0.3;
+        
+        if (getEffectiveVolume && typeof getEffectiveVolume === 'function') {
+          effectiveVolume = getEffectiveVolume(screenId);
+        }
+        
+        if (typeof effectiveVolume !== 'number' || effectiveVolume <= 0 || isNaN(effectiveVolume)) {
+          return;
+        }
+
+        if (isGloballyMuted) {
+          return;
+        }
+
         backgroundMusic = new Audio.Sound();
 
-        // Configure audio mode with numeric constants
         await Audio.setAudioModeAsync({
           allowsRecordingIOS: false,
-          interruptionModeIOS: 1, // This is Audio.INTERRUPTION_MODE_IOS_DO_NOT_MIX
+          interruptionModeIOS: 1,
           playsInSilentModeIOS: true,
           shouldDuckAndroid: true,
-          interruptionModeAndroid: 1, // This is Audio.INTERRUPTION_MODE_ANDROID_DO_NOT_MIX
+          interruptionModeAndroid: 1,
           playThroughEarpieceAndroid: false,
         });
         
-        console.log('Loading results screen music...');
         await backgroundMusic.loadAsync(require('../assets/Sounds/ResultsScreenBackground.mp3'));
         await backgroundMusic.setIsLoopingAsync(true);
-        await backgroundMusic.setVolumeAsync(0.5);
+        await backgroundMusic.setVolumeAsync(effectiveVolume);
         
-        // Check if component is still mounted before updating state
         if (isMounted) {
           setResultsMusic(backgroundMusic);
           
-          // Play the music with a small delay to ensure it's fully loaded
+          audioCleanupTimer = setTimeout(async () => {
+            if (backgroundMusic && isMounted) {
+              try {
+                await backgroundMusic.stopAsync();
+                await backgroundMusic.unloadAsync();
+                setMusicIsPlaying(false);
+                setResultsMusic(null);
+              } catch (e) {
+                console.error('Auto cleanup error:', e);
+              }
+            }
+          }, 5 * 60 * 1000);
+          
           setTimeout(async () => {
             try {
-              // Check status before playing
               const status = await backgroundMusic.getStatusAsync().catch(() => ({ isLoaded: false }));
-              if (status.isLoaded && isMounted && isFocused) {
+              
+              if (status.isLoaded && isMounted && isFocused && 
+                  effectiveVolume > 0 && !isGloballyMuted && settingsLoaded) {
                 await backgroundMusic.playAsync();
                 setMusicIsPlaying(true);
-                console.log('Results screen music started');
               }
             } catch (playError) {
               console.error('Error playing results music:', playError);
@@ -362,41 +847,76 @@ const ResultsScreen = () => {
       }
     };
 
-    if (isFocused) {
+    if (isFocused && settingsLoaded) {
       loadAndPlayMusic();
     }
 
-    // Clean up function to stop and unload the music when the component unmounts
     return () => {
       isMounted = false;
+      
+      if (audioCleanupTimer) {
+        clearTimeout(audioCleanupTimer);
+      }
+      
       const cleanup = async () => {
         try {
           if (backgroundMusic) {
-            console.log('Cleaning up results music');
-            await backgroundMusic.stopAsync().catch(() => {});
-            await backgroundMusic.unloadAsync().catch(() => {});
+            const status = await backgroundMusic.getStatusAsync().catch(() => ({ isLoaded: false }));
+            
+            if (status.isLoaded) {
+              await backgroundMusic.stopAsync().catch(e => {});
+              await backgroundMusic.unloadAsync().catch(e => {});
+            }
+            
+            backgroundMusic = null;
+            
             if (isMounted) {
               setMusicIsPlaying(false);
+              setResultsMusic(null);
             }
           }
         } catch (error) {
           console.error('Error cleaning up results music:', error);
         }
       };
+      
       cleanup();
     };
-  }, [isFocused]);
+  }, [isFocused, isAudioEnabled, getEffectiveVolume, settingsLoaded, isGloballyMuted]);
 
-  // Function to stop the background music
+  useEffect(() => {
+    const handleAudioChange = async () => {
+      if (resultsMusic && getEffectiveVolume) {
+        try {
+          const volume = getEffectiveVolume(screenId);
+          
+          if (volume === 0) {
+            await resultsMusic.pauseAsync();
+            setMusicIsPlaying(false);
+          } else {
+            await resultsMusic.setVolumeAsync(volume);
+            const status = await resultsMusic.getStatusAsync();
+            if (status.isLoaded && !status.isPlaying && isFocused) {
+              await resultsMusic.playAsync();
+              setMusicIsPlaying(true);
+            }
+          }
+        } catch (error) {
+          console.error('Error handling results music volume change:', error);
+        }
+      }
+    };
+    
+    handleAudioChange();
+  }, [isGloballyMuted, audioVolume, getEffectiveVolume, resultsMusic, isFocused]);
+
   const stopResultsMusic = async () => {
     if (resultsMusic) {
       try {
-        // Check if it's loaded first
         const status = await resultsMusic.getStatusAsync().catch(() => ({ isLoaded: false }));
         if (status.isLoaded) {
           await resultsMusic.stopAsync();
           setMusicIsPlaying(false);
-          console.log('Results music stopped');
         }
       } catch (error) {
         console.error('Error stopping results music:', error);
@@ -404,65 +924,47 @@ const ResultsScreen = () => {
     }
   };
 
-  // Enhanced share results function with proper pack name and short links
   const handleShareResults = async () => {
     try {
-      // Get the winner's score
       const winner = sortedPlayers[0];
       const winnerScore = formatNumber(winner.score);
       const winnerName = winner.player || winner.name;
       
-      // Debug logging for all pack information sources
-      console.log('Share function - all pack sources:', {
-        packStats,
-        directPackName,
-        directSelectedPack,
-        routeParams: route.params
-      });
-      
-      // Get pack name using the enhanced helper function
       const packName = getPackName(packStats, route.params);
-      console.log('Share using pack name:', packName);
       
-      // Get app store links with icons
       const storeLinks = getAppStoreLinks();
       
-      // Create a dynamic share message based on game mode
       let shareMessage;
       
       if (isMultiplayer) {
-        // Create multiplayer message with all player scores
         const playerResults = sortedPlayers
           .map((player, index) => `${index + 1}. ${player.player || player.name}: ${formatNumber(player.score)} pts`)
           .join('\n');
           
         shareMessage = `🏆 TriviaDare Multiplayer Results 🏆\n\n${playerResults}\n\nWe played the "${packName}" pack! Can you beat our scores?\n\nDownload TriviaDare now! #TriviaDare\n${storeLinks.both}`;
       } else {
-        // Create single player message with proper pack name
-        shareMessage = `🎮 I just scored ${winnerScore} points playing TriviaDare on the "${packName}" pack! Can you beat my score?\n\nDownload TriviaDare now and challenge me! #TriviaDare\n${storeLinks.both}`;
+        let xpText = '';
+        if (xpResult && firebase.isAuthenticated) {
+          xpText = ` and earned ${xpResult.totalXP} XP`;
+          if (levelInfo?.leveledUp) {
+            xpText += ` (leveled up to ${levelInfo.newLevel}!)`;
+          }
+        }
+        
+        shareMessage = `🎮 I just organized a ${sortedPlayers.length}-player TriviaDare game on the "${packName}" pack${xpText}! Total group score: ${formatNumber(calculateTotalScore(playerData))} points!\n\nDownload TriviaDare and challenge us! #TriviaDare\n${storeLinks.both}`;
       }
       
-      // Configure share options
       const shareOptions = {
         message: shareMessage,
         title: 'Share TriviaDare Results',
       };
       
-      // Show the share dialog
       const result = await Share.share(shareOptions);
       
-      // Haptic feedback when share sheet appears
       if (Platform.OS === 'android') {
         try {
           Vibration.vibrate(50);
-        } catch (e) {
-          console.log('Vibration not available');
-        }
-      }
-      
-      // Optional: Analytics tracking of shares
-      if (result.action === Share.sharedAction) {
-        console.log('Shared successfully with pack:', packName);
+        } catch (e) {}
       }
     } catch (error) {
       console.error('Error sharing results:', error);
@@ -471,7 +973,6 @@ const ResultsScreen = () => {
   };
 
   useEffect(() => {
-    // Platform-specific spring animation parameters for smoother Android animations
     const friction = Platform.OS === 'android' ? 3 : 2;
     const tension = Platform.OS === 'android' ? 30 : 40;
     
@@ -482,34 +983,26 @@ const ResultsScreen = () => {
       useNativeDriver: true
     }).start();
     
-    // Vibrate on Android when results appear
     if (Platform.OS === 'android') {
       try {
         Vibration.vibrate(100);
-      } catch (e) {
-        console.log('Vibration not available');
-      }
+      } catch (e) {}
     }
     
-    // Clean up animations on unmount
     return () => {
       scaleAnim.stopAnimation();
     };
   }, []);
 
-  // Calculate the total votes and percentage for multiplayer rematch
   const getRematchStats = () => {
-    // Only use Firebase implementation if we're in Firebase multiplayer
     if (firebase && firebase.currentRoom) {
-      // Firebase implementation
       const players = firebase?.players || {};
       const totalPlayers = Object.keys(players).length;
       
-      // Count votes from Firebase players
       let yesCount = 0;
       let totalVotes = 0;
       
-      Object.values(players).forEach(player => {
+      Object.entries(players).forEach(([playerId, player]) => {
         if (player.rematchVote !== undefined) {
           totalVotes++;
           if (player.rematchVote === true) {
@@ -518,18 +1011,17 @@ const ResultsScreen = () => {
         }
       });
       
-      return {
+      const stats = {
         yesVotes: yesCount,
-        noVotes: totalVotes - yesCount,
         totalVotes: totalVotes,
         requiredPlayers: totalPlayers,
         votingProgress: totalPlayers > 0 ? totalVotes / totalPlayers : 0
       };
+      
+      return stats;
     } else {
-      // Single player or other modes - simplified implementation
       return {
         yesVotes: 0,
-        noVotes: 0,
         totalVotes: 0,
         requiredPlayers: 1,
         votingProgress: 0
@@ -537,51 +1029,74 @@ const ResultsScreen = () => {
     }
   };
   
-  const { yesVotes, noVotes, totalVotes, requiredPlayers, votingProgress } = getRematchStats();
+  const { yesVotes, totalVotes, requiredPlayers, votingProgress } = getRematchStats();
   
-  // Handle voting for rematch in multiplayer
   const handleRematchVote = async (wantsRematch) => {
-    // Add Android haptic feedback
     if (Platform.OS === 'android') {
       try {
         Vibration.vibrate(50);
-      } catch (e) {
-        console.log('Vibration not available');
-      }
+      } catch (e) {}
     }
     
-    // Only use Firebase if we're in a Firebase multiplayer game
     if (firebase && firebase.currentRoom) {
       try {
         await firebase.updatePlayerData({
-          rematchVote: wantsRematch  // Vote for rematch
+          rematchVote: wantsRematch
         });
         
-        // If rematch has majority votes, handle it (host only)
-        if (firebase && firebase.isHost) {
+        setTimeout(() => {
           const stats = getRematchStats();
+          
           if (stats.totalVotes === stats.requiredPlayers) {
-            // Only process if everyone has voted for rematch
             if (stats.yesVotes === stats.requiredPlayers) {
               handlePlayAgain();
             }
           }
-        }
+        }, 1000);
+        
       } catch (error) {
         console.error('Error updating rematch vote in Firebase:', error);
+        Alert.alert('Error', 'Failed to submit vote. Please try again.');
       }
     }
   };
 
-  // Listen for rematch votes from Firebase
   useEffect(() => {
-    if (firebase && firebase.isHost) {
-      // Check if all players have voted
+    if (firebase && firebase.currentRoom && firebase.players) {
+      const playersWithVotes = Object.entries(firebase.players).filter(([playerId, player]) => 
+        player.rematchVote !== undefined && player.rematchVote !== null
+      );
+      
+      if (playersWithVotes.length > 0) {
+        const clearVotesPromises = playersWithVotes.map(([playerId, player]) => {
+          return firebase.updatePlayerData({
+            rematchVote: null
+          }, playerId);
+        });
+        
+        Promise.all(clearVotesPromises).catch(error => {
+          console.error('Error clearing stale votes:', error);
+        });
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (firebase && firebase.currentRoom && firebase.players) {
       const stats = getRematchStats();
+      
       if (stats.totalVotes === stats.requiredPlayers) {
-        // Only play again if ALL players voted for rematch
         if (stats.yesVotes === stats.requiredPlayers) {
-          handlePlayAgain();
+          setTimeout(() => {
+            handlePlayAgain();
+          }, 2000);
+        } else {
+          if (Platform.OS === 'android') {
+            ToastAndroid.show(
+              `Vote complete: ${stats.yesVotes} yes, ${stats.totalVotes - stats.yesVotes} no`, 
+              ToastAndroid.LONG
+            );
+          }
         }
       }
     }
@@ -589,61 +1104,138 @@ const ResultsScreen = () => {
   
   const handlePlayAgain = async () => {
     try {
-      // Stop the music before navigating
       await stopResultsMusic();
       
-      // Reset game state
-      await hardReset();
-      
-      // Firebase multiplayer implementation
       if (firebase && firebase.currentRoom) {
-        if (firebase && firebase.isHost) {
+        const currentUser = firebase.user;
+        const currentGameState = firebase.gameState;
+        const currentRoom = firebase.currentRoom;
+        
+        const isUserHost = 
+          firebase.isHost || 
+          (currentGameState?.hostId === currentUser?.uid) ||
+          (firebase.players && firebase.players[currentUser?.uid]?.isHost);
+        
+        if (isUserHost) {
           try {
-            // Reset player scores and ready states
-            const playerPromises = Object.keys(firebase.players || {}).map(playerId => {
-              return firebase.updatePlayerData({
-                id: playerId,
-                score: 0,
-                ready: false,
-                rematchVote: undefined
-              });
-            });
+            if (!currentRoom) {
+              throw new Error('Room no longer exists');
+            }
             
-            await Promise.all(playerPromises);
+            if (firebase.cleanupFinishedGame && currentGameState?.hostId === currentUser?.uid) {
+              await firebase.cleanupFinishedGame();
+            }
             
-            // Reset game to waiting state
-            await firebase.updateGameState({
+            if (!firebase.currentRoom) {
+              throw new Error('Room was cleared during cleanup');
+            }
+            
+            const resetData = {
               gameStatus: 'waiting',
               currentQuestionIndex: 0,
               currentPlayerId: null,
               performingDare: false,
-              currentDarePlayerId: null
+              currentDarePlayerId: null,
+              gameData: null,
+              finishedAt: null,
+              gameFinishing: false,
+              answers: null,
+              currentDare: null,
+              dareVotes: null
+            };
+            
+            const updateSuccess = await firebase.updateGameState(resetData);
+            if (!updateSuccess) {
+              throw new Error('Failed to update game state');
+            }
+            
+            const playerPromises = Object.keys(firebase.players || {}).map(async (playerId) => {
+              try {
+                return await firebase.updatePlayerData({
+                  score: 0,
+                  ready: false,
+                  rematchVote: null,
+                }, playerId);
+              } catch (error) {
+                console.error(`Error resetting player ${playerId}:`, error);
+                return false;
+              }
             });
             
-            // Navigate back to lobby
-            navigation.navigate('LobbyScreen', { isHost: true });
+            await Promise.all(playerPromises);
+            
+            setTimeout(() => {
+              navigation.reset({
+                index: 0,
+                routes: [{
+                  name: 'LobbyScreen',
+                  params: {
+                    isHost: true,
+                    roomCode: currentRoom,
+                    isRematch: true,
+                    fromResults: true
+                  }
+                }]
+              });
+            }, 500);
+            
           } catch (error) {
             console.error('Error resetting game in Firebase:', error);
-            Alert.alert('Error', 'Failed to reset game. Returning to home screen.');
-            handleReturnHome();
+            
+            Alert.alert(
+              'Error', 
+              'Failed to reset game. Returning to home screen.',
+              [
+                { 
+                  text: 'OK', 
+                  onPress: () => handleReturnHome() 
+                }
+              ]
+            );
           }
         } else {
-          // Non-host players just return to lobby
-          navigation.navigate('LobbyScreen', { isHost: false });
+          setTimeout(() => {
+            navigation.reset({
+              index: 0,
+              routes: [{
+                name: 'LobbyScreen',
+                params: {
+                  isHost: false,
+                  roomCode: currentRoom,
+                  isRematch: true,
+                  fromResults: true
+                }
+              }]
+            });
+          }, 1000);
         }
+      } else {
+        await hardReset();
+        navigation.navigate('Home');
       }
     } catch (error) {
-      console.error('Error starting new game:', error);
-      navigation.navigate('Home');
+      console.error('Error in rematch process:', error);
+      Alert.alert(
+        'Error', 
+        'Failed to start rematch. Returning to home.',
+        [
+          { 
+            text: 'OK', 
+            onPress: () => handleReturnHome() 
+          }
+        ]
+      );
     }
   };
 
   const handleReturnHome = async () => {
     try {
-      // Stop the music before navigating
       await stopResultsMusic();
       
-      // If in Firebase multiplayer, leave the room
+      if (firebase?.forceCleanup) {
+        await firebase.forceCleanup();
+      }
+      
       if (firebase && firebase.currentRoom) {
         try {
           await firebase.updateGameState({
@@ -651,7 +1243,6 @@ const ResultsScreen = () => {
             finishedAt: new Date().toISOString()
           });
           
-          // Leave room if not host, otherwise wait for players to leave
           if (firebase && !firebase.isHost) {
             await firebase.leaveRoom();
           }
@@ -660,39 +1251,61 @@ const ResultsScreen = () => {
         }
       }
       
-      // Reset game state
-      await hardReset();
-      
-      // Create params with player data to pass to Home
-      const params = playerData && playerData.length > 0 
-        ? { players: playerData.map(p => p.player || p.name) }
-        : undefined;
-      
-      console.log("Navigating to Home with players:", params?.players);
-      
-      // Navigate to home screen with player data
-      navigation.reset({
-        index: 0,
-        routes: [{ 
-          name: 'Home',
-          params
-        }],
-      });
+      if (isMultiplayer) {
+        await hardReset();
+        
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Home' }],
+        });
+      } else {
+        let playerNames = [];
+        
+        if (playerData && playerData.length > 0) {
+          for (const player of playerData) {
+            let playerName = null;
+            
+            if (player.player) playerName = player.player;
+            else if (player.name) playerName = player.name;
+            else if (player.playerName) playerName = player.playerName;
+            
+            if (playerName && typeof playerName === 'string' && playerName.trim()) {
+              playerNames.push(playerName.trim());
+            }
+          }
+        }
+        
+        if (playerNames.length > 0) {
+          setPlayers(playerNames);
+          await resetGame({ resetQuestions: true, resetPlayers: false });
+        } else {
+          await hardReset();
+        }
+        
+        navigation.reset({
+          index: 0,
+          routes: [{ 
+            name: 'Home',
+            params: {
+              playersTransferred: playerNames.length > 0,
+              playerCount: playerNames.length
+            }
+          }],
+        });
+      }
     } catch (error) {
       console.error('Error returning to home:', error);
+      await hardReset();
       navigation.navigate('Home');
     }
   };
 
-  // Sort players by score
   const sortedPlayers = [...(playerData || [])].sort((a, b) => b.score - a.score);
 
-  // Helper function to get dynamic button styles based on player count
   const getButtonStyles = () => {
     const playerCount = sortedPlayers.length;
     const isMultiplePlayerView = playerCount > 2;
     
-    // Make buttons smaller for multiple players
     const basePadding = isMultiplePlayerView ? 
       (Platform.OS === 'android' ? 8 : 10) : 
       (Platform.OS === 'android' ? 10 : 12);
@@ -713,7 +1326,6 @@ const ResultsScreen = () => {
     };
   };
 
-  // Render an enhanced share button with platform-specific styling
   const renderShareButton = () => {
     const playerCount = sortedPlayers.length;
     const isMultiplePlayerView = playerCount > 2;
@@ -737,7 +1349,7 @@ const ResultsScreen = () => {
           activeOpacity={0.7}
         >
           <LinearGradient
-            colors={['#0088cc', '#005580']} // Twitter blue color scheme
+            colors={['#0088cc', '#005580']}
             style={[styles.shareGradient, { padding: shareButtonStyles.padding }]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
@@ -752,7 +1364,6 @@ const ResultsScreen = () => {
     );
   };
 
-  // Platform-specific button rendering with dynamic sizing
   const renderButton = (onPress, style, text, voteCount = null) => {
     const dynamicStyles = getButtonStyles();
     
@@ -797,23 +1408,15 @@ const ResultsScreen = () => {
         resizeMode: 'cover'
       } : {})}
     >
-      {isMultiplayer && (
-        <View style={[
-          styles.multiplayerBanner,
-          Platform.OS === 'android' ? styles.multiplayerBannerAndroid : null
-        ]}>
-          <Ionicons name="people" size={18} color="#FFFFFF" />
-          <Text style={[
-            styles.multiplayerText,
-            Platform.OS === 'android' ? styles.multiplayerTextAndroid : null
-          ]}>
-            {firebase && firebase.currentRoom ? 'Firebase Multiplayer' : 'Multiplayer Mode'}
-          </Text>
-        </View>
-      )}
-      
       <View style={styles.container}>
-        {/* Podium Container - No Scrolling */}
+        {__DEV__ && <AuthDebugInfo firebase={firebase} />}
+        
+        <LevelUpModal 
+          visible={showLevelUpModal}
+          levelInfo={levelInfo}
+          onClose={() => setShowLevelUpModal(false)}
+        />
+
         <View style={styles.podiumContainer}>
           {sortedPlayers.map((player, index) => {
             const isWinner = index === 0;
@@ -821,7 +1424,6 @@ const ResultsScreen = () => {
             const isThird = index === 2;
             const podiumStyles = getPodiumStyles(index, sortedPlayers.length);
             
-            // Platform-specific animation durations
             const animationDuration = Platform.OS === 'android' ? 800 : 1000;
             const pulseDuration = Platform.OS === 'android' ? 1200 : 1500;
             
@@ -857,7 +1459,6 @@ const ResultsScreen = () => {
                 >
                   {isWinner && <FloatingStars />}
                   
-                  {/* Left side - Rank */}
                   <View style={styles.rankContainer}>
                   <Text style={[
                         styles.rankText,
@@ -880,7 +1481,6 @@ const ResultsScreen = () => {
                       )}
                     </View>
 
-                    {/* Center - Player Info */}
                     <View style={styles.playerInfo}>
                       <Text style={[
                         styles.playerName, 
@@ -908,7 +1508,6 @@ const ResultsScreen = () => {
                       </Animatable.Text>
                     </View>
 
-                    {/* Right side - Winner Badge for 1st place */}
                     {isWinner && (
                       <Animatable.View 
                         style={[
@@ -930,9 +1529,18 @@ const ResultsScreen = () => {
                 </Animatable.View>
               );
             })}
+
+            {firebase.isAuthenticated && xpResult && newLevelData && (
+              <XPGainDisplay 
+                xpResult={xpResult}
+                levelData={newLevelData}
+                gameResult={{ packName: getPackName(packStats, route.params) }}
+                isMultiplayer={isMultiplayer}
+                playerCount={playerData.length}
+              />
+            )}
           </View>
           
-          {/* Button Container */}
           <Animatable.View 
             style={[
               styles.buttonContainer,
@@ -941,29 +1549,26 @@ const ResultsScreen = () => {
             animation="bounceIn"
             delay={Platform.OS === 'android' ? 500 : 700}
           >
-            {/* Enhanced Share Results Button */}
             {renderShareButton()}
             
             {isMultiplayer ? (
-              // Multiplayer buttons
               <>
-                {showRematchOption ? (
+                {showRematchOption && firebase && firebase.currentRoom ? (
                   <>
                     {renderButton(
                       () => handleRematchVote(true),
                       styles.playAgainButton,
-                      "Vote to Play Again",
-                      `${yesVotes} of ${requiredPlayers}`
+                      "Vote: Play Again",
+                      `${yesVotes}/${requiredPlayers}`
                     )}
                     
                     {renderButton(
-                      () => handleRematchVote(false),
+                      handleReturnHome,
                       styles.returnButton,
-                      "Vote to Return Home",
-                      `${noVotes} of ${requiredPlayers}`
+                      "Return Home"
                     )}
                     
-                    {totalVotes > 0 && (
+                    {yesVotes > 0 && (
                       <View style={styles.votingProgressContainer}>
                         <View style={[
                           styles.votingProgressBackground,
@@ -972,7 +1577,7 @@ const ResultsScreen = () => {
                           <View 
                              style={[
                               styles.votingProgressFill,
-                              { width: `${votingProgress * 100}%` },
+                              { width: `${(yesVotes / requiredPlayers) * 100}%` },
                               Platform.OS === 'android' && styles.votingProgressFillAndroid
                             ]} 
                           />
@@ -981,8 +1586,17 @@ const ResultsScreen = () => {
                           styles.votingText,
                           Platform.OS === 'android' && styles.votingTextAndroid
                         ]}>
-                          Voting: {totalVotes} of {requiredPlayers} players voted
+                          Rematch Votes: {yesVotes} of {requiredPlayers} want to play again
                         </Text>
+                        {yesVotes === requiredPlayers && (
+                          <Text style={[
+                            styles.votingText,
+                            { color: '#4CAF50', fontWeight: 'bold' },
+                            Platform.OS === 'android' && styles.votingTextAndroid
+                          ]}>
+                            🎉 Unanimous YES! Returning to lobby...
+                          </Text>
+                        )}
                       </View>
                     )}
                   </>
@@ -997,7 +1611,6 @@ const ResultsScreen = () => {
                 )}
               </>
             ) : (
-              // Single player buttons - Only showing Return Home button
               <>
                 {renderButton(
                   handleReturnHome,
@@ -1023,45 +1636,172 @@ const ResultsScreen = () => {
       justifyContent: 'space-between',
       paddingHorizontal: 15,
     },
-    multiplayerBanner: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: 'rgba(0, 100, 255, 0.7)',
-      paddingVertical: 5,
-      width: '100%',
+    
+    // Debug styles (remove in production)
+    debugContainer: {
+      position: 'absolute',
+      top: 10,
+      left: 10,
+      right: 10,
+      backgroundColor: 'rgba(0, 0, 0, 0.8)',
+      padding: 10,
+      borderRadius: 5,
+      zIndex: 1000,
+    },
+    debugTitle: {
+      color: '#FFD700',
+      fontSize: 14,
+      fontWeight: 'bold',
       marginBottom: 5,
     },
-    // Android-specific multiplayer banner styling
-    multiplayerBannerAndroid: {
-      paddingVertical: 4,
-      backgroundColor: 'rgba(0, 100, 255, 0.8)',
-      elevation: 3,
-    },
-    multiplayerText: {
+    debugText: {
       color: '#FFFFFF',
-      fontWeight: 'bold',
-      fontSize: 16,
-      marginLeft: 5,
-      textShadowColor: '#000',
-      textShadowOffset: { width: 1, height: 1 },
-      textShadowRadius: 2,
+      fontSize: 12,
+      marginBottom: 2,
     },
-    // Android-specific multiplayer text styling
-    multiplayerTextAndroid: {
-      fontSize: 14,
-      fontWeight: '700',
-      textShadowColor: undefined,
-      textShadowOffset: undefined,
-      textShadowRadius: undefined,
-      elevation: 2,
-    },
-    // Podium Container - No ScrollView
+    
     podiumContainer: {
       flex: 1,
       justifyContent: 'center',
       paddingVertical: 10,
     },
+    
+    xpGainContainer: {
+      marginHorizontal: 10,
+      marginTop: 15,
+      borderRadius: 15,
+      overflow: 'hidden',
+      elevation: 6,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 3 },
+      shadowOpacity: 0.3,
+      shadowRadius: 4,
+    },
+    xpGainGradient: {
+      padding: 15,
+    },
+    xpGainHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: 8,
+    },
+    xpGainTitle: {
+      color: '#FFFFFF',
+      fontSize: 16,
+      fontWeight: 'bold',
+      marginLeft: 6,
+    },
+    xpGainAmount: {
+      color: '#FFFFFF',
+      fontSize: 24,
+      fontWeight: 'bold',
+      textAlign: 'center',
+      marginBottom: 8,
+    },
+    xpGainDescription: {
+      color: '#E8F5E8',
+      fontSize: 12,
+      textAlign: 'center',
+      marginBottom: 10,
+      fontStyle: 'italic',
+    },
+    xpBreakdown: {
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    xpBreakdownItem: {
+      color: '#E8F5E8',
+      fontSize: 12,
+      marginVertical: 1,
+    },
+    levelProgressSection: {
+      marginTop: 8,
+    },
+    levelProgressHeader: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 8,
+    },
+    levelProgressText: {
+      color: '#FFFFFF',
+      fontSize: 14,
+      fontWeight: 'bold',
+    },
+    levelProgressXP: {
+      color: '#E8F5E8',
+      fontSize: 12,
+    },
+    xpProgressContainer: {
+      width: '100%',
+    },
+    xpProgressBackground: {
+      height: 8,
+      backgroundColor: 'rgba(255, 255, 255, 0.3)',
+      borderRadius: 4,
+      overflow: 'hidden',
+      position: 'relative',
+    },
+    xpProgressFill: {
+      height: '100%',
+      backgroundColor: '#81C784',
+      position: 'absolute',
+      left: 0,
+      borderRadius: 4,
+    },
+    xpProgressGain: {
+      height: '100%',
+      backgroundColor: '#FFC107',
+      position: 'absolute',
+      left: 0,
+      borderRadius: 4,
+    },
+    
+    levelUpOverlay: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      backgroundColor: 'rgba(0, 0, 0, 0.8)',
+      justifyContent: 'center',
+      alignItems: 'center',
+      zIndex: 1000,
+    },
+    levelUpModal: {
+      backgroundColor: '#FFD700',
+      padding: 30,
+      borderRadius: 20,
+      alignItems: 'center',
+      elevation: 20,
+      shadowColor: '#FFD700',
+      shadowOffset: { width: 0, height: 10 },
+      shadowOpacity: 0.8,
+      shadowRadius: 20,
+    },
+    levelUpTitle: {
+      fontSize: 28,
+      fontWeight: 'bold',
+      color: '#000',
+      marginBottom: 10,
+    },
+    levelUpBadge: {
+      fontSize: 48,
+      marginBottom: 10,
+    },
+    levelUpLevel: {
+      fontSize: 24,
+      fontWeight: 'bold',
+      color: '#000',
+      marginBottom: 5,
+    },
+    levelUpSubtitle: {
+      fontSize: 16,
+      color: '#333',
+      textAlign: 'center',
+    },
+    
     playerContainer: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -1077,7 +1817,6 @@ const ResultsScreen = () => {
       borderColor: 'rgba(255,255,255,0.2)',
       overflow: 'hidden',
     },
-    // Android-specific player container styling
     playerContainerAndroid: {
       borderWidth: 1.5,
       shadowColor: undefined,
@@ -1093,7 +1832,6 @@ const ResultsScreen = () => {
       shadowOpacity: 0.6,
       shadowRadius: 15,
     },
-    // Android-specific winner container styling
     winnerContainerAndroid: {
       borderWidth: 2,
       shadowColor: undefined,
@@ -1114,7 +1852,6 @@ const ResultsScreen = () => {
       textShadowOffset: { width: 2, height: 2 },
       textShadowRadius: 4,
     },
-    // Android-specific rank text styling
     rankTextAndroid: {
       fontWeight: '700',
       textShadowColor: undefined,
@@ -1127,7 +1864,6 @@ const ResultsScreen = () => {
       textShadowColor: '#000',
       textShadowRadius: 10,
     },
-    // Android-specific winner rank styling
     winnerRankAndroid: {
       textShadowColor: undefined,
       textShadowOffset: undefined,
@@ -1146,7 +1882,6 @@ const ResultsScreen = () => {
       textShadowOffset: { width: -1, height: 1 },
       textShadowRadius: 10,
     },
-    // Android-specific player name styling
     playerNameAndroid: {
       fontWeight: '700',
       textShadowColor: undefined,
@@ -1162,7 +1897,6 @@ const ResultsScreen = () => {
       textShadowOffset: { width: 1, height: 1 },
       textShadowRadius: 3,
     },
-    // Android-specific player score styling
     playerScoreAndroid: {
       fontWeight: '700',
       marginTop: 3,
@@ -1174,17 +1908,11 @@ const ResultsScreen = () => {
     winnerText: {
       color: '#FFFFFF',
     },
-    // Android-specific winner text styling
-    winnerTextAndroid: {
-      // Keep same as base
-    },
+    winnerTextAndroid: {},
     winnerScore: {
       color: '#00FF00',
     },
-    // Android-specific winner score styling
-    winnerScoreAndroid: {
-      // Keep same as base
-    },
+    winnerScoreAndroid: {},
     winnerBadge: {
       backgroundColor: '#FFD700',
       paddingHorizontal: 12,
@@ -1197,7 +1925,6 @@ const ResultsScreen = () => {
       shadowRadius: 7,
       transform: [{ rotate: '10deg' }],
     },
-    // Android-specific winner badge styling
     winnerBadgeAndroid: {
       paddingHorizontal: 10,
       paddingVertical: 5,
@@ -1213,29 +1940,25 @@ const ResultsScreen = () => {
       fontWeight: 'bold',
       fontSize: 12,
     },
-    // Android-specific winner badge text styling
     winnerBadgeTextAndroid: {
       fontSize: 11,
       fontWeight: '700',
     },
-    // Updated button container styles
     buttonContainer: {
       padding: 15,
       paddingBottom: Platform.OS === 'ios' ? 30 : 15,
       paddingTop: 10,
     },
-    // Android-specific button container styling
     buttonContainerAndroid: {
       padding: 12,
       paddingTop: 8,
+      paddingBottom: 50,
     },
-    // Button wrapper for Android TouchableNativeFeedback
     buttonWrapper: {
       borderRadius: 20,
       marginBottom: 8,
       overflow: 'hidden',
     },
-    // Updated button styles - more compact
     button: {
       padding: 12,
       borderRadius: 20,
@@ -1250,7 +1973,6 @@ const ResultsScreen = () => {
       marginBottom: 8,
       minHeight: 50,
     },
-    // Android-specific button styling
     buttonAndroid: {
       padding: 12,
       borderRadius: 0,
@@ -1275,7 +1997,6 @@ const ResultsScreen = () => {
       backgroundColor: '#4CAF50',
       borderColor: '#2E7D32',
     },
-    // Updated button text styles - smaller
     buttonText: {
       color: '#000000',
       fontSize: 18,
@@ -1285,7 +2006,6 @@ const ResultsScreen = () => {
       textShadowRadius: 5,
       textAlign: 'center',
     },
-    // Android-specific button text styling
     buttonTextAndroid: {
       fontSize: 16,
       fontWeight: '700',
@@ -1294,7 +2014,6 @@ const ResultsScreen = () => {
       textShadowRadius: undefined,
       elevation: 3,
     },
-    // Updated vote count styles - smaller
     voteCount: {
       color: '#FFFFFF',
       fontSize: 14,
@@ -1303,7 +2022,6 @@ const ResultsScreen = () => {
       textShadowOffset: { width: 0, height: 1 },
       textShadowRadius: 2,
     },
-    // Android-specific vote count styling
     voteCountAndroid: {
       fontSize: 12,
       marginTop: 3,
@@ -1324,7 +2042,6 @@ const ResultsScreen = () => {
       borderRadius: 4,
       overflow: 'hidden',
     },
-    // Android-specific voting progress background styling
     votingProgressBackgroundAndroid: {
       height: 6,
       borderRadius: 3,
@@ -1333,7 +2050,6 @@ const ResultsScreen = () => {
       height: '100%',
       backgroundColor: '#FFD700',
     },
-    // Android-specific voting progress fill styling
     votingProgressFillAndroid: {
       backgroundColor: '#FFC107',
     },
@@ -1343,7 +2059,6 @@ const ResultsScreen = () => {
       marginTop: 4,
       fontStyle: 'italic',
     },
-    // Android-specific voting text styling
     votingTextAndroid: {
       fontSize: 11,
       marginTop: 3,
@@ -1366,7 +2081,6 @@ const ResultsScreen = () => {
     trophyContainer: {
       marginTop: 3,
     },
-    // Enhanced share button styles - more compact
     shareButton: {
       width: '100%',
       borderRadius: 20,
@@ -1398,4 +2112,4 @@ const ResultsScreen = () => {
     },
   });
 
-  export default ResultsScreen;
+export default ResultsScreen;

@@ -26,7 +26,8 @@ import { useSettings } from '../Context/Settings';
 import { useCustomDares } from '../Context/CustomDaresContext';
 import { debounce } from 'lodash';
 import { useFocusEffect } from '@react-navigation/native';
-import iapManager, { PRODUCT_IDS, DARES_TO_PRODUCT_MAP } from '../Context/IAPManager';
+// Updated import for RevenueCat
+import revenueCatManager, { PRODUCT_IDS, DARES_TO_PRODUCT_MAP } from '../Context/RevenueCatManager';
 import { CommonActions } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -195,10 +196,7 @@ const DarePackSelectionScreen = ({ navigation }) => {
   const [showDareCounts, setShowDareCounts] = useState(false);
   const [purchaseStates, setPurchaseStates] = useState({});
 
-  // NEW: Add visible packs state for promo integration
-  const [visiblePacks, setVisiblePacks] = useState([]);
-
-  // SIMPLIFIED PURCHASE STATE - Track which packs are being purchased
+  // Track which packs are being purchased
   const [purchasingPacks, setPurchasingPacks] = useState(new Set());
   const [showPurchaseDialog, setShowPurchaseDialog] = useState(false);
   const [pendingProduct, setPendingProduct] = useState(null);
@@ -215,20 +213,20 @@ const DarePackSelectionScreen = ({ navigation }) => {
     }, duration);
   }, []);
 
-  // Initialize IAP silently on mount
+  // Initialize RevenueCat on mount
   useEffect(() => {
-    const initializeIAP = async () => {
+    const initializeRevenueCat = async () => {
       try {
-        console.log('🛒 Initializing IAP silently...');
-        await iapManager.initializeSilently();
-        console.log('✅ IAP manager initialized silently');
+        console.log('🛒 Initializing RevenueCat...');
+        await revenueCatManager.initialize();
+        console.log('✅ RevenueCat manager initialized');
       } catch (error) {
-        console.log('⚠️ Silent IAP initialization failed:', error.message);
+        console.log('⚠️ RevenueCat initialization failed:', error.message);
         // Don't show error - just log it
       }
     };
     
-    initializeIAP();
+    initializeRevenueCat();
   }, []);
 
   useFocusEffect(
@@ -282,8 +280,6 @@ const DarePackSelectionScreen = ({ navigation }) => {
     
     const unsubscribe = navigation.addListener('focus', () => {
       console.log('Screen focused');
-      // NEW: Reload visible packs and purchase states when screen focused
-      loadVisiblePacks();
       checkPurchaseStates();
     });
 
@@ -297,22 +293,19 @@ const DarePackSelectionScreen = ({ navigation }) => {
       const customCounts = {};
       
       try {
-        console.log('📊 Loading pack counts and dare counts with promo integration...');
-        
-        // NEW: Load visible packs first
-        const visiblePacksArray = await loadVisiblePacks();
+        console.log('📊 Loading pack counts and dare counts...');
         
         if (Platform.OS === 'android') {
           const batchSize = 3;
-          for (let i = 0; i < visiblePacksArray.length; i += batchSize) {
-            const batchPacks = visiblePacksArray.slice(i, i + batchSize);
+          for (let i = 0; i < packs.length; i += batchSize) {
+            const batchPacks = packs.slice(i, i + batchSize);
             for (const pack of batchPacks) {
               counts[pack.name] = Array.isArray(pack.dares) ? pack.dares.length : 0;
               customCounts[pack.name] = await getCustomDareCount(pack.name);
             }
           }
         } else {
-          for (const pack of visiblePacksArray) {
+          for (const pack of packs) {
             counts[pack.name] = Array.isArray(pack.dares) ? pack.dares.length : 0;
             customCounts[pack.name] = await getCustomDareCount(pack.name);
           }
@@ -340,86 +333,23 @@ const DarePackSelectionScreen = ({ navigation }) => {
     });
   }, []);
 
-  // NEW: Pack visibility configuration for hidden dares packs
-  const DARES_PACK_VISIBILITY = {
-    // Example: Add any hidden dares packs here
-    // 'Secret Dares': { hide: true },     // Hidden until unlocked via promo
-    // 'VIP Premium': { hide: true },      // Hidden until unlocked via promo
-    // 'Hidden Spicy': { hide: true },     // Hidden until unlocked via promo
-    
-    // To make existing packs hidden, add them here:
-    // 'Spicy': { hide: true },           // Would hide Spicy pack until unlocked
-    // 'Couples': { hide: true },         // Would hide Couples pack until unlocked
-  };
-
-  // NEW: Function to check if a dares pack should be visible
-  const shouldShowDaresPack = async (pack) => {
-    try {
-      // Check if pack has visibility configuration
-      const packConfig = DARES_PACK_VISIBILITY[pack.name];
-      
-      // If no config or not hidden, always show
-      if (!packConfig || !packConfig.hide) {
-        return true;
-      }
-      
-      // If hidden, only show if unlocked via promo or IAP
-      if (pack.isPremium) {
-        // Map pack names to product keys for promo integration
-        let packKey = '';
-        switch (pack.name) {
-          case 'Spicy':
-            packKey = 'spicy';
-            break;
-          case 'House Party':
-            packKey = 'houseparty';
-            break;
-          case 'Couples':
-            packKey = 'couples';
-            break;
-          case 'Bar':
-            packKey = 'bar';
-            break;
-          // Add any hidden premium packs here
-          default:
-            return false; // Unknown hidden pack
-        }
-        
-        if (packKey) {
-          // Use enhanced promo-integrated method
-          const isUnlocked = await iapManager.isDaresPurchased(packKey);
-          return isUnlocked;
-        }
-      }
-      
-      // For non-premium hidden packs, you could add other unlock logic here
-      return false;
-    } catch (error) {
-      console.error(`Error checking visibility for dares pack ${pack.name}:`, error);
-      return true; // Default to visible on error
-    }
-  };
-
-  // NEW: Updated checkPurchaseStates with promo integration
-  // NEW: Updated checkPurchaseStates with promo integration
+  // Updated checkPurchaseStates for RevenueCat
   const checkPurchaseStates = async () => {
     try {
       const states = {};
       
-      console.log('📊 Checking dare pack purchase states with promo integration...');
+      console.log('📊 Checking dare pack purchase states with RevenueCat...');
       
-      if (!iapManager.isInitialized) {
-        await iapManager.initializeSilently();
+      if (!revenueCatManager.isInitialized) {
+        await revenueCatManager.initialize();
       }
       
       // Check everything bundle first
-      const hasBundle = await iapManager.isPurchased(PRODUCT_IDS.EVERYTHING_BUNDLE);
+      const hasBundle = await revenueCatManager.isPurchased(PRODUCT_IDS.EVERYTHING_BUNDLE);
       console.log('✅ Everything bundle purchased:', hasBundle);
       
-      // Check each visible pack individually using enhanced promo-integrated methods
-      const packsToCheck = visiblePacks.length > 0 ? visiblePacks : packs;
-      
-      for (const pack of packsToCheck) {
+      // Check each pack individually
+      for (const pack of packs) {
         if (!pack.isPremium) {
           states[pack.name] = true;
           continue;
@@ -430,7 +360,7 @@ const DarePackSelectionScreen = ({ navigation }) => {
           continue;
         }
         
-        // Map pack names to product keys for promo integration
+        // Map pack names to product keys
         let packKey = '';
         switch (pack.name) {
           case 'Spicy':
@@ -447,14 +377,14 @@ const DarePackSelectionScreen = ({ navigation }) => {
             break;
         }
         
-        // NEW: Use enhanced promo-integrated method
+        // Use RevenueCat to check dare pack availability
         if (packKey) {
-          const isUnlocked = await iapManager.isDaresPurchased(packKey);
-          states[pack.name] = isUnlocked;
+          const isUnlocked = await revenueCatManager.isDaresPackAvailable(packKey);
+          states[pack.name] = isUnlocked.isAvailable;
           
           // Only log detailed info in dev mode
           if (__DEV__) {
-            console.log(`🔍 Promo-integrated check for ${pack.name} (${packKey}):`, isUnlocked);
+            console.log(`🔍 RevenueCat check for ${pack.name} (${packKey}):`, isUnlocked.isAvailable);
           }
         } else {
           states[pack.name] = false;
@@ -464,15 +394,14 @@ const DarePackSelectionScreen = ({ navigation }) => {
       // Add Everything Bundle to purchase states
       states[PRODUCT_IDS.EVERYTHING_BUNDLE] = hasBundle;
       
-      console.log('✅ Dare pack purchase states updated with promo integration');
+      console.log('✅ Dare pack purchase states updated with RevenueCat');
       
       setPurchaseStates(states);
     } catch (error) {
       console.error('❌ Error checking purchase states:', error);
       
       const fallbackStates = {};
-      const packsToCheck = visiblePacks.length > 0 ? visiblePacks : packs;
-      packsToCheck.forEach(pack => {
+      packs.forEach(pack => {
         fallbackStates[pack.name] = !pack.isPremium;
       });
       console.log('⚠️ Using fallback purchase states due to error');
@@ -480,32 +409,7 @@ const DarePackSelectionScreen = ({ navigation }) => {
     }
   };
 
-  // NEW: Function to load visible packs (separated for reuse)
-  const loadVisiblePacks = async () => {
-    try {
-      console.log('👀 Loading visible dares packs...');
-      
-      const allPacks = packs;
-      const visiblePacksArray = [];
-      
-      for (const pack of allPacks) {
-        const shouldShow = await shouldShowDaresPack(pack);
-        if (shouldShow) {
-          visiblePacksArray.push(pack);
-        }
-      }
-      
-      console.log('👀 Visible dares packs after promo filtering:', visiblePacksArray.map(p => p.name));
-      setVisiblePacks(visiblePacksArray);
-      
-      return visiblePacksArray;
-    } catch (error) {
-      console.error('Error loading visible packs:', error);
-      return packs; // Fallback to all packs
-    }
-  };
-
-  // SIMPLIFIED PURCHASE HANDLING
+  // Updated purchase handling for RevenueCat
   const handlePurchase = async (pack) => {
     console.log('🛒 Starting purchase for pack:', pack.name);
     
@@ -538,19 +442,12 @@ const DarePackSelectionScreen = ({ navigation }) => {
     const productId = DARES_TO_PRODUCT_MAP[packKey];
     console.log('✅ Product ID resolved:', productId);
     
-    const product = iapManager.getProductById(productId);
-    if (!product) {
-      console.error('❌ Product not found in store:', productId);
-      Alert.alert('Product Unavailable', 'This pack is temporarily unavailable. Please try again later.');
-      return;
-    }
-    
-    // Set up purchase flow
+    // Set up purchase flow with basic product info
     setPendingProduct({
       ...pack,
       productId,
-      price: product.localizedPrice,
-      storeTitle: product.title
+      price: pack.price ? `$${pack.price}` : '$3.99',
+      storeTitle: pack.name
     });
     setShowPurchaseDialog(true);
   };
@@ -565,8 +462,8 @@ const DarePackSelectionScreen = ({ navigation }) => {
     showToastMessage(`Starting purchase for ${pendingProduct.name}...`);
     
     try {
-      // Use the new callback-based purchase method
-      await iapManager.purchaseProductWithCallback(pendingProduct.productId, (result) => {
+      // Use RevenueCat's callback-based purchase method
+      await revenueCatManager.purchaseProductWithCallback(pendingProduct.productId, (result) => {
         console.log('Purchase completed:', result);
         
         // Remove from purchasing set
@@ -580,9 +477,8 @@ const DarePackSelectionScreen = ({ navigation }) => {
           console.log('✅ Purchase successful, refreshing pack states...');
           showToastMessage('🎉 Purchase successful!');
           
-          // NEW: Refresh both visible packs and purchase states
-          setTimeout(async () => {
-            await loadVisiblePacks();
+          // Refresh purchase states
+          setTimeout(() => {
             checkPurchaseStates();
           }, 1000);
           
@@ -617,61 +513,16 @@ const DarePackSelectionScreen = ({ navigation }) => {
   const handleEverythingBundlePurchase = () => {
     console.log('💎 Everything Bundle purchase initiated');
     
-    const bundleProduct = iapManager.getProductById(PRODUCT_IDS.EVERYTHING_BUNDLE);
-    if (bundleProduct) {
-      setPendingProduct({
-        name: 'Everything Bundle',
-        productId: PRODUCT_IDS.EVERYTHING_BUNDLE,
-        price: bundleProduct.localizedPrice,
-        storeTitle: bundleProduct.title,
-        description: 'All Premium Packs + Future Updates',
-        image: require('../assets/DaresOnly/spicy.jpg') // Use a representative image
-      });
-      setShowPurchaseDialog(true);
-    } else {
-      Alert.alert(
-        "Purchase Everything Bundle",
-        "Get unlimited access to all premium dare packs including future releases for just $49.99. This is a one-time purchase.",
-        [
-          { text: "Cancel", style: "cancel" },
-          {
-            text: "Purchase",
-            onPress: async () => {
-              setPurchasingPacks(prev => new Set(prev).add('everything_bundle'));
-              showToastMessage("Starting Everything Bundle purchase...");
-              
-              try {
-                await iapManager.purchaseProductWithCallback(PRODUCT_IDS.EVERYTHING_BUNDLE, (result) => {
-                  setPurchasingPacks(prev => {
-                    const newSet = new Set(prev);
-                    newSet.delete('everything_bundle');
-                    return newSet;
-                  });
-
-                  if (result.success) {
-                    showToastMessage('🎉 Everything Bundle purchased successfully!');
-                    setTimeout(async () => {
-                      await loadVisiblePacks();
-                      checkPurchaseStates();
-                    }, 1000);
-                  } else if (!result.cancelled) {
-                    showToastMessage(`Bundle purchase failed: ${result.error}`);
-                  }
-                });
-              } catch (error) {
-                console.error('❌ Bundle purchase error:', error);
-                setPurchasingPacks(prev => {
-                  const newSet = new Set(prev);
-                  newSet.delete('everything_bundle');
-                  return newSet;
-                });
-                showToastMessage('Bundle purchase failed. Please try again.');
-              }
-            }
-          }
-        ]
-      );
-    }
+    // Set up bundle purchase
+    setPendingProduct({
+      name: 'Everything Bundle',
+      productId: PRODUCT_IDS.EVERYTHING_BUNDLE,
+      price: '$49.99',
+      storeTitle: 'Everything Bundle',
+      description: 'All Premium Packs + Future Updates',
+      image: require('../assets/DaresOnly/spicy.jpg') // Use a representative image
+    });
+    setShowPurchaseDialog(true);
   };
 
   const getPreviewDares = useCallback(async (pack, count = 2) => {
@@ -856,7 +707,7 @@ const DarePackSelectionScreen = ({ navigation }) => {
       isPremium: false
     },
     {
-      name: 'Adventure',
+      name: 'Adventure Seekers',
       image: require('../assets/DaresOnly/adventure.jpg'),
       description: 'Challenge your limits with thrilling and adventurous dares perfect for the fearless.',
       dares: require('../Packs/DaresOnly/adventure_seekers.json'),
@@ -1052,7 +903,7 @@ const DarePackSelectionScreen = ({ navigation }) => {
             </View>
             
             <Text style={styles.securityNote}>
-              🔒 Secure payment processed by Apple
+              🔒 Secure payment processed by {Platform.OS === 'ios' ? 'Apple' : 'Google Play'}
             </Text>
           </View>
         </View>
@@ -1116,7 +967,7 @@ const DarePackSelectionScreen = ({ navigation }) => {
             </View>
           ) : (
             <FlatList
-              data={visiblePacks} // NEW: Use visible packs instead of all packs
+              data={packs}
               renderItem={renderItem}
               keyExtractor={item => item.name}
               numColumns={COLUMNS}

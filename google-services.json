@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "387771805925",
+    "firebase_url": "https://triviadare-92612-default-rtdb.firebaseio.com",
     "project_id": "triviadare-92612",
     "storage_bucket": "triviadare-92612.firebasestorage.app"
   },
@@ -12,7 +13,20 @@
           "package_name": "com.playsigns.triviadare"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "387771805925-u2628jetlp51bv1i1cdirevn5lhq35dt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.playsigns.triviadare",
+            "certificate_hash": "89870504fc957de8ddadf78a57ad1e7f424e4798"
+          }
+        },
+        {
+          "client_id": "387771805925-piiobtq6i59csplfrq90384iaqft1jl2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyC9ZIOwNr61n7x38GFIM3cbu1MJNtlgLUQ"
@@ -20,7 +34,20 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "387771805925-piiobtq6i59csplfrq90384iaqft1jl2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "387771805925-0cclqsl4n158ker96fapsfu95l26eapu.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.playsigns.triviadare",
+                "app_store_id": "6741808172"
+              }
+            }
+          ]
         }
       }
     }

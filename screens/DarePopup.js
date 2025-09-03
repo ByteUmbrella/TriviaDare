@@ -26,12 +26,10 @@ const getDeviceType = () => {
   const aspectRatio = height / width;
   
   if (Platform.OS === 'ios') {
-    // iPad detection - iPads typically have lower aspect ratios
     if ((width >= 768 && height >= 1024) || aspectRatio < 1.6) {
       return 'tablet';
     }
   } else {
-    // Android tablet detection
     if (width >= 600 || aspectRatio < 1.6) {
       return 'tablet';
     }
@@ -41,25 +39,32 @@ const getDeviceType = () => {
 };
 
 const isTablet = () => getDeviceType() === 'tablet';
+const isSmallScreen = () => height < 700;
 
 // Responsive scaling functions
 const responsiveFont = (phoneSize) => {
   if (isTablet()) {
-    return Math.round(phoneSize * 1.3); // 30% larger fonts for tablets
+    return Math.round(phoneSize * 1.3);
+  } else if (isSmallScreen()) {
+    return Math.round(phoneSize * 0.9);
   }
   return phoneSize;
 };
 
 const responsiveSpacing = (phoneSize) => {
   if (isTablet()) {
-    return Math.round(phoneSize * 1.4); // 40% larger spacing for tablets
+    return Math.round(phoneSize * 1.4);
+  } else if (isSmallScreen()) {
+    return Math.round(phoneSize * 0.8);
   }
   return phoneSize;
 };
 
 const responsiveSize = (phoneSize) => {
   if (isTablet()) {
-    return Math.round(phoneSize * 1.25); // 25% larger sizes for tablets
+    return Math.round(phoneSize * 1.25);
+  } else if (isSmallScreen()) {
+    return Math.round(phoneSize * 0.9);
   }
   return phoneSize;
 };
@@ -84,6 +89,9 @@ const DarePopup = ({
   const [randomDare, setRandomDare] = useState(null);
   const [usedDares, setUsedDares] = useState(new Set());
   const [fadeAnim] = useState(new Animated.Value(0));
+  
+  // New UI state for collapsible points
+  const [showPointsBreakdown, setShowPointsBreakdown] = useState(false);
   
   // New multiplayer state
   const [hasVoted, setHasVoted] = useState(false);
@@ -157,6 +165,9 @@ const DarePopup = ({
         dareProcessedRef.current = false;
         resultFadeAnim.setValue(0);
       }
+      
+      // Reset UI state
+      setShowPointsBreakdown(false);
       
       // Start fade-in animation
       Animated.timing(fadeAnim, {
@@ -306,8 +317,6 @@ const DarePopup = ({
 
     return (
       <View style={styles.pointsBreakdownContainer}>
-        <Text style={styles.pointsBreakdownTitle}>Dare Worth:</Text>
-        
         <View style={styles.pointsBreakdownRow}>
           <Text style={styles.pointsBreakdownLabel}>Base Points:</Text>
           <Text style={styles.pointsBreakdownValue}>+{Math.round(baseDarePoints)}</Text>
@@ -340,81 +349,38 @@ const DarePopup = ({
           </View>
         )}
         
-        <View style={[styles.pointsBreakdownRow, styles.totalPointsRow]}>
-          <Text style={styles.totalPointsLabel}>Total:</Text>
-          <Text style={styles.totalPointsValue}>{finalDarePoints} pts</Text>
-        </View>
-        
-        {streakInfo && (
-          <Text style={styles.streakInfoText}>
-            {streakInfo.currentStreak > 0 
-              ? `Current streak: ${streakInfo.currentStreak} dares`
-              : 'Complete this dare to start a streak!'
-            }
-          </Text>
-        )}
+        <Text style={styles.streakInfoText}>
+          {streakInfo && streakInfo.currentStreak > 0 
+            ? `Current streak: ${streakInfo.currentStreak} dares`
+            : 'Complete this dare to start a streak!'
+          }
+        </Text>
       </View>
     );
   };
 
-  // Platform specific button rendering for single player mode
+  // FIXED: Simplified single player button rendering - remove Android-specific complications
   const renderSinglePlayerButtons = () => {
-    if (Platform.OS === 'android') {
-      return (
-        <>
-          <View style={[styles.buttonWrapper, styles.completedButtonWrapper]}>
-            <TouchableNativeFeedback
-              background={TouchableNativeFeedback.Ripple('#FFFFFF', false)}
-              onPress={() => handleDareCompleted(true)}
-            >
-              <View style={[styles.button, styles.completedButton, styles.buttonAndroid]}>
-                <Text style={[styles.buttonText, styles.buttonTextAndroid]}>
-                  Dare Completed
-                </Text>
-                <Text style={[styles.pointsText, styles.buttonTextAndroid]}>
-                  +{darePoints} pts
-                </Text>
-              </View>
-            </TouchableNativeFeedback>
-          </View>
-
-          <View style={[styles.buttonWrapper, styles.notCompletedButtonWrapper]}>
-            <TouchableNativeFeedback
-              background={TouchableNativeFeedback.Ripple('#FFFFFF', false)}
-              onPress={() => handleDareCompleted(false)}
-            >
-              <View style={[styles.button, styles.notCompletedButton, styles.buttonAndroid]}>
-                <Text style={[styles.buttonText, styles.buttonTextAndroid]}>
-                  Dare Not Completed
-                </Text>
-                <Text style={[styles.pointsText, styles.buttonTextAndroid]}>
-                  +0 pts
-                </Text>
-              </View>
-            </TouchableNativeFeedback>
-          </View>
-        </>
-      );
-    }
-
     return (
-      <>
+      <View style={styles.votingButtons}>
         <TouchableOpacity
           style={[styles.button, styles.completedButton]}
           onPress={() => handleDareCompleted(true)}
+          activeOpacity={0.8}
         >
-          <Text style={styles.buttonText}>Dare Completed</Text>
-          <Text style={styles.pointsText}>+{darePoints} pts</Text>
+          <Text style={[styles.buttonText, styles.buttonTextCompleted]}>Completed</Text>
+          <Text style={[styles.pointsText, styles.buttonTextCompleted]}>+{darePoints} pts</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={[styles.button, styles.notCompletedButton]}
           onPress={() => handleDareCompleted(false)}
+          activeOpacity={0.8}
         >
-          <Text style={styles.buttonText}>Dare Not Completed</Text>
-          <Text style={styles.pointsText}>+0 pts</Text>
+          <Text style={[styles.buttonText, styles.buttonTextNotCompleted]}>Not Completed</Text>
+          <Text style={[styles.pointsText, styles.buttonTextNotCompleted]}>+0 pts</Text>
         </TouchableOpacity>
-      </>
+      </View>
     );
   };
   
@@ -464,31 +430,35 @@ const DarePopup = ({
             : `Did ${currentPlayer} complete the dare successfully?`}
         </Text>
 
-        <TouchableOpacity
-          style={[styles.button, styles.completedButton]}
-          onPress={() => handleDareCompleted(true)}
-          disabled={isClosing}
-        >
-          <Text style={styles.buttonText}>
-            {isPerformingDare 
-              ? "I Completed It" 
-              : "Vote: Completed"}
-          </Text>
-          <Text style={styles.pointsText}>+{darePoints} pts</Text>
-        </TouchableOpacity>
+        <View style={styles.votingButtons}>
+          <TouchableOpacity
+            style={[styles.button, styles.completedButton]}
+            onPress={() => handleDareCompleted(true)}
+            disabled={isClosing}
+            activeOpacity={0.8}
+          >
+            <Text style={[styles.buttonText, styles.buttonTextCompleted]}>
+              {isPerformingDare 
+                ? "Completed" 
+                : "Completed"}
+            </Text>
+            <Text style={[styles.pointsText, styles.buttonTextCompleted]}>+{darePoints} pts</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          style={[styles.button, styles.notCompletedButton]}
-          onPress={() => handleDareCompleted(false)}
-          disabled={isClosing}
-        >
-          <Text style={styles.buttonText}>
-            {isPerformingDare
-              ? "I Didn't Complete It"
-              : "Vote: Not Completed"}
-          </Text>
-          <Text style={styles.pointsText}>+0 pts</Text>
-        </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.button, styles.notCompletedButton]}
+            onPress={() => handleDareCompleted(false)}
+            disabled={isClosing}
+            activeOpacity={0.8}
+          >
+            <Text style={[styles.buttonText, styles.buttonTextNotCompleted]}>
+              {isPerformingDare
+                ? "Not Completed"
+                : "Not Completed"}
+            </Text>
+            <Text style={[styles.pointsText, styles.buttonTextNotCompleted]}>+0 pts</Text>
+          </TouchableOpacity>
+        </View>
       </>
     );
   };
@@ -547,16 +517,9 @@ const DarePopup = ({
                 styles.dareCounterText,
                 Platform.OS === 'android' ? styles.dareCounterTextAndroid : {}
               ]}>
-                {isMultiplayer ? "DARE CHALLENGE" : "DARE"}
+                DARE CHALLENGE
               </Text>
             </View>
-
-            {isMultiplayer && (
-              <View style={styles.multiplayerIndicator}>
-                <Ionicons name="people" size={responsiveSize(16)} color="#FFD700" />
-                <Text style={styles.multiplayerText}>Multiplayer Mode</Text>
-              </View>
-            )}
 
             <View style={[
               styles.dareContainer,
@@ -570,8 +533,25 @@ const DarePopup = ({
               </Text>
             </View>
 
-            {/* NEW: Dynamic Points Breakdown */}
-            {renderPointsBreakdown()}
+            {/* Collapsible Points Section */}
+            <TouchableOpacity 
+              style={[
+                styles.pointsContainer,
+                showPointsBreakdown && styles.pointsContainerExpanded
+              ]}
+              onPress={() => setShowPointsBreakdown(!showPointsBreakdown)}
+              activeOpacity={0.7}
+            >
+              <View style={styles.pointsHeader}>
+                <Text style={styles.pointsTitle}>Dare Worth:</Text>
+                <Text style={styles.totalPoints}>{darePoints} pts</Text>
+                <Text style={styles.expandText}>
+                  {showPointsBreakdown ? 'Tap to hide breakdown' : 'Tap to show breakdown'}
+                </Text>
+              </View>
+              
+              {showPointsBreakdown && renderPointsBreakdown()}
+            </TouchableOpacity>
 
             {/* Vote result animation overlay */}
             {isMultiplayer && voteResult && (
@@ -734,33 +714,18 @@ const styles = StyleSheet.create({
     fontSize: responsiveFont(16),
     fontWeight: '700',
   },
-  multiplayerIndicator: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    paddingHorizontal: responsiveSpacing(10),
-    paddingVertical: responsiveSpacing(5),
-    borderRadius: responsiveSize(10),
-    marginBottom: responsiveSpacing(15),
-  },
-  multiplayerText: {
-    color: '#FFD700',
-    marginLeft: responsiveSpacing(5),
-    fontWeight: 'bold',
-    fontSize: responsiveFont(14),
-  },
   dareContainer: {
     width: '100%',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    borderRadius: responsiveSize(10),
+    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+    borderRadius: responsiveSize(15),
     padding: responsiveSpacing(20),
-    marginBottom: responsiveSpacing(20),
-    borderWidth: 1,
+    marginBottom: responsiveSpacing(15),
+    borderWidth: 2,
     borderColor: '#FFD700',
     ...Platform.select({
       ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
+        shadowColor: '#FFD700',
+        shadowOffset: { width: 0, height: 0 },
         shadowOpacity: 0.3,
         shadowRadius: 4,
       },
@@ -776,17 +741,18 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     textAlign: 'center',
     lineHeight: responsiveFont(24),
+    fontWeight: '500',
   },
   dareTextAndroid: {
     fontSize: responsiveFont(16),
     lineHeight: responsiveFont(22),
   },
-  // NEW: Dynamic Points Breakdown Styles
-  pointsBreakdownContainer: {
+  // Collapsible Points Section
+  pointsContainer: {
     width: '100%',
-    backgroundColor: 'rgba(255, 215, 0, 0.1)',
-    borderRadius: responsiveSize(10),
-    padding: responsiveSpacing(15),
+    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+    borderRadius: responsiveSize(12),
+    padding: responsiveSpacing(12),
     marginBottom: responsiveSpacing(15),
     borderWidth: 1,
     borderColor: '#FFD700',
@@ -802,12 +768,35 @@ const styles = StyleSheet.create({
       },
     }),
   },
-  pointsBreakdownTitle: {
+  pointsContainerExpanded: {
+    backgroundColor: 'rgba(255, 215, 0, 0.1)',
+  },
+  pointsHeader: {
+    alignItems: 'center',
+  },
+  pointsTitle: {
     fontSize: responsiveFont(16),
     fontWeight: 'bold',
     color: '#FFD700',
-    textAlign: 'center',
-    marginBottom: responsiveSpacing(10),
+    marginBottom: responsiveSpacing(5),
+  },
+  totalPoints: {
+    fontSize: responsiveFont(22),
+    color: '#FFD700',
+    fontWeight: 'bold',
+    marginBottom: responsiveSpacing(5),
+  },
+  expandText: {
+    fontSize: responsiveFont(12),
+    color: '#AAA',
+    fontStyle: 'italic',
+  },
+  // Points Breakdown
+  pointsBreakdownContainer: {
+    marginTop: responsiveSpacing(10),
+    paddingTop: responsiveSpacing(10),
+    borderTopWidth: 1,
+    borderTopColor: '#FFD700',
   },
   pointsBreakdownRow: {
     flexDirection: 'row',
@@ -836,25 +825,6 @@ const styles = StyleSheet.create({
   streakText: {
     color: '#FF9800',
   },
-  totalPointsRow: {
-    borderTopWidth: 1,
-    borderTopColor: '#FFD700',
-    marginTop: responsiveSpacing(5),
-    paddingTop: responsiveSpacing(5),
-  },
-  totalPointsLabel: {
-    fontSize: responsiveFont(16),
-    color: '#FFD700',
-    fontWeight: 'bold',
-    flex: 1,
-  },
-  totalPointsValue: {
-    fontSize: responsiveFont(18),
-    color: '#FFD700',
-    fontWeight: 'bold',
-    minWidth: responsiveSize(60),
-    textAlign: 'right',
-  },
   streakInfoText: {
     fontSize: responsiveFont(12),
     color: '#CCCCCC',
@@ -862,27 +832,22 @@ const styles = StyleSheet.create({
     marginTop: responsiveSpacing(8),
     fontStyle: 'italic',
   },
-  buttonWrapper: {
+  // FIXED: Simplified button styling that works on all platforms
+  votingButtons: {
+    flexDirection: 'row',
+    gap: responsiveSpacing(10),
     width: '100%',
-    borderRadius: responsiveSize(25),
-    marginVertical: responsiveSpacing(8),
-    overflow: 'hidden',
-  },
-  completedButtonWrapper: {
-    backgroundColor: '#4CAF50',
-  },
-  notCompletedButtonWrapper: {
-    backgroundColor: '#f44336',
   },
   button: {
-    width: '100%',
+    flex: 1,
     paddingVertical: responsiveSpacing(15),
-    paddingHorizontal: responsiveSpacing(20),
+    paddingHorizontal: responsiveSpacing(15),
     borderRadius: responsiveSize(25),
-    marginVertical: responsiveSpacing(8),
-    borderWidth: 1,
+    borderWidth: 2,
     borderColor: '#FFD700',
     alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: responsiveSize(70),
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -890,13 +855,10 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.3,
         shadowRadius: 3,
       },
+      android: {
+        elevation: 5,
+      },
     }),
-  },
-  buttonAndroid: {
-    elevation: 5,
-    marginVertical: 0,
-    borderRadius: 0,
-    paddingVertical: responsiveSpacing(16),
   },
   completedButton: {
     backgroundColor: '#4CAF50',
@@ -904,28 +866,23 @@ const styles = StyleSheet.create({
   notCompletedButton: {
     backgroundColor: '#f44336',
   },
+  // FIXED: Simplified text styling with proper color contrast
   buttonText: {
-    color: 'white',
-    fontSize: responsiveFont(18),
+    fontSize: responsiveFont(15),
     fontWeight: 'bold',
     textAlign: 'center',
-    textShadowColor: '#000',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+    marginBottom: responsiveSpacing(2),
   },
-  buttonTextAndroid: {
-    fontSize: responsiveFont(16),
-    fontWeight: '700',
-    textShadowColor: undefined,
-    textShadowOffset: undefined,
-    textShadowRadius: undefined,
-    elevation: 2,
+  buttonTextCompleted: {
+    color: '#FFFFFF',
+  },
+  buttonTextNotCompleted: {
+    color: '#FFFFFF',
   },
   pointsText: {
-    color: 'white',
-    fontSize: responsiveFont(14),
-    marginTop: responsiveSpacing(5),
+    fontSize: responsiveFont(12),
     fontWeight: 'bold',
+    textAlign: 'center',
   },
   // Multiplayer-specific styles
   votingInstructionText: {

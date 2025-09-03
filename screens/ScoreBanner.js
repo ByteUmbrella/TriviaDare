@@ -11,25 +11,22 @@ import {
   Vibration 
 } from 'react-native';
 
-// AnimatedScore component with Android optimizations and fixed undefined score display
 const AnimatedScore = memo(({ score, isLeader }) => {
   const animatedValue = React.useRef(new Animated.Value(1)).current;
-  // FIX: Always default to 0 if score is undefined/null
   const displayScore = score || 0;
   const [prevScore, setPrevScore] = useState(displayScore);
 
   useEffect(() => {
     if (displayScore !== prevScore) {
-      // Platform-specific animation parameters
-      const frictionValue = Platform.OS === 'android' ? 4 : 3; // Higher friction on Android for smoother animation
-      const toValue = Platform.OS === 'android' ? 1.15 : 1.2; // Smaller scale change on Android
+      const frictionValue = Platform.OS === 'android' ? 4 : 3;
+      const toValue = Platform.OS === 'android' ? 1.15 : 1.2;
       
       Animated.sequence([
         Animated.spring(animatedValue, {
           toValue: toValue,
           useNativeDriver: true,
           friction: frictionValue,
-          tension: Platform.OS === 'android' ? 40 : 50, // Lower tension for smoother Android animations
+          tension: Platform.OS === 'android' ? 40 : 50,
         }),
         Animated.spring(animatedValue, {
           toValue: 1,
@@ -41,7 +38,6 @@ const AnimatedScore = memo(({ score, isLeader }) => {
       setPrevScore(displayScore);
     }
     
-    // Cleanup animation on unmount
     return () => {
       animatedValue.stopAnimation();
     };
@@ -55,7 +51,6 @@ const AnimatedScore = memo(({ score, isLeader }) => {
           { 
             transform: [{ scale: animatedValue }],
           },
-          // Platform-specific text styling
           Platform.OS === 'android' ? styles.scoreAndroid : null
         ]}
       >
@@ -64,7 +59,6 @@ const AnimatedScore = memo(({ score, isLeader }) => {
       {isLeader && (
         <Text style={[
           styles.leaderIcon,
-          // Platform-specific icon styling
           Platform.OS === 'android' ? styles.leaderIconAndroid : null
         ]}>👑</Text>
       )}
@@ -72,15 +66,13 @@ const AnimatedScore = memo(({ score, isLeader }) => {
   );
 });
 
-// Light component with Android optimizations
 const Light = memo(({ delay }) => {
   const opacity = React.useRef(new Animated.Value(0.3)).current;
 
   useEffect(() => {
     const animate = () => {
-      // Platform-specific animation parameters
-      const duration = Platform.OS === 'android' ? 500 : 600; // Faster on Android
-      const delayMs = Platform.OS === 'android' ? delay * 80 : delay * 100; // Less delay on Android
+      const duration = Platform.OS === 'android' ? 500 : 600;
+      const delayMs = Platform.OS === 'android' ? delay * 80 : delay * 100;
       
       Animated.sequence([
         Animated.timing(opacity, {
@@ -101,7 +93,6 @@ const Light = memo(({ delay }) => {
 
     animate();
     
-    // Cleanup animation on unmount
     return () => {
       opacity.stopAnimation();
     };
@@ -111,7 +102,6 @@ const Light = memo(({ delay }) => {
     <Animated.View style={[
       styles.light, 
       { opacity },
-      // Platform-specific light styling
       Platform.OS === 'android' ? styles.lightAndroid : null
     ]} />
   );
@@ -119,14 +109,12 @@ const Light = memo(({ delay }) => {
 
 const LightStrip = memo(() => (
   <View style={styles.lightStrip}>
-    {/* Reduce number of lights on Android for better performance */}
     {[...Array(Platform.OS === 'android' ? 15 : 20)].map((_, i) => (
       <Light key={i} delay={i % 5} />
     ))}
   </View>
 ));
 
-// TimerBar component with ONLY gameshow bulbs (green progress bar removed)
 const TimerBar = memo(({ timeLeft, maxTime, isPaused }) => {
   const progress = timeLeft / maxTime;
   const scaleAnim = React.useRef(new Animated.Value(1)).current;
@@ -134,14 +122,12 @@ const TimerBar = memo(({ timeLeft, maxTime, isPaused }) => {
 
   useEffect(() => {
     if (!isPaused) {
-      // Add flashing effect when time is low
       if (timeLeft <= 10) {
-        // Create pulsing animation for low time
         Animated.loop(
           Animated.sequence([
             Animated.timing(flashAnim, {
               toValue: 1,
-              duration: timeLeft <= 5 ? 300 : 500, // Faster flashing when very low
+              duration: timeLeft <= 5 ? 300 : 500,
               useNativeDriver: false,
             }),
             Animated.timing(flashAnim, {
@@ -152,7 +138,6 @@ const TimerBar = memo(({ timeLeft, maxTime, isPaused }) => {
           ])
         ).start();
         
-        // Add scale pulsing for urgency
         Animated.loop(
           Animated.sequence([
             Animated.timing(scaleAnim, {
@@ -168,22 +153,18 @@ const TimerBar = memo(({ timeLeft, maxTime, isPaused }) => {
           ])
         ).start();
         
-        // Add vibration feedback on Android for low time
         if (Platform.OS === 'android' && timeLeft === 5) {
           try {
             Vibration.vibrate(50);
           } catch (e) {
-            console.log('Vibration not available');
           }
         }
       } else {
-        // Stop animations if time is not low
         flashAnim.setValue(0);
         scaleAnim.setValue(1);
       }
     }
     
-    // Cleanup animations on unmount
     return () => {
       scaleAnim.stopAnimation();
       flashAnim.stopAnimation();
@@ -192,12 +173,8 @@ const TimerBar = memo(({ timeLeft, maxTime, isPaused }) => {
 
   return (
     <View style={styles.timerContainer}>
-      {/* GREEN PROGRESS BAR REMOVED - Only timer bulbs remain */}
-      
-      {/* Timer bulbs/lights that you want to keep */}
       <View style={styles.gameShowLights}>
         {Array.from({ length: 10 }).map((_, index) => {
-          // Calculate if this light should be on based on time remaining
           const lightPosition = index / 10;
           const isLightOn = lightPosition <= progress;
           
@@ -207,7 +184,6 @@ const TimerBar = memo(({ timeLeft, maxTime, isPaused }) => {
               style={[
                 styles.gameShowLight,
                 isLightOn && (timeLeft <= 5 ? styles.gameShowLightUrgent : styles.gameShowLightOn),
-                // Add pulsing animation to active lights when time is critical
                 isLightOn && timeLeft <= 5 && {
                   transform: [{ scale: scaleAnim }]
                 }
@@ -220,19 +196,17 @@ const TimerBar = memo(({ timeLeft, maxTime, isPaused }) => {
   );
 });
 
-// FireText component with Android optimizations
 const FireText = memo(({ text, isHot }) => {
   const scaleAnim = React.useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
     if (isHot) {
-      // Platform-specific animation parameters
-      const duration = Platform.OS === 'android' ? 400 : 500; // Faster on Android
+      const duration = Platform.OS === 'android' ? 400 : 500;
       
       Animated.loop(
         Animated.sequence([
           Animated.timing(scaleAnim, {
-            toValue: Platform.OS === 'android' ? 1.03 : 1.05, // Less scale on Android
+            toValue: Platform.OS === 'android' ? 1.03 : 1.05,
             duration: duration,
             useNativeDriver: true,
           }),
@@ -247,7 +221,6 @@ const FireText = memo(({ text, isHot }) => {
       scaleAnim.setValue(1);
     }
     
-    // Cleanup animation on unmount
     return () => {
       scaleAnim.stopAnimation();
     };
@@ -262,7 +235,6 @@ const FireText = memo(({ text, isHot }) => {
             transform: [{ scale: scaleAnim }],
             color: isHot ? '#FFA500' : '#FFFFFF',
           },
-          // Platform-specific player name styling
           Platform.OS === 'android' ? styles.playerNameAndroid : null
         ]}
       >
@@ -271,7 +243,6 @@ const FireText = memo(({ text, isHot }) => {
       {isHot && (
         <Text style={[
           styles.streakIcon,
-          // Platform-specific streak icon styling
           Platform.OS === 'android' ? styles.streakIconAndroid : null
         ]}>🔥</Text>
       )}
@@ -279,7 +250,6 @@ const FireText = memo(({ text, isHot }) => {
   );
 });
 
-// PlayerScore component with Android optimizations and fixed score display
 const PlayerScore = memo(({ 
   playerName, 
   score, 
@@ -290,14 +260,12 @@ const PlayerScore = memo(({
 }) => {
   const scaleAnim = React.useRef(new Animated.Value(1)).current;
   const isHot = streakCount >= 3;
-  // FIX: Always default to 0 if score is undefined/null
   const displayScore = score || 0;
 
   useEffect(() => {
     if (isHighlighted) {
-      // Platform-specific animation parameters
-      const frictionValue = Platform.OS === 'android' ? 4 : 3; // Higher friction on Android
-      const toValue = Platform.OS === 'android' ? 1.05 : 1.1; // Less scale on Android
+      const frictionValue = Platform.OS === 'android' ? 4 : 3;
+      const toValue = Platform.OS === 'android' ? 1.05 : 1.1;
       
       Animated.sequence([
         Animated.spring(scaleAnim, {
@@ -313,7 +281,6 @@ const PlayerScore = memo(({
       ]).start();
     }
     
-    // Cleanup animation on unmount
     return () => {
       scaleAnim.stopAnimation();
     };
@@ -328,7 +295,6 @@ const PlayerScore = memo(({
         styles.scoreContainer,
         isLeader && styles.leaderContainer,
         isHot && styles.hotContainer,
-        // Platform-specific container styling
         Platform.OS === 'android' && isLeader && styles.leaderContainerAndroid,
         Platform.OS === 'android' && isHot && styles.hotContainerAndroid,
         Platform.OS === 'android' && styles.scoreContainerAndroid
@@ -347,14 +313,12 @@ const PlayerScore = memo(({
       <View style={[
         styles.lightBar,
         isHot && styles.hotLightBar,
-        // Platform-specific light bar styling
         Platform.OS === 'android' && isHot && styles.hotLightBarAndroid
       ]} />
     </Animated.View>
   );
 });
 
-// Main ScoreBanner component with Android optimizations and auto-scrolling and fixed score handling
 const ScoreBanner = ({ 
   players = [], 
   scores = [], 
@@ -368,7 +332,6 @@ const ScoreBanner = ({
   const [streaks, setStreaks] = useState(new Array(players.length).fill(0));
   const [previousScores, setPreviousScores] = useState(new Array(players.length).fill(0));
   
-  // FIX: Use useMemo to prevent infinite re-renders
   const safeScores = React.useMemo(() => {
     return scores.map(score => score || 0);
   }, [scores]);
@@ -384,50 +347,40 @@ const ScoreBanner = ({
   const containerWidth = useRef(0);
   const isScrolling = useRef(false);
 
-  // Auto-scroll logic when there are more than 3 players
   useEffect(() => {
-    // Only enable auto-scroll if there are more than 3 players
     if (players.length > 3 && scrollViewRef.current) {
       const startAutoScroll = () => {
         if (scrollTimer.current) {
           clearInterval(scrollTimer.current);
         }
 
-        // Calculate if scrolling is needed (content width > container width)
         if (scrollWidth.current > containerWidth.current) {
           scrollTimer.current = setInterval(() => {
-            // Only scroll if the user isn't currently manually scrolling
             if (!isScrolling.current) {
-              // Increment scroll position
               scrollPosition.current += 1;
               
-              // Reset scroll position when we reach the end
               if (scrollPosition.current > scrollWidth.current - containerWidth.current) {
                 scrollPosition.current = 0;
                 
-                // To avoid jerkiness, use scrollTo with zero animation for reset
                 scrollViewRef.current?.scrollTo({
                   x: 0,
                   animated: false
                 });
               } else {
-                // Apply smooth scroll
                 scrollViewRef.current?.scrollTo({
                   x: scrollPosition.current,
                   animated: true
                 });
               }
             }
-          }, 50); // Adjust speed as needed - lower is faster
+          }, 50);
         }
       };
 
-      // Start auto-scrolling after a delay to let the UI render properly
       const initTimer = setTimeout(() => {
         startAutoScroll();
       }, 1000);
 
-      // Get content width after render
       setTimeout(() => {
         if (scrollViewRef.current) {
           scrollViewRef.current.measure((x, y, width, height, pageX, pageY) => {
@@ -436,7 +389,6 @@ const ScoreBanner = ({
         }
       }, 500);
 
-      // Cleanup timers on unmount
       return () => {
         clearTimeout(initTimer);
         if (scrollTimer.current) {
@@ -446,71 +398,52 @@ const ScoreBanner = ({
     }
   }, [players.length]);
 
-  // Handle content size change to recalculate scroll area
   const handleContentSizeChange = (width) => {
     scrollWidth.current = width;
   };
 
-  // Handle container layout to get its width
   const handleLayout = (event) => {
     containerWidth.current = event.nativeEvent.layout.width;
   };
 
-  // Pause auto-scroll when user is manually scrolling
   const handleScrollBeginDrag = () => {
     isScrolling.current = true;
   };
 
-  // Resume auto-scroll after user stops manually scrolling
   const handleScrollEndDrag = (event) => {
-    // Update current scroll position based on where user left off
     scrollPosition.current = event.nativeEvent.contentOffset.x;
     
-    // Wait a moment before restarting auto-scroll
     setTimeout(() => {
       isScrolling.current = false;
-    }, 3000); // Wait 3 seconds after user stops scrolling
+    }, 3000);
   };
 
-  // Streaks calculation and update with fixed score handling
   useEffect(() => {
     if (currentPlayer !== null && currentPlayer < safeScores.length) {
       const newStreaks = [...streaks];
       
-      // FIX: Use safe scores for streak calculation
       const currentPlayerScore = safeScores[currentPlayer];
       const previousPlayerScore = previousScores[currentPlayer] || 0;
-      
-      console.log('🎯 Streak calculation debug:', {
-        currentPlayer,
-        currentPlayerScore,
-        previousPlayerScore,
-        willIncrement: currentPlayerScore > previousPlayerScore
-      });
       
       if (currentPlayerScore > previousPlayerScore) {
         newStreaks[currentPlayer]++;
         
-        // Add Android vibration feedback for streak milestone
         if (Platform.OS === 'android' && newStreaks[currentPlayer] === 3) {
           try {
             Vibration.vibrate(100);
           } catch (e) {
-            console.log('Vibration not available');
           }
         }
       } else {
         newStreaks[currentPlayer] = 0;
       }
 
-      // Reset streaks for other players
       players.forEach((_, index) => {
         if (index !== currentPlayer) {
           newStreaks[index] = 0;
         }
       });
 
-      // Only update if streaks actually changed
       const streaksChanged = JSON.stringify(newStreaks) !== JSON.stringify(streaks);
       const scoresChanged = JSON.stringify(safeScores) !== JSON.stringify(previousScores);
       
@@ -522,17 +455,16 @@ const ScoreBanner = ({
         setPreviousScores([...safeScores]);
       }
     }
-  }, [safeScores, currentPlayer, players.length]); // Removed streaks and previousScores from dependencies to prevent loops
+  }, [safeScores, currentPlayer, players.length]);
 
-  // Platform-specific toggle button rendering
   const renderToggleButton = () => {
     if (Platform.OS === 'android') {
       return (
         <TouchableOpacity 
           style={[styles.toggleButton, styles.toggleButtonAndroid]} 
           onPress={toggleScores}
-          activeOpacity={0.6} // More responsive feel on Android
-          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} // Larger touch target for Android
+          activeOpacity={0.6}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         >
           <Text style={[styles.toggleButtonText, styles.toggleButtonTextAndroid]}>
             {showScores ? "↑" : "↓"}
@@ -558,7 +490,6 @@ const ScoreBanner = ({
     <View style={styles.wrapper}>
       <View style={[
         styles.bannerContainer,
-        // Platform-specific banner styling
         Platform.OS === 'android' ? styles.bannerContainerAndroid : null
       ]}>
         <View style={styles.topDecoration}>
@@ -573,7 +504,6 @@ const ScoreBanner = ({
             horizontal 
             showsHorizontalScrollIndicator={false} 
             contentContainerStyle={styles.scrollContainer}
-            // Android-specific scroll optimizations
             overScrollMode={Platform.OS === 'android' ? 'never' : 'auto'}
             bounces={Platform.OS === 'ios'}
             removeClippedSubviews={Platform.OS === 'android'}
@@ -586,9 +516,9 @@ const ScoreBanner = ({
               <PlayerScore
                 key={`player-${index}`}
                 playerName={playerName}
-                score={safeScores[index]} // Use safe scores
+                score={safeScores[index]}
                 showScores={showScores}
-                isLeader={safeScores[index] === maxScore && maxScore > 0} // Use safe scores
+                isLeader={safeScores[index] === maxScore && maxScore > 0}
                 streakCount={streaks[index]}
                 isHighlighted={currentPlayer === index}
               />
@@ -609,7 +539,6 @@ const ScoreBanner = ({
 };
 
 const styles = StyleSheet.create({
-  // Original styles
   wrapper: {
     width: '100%',
     backgroundColor: 'transparent',
@@ -621,11 +550,10 @@ const styles = StyleSheet.create({
     borderColor: '#FFD700',
     paddingBottom: 10,
   },
-  // Android-specific banner styling
   bannerContainerAndroid: {
-    borderBottomWidth: 1.5, // Slightly thinner border for better appearance
+    borderBottomWidth: 1.5,
     paddingBottom: 8,
-    elevation: 6, // Use elevation for shadow effect
+    elevation: 6,
   },
   topDecoration: {
     height: 8,
@@ -646,9 +574,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     marginHorizontal: 2,
   },
-  // Android-specific light styling
   lightAndroid: {
-    width: 5, // Slightly smaller for better performance
+    width: 5,
     height: 5,
     borderRadius: 2.5,
   },
@@ -676,11 +603,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  // Android-specific score container styling
   scoreContainerAndroid: {
-    padding: 6, // Slightly more compact
-    borderWidth: 1, // Thinner border
-    elevation: 3, // Use elevation for shadow effect
+    padding: 6,
+    borderWidth: 1,
+    elevation: 3,
   },
   nameContainer: {
     flexDirection: 'row',
@@ -702,14 +628,13 @@ const styles = StyleSheet.create({
     textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 2,
   },
-  // Android-specific player name styling
   playerNameAndroid: {
-    fontSize: 14, // Slightly smaller for better Android display
-    fontWeight: '700', // Android may have issues with certain font weights
+    fontSize: 14,
+    fontWeight: '700',
     textShadowColor: undefined,
     textShadowOffset: undefined,
     textShadowRadius: undefined,
-    elevation: 2, // Use elevation instead of text shadow
+    elevation: 2,
   },
   score: {
     color: '#FFD700',
@@ -720,14 +645,13 @@ const styles = StyleSheet.create({
     textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 2,
   },
-  // Android-specific score styling
   scoreAndroid: {
-    fontSize: 22, // Slightly smaller for better Android display
-    fontWeight: '700', // Android may have issues with certain font weights
+    fontSize: 22,
+    fontWeight: '700',
     textShadowColor: undefined,
     textShadowOffset: undefined,
     textShadowRadius: undefined,
-    elevation: 3, // Use elevation instead of text shadow
+    elevation: 3,
   },
   toggleButton: {
     width: 30,
@@ -738,41 +662,36 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     marginRight: 10,
   },
-  // Android-specific toggle button styling
   toggleButtonAndroid: {
-    width: 28, // Slightly smaller
+    width: 28,
     height: 28,
     borderRadius: 14,
-    elevation: 4, // Use elevation for shadow effect
+    elevation: 4,
   },
   toggleButtonText: {
     color: '#000',
     fontSize: 18,
     fontWeight: 'bold',
   },
-  // Android-specific toggle button text styling
   toggleButtonTextAndroid: {
-    fontSize: 16, // Slightly smaller
-    fontWeight: '700', // Android may have issues with certain font weights
+    fontSize: 16,
+    fontWeight: '700',
   },
   leaderIcon: {
     fontSize: 16,
     marginLeft: 5,
   },
-  // Android-specific leader icon styling
   leaderIconAndroid: {
-    fontSize: 14, // Slightly smaller for better Android display
+    fontSize: 14,
   },
   streakIcon: {
     fontSize: 14,
     marginLeft: 5,
   },
-  // Android-specific streak icon styling
   streakIconAndroid: {
-    fontSize: 12, // Slightly smaller for better Android display
+    fontSize: 12,
   },
 
-  // Timer-related styles - UPDATED (green bar removed)
   timerContainer: {
     width: '100%',
     position: 'absolute',
@@ -780,20 +699,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   
-  // GREEN PROGRESS BAR STYLES REMOVED:
-  // timerBarBackground and timerBarFill styles deleted
-  
-  // Game show lights for timer - ENHANCED
   gameShowLights: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '96%',
     position: 'absolute',
-    bottom: -5, // Repositioned since no background bar
+    bottom: -5,
     alignSelf: 'center',
   },
   gameShowLight: {
-    width: 16, // Larger lights for better visibility
+    width: 16,
     height: 16,
     borderRadius: 8,
     backgroundColor: 'rgba(255, 255, 255, 0.3)',
@@ -802,7 +717,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 2,
   },
   gameShowLightOn: {
-    backgroundColor: '#FFD700', // Gold when active
+    backgroundColor: '#FFD700',
     borderColor: '#FFD700',
     shadowColor: '#FFD700',
     shadowOffset: { width: 0, height: 0 },
@@ -815,7 +730,7 @@ const styles = StyleSheet.create({
     }),
   },
   gameShowLightUrgent: {
-    backgroundColor: '#FF3D00', // Red when time is critical
+    backgroundColor: '#FF3D00',
     borderColor: '#FF3D00',
     shadowColor: '#FF3D00',
     shadowOffset: { width: 0, height: 0 },
@@ -828,7 +743,6 @@ const styles = StyleSheet.create({
     }),
   },
   
-  // Special states
   leaderContainer: {
     borderColor: '#FFD700',
     borderWidth: 2,
@@ -838,14 +752,13 @@ const styles = StyleSheet.create({
     shadowRadius: 5,
     elevation: 5,
   },
-  // Android-specific leader container styling
   leaderContainerAndroid: {
-    borderWidth: 1.5, // Thinner border
+    borderWidth: 1.5,
     shadowColor: undefined,
     shadowOffset: undefined,
     shadowOpacity: undefined,
     shadowRadius: undefined,
-    elevation: 6, // Use elevation for shadow effect
+    elevation: 6,
   },
   hotContainer: {
     borderColor: '#FF4500',
@@ -856,14 +769,13 @@ const styles = StyleSheet.create({
     shadowRadius: 5,
     elevation: 5,
   },
-  // Android-specific hot container styling
   hotContainerAndroid: {
-    borderWidth: 1.5, // Thinner border
+    borderWidth: 1.5,
     shadowColor: undefined,
     shadowOffset: undefined,
     shadowOpacity: undefined,
     shadowRadius: undefined,
-    elevation: 6, // Use elevation for shadow effect
+    elevation: 6,
   },
   lightBar: {
     height: 2,
@@ -880,13 +792,12 @@ const styles = StyleSheet.create({
     shadowRadius: 5,
     elevation: 5,
   },
-  // Android-specific hot light bar styling
   hotLightBarAndroid: {
     shadowColor: undefined,
     shadowOffset: undefined,
     shadowOpacity: undefined,
     shadowRadius: undefined,
-    elevation: 4, // Use elevation for shadow effect
+    elevation: 4,
   },
 });
 

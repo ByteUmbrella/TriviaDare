@@ -6652,8 +6652,8 @@
     },
     {
       "Question ID": "ENTERTAINMENT_666",
-      "Question Text": "What are the names of Timon and Pumbaa's meerkat and warthog in 'The Lion King'?",
-      "Option A": "Timon and Pumbaa",
+      "Question Text": "What are the names of the meerkat and warthog in 'The Lion King'?",
+      "Option A": "Timon and Pumba",
       "Option B": "Zazu and Rafiki",
       "Option C": "Ed and Banzai",
       "Option D": "Shenzi and Ed",
@@ -7042,7 +7042,7 @@
     },
     {
       "Question ID": "ENTERTAINMENT_705",
-      "Question Text": "In which Star Wars film did Harrison Ford first work with George Lucas?",
+      "Question Text": "In which film did Harrison Ford first work with George Lucas?",
       "Option A": "A New Hope",
       "Option B": "American Graffiti",
       "Option C": "Raiders of the Lost Ark",

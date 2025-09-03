@@ -24,11 +24,9 @@ import { useSettings } from '../Context/Settings';
 import { useFocusEffect } from '@react-navigation/native';
 import * as Animatable from 'react-native-animatable';
 
-// Achievement tracking imports
 import { achievementTracker } from '../Context/AchievementTracker';
 import { loadAchievements } from '../Context/AchievementModal';
 
-// Keep all your existing imports for packs
 import spicy from '../Packs/DaresOnly/spicy.json';
 import adventureseekers from '../Packs/DaresOnly/adventure_seekers.json';
 import bar from '../Packs/DaresOnly/bar.json';
@@ -42,17 +40,14 @@ import houseparty from '../Packs/DaresOnly/house_party.json'
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
-// Device type detection and responsive functions
 const getDeviceType = () => {
   const aspectRatio = SCREEN_HEIGHT / SCREEN_WIDTH;
   
   if (Platform.OS === 'ios') {
-    // iPad detection - iPads typically have lower aspect ratios
     if ((SCREEN_WIDTH >= 768 && SCREEN_HEIGHT >= 1024) || aspectRatio < 1.6) {
       return 'tablet';
     }
   } else {
-    // Android tablet detection
     if (SCREEN_WIDTH >= 600 || aspectRatio < 1.6) {
       return 'tablet';
     }
@@ -63,49 +58,43 @@ const getDeviceType = () => {
 
 const isTablet = () => getDeviceType() === 'tablet';
 
-// Responsive scaling functions
 const responsiveFont = (phoneSize) => {
   if (isTablet()) {
-    return Math.round(phoneSize * 1.3); // 30% larger fonts for tablets
+    return Math.round(phoneSize * 1.3);
   }
   return phoneSize;
 };
 
 const responsiveSpacing = (phoneSize) => {
   if (isTablet()) {
-    return Math.round(phoneSize * 1.4); // 40% larger spacing for tablets
+    return Math.round(phoneSize * 1.4);
   }
   return phoneSize;
 };
 
 const responsiveSize = (phoneSize) => {
   if (isTablet()) {
-    return Math.round(phoneSize * 1.25); // 25% larger sizes for tablets
+    return Math.round(phoneSize * 1.25);
   }
   return phoneSize;
 };
 
-// Enhanced responsive font scaling function
 const scaleFontSize = (size) => {
   if (isTablet()) {
-    // For tablets, use both screen scaling and our responsive scaling
     const screenScaleFactor = Math.min(SCREEN_WIDTH / 375, SCREEN_HEIGHT / 812);
-    const tabletScale = Math.max(screenScaleFactor * 1.2, 1.3); // Ensure minimum 30% increase
+    const tabletScale = Math.max(screenScaleFactor * 1.2, 1.3);
     return Math.round(size * tabletScale);
   } else {
-    // For phones, use original scaling logic
     const scaleFactor = Math.min(SCREEN_WIDTH / 375, SCREEN_HEIGHT / 812);
     return Math.round(size * scaleFactor);
   }
 };
 
-// Achievement tracking helper function
-const trackAchievementSafely = async (trackingFunction, ...args) => {
+const trackAchievementSafely = async (trackingFunction) => {
   try {
-    await trackingFunction(...args);
+    await trackingFunction();
   } catch (error) {
     console.error('Achievement tracking error:', error);
-    // Don't throw - we don't want achievement tracking to break gameplay
   }
 };
 
@@ -135,7 +124,6 @@ const packImages = {
   houseparty: require('../assets/DaresOnly/houseparty.jpg'),
 };
 
-// Enhanced Casino-style Alert Component
 const CasinoAlert = ({ visible, title, message, onCancel, onConfirm, cancelText = "Cancel", confirmText = "Confirm" }) => {
   return (
     <Modal
@@ -208,7 +196,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [isFirstRender, setIsFirstRender] = useState(true);
   
-  // Custom alert state
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertConfig, setAlertConfig] = useState({
     title: '',
@@ -218,7 +205,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
     cancelText: 'No'
   });
 
-  // Dealer-style Animation values
   const cardPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   const cardOpacity = useRef(new Animated.Value(1)).current;
   const cardRotation = useRef(new Animated.Value(0)).current;
@@ -230,7 +216,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
   const nextCardScale = useRef(new Animated.Value(0.9)).current;
   const cardFlipRotation = useRef(new Animated.Value(0)).current;
   
-  // Additional animation values
   const revealAnim = useRef(new Animated.Value(0)).current;
   const chipsFallAnim = useRef(new Animated.Value(0)).current;
   const buttonScaleAnim = useRef(new Animated.Value(1)).current;
@@ -242,30 +227,29 @@ const DareOnlyScreen = ({ navigation, route }) => {
   const { width, height } = Dimensions.get('window');
   const isLandscape = width > height;
   
-  // ACHIEVEMENT INTEGRATION: Track game start when component mounts
   useEffect(() => {
     const trackGameStart = async () => {
       if (players && players.length > 0 && !isLoading) {
-        await trackAchievementSafely(
-          achievementTracker.trackGameStart, 
-          players.map(player => player.name || player)
-        );
+        await trackAchievementSafely(async () => {
+          await achievementTracker.trackGameStart(
+            players.map(player => player.name || player),
+            'DaresONLY',
+            packName
+          );
+        });
       }
     };
     
     trackGameStart();
-  }, [players, isLoading]);
+  }, [players, isLoading, packName]);
   
-  // Animation for initial card entrance (dealer style)
   useEffect(() => {
     if (isFirstRender && !isLoading && !showResults) {
-      // Start with card off-screen (as if dealer is holding it)
       cardPosition.setValue({ x: -SCREEN_WIDTH, y: 100 });
       cardOpacity.setValue(0);
       cardRotation.setValue(-15);
       cardScale.setValue(0.9);
       
-      // Animate card being dealt onto the table
       Animated.parallel([
           Animated.timing(cardPosition, {
               toValue: { x: 0, y: 0 },
@@ -304,7 +288,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
     }
   }, [isFirstRender, isLoading, showResults]);
   
-  // Start card shine animation
   useEffect(() => {
     if (!isLoading && !showResults) {
       Animated.loop(
@@ -324,7 +307,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
     }
   }, [isLoading, showResults]);
 
-  // Handle Android back button
   useFocusEffect(
     React.useCallback(() => {
       if (Platform.OS === 'android') {
@@ -333,7 +315,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
             handleShowResults();
             return true;
           }
-          // Show custom confirmation dialog instead of standard Alert
           showCustomAlert({
             title: "Cash Out",
             message: "Are you sure you want to end this game and cash out?",
@@ -350,7 +331,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
     }, [isGameOver])
   );
 
-  // Custom alert function
   const showCustomAlert = (config) => {
     setAlertConfig({
       title: config.title || 'Alert',
@@ -362,10 +342,8 @@ const DareOnlyScreen = ({ navigation, route }) => {
     setAlertVisible(true);
   };
 
-  // Casino lighting effects
   useEffect(() => {
     if (showResults) {
-      // Start spotlight animation
       Animated.loop(
         Animated.sequence([
           Animated.timing(spotlightAnim, {
@@ -381,7 +359,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
         ])
       ).start();
 
-      // Start casino lights animation
       Animated.loop(
         Animated.sequence([
           Animated.timing(casinoLightsAnim, {
@@ -397,7 +374,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
         ])
       ).start();
 
-      // Start chips falling animation
       Animated.timing(chipsFallAnim, {
         toValue: 1,
         duration: 2000,
@@ -406,7 +382,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
     }
   }, [showResults]);
 
-  // Keep all your existing useEffects here
   useEffect(() => {
     async function loadFont() {
       setIsLoading(true);
@@ -418,7 +393,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
         setFontLoaded(true);
       } catch (error) {
         console.error('Error loading fonts:', error);
-        // Fall back to system font if loading fails
         setFontLoaded(true);
       } finally {
         setIsLoading(false);
@@ -475,7 +449,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
     );
   }, [dareCount, players.length]);
 
-  // Function to get the current round
   const getCurrentRound = () => {
     return Math.min(...daresAsked);
   };
@@ -492,69 +465,67 @@ const DareOnlyScreen = ({ navigation, route }) => {
     }).start();
   };
 
-  // ACHIEVEMENT INTEGRATION: Modified handleShowResults to track game completion
   const handleShowResults = async () => {
-    // Track game completion before showing results
-    await trackAchievementSafely(
-      achievementTracker.trackGameComplete, 
-      true // true = this is a dares-only game
-    );
+    await trackAchievementSafely(async () => {
+      await achievementTracker.trackGameComplete('DaresONLY');
+    });
 
     Animated.sequence([
       Animated.timing(buttonScaleAnim, {
         toValue: 0.9,
-        duration: Platform.OS === 'android' ? 70 : 100, // Faster on Android
+        duration: Platform.OS === 'android' ? 70 : 100,
         useNativeDriver: true,
       }),
       Animated.parallel([
         Animated.timing(buttonScaleAnim, {
           toValue: 1.1,
-          duration: Platform.OS === 'android' ? 150 : 200, // Faster on Android
+          duration: Platform.OS === 'android' ? 150 : 200,
           useNativeDriver: true,
         }),
         Animated.timing(revealAnim, {
           toValue: 2,
-          duration: Platform.OS === 'android' ? 400 : 500, // Faster on Android
+          duration: Platform.OS === 'android' ? 400 : 500,
           useNativeDriver: true,
         }),
       ]),
       Animated.timing(buttonScaleAnim, {
         toValue: 1,
-        duration: Platform.OS === 'android' ? 800 : 1000, // Slightly faster on Android
+        duration: Platform.OS === 'android' ? 800 : 1000,
         useNativeDriver: true,
       }),
     ]).start(() => {
-      // Check if there are pending dares
       if (pendingDares.length > 0) {
         navigation.navigate('PendingDares', {
           players: players.map(player => player.name),
           completedDares,
           packName,
+          gameMode: 'DaresONLY',
+          fromResults: true,
         });
       } else {
         navigation.navigate('EndGameScreen', {
           players: players.map(player => player.name),
           completedDares,
           packName,
+          gameMode: 'DaresONLY',
+          fromResults: true,
         });
       }
     });
   };
 
-  // ACHIEVEMENT INTEGRATION: Modified handleDareCompletion to track dare completions
   const handleDareCompletion = async (completed) => {
     setCurrentDareCompleted(completed);
     
-    // Track dare completion for achievements
     if (completed === true) {
-      await trackAchievementSafely(achievementTracker.trackDareCompleted);
+      await trackAchievementSafely(async () => {
+        await achievementTracker.trackDareCompleted();
+      });
     }
   };
 
   const handleNeedMoreTime = () => {
-    // Add current dare to pending dares
     addPendingDare(currentDare, players[currentPlayerIndex]);
-    // Move to next player without counting this as completed or failed
     handleNextPlayer(true);
   };
 
@@ -591,9 +562,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
         setFlipped(false);
         cardFlipRotation.setValue(0);
 
-        // Dealer-style animation for switching to the next card
-
-        // 1. First animate current card sliding off to the left (like discarding)
         Animated.parallel([
             Animated.timing(cardPosition, {
                 toValue: { x: -SCREEN_WIDTH - 100, y: 100 },
@@ -617,16 +585,11 @@ const DareOnlyScreen = ({ navigation, route }) => {
                 useNativeDriver: true,
             })
         ]).start(() => {
-            // After card is gone, reset positions for next card
-            
-            // Small delay before dealing the next card
             setTimeout(() => {
-                // 2. Prepare the next card to come in from the right
                 cardPosition.setValue({ x: SCREEN_WIDTH, y: 30 });
                 cardRotation.setValue(15);
                 cardScale.setValue(0.9);
                 
-                // 3. Then animate the next card coming in from the right (like dealing)
                 Animated.parallel([
                     Animated.timing(cardPosition, {
                         toValue: { x: 0, y: 0 },
@@ -666,20 +629,16 @@ const DareOnlyScreen = ({ navigation, route }) => {
     }
   };
 
-  // ACHIEVEMENT INTEGRATION: Modified handleEndGame to track game completion
   const handleEndGame = async () => {
-    // Use custom alert instead of standard Alert
     showCustomAlert({
       title: "Cash Out",
       message: "Are you sure you want to cash out and end the game now?",
       confirmText: "Cash Out",
       cancelText: "Continue Playing",
       onConfirm: async () => {
-        // Track game completion when manually ending
-        await trackAchievementSafely(
-          achievementTracker.trackGameComplete, 
-          true // true = this is a dares-only game
-        );
+        await trackAchievementSafely(async () => {
+          await achievementTracker.trackGameComplete('DaresONLY');
+        });
         
         setShowResults(true);
         startRevealAnimation();
@@ -687,9 +646,10 @@ const DareOnlyScreen = ({ navigation, route }) => {
     });
   };
 
-  // ACHIEVEMENT INTEGRATION: Function for future video recording tracking
   const trackVideoRecording = async () => {
-    await trackAchievementSafely(achievementTracker.trackVideoRecorded);
+    await trackAchievementSafely(async () => {
+      await achievementTracker.trackVideoRecorded();
+    });
   };
 
   const handleManagePlayers = () => {
@@ -761,7 +721,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
       setFlippedOnce(true);
       setFlipped(true);
       
-      // Add card flip animation
       Animated.timing(cardFlipRotation, {
         toValue: 1,
         duration: 600,
@@ -771,13 +730,11 @@ const DareOnlyScreen = ({ navigation, route }) => {
     }
   };
 
-  // Card shine effect position
   const shinePosition = cardShineAnim.interpolate({
     inputRange: [0, 1],
     outputRange: ['-150%', '250%'],
   });
 
-  // Front and back card rotation for 3D flip
   const frontInterpolate = cardFlipRotation.interpolate({
     inputRange: [0, 1],
     outputRange: ['0deg', '180deg'],
@@ -798,7 +755,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
     outputRange: ['0deg', '0deg', '360deg'],
   });
 
-  // Dealer-style card transformation
   const cardAnimatedStyle = {
     transform: [
       { translateX: cardPosition.x },
@@ -812,7 +768,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
     opacity: cardOpacity,
   };
 
-  // Card flipping styles
   const frontAnimatedStyle = {
     transform: [{ rotateY: frontInterpolate }],
     backfaceVisibility: 'hidden',
@@ -844,7 +799,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
   const currentDare = dares.length > 0 ? dares[currentDareIndex] : "No dares available";
   const playerName = players[currentPlayerIndex] || "";
 
-  // Generate random chip positions for the results scene
   const randomChips = Array.from({ length: 15 }, () => ({
     top: Math.random() * height,
     left: Math.random() * width,
@@ -862,7 +816,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
       <View style={styles.feltOverlay} />
       <StatusBar hidden />
       
-      {/* Casino spotlight effect for results view */}
       {showResults && (
         <Animated.View 
           style={[
@@ -880,7 +833,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
         />
       )}
       
-      {/* Casino lighting effect */}
       <Animated.View 
           style={[
               styles.casinoLights,
@@ -893,7 +845,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
           ]}
       />
       
-      {/* Dealer's position (visual indicator where cards come from) */}
       <View style={styles.dealerPosition}>
           <Animatable.View
               animation="pulse"
@@ -912,7 +863,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
       >
         {showResults ? (
           <View style={styles.resultsContainer}>
-            {/* Background falling chips */}
             {randomChips.map((chip, index) => (
               <Animated.Image
                 key={`chip-${index}`}
@@ -940,7 +890,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
               />
             ))}
             
-            {/* Card spread under the chip */}
             <View style={styles.cardSpreadContainer}>
               {[...Array(3)].map((_, index) => (
                 <Image
@@ -993,7 +942,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
           </View>
         ) : (
           <>
-            {/* Header with player name */}
             <View style={styles.header}>
               <Text style={styles.title}>{playerName}</Text>
               <View style={styles.titleDecoration}>
@@ -1003,7 +951,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
               </View>
             </View>
             
-            {/* Chip score indicator */}
             <View style={styles.completedDaresBadge}>
               <Image
                 source={require('../assets/DaresOnly/yellowpokerchip.png')}
@@ -1014,9 +961,7 @@ const DareOnlyScreen = ({ navigation, route }) => {
               </Text>
             </View>
             
-            {/* Card container with dealer-style animation */}
             <View style={[styles.dareContainerWrapper, isLandscape ? styles.dareContainerLandscape : null]}>
-              {/* Card shadow - animated separately for depth effect */}
               <Animated.View 
                 style={[
                   styles.cardShadow,
@@ -1044,7 +989,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
                   activeOpacity={Platform.OS === 'android' ? 0.8 : 0.9}
                   style={styles.cardTouchable}
                 >
-                  {/* Front of card */}
                   <Animated.View style={[styles.card, frontAnimatedStyle]}>
                     <Image 
                       source={packImages[packName]} 
@@ -1052,7 +996,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
                       fadeDuration={Platform.OS === 'android' ? 300 : 0}
                     />
                     
-                    {/* Shine effect */}
                     <Animated.View 
                       style={[
                         styles.cardShine,
@@ -1069,7 +1012,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
                     )}
                   </Animated.View>
                   
-                  {/* Back of card (dare content) */}
                   <Animated.View style={[styles.card, styles.cardBack, backAnimatedStyle]}>
                     <View style={styles.cardBackHeader}>
                       <Ionicons name="diamond" size={responsiveSize(18)} color="#FFD700" />
@@ -1132,7 +1074,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
               </Animated.View>
             </View>
             
-            {/* Progress indicator */}
             <View style={styles.daresAskedContainer}>
               <View style={styles.daresAskedBadge}>
                 <Text style={styles.daresAskedText}>
@@ -1141,7 +1082,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
               </View>
             </View>
             
-            {/* Bottom action buttons */}
             <View style={styles.bottomButtons}>
               <TouchableOpacity 
                 style={styles.endGameButton} 
@@ -1178,7 +1118,6 @@ const DareOnlyScreen = ({ navigation, route }) => {
         )}
       </ScrollView>
       
-      {/* Custom Casino-style Alert */}
       <CasinoAlert
         visible={alertVisible}
         title={alertConfig.title}
@@ -1211,18 +1150,18 @@ const styles = StyleSheet.create({
   },
   feltOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(28, 115, 51, 0.2)', // Green felt overlay
+    backgroundColor: 'rgba(28, 115, 51, 0.2)',
     opacity: 0.8,
   },
   casinoLights: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#FFD700', // Gold lights
+    backgroundColor: '#FFD700',
   },
   scrollContent: {
     flexGrow: 1,
     padding: responsiveSpacing(10),
     paddingTop: Platform.OS === 'android' ? responsiveSpacing(40) : responsiveSpacing(50),
-    paddingBottom: responsiveSpacing(120), // Add padding at the bottom to ensure content doesn't get hidden behind buttons
+    paddingBottom: responsiveSpacing(120),
   },
   header: {
     width: '100%',
@@ -1233,7 +1172,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: scaleFontSize(50),
     fontWeight: 'bold',
-    color: '#FFD700', // Gold color for casino feel
+    color: '#FFD700',
     textAlign: 'center',
     fontFamily: 'Poker',
     marginBottom: responsiveSpacing(5),
@@ -1306,7 +1245,7 @@ const styles = StyleSheet.create({
     backfaceVisibility: 'hidden',
     borderRadius: responsiveSize(16),
     borderWidth: responsiveSize(2),
-    borderColor: '#FFD700', // Gold border
+    borderColor: '#FFD700',
     overflow: 'hidden',
     backgroundColor: 'white',
     ...Platform.select({
@@ -1418,11 +1357,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: Platform.select({
       ios: 'Montserrat-Bold',
-      android: 'Montserrat-Bold', // Android system font
+      android: 'Montserrat-Bold',
     }),
-    fontSize: scaleFontSize(30), // Reduced from 36 for better readability with system font
+    fontSize: scaleFontSize(30),
     lineHeight: Platform.OS === 'android' ? scaleFontSize(36) : scaleFontSize(38),
-    fontWeight: 'bold', // Apply bold through fontWeight instead of fontFamily
+    fontWeight: 'bold',
     includeFontPadding: false,
     textAlignVertical: 'top',
   },
@@ -1458,7 +1397,7 @@ const styles = StyleSheet.create({
   dareButton: {
     backgroundColor: '#555',
     padding: responsiveSpacing(10),
-    borderRadius: responsiveSize(50), // Make it circular
+    borderRadius: responsiveSize(50),
     width: responsiveSize(80),
     height: responsiveSize(80),
     ...Platform.select({
@@ -1507,7 +1446,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#D32F2F',
     padding: responsiveSpacing(15),
     borderRadius: responsiveSize(10),
-    width: '30%', // Reduced width for 3-button layout
+    width: '30%',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -1529,7 +1468,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#304FFE',
     padding: responsiveSpacing(15),
     borderRadius: responsiveSize(10),
-    width: '30%', // Match the width of other buttons
+    width: '30%',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -1551,7 +1490,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#4CAF50',
     padding: responsiveSpacing(15),
     borderRadius: responsiveSize(10),
-    width: '30%', // Reduced width for 3-button layout
+    width: '30%',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -1714,12 +1653,12 @@ const styles = StyleSheet.create({
   },
   cardSpreadContainer: {
     position: 'absolute',
-    top: '50%',  // Using percentage instead of height/2
+    top: '50%',
     zIndex: 5,
     justifyContent: 'center',
     alignItems: 'center',
-    alignSelf: 'center',  // Center horizontally
-    transform: [{ translateY: responsiveSpacing(-85) }],  // Offset by half the height of cards (approximately)
+    alignSelf: 'center',
+    transform: [{ translateY: responsiveSpacing(-85) }],
   },
   spreadCard: {
     position: 'absolute',
@@ -1754,7 +1693,6 @@ const styles = StyleSheet.create({
     ],
     zIndex: 1,
   },
-  // Casino-style Alert styles
   alertOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.7)',

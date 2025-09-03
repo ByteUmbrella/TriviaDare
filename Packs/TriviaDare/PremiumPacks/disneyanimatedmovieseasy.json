@@ -21,16 +21,6 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "DISNEYANIMATEDMOVIES_3",
-      "Question Text": "Which Disney Dog's Puppies Were Stolen by Cruella De Vil?",
-      "Option A": "Lady",
-      "Option B": "Perdita",
-      "Option C": "Pongo",
-      "Option D": "Nana",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
       "Question ID": "DISNEYANIMATEDMOVIES_4",
       "Question Text": "In Disney's '101 Dalmatians', Who Does Cruella De Vil Hire to Help Her Steal the Puppies?",
       "Option A": "Jasper and Edgar",
@@ -162,7 +152,7 @@
     },
     {
       "Question ID": "DISNEYANIMATEDMOVIES_17",
-      "Question Text": "In Disney's Aladdin, What Is Iago's Favorite Cracker?",
+      "Question Text": "In Disney's Aladdin, What Is Iago's Favorite snack?",
       "Option A": "Crackers",
       "Option B": "Biscuits",
       "Option C": "Cookies",
@@ -1052,7 +1042,7 @@
     },
     {
       "Question ID": "DISNEYANIMATEDMOVIES_106",
-      "Question Text": "In Disney's A Goofy Movie, What Dance Move Does Max Perform at the School Assembly?",
+      "Question Text": "In Disney's A Goofy Movie, What Dance Move Does Max Perform at the concert?",
       "Option A": "The Moonwalk",
       "Option B": "The Robot",
       "Option C": "The Spin",
@@ -2115,7 +2105,7 @@
       "Question Text": "In Disney's Tangled, What Is the Name of Mother Gothel's Knife?",
       "Option A": "The Blade of Night",
       "Option B": "The Shadow Blade",
-      "Option C": "The Dagger of Death",
+      "Option C": "Not Named",
       "Option D": "The Dark Knife",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"

@@ -2,7 +2,7 @@
   "expo": {
     "name": "TriviaDare",
     "slug": "triviadare",
-    "version": "1.0.2",
+    "version": "1.0.61",
     "platforms": [
       "ios",
       "android"
@@ -13,12 +13,18 @@
     "jsEngine": "hermes",
     "splash": {
       "image": "./assets/splash.png",
-      "resizeMode": "cover",
-      "backgroundColor": "#ffffff"
+      "resizeMode": "cover"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
+    "notification": {
+      "icon": "./assets/icon.png",
+      "color": "#ffffff",
+      "iosDisplayInForeground": true,
+      "androidMode": "default",
+      "androidCollapsedTitle": "New notification from TriviaDare"
+    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.playsigns.triviadare",
@@ -26,6 +32,7 @@
       "newArchEnabled": true,
       "googleServicesFile": "./GoogleService-Info.plist",
       "podfileConfig": "./ios-podfile-config.js",
+      "usesAppleSignIn": true,
       "infoPlist": {
         "UIBackgroundModes": [
           "remote-notification"
@@ -34,13 +41,25 @@
         "NSPhotoLibraryUsageDescription": "This app does not access your photos.",
         "NSMicrophoneUsageDescription": "This app does not use the microphone.",
         "ITSAppUsesNonExemptEncryption": false,
-        "NSBluetoothAlwaysUsageDescription": "This app use to use Bluetooth to connect with nearby devices for multiplayer games. There maybe traces left of the old code but its inactive"
+        "NSBluetoothAlwaysUsageDescription": "This app use to use Bluetooth to connect with nearby devices for multiplayer games. There maybe traces left of the old code but its inactive",
+        "CFBundleURLTypes": [
+          {
+            "CFBundleURLName": "google-oauth",
+            "CFBundleURLSchemes": [
+              "com.googleusercontent.apps.387771805925-0cclqsl4n158ker96fapsfu95l26eapu"
+            ]
+          }
+        ]
       }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
+      },
+      "splash": {
+        "image": "./assets/splash.png",
+        "resizeMode": "cover"
       },
       "package": "com.playsigns.triviadare",
       "versionCode": 1,
@@ -60,7 +79,7 @@
       }
     },
     "owner": "playsigns",
-    "runtimeVersion": "1.0.0",
+    "runtimeVersion": "1.0.61",
     "updates": {
       "enabled": true,
       "url": "https://u.expo.dev/4560844b-ec55-4122-8d80-f779871717c3"
@@ -68,22 +87,28 @@
     "plugins": [
       "expo-font",
       [
-        "expo-video",
-        {
-          "iOSResourceRoot": "Resources"
-        }
-      ],
-      "react-native-video",
-      "@react-native-firebase/app",
-      [
         "expo-build-properties",
         {
+          "android": {
+            "compileSdkVersion": 35,
+            "targetSdkVersion": 35,
+            "buildToolsVersion": "35.0.0"
+          },
           "ios": {
             "useFrameworks": "static",
             "podfileProperties": {
               "use_modular_headers!": true
             }
           }
+        }
+      ],
+      "expo-video",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#ffffff",
+          "defaultChannel": "default"
         }
       ]
     ],

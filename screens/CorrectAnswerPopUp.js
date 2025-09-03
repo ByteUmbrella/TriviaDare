@@ -67,13 +67,8 @@ const INCORRECT_MESSAGES = [
   "MISSED IT!",
   "INCORRECT!",
   "OOPS!",
-  "TRY AGAIN!",
-  "SO CLOSE!",
-  "BETTER LUCK NEXT TIME!",
-  "NOT THIS TIME!",
-  "ALMOST!",
-  "NOPE!",
   "SWING AND A MISS!",
+  "You BOSCH'D Up",
   "NICE TRY!",
   "NOT TODAY!",
   "CLOSE, BUT NO CIGAR!",
@@ -92,13 +87,23 @@ const CorrectAnswerPopUp = ({
   gameMode,
   // Report modal callbacks
   onReportModalOpen,
-  onReportModalClose
+  onReportModalClose,
+  // 🚀 NEW: Multiplayer props
+  isMultiplayer = false,
+  isActivePlayer = true, // true if this is the player who answered wrong
+  userId = null, // current user's ID
+  activePlayerId = null, // ID of player who got the question wrong
+  onShowDare = null // callback when active player wants to show dare
 }) => {
   const [fadeAnim] = useState(new Animated.Value(0));
   const [isReportModalVisible, setIsReportModalVisible] = useState(false);
   const [randomMessage] = useState(() => 
     INCORRECT_MESSAGES[Math.floor(Math.random() * INCORRECT_MESSAGES.length)]
   );
+  
+  // 🚀 NEW: Track dare prompt state for multiplayer
+  const [darePrompted, setDarePrompted] = useState(false);
+  const darePromptedRef = useRef(false);
   
   // Handle Android back button when modal is visible
   useFocusEffect(
@@ -118,10 +123,14 @@ const CorrectAnswerPopUp = ({
 
   useEffect(() => {
     if (visible) {
+      // Reset dare prompt state when modal opens
+      setDarePrompted(false);
+      darePromptedRef.current = false;
+      
       // Start fade-in animation
       Animated.timing(fadeAnim, {
         toValue: 1,
-        duration: Platform.OS === 'android' ? 200 : 300,
+        duration: Platform.OS === 'android' ? 150 : 200, // 🚀 FASTER animation
         useNativeDriver: true,
       }).start();
     } else {
@@ -136,6 +145,30 @@ const CorrectAnswerPopUp = ({
     if (onReportModalOpen) onReportModalOpen();
   };
 
+  // 🚀 NEW: Handle dare prompt for multiplayer
+  const handleShowDare = () => {
+    if (darePromptedRef.current) return; // Prevent double-clicking
+    
+    darePromptedRef.current = true;
+    setDarePrompted(true);
+    
+    console.log('🎭 Active player requesting to show dare to all players');
+    
+    // Android haptic feedback
+    if (Platform.OS === 'android') {
+      try {
+        Vibration.vibrate(100);
+      } catch (e) {
+        console.log('Vibration not available');
+      }
+    }
+    
+    // Immediate callback to parent
+    if (onShowDare) {
+      onShowDare();
+    }
+  };
+
   const handleContinue = () => {
     // Android haptic feedback
     if (Platform.OS === 'android') {
@@ -146,10 +179,10 @@ const CorrectAnswerPopUp = ({
       }
     }
 
-    // Fade out animation before continuing
+    // 🚀 FASTER fade out animation
     Animated.timing(fadeAnim, {
       toValue: 0,
-      duration: Platform.OS === 'android' ? 150 : 200,
+      duration: Platform.OS === 'android' ? 100 : 150,
       useNativeDriver: true,
     }).start(() => {
       onContinue();
@@ -162,21 +195,71 @@ const CorrectAnswerPopUp = ({
   const correctAnswerKey = question['Correct Answer'];
   const correctAnswer = question[correctAnswerKey];
 
-  // Determine what happens next based on game mode
-  const shouldShowDare = gameMode === 'TriviaDARE';
-  const nextAction = shouldShowDare ? "See Your Dare" : "Continue";
+  // Determine what happens next based on game mode and multiplayer state
+  const shouldShowDares = gameMode !== 'TriviaONLY';
+  
+  // 🚀 NEW: Multiplayer logic for button text and visibility
+  const getButtonConfig = () => {
+    if (!isMultiplayer) {
+      // Single player mode
+      return {
+        showButton: true,
+        buttonText: shouldShowDares ? "See Your Dare" : "Continue",
+        showDarePrompt: false
+      };
+    }
+    
+    // Multiplayer mode
+    if (isActivePlayer && shouldShowDares) {
+      // Player who got it wrong in TriviaDare mode
+      return {
+        showButton: true,
+        buttonText: darePrompted ? "Dare Shown!" : "Show My Dare",
+        showDarePrompt: true,
+        buttonDisabled: darePrompted
+      };
+    } else if (isActivePlayer && !shouldShowDares) {
+      // Player who got it wrong in TriviaONLY mode
+      return {
+        showButton: true,
+        buttonText: "Continue",
+        showDarePrompt: false
+      };
+    } else {
+      // Spectator
+      return {
+        showButton: false,
+        buttonText: "",
+        showDarePrompt: false
+      };
+    }
+  };
+
+  const buttonConfig = getButtonConfig();
 
   // Platform specific button rendering
-  const renderContinueButton = () => {
+  const renderActionButton = () => {
+    if (!buttonConfig.showButton) return null;
+    
+    const handlePress = buttonConfig.showDarePrompt ? handleShowDare : handleContinue;
+    
     if (Platform.OS === 'android') {
       return (
         <View style={[styles.buttonWrapper, styles.continueButtonWrapper]}>
           <TouchableNativeFeedback
             background={TouchableNativeFeedback.Ripple('#FFFFFF', false)}
-            onPress={handleContinue}
+            onPress={handlePress}
+            disabled={buttonConfig.buttonDisabled}
           >
-            <View style={[styles.button, styles.continueButton, styles.buttonAndroid]}>
-              <Text style={[styles.buttonText, styles.buttonTextAndroid]}>{nextAction}</Text>
+            <View style={[
+              styles.button, 
+              styles.continueButton, 
+              styles.buttonAndroid,
+              buttonConfig.buttonDisabled && styles.buttonDisabled
+            ]}>
+              <Text style={[styles.buttonText, styles.buttonTextAndroid]}>
+                {buttonConfig.buttonText}
+              </Text>
             </View>
           </TouchableNativeFeedback>
         </View>
@@ -185,10 +268,15 @@ const CorrectAnswerPopUp = ({
 
     return (
       <TouchableOpacity
-        style={[styles.button, styles.continueButton]}
-        onPress={handleContinue}
+        style={[
+          styles.button, 
+          styles.continueButton,
+          buttonConfig.buttonDisabled && styles.buttonDisabled
+        ]}
+        onPress={handlePress}
+        disabled={buttonConfig.buttonDisabled}
       >
-        <Text style={styles.buttonText}>{nextAction}</Text>
+        <Text style={styles.buttonText}>{buttonConfig.buttonText}</Text>
       </TouchableOpacity>
     );
   };
@@ -297,18 +385,35 @@ const CorrectAnswerPopUp = ({
               </View>
             </View>
 
-            <View style={styles.encouragementContainer}>
-              <Text style={[
-                styles.encouragementText,
-                Platform.OS === 'android' ? styles.encouragementTextAndroid : {}
-              ]}>
-                {shouldShowDare 
-                  ? "Better luck next time! Now complete your dare!" 
-                  : "Better luck next time! Let's continue playing!"}
-              </Text>
-            </View>
+            {/* 🚀 NEW: Multiplayer spectator message */}
+            {isMultiplayer && !isActivePlayer && (
+              <View style={styles.spectatorContainer}>
+                <Text style={[
+                  styles.spectatorText,
+                  Platform.OS === 'android' ? styles.spectatorTextAndroid : {}
+                ]}>
+                  {shouldShowDares 
+                    ? `Waiting for ${currentPlayer} to show their dare...` 
+                    : "Waiting for the next question..."}
+                </Text>
+              </View>
+            )}
 
-            {renderContinueButton()}
+            {/* Show encouragement for active player or single player */}
+            {(!isMultiplayer || isActivePlayer) && (
+              <View style={styles.encouragementContainer}>
+                <Text style={[
+                  styles.encouragementText,
+                  Platform.OS === 'android' ? styles.encouragementTextAndroid : {}
+                ]}>
+                  {shouldShowDares 
+                    ? "Better luck next time! Now complete your dare!" 
+                    : "Better luck next time! Let's continue playing!"}
+                </Text>
+              </View>
+            )}
+
+            {renderActionButton()}
           </View>
 
           {/* Bottom light bar */}
@@ -437,8 +542,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#FFD700',
     width: '100%',
-    justifyContent: 'center', // Center the content
-    alignItems: 'center', // Center the content
+    justifyContent: 'center',
+    alignItems: 'center',
     ...Platform.select({
       ios: {
         shadowColor: '#FFD700',
@@ -550,6 +655,26 @@ const styles = StyleSheet.create({
     fontSize: responsiveFont(14),
     lineHeight: responsiveFont(20),
   },
+  // 🚀 NEW: Spectator-specific styles
+  spectatorContainer: {
+    marginBottom: responsiveSpacing(20),
+    backgroundColor: 'rgba(255, 215, 0, 0.1)',
+    borderRadius: responsiveSize(10),
+    padding: responsiveSpacing(15),
+    borderWidth: 1,
+    borderColor: '#FFD700',
+  },
+  spectatorText: {
+    fontSize: responsiveFont(16),
+    color: '#FFD700',
+    textAlign: 'center',
+    fontWeight: 'bold',
+    lineHeight: responsiveFont(22),
+  },
+  spectatorTextAndroid: {
+    fontSize: responsiveFont(14),
+    lineHeight: responsiveFont(20),
+  },
   buttonWrapper: {
     width: '100%',
     borderRadius: responsiveSize(25),
@@ -585,6 +710,10 @@ const styles = StyleSheet.create({
   },
   continueButton: {
     backgroundColor: '#FFD700',
+  },
+  buttonDisabled: {
+    opacity: 0.6,
+    backgroundColor: '#999999',
   },
   buttonText: {
     color: '#000',

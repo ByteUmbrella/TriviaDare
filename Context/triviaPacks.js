@@ -1,11 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
-import iapManager, { PACK_TO_PRODUCT_MAP } from './IAPManager';
-
-// PROMO CODE INTEGRATION: Import promo code system (FIXED IMPORT)
+import revenueCatManager, { PACK_TO_PRODUCT_MAP } from './RevenueCatManager';
 import PromoCodeManager from './PromoCode';
 
-// Define lazy loading functions for packs to improve startup time on Android
 const getGenericPacks = () => ({
   entertainment: {
     easy: require('../Packs/TriviaDare/GenericPacks/Entertainmenteasy.json'),
@@ -66,12 +63,25 @@ const getPremiumPacks = () => ({
   },
   marvelcinamaticuniverse: {
     easy: require('../Packs/TriviaDare/PremiumPacks/marvelcinamaticuniverseeasy.json'),
+  },
+  anime: {
+    easy: require('../Packs/TriviaDare/PremiumPacks/anime.json'),
+  },
+  areyousmarterthana6thgrader: {
+    easy: require('../Packs/TriviaDare/PremiumPacks/areyousmarterthana6thgrader.json'),
+  },
+  hhnorlando: {
+    easy: require('../Packs/TriviaDare/PremiumPacks/hhnorlando.json'),
+  },
+  taylorswift: {
+    easy: require('../Packs/TriviaDare/PremiumPacks/taylorswift.json'),
+  },
+  studioghibli: {
+    easy: require('../Packs/TriviaDare/PremiumPacks/studioghibli.json'),
   }
 });
 
-// PROMO CODE INTEGRATION: Pack visibility configuration
 const PACK_VISIBILITY_CONFIG = {
-  // Basic packs - always visible (everything should be shown right now)
   'entertainment': { hide: false },
   'science': { hide: false },
   'history': { hide: false },
@@ -80,8 +90,6 @@ const PACK_VISIBILITY_CONFIG = {
   'geography': { hide: false },
   'music': { hide: false },
   'technology': { hide: false },
-  
-  // Premium packs - all visible by default (everything should be shown right now)
   'harrypotter': { hide: false },
   'marvelcinamaticuniverse': { hide: false },
   'starwars': { hide: false },
@@ -92,23 +100,22 @@ const PACK_VISIBILITY_CONFIG = {
   'videogames': { hide: false },
   'howimetyourmother': { hide: false },
   'theoffice': { hide: false },
-  'themepark': { hide: true }, // Example: hidden until unlocked with promo
-  
-  // Add special hidden packs here in the future:
-  // 'specialpack': { hide: true },
+  'themepark': { hide: "coming_soon" },
+  'anime': { hide: false },
+  'areyousmarterthana6thgrader': { hide: false },
+  'hhnorlando': { hide: false },
+  'taylorswift': { hide: "coming_soon" },
+  'studioghibli': { hide: "coming_soon" },
 };
 
-// Modified to only include 'easy' for now, but keeps expandability
 export const DIFFICULTIES = ['easy'];
 
-// Cache configuration - adjust for Android performance
 const CACHE_CONFIG = {
-  expirationTime: Platform.OS === 'android' ? 1000 * 60 * 120 : 1000 * 60 * 60, // 2 hours for Android, 1 hour for iOS
+  expirationTime: Platform.OS === 'android' ? 1000 * 60 * 120 : 1000 * 60 * 60,
   cachePrefix: 'trivia_cache_',
-  chunkSize: Platform.OS === 'android' ? 50 : 100, // Smaller chunks for Android
+  chunkSize: Platform.OS === 'android' ? 50 : 100,
 };
 
-// JSON Schema for validation
 const QUESTION_SCHEMA = {
   requiredFields: [
     'Question ID',
@@ -124,7 +131,6 @@ const QUESTION_SCHEMA = {
   difficultyOptions: ['Easy', 'Medium', 'Hard', 'Impossible']
 };
 
-// Error types for better error handling
 const ErrorTypes = {
   FILE_NOT_FOUND: 'FILE_NOT_FOUND',
   VALIDATION_ERROR: 'VALIDATION_ERROR',
@@ -133,7 +139,6 @@ const ErrorTypes = {
   UNKNOWN_ERROR: 'UNKNOWN_ERROR'
 };
 
-// Default prices for display purposes (will be replaced with actual IAP later)
 const DEFAULT_PRICES = {
   'harrypotter': '$3.99',
   'marvelcinamaticuniverse': '$3.99',
@@ -146,54 +151,46 @@ const DEFAULT_PRICES = {
   'howimetyourmother': '$3.99',
   'theoffice': '$3.99',
   'themepark': '$3.99',
+  'anime': '$3.99',
+  'areyousmarterthana6thgrader': '$3.99',
+  'hhnorlando': '$3.99',
+  'taylorswift': '$3.99',
+  'studioghibli': '$3.99',
 };
 
-// Featured packs rotation system
 const FEATURED_ROTATION = {
-  // Time in milliseconds between featured pack rotations (3 days)
   rotationInterval: 1000 * 60 * 60 * 24 * 3,
   
-  // Get the featured packs based on current time or manual override
   async getFeaturedPacks() {
     try {
-      // Check for manual override first
       const manualOverrideJson = await AsyncStorage.getItem('trivia_featured_override');
       if (manualOverrideJson) {
         const override = JSON.parse(manualOverrideJson);
         
-        // Check if override is still active
         if (override.expiryDate && new Date(override.expiryDate) > new Date()) {
           return override.featuredPacks;
         } else {
-          // Clean up expired override
           await AsyncStorage.removeItem('trivia_featured_override');
         }
       }
       
-      // Calculate featured packs based on time if no override
-      const timeBasedFeatured = this.calculateTimeFeaturedPacks();
-      return timeBasedFeatured;
+      return this.calculateTimeFeaturedPacks();
     } catch (error) {
-      console.warn('Error getting featured packs:', error);
-      // Fallback to default featured
       return ['harrypotter', 'marvelcinamaticuniverse'];
     }
   },
   
-  // Calculate featured packs based on time (2 packs every 3 days)
   calculateTimeFeaturedPacks() {
     const premiumPackIds = TRIVIA_PACKS.Premium.map(pack => pack.id);
     const now = new Date().getTime();
     const cyclePosition = Math.floor(now / this.rotationInterval) % Math.floor(premiumPackIds.length / 2);
     
-    // Get 2 packs for the current cycle
     return [
       premiumPackIds[cyclePosition * 2],
       premiumPackIds[cyclePosition * 2 + 1]
     ];
   },
   
-  // Set manual override for featured packs
   async setFeaturedPacksOverride(packIds, durationDays = 7) {
     try {
       const expiryDate = new Date();
@@ -207,37 +204,30 @@ const FEATURED_ROTATION = {
       await AsyncStorage.setItem('trivia_featured_override', JSON.stringify(override));
       return true;
     } catch (error) {
-      console.warn('Error setting featured packs override:', error);
       return false;
     }
   },
   
-  // Clear manual override
   async clearFeaturedPacksOverride() {
     try {
       await AsyncStorage.removeItem('trivia_featured_override');
       return true;
     } catch (error) {
-      console.warn('Error clearing featured packs override:', error);
       return false;
     }
   }
 };
 
-// PROMO CODE INTEGRATION: Enhanced Beta system with promo code support
 const BetaSystem = {
-  // Set beta mode flag
   async setBetaMode(enabled) {
     try {
       await AsyncStorage.setItem('trivia_beta_mode', JSON.stringify({ enabled }));
       return true;
     } catch (error) {
-      console.warn('Error setting beta mode:', error);
       return false;
     }
   },
   
-  // Check if beta mode is enabled
   async isBetaMode() {
     try {
       const betaJson = await AsyncStorage.getItem('trivia_beta_mode');
@@ -246,92 +236,107 @@ const BetaSystem = {
       const beta = JSON.parse(betaJson);
       return beta.enabled === true;
     } catch (error) {
-      console.warn('Error checking beta mode:', error);
       return false;
     }
   },
   
-  // PROMO CODE INTEGRATION: Enhanced to include promo unlocks
   async getUnlockedPacks() {
     const isBeta = await this.isBetaMode();
     
     if (isBeta) {
-      // In beta mode, all premium packs are unlocked
       return TRIVIA_PACKS.Premium.map(pack => pack.id);
     }
     
     let unlockedPacks = [];
     
-    // Get purchased/unlocked packs from IAP Manager (now includes promo unlocks)
     try {
-      // Initialize IAP if not initialized
-      if (!iapManager.isInitialized) {
-        await iapManager.initialize();
+      if (!revenueCatManager.isInitialized) {
+        await revenueCatManager.initialize();
       }
       
-      const purchasedPacks = await iapManager.getPurchasedPacks();
+      const purchasedPacks = await revenueCatManager.getPurchasedPacks();
       unlockedPacks = [...purchasedPacks];
     } catch (error) {
-      console.warn('Error getting purchased packs:', error);
     }
     
     return unlockedPacks;
   },
   
-  // PROMO CODE INTEGRATION: Enhanced to check both IAP and promo unlocks
   async isPackUnlocked(packId) {
-    const isBeta = await this.isBetaMode();
-    
-    // Basic packs are always unlocked
     const isBasic = TRIVIA_PACKS.Basic.some(p => p.id === packId);
     if (isBasic) {
       return true;
     }
     
-    // In beta mode, all premium packs are unlocked
+    const isBeta = await this.isBetaMode();
     if (isBeta) {
       return true;
     }
     
-    // Use the enhanced method from IAPManager that checks both IAP and promo
     try {
-      // Initialize IAP if not initialized
-      if (!iapManager.isInitialized) {
-        await iapManager.initialize();
+      const productId = PACK_TO_PRODUCT_MAP[packId];
+      if (productId) {
+        const isPromoUnlocked = await PromoCodeManager.isProductUnlocked(productId);
+        if (isPromoUnlocked) {
+          console.log(`Pack ${packId} unlocked via individual promo code`);
+          return true;
+        }
+        
+        const everythingBundleProductId = revenueCatManager.PRODUCT_IDS.EVERYTHING_BUNDLE;
+        const isEverythingBundlePromoUnlocked = await PromoCodeManager.isProductUnlocked(everythingBundleProductId);
+        if (isEverythingBundlePromoUnlocked) {
+          console.log(`Pack ${packId} unlocked via Everything Bundle promo code`);
+          return true;
+        }
+      }
+    } catch (error) {
+    }
+    
+    try {
+      if (!revenueCatManager.isInitialized) {
+        await revenueCatManager.initialize();
       }
       
-      const isPurchased = await iapManager.isPackPurchased(packId);
+      const isPurchased = await revenueCatManager.isPackPurchased(packId);
       if (isPurchased) {
+        console.log(`Pack ${packId} unlocked via purchase`);
         return true;
       }
     } catch (error) {
-      console.warn(`Error checking purchase for pack ${packId}:`, error);
     }
     
     return false;
   },
   
-  // PROMO CODE INTEGRATION: New function to check if pack should be visible
   async shouldShowPack(packId) {
-    // Get pack visibility configuration
     const config = PACK_VISIBILITY_CONFIG[packId];
     
-    // If no configuration exists, show by default
     if (!config) {
       return true;
     }
     
-    // If pack is not configured to be hidden, always show
-    if (!config.hide) {
+    if (config.hide === false) {
       return true;
     }
     
-    // Pack is configured to be hidden, only show if unlocked
-    return await this.isPackUnlocked(packId);
+    if (config.hide === "coming_soon") {
+      return true;
+    }
+    
+    if (config.hide === true) {
+      const isUnlocked = await this.isPackUnlocked(packId);
+      return isUnlocked;
+    }
+    
+    return true;
+  },
+
+  async isPackComingSoon(packId) {
+    const config = PACK_VISIBILITY_CONFIG[packId];
+    return config && config.hide === "coming_soon";
   }
 };
 
-// Complete Trivia Packs Configuration
 export const TRIVIA_PACKS = {
   Basic: [
     {
@@ -529,22 +534,82 @@ export const TRIVIA_PACKS = {
       defaultPrice: '$3.99',
       isNew: true,
       dateAdded: '2024-01-10'
+    },
+    {
+      id: 'anime',
+      name: 'Anime',
+      image: require('../assets/TriviaPackSelection/anime.png'),
+      description: 'This Pack contains questions from everyone\'s favorite animes: Dragon Ball, One Piece, Solo Leveling, DanDanDan, Naruto, Avatar, and more!',
+      enabled: true,
+      category: 'Anime',
+      tags: ['anime', 'japanese', 'manga', 'otaku', 'AFO'],
+      defaultPrice: '$3.99',
+      isNew: true,
+      isExclusive: true,
+      dateAdded: '2025-06-17'
+    },
+    {
+      id: 'areyousmarterthana6thgrader',
+      name: 'Are You Smarter Than A 6th Grader',
+      image: require('../assets/TriviaPackSelection/AYSTA6G.png'),
+      description: 'Test your knowledge against elementary school curriculum!',
+      enabled: true,
+      category: 'Educational',
+      tags: ['educational', 'school', 'elementary', 'kids', 'learning'],
+      defaultPrice: '$3.99',
+      isNew: true,
+      dateAdded: '2025-07-14'
+    },
+    {
+      id: 'hhnorlando',
+      name: 'Halloween Horror Nights Orlando',
+      image: require('../assets/TriviaPackSelection/halloweenhorror.jpeg'),
+      description: 'Spine-chilling trivia about Universal\'s premier Halloween event!',
+      enabled: true,
+      category: 'Theme Parks',
+      tags: ['halloween', 'horror', 'universal', 'orlando', 'scary', 'theme parks'],
+      defaultPrice: '$3.99',
+      isNew: true,
+      dateAdded: '2025-07-14'
+    },
+    {
+      id: 'taylorswift',
+      name: 'Taylor Swift',
+      image: require('../assets/TriviaPackSelection/taylorswift.jpg'),
+      description: 'Shake it off with trivia about Taylor Swift\'s music, career, and life!',
+      enabled: false,
+      category: 'Music',
+      tags: ['music', 'pop', 'taylor swift', 'swifties', 'artist'],
+      defaultPrice: '$3.99',
+      isNew: true,
+      isPopular: true,
+      dateAdded: '2025-07-14'
+    },
+    {
+      id: 'studioghibli',
+      name: 'Studio Ghibli',
+      image: require('../assets/TriviaPackSelection/studioghibli.jpg'),
+      description: 'Journey into the magical world of Studio Ghibli films!',
+      enabled: false,
+      category: 'Movies',
+      tags: ['movies', 'animation', 'ghibli', 'japanese', 'anime', 'miyazaki'],
+      defaultPrice: '$3.99',
+      isNew: true,
+      isExclusive: true,
+      dateAdded: '2025-07-14'
     }
   ]
 };
 
-// Optimized cache management with chunking for Android
 const PackCache = {
   async set(key, data) {
     try {
-      // For large datasets on Android, chunk the data
       if (Platform.OS === 'android' && Array.isArray(data) && data.length > CACHE_CONFIG.chunkSize) {
         const chunks = [];
         for (let i = 0; i < data.length; i += CACHE_CONFIG.chunkSize) {
           chunks.push(data.slice(i, i + CACHE_CONFIG.chunkSize));
         }
         
-        // Store chunk info
         const chunkInfo = {
           isChunked: true,
           timestamp: Date.now(),
@@ -557,7 +622,6 @@ const PackCache = {
           JSON.stringify(chunkInfo)
         );
         
-        // Store each chunk separately
         for (let i = 0; i < chunks.length; i++) {
           await AsyncStorage.setItem(
             `${CACHE_CONFIG.cachePrefix}${key}_chunk_${i}`,
@@ -568,7 +632,6 @@ const PackCache = {
           );
         }
       } else {
-        // Regular caching for small datasets or iOS
         const cacheData = {
           timestamp: Date.now(),
           data: data
@@ -579,25 +642,21 @@ const PackCache = {
         );
       }
     } catch (error) {
-      console.warn('Cache set failed:', error);
     }
   },
 
   async get(key) {
     try {
-      // Check if this is a chunked cache
       const chunkInfoJson = await AsyncStorage.getItem(`${CACHE_CONFIG.cachePrefix}${key}_info`);
       
       if (chunkInfoJson) {
         const chunkInfo = JSON.parse(chunkInfoJson);
         
-        // Check expiration
         if (Date.now() - chunkInfo.timestamp > CACHE_CONFIG.expirationTime) {
           await this.removeChunkedCache(key, chunkInfo.totalChunks);
           return null;
         }
         
-        // Reassemble chunked data
         let allData = [];
         for (let i = 0; i < chunkInfo.totalChunks; i++) {
           const chunkJson = await AsyncStorage.getItem(`${CACHE_CONFIG.cachePrefix}${key}_chunk_${i}`);
@@ -607,9 +666,7 @@ const PackCache = {
           allData = [...allData, ...chunk.data];
         }
         
-        // Verify we have all data
         if (allData.length !== chunkInfo.totalItems) {
-          console.warn('Cache reconstruction incomplete, missing items');
           await this.removeChunkedCache(key, chunkInfo.totalChunks);
           return null;
         }
@@ -617,7 +674,6 @@ const PackCache = {
         return allData;
       }
       
-      // Regular cache handling
       const cached = await AsyncStorage.getItem(`${CACHE_CONFIG.cachePrefix}${key}`);
       if (!cached) return null;
 
@@ -629,7 +685,6 @@ const PackCache = {
 
       return data;
     } catch (error) {
-      console.warn('Cache get failed:', error);
       return null;
     }
   },
@@ -641,7 +696,6 @@ const PackCache = {
         await AsyncStorage.removeItem(`${CACHE_CONFIG.cachePrefix}${key}_chunk_${i}`);
       }
     } catch (error) {
-      console.warn('Error removing chunked cache:', error);
     }
   },
 
@@ -650,7 +704,6 @@ const PackCache = {
       const keys = await AsyncStorage.getAllKeys();
       const cacheKeys = keys.filter(key => key.startsWith(CACHE_CONFIG.cachePrefix));
       
-      // For Android, we remove in batches to avoid performance issues
       if (Platform.OS === 'android' && cacheKeys.length > 50) {
         const batches = [];
         for (let i = 0; i < cacheKeys.length; i += 50) {
@@ -664,15 +717,12 @@ const PackCache = {
         await AsyncStorage.multiRemove(cacheKeys);
       }
     } catch (error) {
-      console.warn('Cache clear failed:', error);
     }
   }
 };
 
-// Helper function with improved error handling for Android
 const getPackFile = (packId, difficulty = 'easy', isBasic) => {
   try {
-    // Lazy load pack files to improve performance
     const packGroup = isBasic ? getGenericPacks() : getPremiumPacks();
     const packData = packGroup[packId]?.['easy'];
     
@@ -706,17 +756,18 @@ const getPackFile = (packId, difficulty = 'easy', isBasic) => {
   }
 };
 
-// PROMO CODE INTEGRATION: Enhanced to check both IAP and promo unlocks
 export const checkPremiumPackAvailability = async (packId) => {
   return await BetaSystem.isPackUnlocked(packId);
 };
 
-// PROMO CODE INTEGRATION: New function to check if pack should be shown
 export const shouldShowPack = async (packId) => {
   return await BetaSystem.shouldShowPack(packId);
 };
 
-// Pack statistics function with Android optimizations
+export const isPackComingSoon = async (packId) => {
+  return await BetaSystem.isPackComingSoon(packId);
+};
+
 export const getPackStatistics = async (packId) => {
   try {
     const stats = {
@@ -738,16 +789,13 @@ export const getPackStatistics = async (packId) => {
     if (pack) {
       const isBasic = TRIVIA_PACKS.Basic.some(p => p.id === packId);
       
-      // Try to get from cache first
       const cacheKey = `pack_stats_${packId}`;
       const cachedStats = await PackCache.get(cacheKey);
       
       if (cachedStats && Platform.OS === 'android') {
-        // For Android, prioritize cache to reduce JSON parsing overhead
         Object.assign(stats.byDifficulty, cachedStats.byDifficulty);
         stats.total = cachedStats.total;
         
-        // Only compute the dynamic parts
         const usedCount = stats.usedQuestions['easy'] || 0;
         stats.unusedQuestions['easy'] = stats.byDifficulty['easy'] - usedCount;
         stats.completionRates['easy'] = (usedCount / stats.byDifficulty['easy']) * 100;
@@ -755,7 +803,6 @@ export const getPackStatistics = async (packId) => {
         return stats;
       }
       
-      // No cache hit, compute fresh
       const result = getPackFile(pack.id, 'easy', isBasic);
       
       if (result.success) {
@@ -767,7 +814,6 @@ export const getPackStatistics = async (packId) => {
         stats.unusedQuestions['easy'] = totalQuestions - usedCount;
         stats.completionRates['easy'] = (usedCount / totalQuestions) * 100;
         
-        // Cache the stats for future use
         await PackCache.set(cacheKey, {
           byDifficulty: stats.byDifficulty,
           total: stats.total
@@ -777,7 +823,6 @@ export const getPackStatistics = async (packId) => {
 
     return stats;
   } catch (error) {
-    console.error(`Error getting statistics for ${packId}:`, error);
     return {
       total: 0,
       byDifficulty: {},
@@ -788,28 +833,28 @@ export const getPackStatistics = async (packId) => {
   }
 };
 
-// PROMO CODE INTEGRATION: Enhanced pack availability function
 export const checkPackAvailability = async (pack) => {
   try {
-    // Try to get from cache first to improve Android performance
     const cacheKey = `pack_avail_${pack.id}`;
     const cachedAvailability = await PackCache.get(cacheKey);
     
     if (cachedAvailability && Platform.OS === 'android') {
       const stats = await getPackStatistics(pack.id);
       
-      // PROMO CODE INTEGRATION: Check if pack is unlocked via IAP or promo
       const isUnlocked = await BetaSystem.isPackUnlocked(pack.id);
-      
-      // PROMO CODE INTEGRATION: Check if pack should be visible
       const shouldShow = await BetaSystem.shouldShowPack(pack.id);
+      const isComingSoon = await BetaSystem.isPackComingSoon(pack.id);
       
       return {
         ...cachedAvailability,
         stats,
         purchased: isUnlocked,
         shouldShow,
-        price: isUnlocked ? null : pack.defaultPrice || DEFAULT_PRICES[pack.id]
+        isComingSoon,
+        price: isUnlocked ? null : pack.defaultPrice || DEFAULT_PRICES[pack.id],
+        visibilityReason: shouldShow ? 
+          (isComingSoon ? 'coming_soon' : (isUnlocked ? 'unlocked' : 'configured_visible')) : 
+          'hidden_by_config'
       };
     }
     
@@ -817,11 +862,9 @@ export const checkPackAvailability = async (pack) => {
     const result = getPackFile(pack.id, 'easy', isBasic);
     const stats = await getPackStatistics(pack.id);
     
-    // PROMO CODE INTEGRATION: Check if pack is unlocked via IAP or promo
     const isUnlocked = await BetaSystem.isPackUnlocked(pack.id);
-    
-    // PROMO CODE INTEGRATION: Check if pack should be visible
     const shouldShow = await BetaSystem.shouldShowPack(pack.id);
+    const isComingSoon = await BetaSystem.isPackComingSoon(pack.id);
 
     const availability = {
       isAvailable: result.success,
@@ -835,10 +878,13 @@ export const checkPackAvailability = async (pack) => {
       validationErrors: result.success ? [] : [result.error],
       purchased: isUnlocked,
       shouldShow,
-      price: isUnlocked ? null : pack.defaultPrice || DEFAULT_PRICES[pack.id]
+      isComingSoon,
+      price: isUnlocked ? null : pack.defaultPrice || DEFAULT_PRICES[pack.id],
+      visibilityReason: shouldShow ? 
+        (isComingSoon ? 'coming_soon' : (isUnlocked ? 'unlocked' : 'configured_visible')) : 
+        'hidden_by_config'
     };
     
-    // Cache availability info (excluding purchased/shouldShow info which could change)
     const cacheData = {
       isAvailable: availability.isAvailable,
       availableDifficulties: availability.availableDifficulties,
@@ -852,7 +898,6 @@ export const checkPackAvailability = async (pack) => {
       stats
     };
   } catch (error) {
-    console.error(`Error checking availability for ${pack.name}:`, error);
     return {
       isAvailable: false,
       availableDifficulties: [],
@@ -860,10 +905,28 @@ export const checkPackAvailability = async (pack) => {
       validationErrors: [error.message || 'Unknown error checking availability'],
       stats: { total: 0, byDifficulty: {}, usedQuestions: {} },
       purchased: false,
-      shouldShow: !PACK_VISIBILITY_CONFIG[pack.id]?.hide, // Default visibility if error
-      price: pack.defaultPrice || DEFAULT_PRICES[pack.id]
+      shouldShow: !PACK_VISIBILITY_CONFIG[pack.id]?.hide,
+      isComingSoon: false,
+      price: pack.defaultPrice || DEFAULT_PRICES[pack.id],
+      visibilityReason: 'error_fallback'
     };
   }
+};
+
+export const getVisiblePacks = async (packs) => {
+  const visiblePacks = [];
+  
+  for (const pack of packs) {
+    const availability = await checkPackAvailability(pack);
+    if (availability.shouldShow) {
+      visiblePacks.push({
+        ...pack,
+        availability
+      });
+    }
+  }
+  
+  return visiblePacks;
 };
 
 export const loadPackQuestions = async (packName, difficulty = 'easy') => {
@@ -875,23 +938,18 @@ export const loadPackQuestions = async (packName, difficulty = 'easy') => {
       throw new Error(`Pack "${packName}" not found`);
     }
 
-    // Check if this is a premium pack and needs purchase verification
     const isPremium = TRIVIA_PACKS.Premium.some(p => p.name === packName);
     
     if (isPremium) {
-      // Initialize IAP if needed
-      if (!iapManager.isInitialized) {
-        await iapManager.initialize();
+      if (!revenueCatManager.isInitialized) {
+        await revenueCatManager.initialize();
       }
       
-      // Check if beta mode is enabled
       const isBetaMode = await BetaSystem.isBetaMode();
       
-      // If not in beta mode, verify unlock status (IAP or promo)
       if (!isBetaMode) {
         const isUnlocked = await BetaSystem.isPackUnlocked(pack.id);
         
-        // If not unlocked, return an error
         if (!isUnlocked) {
           return {
             success: false,
@@ -904,7 +962,6 @@ export const loadPackQuestions = async (packName, difficulty = 'easy') => {
       }
     }
 
-    // Try to get from cache first
     const cacheKey = `pack_questions_${pack.id}`;
     const cachedQuestions = await PackCache.get(cacheKey);
     
@@ -924,7 +981,6 @@ export const loadPackQuestions = async (packName, difficulty = 'easy') => {
       throw new Error(result.error);
     }
     
-    // Cache the questions for future use
     await PackCache.set(cacheKey, result.data);
 
     return {
@@ -934,7 +990,6 @@ export const loadPackQuestions = async (packName, difficulty = 'easy') => {
       source: 'file'
     };
   } catch (error) {
-    console.error('Error loading pack questions:', error);
     return {
       success: false,
       data: [],
@@ -955,7 +1010,6 @@ export const markQuestionAsUsed = async (packId, questionId) => {
     
     return true;
   } catch (error) {
-    console.error('Error marking question as used:', error);
     return false;
   }
 };
@@ -965,51 +1019,41 @@ export const resetPackProgress = async (packId) => {
     await AsyncStorage.removeItem(`${packId}_used`);
     return true;
   } catch (error) {
-    console.error('Error resetting pack progress:', error);
     return false;
   }
 };
 
-// Get currently featured packs
 export const getFeaturedPacks = async () => {
   return await FEATURED_ROTATION.getFeaturedPacks();
 };
 
-// Set manual featured pack override
 export const setFeaturedPacksOverride = async (packIds, durationDays = 7) => {
   return await FEATURED_ROTATION.setFeaturedPacksOverride(packIds, durationDays);
 };
 
-// Clear manual featured pack override
 export const clearFeaturedPacksOverride = async () => {
   return await FEATURED_ROTATION.clearFeaturedPacksOverride();
 };
 
-// Set beta mode status
 export const setBetaMode = async (enabled) => {
   return await BetaSystem.setBetaMode(enabled);
 };
 
-// Check if beta mode is enabled
 export const isBetaMode = async () => {
   return await BetaSystem.isBetaMode();
 };
 
-// Get all packs unlocked in beta mode or purchased
 export const getUnlockedPacks = async () => {
   return await BetaSystem.getUnlockedPacks();
 };
 
-// PROMO CODE INTEGRATION: Enhanced isPackPurchased to include promo unlocks
 export const isPackPurchased = async (packId) => {
   return await BetaSystem.isPackUnlocked(packId);
 };
 
-// Purchase a pack
 export const purchasePack = async (packId) => {
-  // Initialize IAP if not initialized
-  if (!iapManager.isInitialized) {
-    await iapManager.initialize();
+  if (!revenueCatManager.isInitialized) {
+    await revenueCatManager.initialize();
   }
   
   const productId = PACK_TO_PRODUCT_MAP[packId];
@@ -1021,13 +1065,12 @@ export const purchasePack = async (packId) => {
   }
   
   try {
-    const result = await iapManager.purchaseProduct(productId);
+    const result = await revenueCatManager.purchaseProduct(productId);
     return {
       success: result,
       error: result ? null : 'Purchase failed'
     };
   } catch (error) {
-    console.error('Error purchasing pack:', error);
     return {
       success: false,
       error: error.message || 'Unknown error during purchase'
@@ -1035,21 +1078,18 @@ export const purchasePack = async (packId) => {
   }
 };
 
-// Restore purchases
 export const restorePurchases = async () => {
-  // Initialize IAP if not initialized
-  if (!iapManager.isInitialized) {
-    await iapManager.initialize();
+  if (!revenueCatManager.isInitialized) {
+    await revenueCatManager.initialize();
   }
   
   try {
-    const result = await iapManager.restorePurchases();
+    const result = await revenueCatManager.restorePurchases();
     return {
       success: result,
       error: result ? null : 'No purchases to restore'
     };
   } catch (error) {
-    console.error('Error restoring purchases:', error);
     return {
       success: false,
       error: error.message || 'Unknown error restoring purchases'
@@ -1057,13 +1097,27 @@ export const restorePurchases = async () => {
   }
 };
 
-// Default export with all functions
+export const debugPackVisibility = async () => {
+  if (!__DEV__) return;
+  
+  const allPacks = [...TRIVIA_PACKS.Basic, ...TRIVIA_PACKS.Premium];
+  
+  for (const pack of allPacks) {
+    const config = PACK_VISIBILITY_CONFIG[pack.id];
+    const shouldShow = await BetaSystem.shouldShowPack(pack.id);
+    const isUnlocked = await BetaSystem.isPackUnlocked(pack.id);
+    const isComingSoon = await BetaSystem.isPackComingSoon(pack.id);
+  }
+};
+
 export default {
   DIFFICULTIES,
   TRIVIA_PACKS,
   checkPackAvailability,
   checkPremiumPackAvailability,
-  shouldShowPack, // PROMO CODE INTEGRATION: New export
+  shouldShowPack,
+  isPackComingSoon,
+  getVisiblePacks,
   getPackStatistics,
   loadPackQuestions,
   markQuestionAsUsed,
@@ -1076,5 +1130,6 @@ export default {
   getUnlockedPacks,
   isPackPurchased,
   purchasePack,
-  restorePurchases
+  restorePurchases,
+  debugPackVisibility,
 };
