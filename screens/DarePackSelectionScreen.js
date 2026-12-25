@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useCallback, memo, useRef } from 'react';
-import { 
-  Text, 
-  TouchableOpacity, 
-  StyleSheet, 
-  View, 
-  Modal, 
-  ImageBackground, 
+import React, { useState, useEffect, useCallback, memo, useRef, useMemo } from 'react';
+import {
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  View,
+  Modal,
+  ImageBackground,
   Dimensions,
   Platform,
   TextInput,
@@ -15,1172 +15,1031 @@ import {
   Animated,
   BackHandler,
   Keyboard,
+  KeyboardAvoidingView,
   TouchableWithoutFeedback,
   Pressable,
   ActivityIndicator,
-  Image
+  Image,
+  Vibration,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import * as Animatable from 'react-native-animatable';
-import { useSettings } from '../Context/Settings';
-import { useCustomDares } from '../Context/CustomDaresContext';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useFocusEffect, CommonActions } from '@react-navigation/native';
 import { debounce } from 'lodash';
-import { useFocusEffect } from '@react-navigation/native';
-// Updated import for RevenueCat
-import revenueCatManager, { PRODUCT_IDS, DARES_TO_PRODUCT_MAP } from '../Context/RevenueCatManager';
-import { CommonActions } from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useCustomDares } from '../Context/CustomDaresContext';
+import revenueCatManager, {
+  PRODUCT_IDS,
+  DARES_TO_PRODUCT_MAP,
+} from '../Context/RevenueCatManager';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
-// Very conservative tablet detection - BOTH dimensions must be tablet-sized
-const isTabletDevice = () => {
-  if (Platform.OS === 'ios') {
-    // iPad mini starts at 744pt width - require BOTH dimensions to be large
-    return SCREEN_WIDTH >= 744 && SCREEN_HEIGHT >= 1000;
-  } else if (Platform.OS === 'android') {
-    // Only large tablets with both dimensions 600+ dp
-    return SCREEN_WIDTH >= 600 && SCREEN_HEIGHT >= 600;
-  }
-  return false;
+const ARCADE = {
+  bgDeep: '#12082E',
+  bgSurface: '#1B0D42',
+  bgCard: '#231154',
+  bgElevated: '#2D176B',
+  scrim: 'rgba(18, 8, 46, 0.82)',
+  gold: '#FFD700',
+  cyan: '#00E5FF',
+  magenta: '#FF2E93',
+  mint: '#00F5A0',
+  amber: '#FF9E00',
+  textPrimary: '#FFFFFF',
+  textMuted: '#C4B5FD',
 };
 
-const IS_TABLET = isTabletDevice();
+const MARQUEE_BULBS = [ARCADE.gold, ARCADE.cyan, ARCADE.magenta, ARCADE.mint];
 
-// Keep original phone dimensions exactly the same
+const IS_TABLET =
+  Platform.OS === 'ios'
+    ? SCREEN_WIDTH >= 744 && SCREEN_HEIGHT >= 1000
+    : Platform.OS === 'android'
+      ? SCREEN_WIDTH >= 600 && SCREEN_HEIGHT >= 600
+      : false;
+
 const GRID_PADDING = SCREEN_WIDTH * 0.04;
 const COLUMNS = 2;
 const CARD_MARGIN = SCREEN_WIDTH * 0.02;
-const CARD_WIDTH = (SCREEN_WIDTH - (GRID_PADDING * 2) - (CARD_MARGIN * (COLUMNS + 1))) / COLUMNS;
-const CARD_HEIGHT = CARD_WIDTH * 1.4;
+const CARD_WIDTH =
+  (SCREEN_WIDTH - GRID_PADDING * 2 - CARD_MARGIN * (COLUMNS + 1)) / COLUMNS;
+const CARD_HEIGHT = CARD_WIDTH * 1.34;
 
-const scaleFontSize = (size) => {
-  const scaleFactor = Math.min(SCREEN_WIDTH / 375, SCREEN_HEIGHT / 812);
-  return Math.round(size * scaleFactor);
-};
+const getModalWidth = () =>
+  IS_TABLET ? Math.min(SCREEN_WIDTH * 0.7, 600) : SCREEN_WIDTH * 0.9;
+const getModalMaxWidth = () => (IS_TABLET ? 600 : 400);
 
-// Only adjust modal size for tablets
-const getModalWidth = () => {
-  if (IS_TABLET) {
-    return Math.min(SCREEN_WIDTH * 0.7, 600); // Tablet modal
-  } else {
-    return SCREEN_WIDTH * 0.9; // Original phone modal
-  }
-};
+const DARE_PACKS = [
+  {
+    name: 'Family Friendly',
+    image: require('../assets/DaresOnly/familyfun.jpg'),
+    description: 'Fun for the whole family! Dares suitable for all ages.',
+    dares: require('../Packs/DaresOnly/family_friendly.json'),
+    isPremium: false,
+  },
+  {
+    name: 'IceBreakers',
+    image: require('../assets/DaresOnly/icebreakers.jpg'),
+    description: 'More of a truth than a dare—simple prompts to learn about one another.',
+    dares: require('../Packs/DaresOnly/icebreakers.json'),
+    isPremium: false,
+  },
+  {
+    name: 'Out In Public',
+    image: require('../assets/DaresOnly/public.jpg'),
+    description: 'Dares that involve playful interactions in social settings.',
+    dares: require('../Packs/DaresOnly/out_in_public.json'),
+    isPremium: false,
+  },
+  {
+    name: 'Music Mania',
+    image: require('../assets/DaresOnly/music.jpg'),
+    description: 'Singing, dancing, and performing challenges for music lovers.',
+    dares: require('../Packs/DaresOnly/music_mania.json'),
+    isPremium: false,
+  },
+  {
+    name: 'Office Fun',
+    image: require('../assets/DaresOnly/office.jpg'),
+    description: 'Lighten up the workday with office-appropriate dares that build camaraderie.',
+    dares: require('../Packs/DaresOnly/office_fun.json'),
+    isPremium: false,
+  },
+  {
+    name: 'Adventure Seekers',
+    image: require('../assets/DaresOnly/adventure.jpg'),
+    description: 'Challenge your limits with bold, high-energy dares for the fearless.',
+    dares: require('../Packs/DaresOnly/adventure_seekers.json'),
+    isPremium: false,
+  },
+  {
+    name: 'Guys Night Out',
+    image: require('../assets/DaresOnly/guysnightout.jpg'),
+    description: 'Late-night crew challenges built for unforgettable guys nights.',
+    dares: require('../Packs/DaresOnly/guys_night_out.json'),
+    isPremium: false,
+  },
+  {
+    name: 'Girls Night Out',
+    image: require('../assets/DaresOnly/girlsnightout.jpg'),
+    description: 'Spotlight dares and party prompts made for girls night out.',
+    dares: require('../Packs/DaresOnly/girls_night_out.json'),
+    isPremium: false,
+  },
+  {
+    name: 'Couples',
+    productKey: 'couples',
+    image: require('../assets/DaresOnly/couples.jpg'),
+    description: 'Strengthen your spark with playful and romantic dares.',
+    ageRestricted: true,
+    dares: require('../Packs/DaresOnly/couples.json'),
+    isPremium: true,
+    price: '3.99',
+  },
+  {
+    name: 'Bar',
+    productKey: 'bar',
+    image: require('../assets/DaresOnly/bar.jpg'),
+    description: 'Night out? Spice it up with bar-themed dares. 18+ only.',
+    ageRestricted: true,
+    dares: require('../Packs/DaresOnly/bar.json'),
+    isPremium: true,
+    price: '3.99',
+  },
+  {
+    name: 'House Party',
+    productKey: 'houseparty',
+    image: require('../assets/DaresOnly/houseparty.jpg'),
+    description: 'Take the house party to the next level with wild group dares.',
+    ageRestricted: true,
+    dares: require('../Packs/DaresOnly/house_party.json'),
+    isPremium: true,
+    price: '3.99',
+  },
+  {
+    name: 'Spicy',
+    productKey: 'spicy',
+    image: require('../assets/DaresOnly/spicy.jpg'),
+    description: 'Turn up the heat with bold after-hours challenges. 18+ only.',
+    ageRestricted: true,
+    dares: require('../Packs/DaresOnly/spicy.json'),
+    isPremium: true,
+    price: '3.99',
+  },
+];
 
-const getModalMaxWidth = () => {
-  if (IS_TABLET) {
-    return 600; // Tablet max width
-  } else {
-    return 400; // Original phone max width
-  }
-};
+const MarqueeBulbBar = memo(({ count = 14 }) => (
+  <View style={styles.marqueeBar} pointerEvents="none">
+    {Array.from({ length: count }, (_, idx) => {
+      const color = MARQUEE_BULBS[idx % MARQUEE_BULBS.length];
+      return (
+        <View
+          key={`bulb-${idx}`}
+          style={[styles.marqueeBulb, { backgroundColor: color, shadowColor: color }]}
+        />
+      );
+    })}
+  </View>
+));
 
-const PackCard = memo(({ item, packCounts, customCounts, onPress, showDareCounts, isPurchased, price, onPurchase, isPurchasing }) => {
-  const totalCount = (packCounts[item.name] || 0) + (customCounts[item.name] || 0);
-  const [cardAnim] = useState(new Animated.Value(0));
-  
-  useEffect(() => {
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(cardAnim, {
-          toValue: 1,
-          duration: 1500,
-          useNativeDriver: true
-        }),
-        Animated.timing(cardAnim, {
-          toValue: 0,
-          duration: 1500,
-          useNativeDriver: true
-        })
-      ])
-    ).start();
-  }, []);
-  
-  const cardTransform = {
-    transform: [
-      {
-        scale: cardAnim.interpolate({
-          inputRange: [0, 1],
-          outputRange: [1, 1.02]
-        })
-      }
-    ]
-  };
-  
-  return (
-    <Animated.View style={[styles.cardContainer, cardTransform]}>
-      <TouchableOpacity
-        style={[
-          styles.card,
-          isPurchased && price && styles.purchasedCard
-        ]}
-        onPress={() => isPurchased ? onPress(item) : onPurchase(item)}
-        disabled={isPurchasing}
-        activeOpacity={Platform.OS === 'android' ? 0.7 : 0.9}
-      >
-        <ImageBackground 
-          source={item.image} 
-          style={styles.cardImage}
-          imageStyle={styles.cardImageStyle}
-          fadeDuration={Platform.OS === 'android' ? 300 : 0}
+const PackCard = memo(
+  ({
+    item,
+    counts,
+    onPress,
+    showDareCounts,
+    isPurchased,
+    onPurchase,
+    isPurchasing,
+  }) => {
+    const baseCount = counts?.base || 0;
+    const customCount = counts?.custom || 0;
+    const totalCount = baseCount + customCount;
+    const isLocked = Boolean(item.isPremium && !isPurchased);
+
+    return (
+      <View style={styles.cardContainer}>
+        <TouchableOpacity
+          style={[
+            styles.card,
+            item.isPremium && isPurchased && styles.purchasedCard,
+            isLocked && styles.lockedCard,
+          ]}
+          onPress={() => (isPurchased ? onPress(item) : onPurchase(item))}
+          disabled={isPurchasing}
+          activeOpacity={0.82}
         >
-          {!isPurchased && price && (
-            <View style={styles.priceBadge}>
-              <Text style={styles.priceText}>${price}</Text>
-            </View>
-          )}
-          
-          {item.ageRestricted && (
-            <View style={styles.ageRestrictedBadge}>
-              <Text style={styles.ageRestrictedText}>18+</Text>
-            </View>
-          )}
-          
-          {isPurchasing ? (
-            <View style={styles.purchasingOverlay}>
-              <ActivityIndicator size="large" color="#FFD700" />
-              <Text style={styles.purchasingText}>Purchasing...</Text>
-            </View>
-          ) : !isPurchased && price ? (
-            <View style={styles.lockOverlay}>
-              <Ionicons name="lock-closed" size={40} color="#FFD700" />
-            </View>
-          ) : isPurchased && price ? (
-            <View style={styles.purchasedBadge}>
-              <Text style={styles.purchasedText}>OWNED</Text>
-            </View>
-          ) : null}
-          
-          <View style={styles.cardOverlay}>
-            <Text 
-              style={styles.packName}
-              numberOfLines={1}
-              ellipsizeMode="tail"
-            >
-              {item.name}
-            </Text>
-            {showDareCounts && (
-              <Text style={styles.packDareCount}>
-                {totalCount} Dares {customCounts[item.name] > 0 && `(${customCounts[item.name]} Custom)`}
-              </Text>
+          <ImageBackground
+            source={item.image}
+            style={styles.cardImage}
+            imageStyle={styles.cardImageStyle}
+            fadeDuration={Platform.OS === 'android' ? 250 : 0}
+          >
+            <View style={styles.cardScrim} />
+
+            {item.ageRestricted && (
+              <View style={styles.ageRestrictedBadge}>
+                <Text style={styles.ageRestrictedText}>18+</Text>
+              </View>
             )}
-          </View>
-        </ImageBackground>
-      </TouchableOpacity>
-    </Animated.View>
-  );
-});
+
+            {isLocked && item.price ? (
+              <View style={styles.priceBadge}>
+                <Text style={styles.priceText}>${item.price}</Text>
+              </View>
+            ) : item.isPremium && isPurchased ? (
+              <View style={styles.purchasedBadge}>
+                <Text style={styles.purchasedText}>OWNED</Text>
+              </View>
+            ) : null}
+
+            {isPurchasing ? (
+              <View style={styles.purchasingOverlay}>
+                <ActivityIndicator size="large" color={ARCADE.cyan} />
+                <Text style={styles.purchasingText}>Unlocking...</Text>
+              </View>
+            ) : isLocked ? (
+              <View style={styles.lockOverlay}>
+                <View style={styles.lockCircle}>
+                  <Ionicons name="lock-closed" size={26} color={ARCADE.gold} />
+                </View>
+              </View>
+            ) : null}
+
+            <View style={styles.cardOverlay}>
+              <Text style={styles.packName} numberOfLines={1} ellipsizeMode="tail">
+                {item.name}
+              </Text>
+              {showDareCounts && (
+                <Text style={styles.packDareCount}>
+                  {totalCount} Dares{customCount > 0 ? ` (${customCount} Custom)` : ''}
+                </Text>
+              )}
+            </View>
+          </ImageBackground>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+);
 
 const DarePackSelectionScreen = ({ navigation }) => {
-  const { addCustomDare, getCustomDares, getCustomDareCount, removeCustomDare } = useCustomDares();
+  const insets = useSafeAreaInsets();
+  const { addCustomDare, getCustomDares, getCustomDareCount, removeCustomDare } =
+    useCustomDares();
+
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedPack, setSelectedPack] = useState(null);
   const [dareCount, setDareCount] = useState(5);
   const [isFlipped, setIsFlipped] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
-  const [showDealAnimation, setShowDealAnimation] = useState(false);
-  const [packCounts, setPackCounts] = useState({});
-  const [customCounts, setCustomCounts] = useState({});
+  const [dareCounts, setDareCounts] = useState({});
   const [previewDares, setPreviewDares] = useState([]);
-  const [lastTap, setLastTap] = useState(0);
   const [customDareText, setCustomDareText] = useState('');
   const [showCustomDareInput, setShowCustomDareInput] = useState(false);
   const [customDareSuccess, setCustomDareSuccess] = useState(false);
   const [showCustomDaresModal, setShowCustomDaresModal] = useState(false);
   const [customDares, setCustomDares] = useState([]);
   const [editingDare, setEditingDare] = useState(null);
-  const [contentOpacity] = useState(new Animated.Value(0));
   const [isLoading, setIsLoading] = useState(true);
-  const [cardsAnimation] = useState(new Animated.Value(0));
   const [showDareCounts, setShowDareCounts] = useState(false);
   const [purchaseStates, setPurchaseStates] = useState({});
-
-  // Track which packs are being purchased
-  const [purchasingPacks, setPurchasingPacks] = useState(new Set());
+  const [purchasingPacks, setPurchasingPacks] = useState(() => new Set());
   const [showPurchaseDialog, setShowPurchaseDialog] = useState(false);
   const [pendingProduct, setPendingProduct] = useState(null);
-
-  // Toast system
   const [toastMessage, setToastMessage] = useState('');
   const [showToast, setShowToast] = useState(false);
 
-  const showToastMessage = useCallback((message, duration = 3000) => {
-    setToastMessage(message);
-    setShowToast(true);
-    setTimeout(() => {
-      setShowToast(false);
-    }, duration);
+  const contentOpacity = useRef(new Animated.Value(0)).current;
+  const cardsAnimation = useRef(new Animated.Value(0)).current;
+  const isMountedRef = useRef(true);
+  const timersRef = useRef([]);
+  const longPressTimerRef = useRef(null);
+  const lastTapRef = useRef(0);
+
+  const scheduleTimer = useCallback((fn, ms) => {
+    const id = setTimeout(() => {
+      timersRef.current = timersRef.current.filter((t) => t !== id);
+      if (isMountedRef.current) fn();
+    }, ms);
+    timersRef.current.push(id);
+    return id;
   }, []);
 
-  // Initialize RevenueCat on mount
   useEffect(() => {
-    const initializeRevenueCat = async () => {
-      try {
-        console.log('🛒 Initializing RevenueCat...');
-        await revenueCatManager.initialize();
-        console.log('✅ RevenueCat manager initialized');
-      } catch (error) {
-        console.log('⚠️ RevenueCat initialization failed:', error.message);
-        // Don't show error - just log it
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      timersRef.current.forEach(clearTimeout);
+      timersRef.current = [];
+      if (longPressTimerRef.current) {
+        clearTimeout(longPressTimerRef.current);
       }
+      contentOpacity.stopAnimation();
+      cardsAnimation.stopAnimation();
     };
-    
-    initializeRevenueCat();
+  }, [cardsAnimation, contentOpacity]);
+
+  const showToastMessage = useCallback(
+    (message, duration = 2800) => {
+      if (!isMountedRef.current) return;
+      setToastMessage(message);
+      setShowToast(true);
+      scheduleTimer(() => {
+        setShowToast(false);
+      }, duration);
+    },
+    [scheduleTimer]
+  );
+
+  const checkPurchaseStates = useCallback(async () => {
+    try {
+      if (!revenueCatManager.isInitialized) {
+        await revenueCatManager.initialize();
+      }
+
+      const hasBundle = await revenueCatManager.isPurchased(PRODUCT_IDS.EVERYTHING_BUNDLE);
+      const nextStates = {
+        [PRODUCT_IDS.EVERYTHING_BUNDLE]: Boolean(hasBundle),
+      };
+
+      for (const pack of DARE_PACKS) {
+        if (!pack.isPremium || hasBundle) {
+          nextStates[pack.name] = true;
+          continue;
+        }
+        if (pack.productKey) {
+          const availability = await revenueCatManager.isDaresPackAvailable(pack.productKey);
+          nextStates[pack.name] = Boolean(availability?.isAvailable);
+        } else {
+          nextStates[pack.name] = false;
+        }
+      }
+
+      if (isMountedRef.current) {
+        setPurchaseStates(nextStates);
+      }
+    } catch {
+      const fallback = {};
+      DARE_PACKS.forEach((pack) => {
+        fallback[pack.name] = !pack.isPremium;
+      });
+      if (isMountedRef.current) {
+        setPurchaseStates(fallback);
+      }
+    }
   }, []);
 
-  useFocusEffect(
-    React.useCallback(() => {
-      if (Platform.OS === 'android') {
-        const onBackPress = () => {
-          if (modalVisible) {
-            handleBack();
-            return true;
-          }
-          if (showCustomDaresModal) {
-            setShowCustomDaresModal(false);
-            setTimeout(() => {
-              setModalVisible(true);
-              setIsFlipped(true);
-            }, 300);
-            return true;
-          }
-          if (showPurchaseDialog) {
-            setShowPurchaseDialog(false);
-            return true;
-          }
-          return false;
-        };
-
-        BackHandler.addEventListener('hardwareBackPress', onBackPress);
-        return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        await revenueCatManager.initialize();
+      } catch {
+        // Non-fatal init error
       }
-    }, [modalVisible, showCustomDaresModal, showPurchaseDialog])
-  );
+      if (active) {
+        await checkPurchaseStates();
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [checkPurchaseStates]);
+
+  useEffect(() => {
+    Animated.timing(cardsAnimation, {
+      toValue: 1,
+      duration: 650,
+      useNativeDriver: true,
+    }).start();
+
+    const unsubscribe = navigation.addListener('focus', () => {
+      checkPurchaseStates();
+    });
+
+    return () => {
+      unsubscribe?.();
+      cardsAnimation.stopAnimation();
+    };
+  }, [navigation, checkPurchaseStates, cardsAnimation]);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      setIsLoading(true);
+      const nextCounts = {};
+      try {
+        for (const pack of DARE_PACKS) {
+          const custom = await getCustomDareCount(pack.name);
+          nextCounts[pack.name] = {
+            base: Array.isArray(pack.dares) ? pack.dares.length : 0,
+            custom: Number(custom) || 0,
+          };
+        }
+      } catch {
+        // Non-fatal count load error
+      } finally {
+        if (active && isMountedRef.current) {
+          setDareCounts(nextCounts);
+          setIsLoading(false);
+        }
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [getCustomDareCount]);
 
   useEffect(() => {
     if (isFlipped) {
       Animated.timing(contentOpacity, {
         toValue: 1,
-        duration: Platform.OS === 'android' ? 200 : 300,
-        delay: Platform.OS === 'android' ? 300 : 400,
+        duration: Platform.OS === 'android' ? 200 : 280,
+        delay: Platform.OS === 'android' ? 220 : 320,
         useNativeDriver: true,
       }).start();
     } else {
       contentOpacity.setValue(0);
     }
-  }, [isFlipped]);
+    return () => contentOpacity.stopAnimation();
+  }, [isFlipped, contentOpacity]);
 
-  useEffect(() => {
-    Animated.timing(cardsAnimation, {
-      toValue: 1,
-      duration: 1000,
-      useNativeDriver: true,
-    }).start();
-    
-    const unsubscribe = navigation.addListener('focus', () => {
-      console.log('Screen focused');
-      checkPurchaseStates();
-    });
-
-    return unsubscribe;
-  }, [navigation]);
-
-  useEffect(() => {
-    const loadCounts = async () => {
-      setIsLoading(true);
-      const counts = {};
-      const customCounts = {};
-      
-      try {
-        console.log('📊 Loading pack counts and dare counts...');
-        
-        if (Platform.OS === 'android') {
-          const batchSize = 3;
-          for (let i = 0; i < packs.length; i += batchSize) {
-            const batchPacks = packs.slice(i, i + batchSize);
-            for (const pack of batchPacks) {
-              counts[pack.name] = Array.isArray(pack.dares) ? pack.dares.length : 0;
-              customCounts[pack.name] = await getCustomDareCount(pack.name);
-            }
-          }
-        } else {
-          for (const pack of packs) {
-            counts[pack.name] = Array.isArray(pack.dares) ? pack.dares.length : 0;
-            customCounts[pack.name] = await getCustomDareCount(pack.name);
-          }
-        }
-      } catch (error) {
-        console.error('Error loading dare counts:', error);
-      } finally {
-        setPackCounts(counts);
-        setCustomCounts(customCounts);
-        setIsLoading(false);
-      }
-    };
-
-    console.log('🚀 Loading counts and checking purchase states');
-    loadCounts();
-    
-    console.log('🔒 Production mode active:', !__DEV__);
-    console.log('📱 Platform:', Platform.OS);
-    console.log('📐 Screen dimensions:', SCREEN_WIDTH, 'x', SCREEN_HEIGHT);
-    console.log('📱 Is Tablet (modal only):', IS_TABLET);
-    
-    console.log('💰 Checking purchase states for premium packs...');
-    checkPurchaseStates().then(() => {
-      console.log('✅ Purchase state checking complete');
-    });
-  }, []);
-
-  // Updated checkPurchaseStates for RevenueCat
-  const checkPurchaseStates = async () => {
-    try {
-      const states = {};
-      
-      console.log('📊 Checking dare pack purchase states with RevenueCat...');
-      
-      if (!revenueCatManager.isInitialized) {
-        await revenueCatManager.initialize();
-      }
-      
-      // Check everything bundle first
-      const hasBundle = await revenueCatManager.isPurchased(PRODUCT_IDS.EVERYTHING_BUNDLE);
-      console.log('✅ Everything bundle purchased:', hasBundle);
-      
-      // Check each pack individually
-      for (const pack of packs) {
-        if (!pack.isPremium) {
-          states[pack.name] = true;
-          continue;
-        }
-        
-        if (hasBundle) {
-          states[pack.name] = true;
-          continue;
-        }
-        
-        // Map pack names to product keys
-        let packKey = '';
-        switch (pack.name) {
-          case 'Spicy':
-            packKey = 'spicy';
-            break;
-          case 'House Party':
-            packKey = 'houseparty';
-            break;
-          case 'Couples':
-            packKey = 'couples';
-            break;
-          case 'Bar':
-            packKey = 'bar';
-            break;
-        }
-        
-        // Use RevenueCat to check dare pack availability
-        if (packKey) {
-          const isUnlocked = await revenueCatManager.isDaresPackAvailable(packKey);
-          states[pack.name] = isUnlocked.isAvailable;
-          
-          // Only log detailed info in dev mode
-          if (__DEV__) {
-            console.log(`🔍 RevenueCat check for ${pack.name} (${packKey}):`, isUnlocked.isAvailable);
-          }
-        } else {
-          states[pack.name] = false;
-        }
-      }
-      
-      // Add Everything Bundle to purchase states
-      states[PRODUCT_IDS.EVERYTHING_BUNDLE] = hasBundle;
-      
-      console.log('✅ Dare pack purchase states updated with RevenueCat');
-      
-      setPurchaseStates(states);
-    } catch (error) {
-      console.error('❌ Error checking purchase states:', error);
-      
-      const fallbackStates = {};
-      packs.forEach(pack => {
-        fallbackStates[pack.name] = !pack.isPremium;
-      });
-      console.log('⚠️ Using fallback purchase states due to error');
-      setPurchaseStates(fallbackStates);
-    }
-  };
-
-  // Updated purchase handling for RevenueCat
-  const handlePurchase = async (pack) => {
-    console.log('🛒 Starting purchase for pack:', pack.name);
-    
-    let packKey = '';
-    switch (pack.name) {
-      case 'Spicy':
-        packKey = 'spicy';
-        break;
-      case 'House Party':
-        packKey = 'houseparty';
-        break;
-      case 'Couples':
-        packKey = 'couples';
-        break;
-      case 'Bar':
-        packKey = 'bar';
-        break;
-      default:
-        console.error('❌ Unknown pack:', pack.name);
-        Alert.alert('Error', 'Unknown pack type.');
-        return;
-    }
-
-    if (!packKey || !DARES_TO_PRODUCT_MAP[packKey]) {
-      console.error('❌ No product ID found for pack:', pack.name);
-      Alert.alert('Purchase Error', 'Could not find product information for this pack.');
-      return;
-    }
-
-    const productId = DARES_TO_PRODUCT_MAP[packKey];
-    console.log('✅ Product ID resolved:', productId);
-    
-    // Set up purchase flow with basic product info
-    setPendingProduct({
-      ...pack,
-      productId,
-      price: pack.price ? `$${pack.price}` : '$3.99',
-      storeTitle: pack.name
-    });
-    setShowPurchaseDialog(true);
-  };
-
-  const confirmPurchase = async () => {
-    if (!pendingProduct) return;
-    
-    setShowPurchaseDialog(false);
-    
-    // Add pack to purchasing set
-    setPurchasingPacks(prev => new Set(prev).add(pendingProduct.name));
-    showToastMessage(`Starting purchase for ${pendingProduct.name}...`);
-    
-    try {
-      // Use RevenueCat's callback-based purchase method
-      await revenueCatManager.purchaseProductWithCallback(pendingProduct.productId, (result) => {
-        console.log('Purchase completed:', result);
-        
-        // Remove from purchasing set
-        setPurchasingPacks(prev => {
-          const newSet = new Set(prev);
-          newSet.delete(pendingProduct.name);
-          return newSet;
-        });
-
-        if (result.success) {
-          console.log('✅ Purchase successful, refreshing pack states...');
-          showToastMessage('🎉 Purchase successful!');
-          
-          // Refresh purchase states
-          setTimeout(() => {
-            checkPurchaseStates();
-          }, 1000);
-          
-        } else if (!result.cancelled) {
-          console.error('❌ Purchase failed:', result.error);
-          showToastMessage(`Purchase failed: ${result.error}`);
-        }
-        // If cancelled, do nothing - user cancelled intentionally
-      });
-
-    } catch (error) {
-      console.error('❌ Purchase initiation failed:', error);
-      
-      // Remove from purchasing set on error
-      setPurchasingPacks(prev => {
-        const newSet = new Set(prev);
-        newSet.delete(pendingProduct.name);
-        return newSet;
-      });
-      
-      showToastMessage('Failed to start purchase. Please try again.');
-    } finally {
-      setPendingProduct(null);
-    }
-  };
-
-  const isPurchasing = (packName) => {
-    return purchasingPacks.has(packName);
-  };
-
-  // Everything Bundle purchase
-  const handleEverythingBundlePurchase = () => {
-    console.log('💎 Everything Bundle purchase initiated');
-    
-    // Set up bundle purchase
-    setPendingProduct({
-      name: 'Everything Bundle',
-      productId: PRODUCT_IDS.EVERYTHING_BUNDLE,
-      price: '$49.99',
-      storeTitle: 'Everything Bundle',
-      description: 'All Premium Packs + Future Updates',
-      image: require('../assets/DaresOnly/spicy.jpg') // Use a representative image
-    });
-    setShowPurchaseDialog(true);
-  };
-
-  const getPreviewDares = useCallback(async (pack, count = 2) => {
-    if (!pack || !Array.isArray(pack.dares)) return [];
-    
-    try {
-      const standardDares = [...pack.dares];
-      const customDares = await getCustomDares(pack.name);
-      const allDares = [...standardDares, ...customDares.map(d => d.text)];
-      return allDares.sort(() => 0.5 - Math.random()).slice(0, count);
-    } catch (error) {
-      console.error('Error getting preview dares:', error);
-      return [];
-    }
-  }, [getCustomDares]);
-  
-  const handleCreateCustomDare = async () => {
-    if (!customDareText.trim() || !selectedPack) return;
-    
-    if (Platform.OS === 'android') {
-      Keyboard.dismiss();
-    }
-    
-    try {
-      const success = await addCustomDare(selectedPack.name, customDareText.trim());
-      if (success) {
-        setCustomDareSuccess(true);
-        setCustomDareText('');
-        const newCount = await getCustomDareCount(selectedPack.name);
-        setCustomCounts(prev => ({
-          ...prev,
-          [selectedPack.name]: newCount
-        }));
-        setPreviewDares(await getPreviewDares(selectedPack));
-        setTimeout(() => {
-          setCustomDareSuccess(false);
-          setShowCustomDareInput(false);
-        }, 2000);
-      } else {
-        Alert.alert('Error', 'Failed to add custom dare. Please try again.');
-      }
-    } catch (error) {
-      console.error('Error creating custom dare:', error);
-      Alert.alert('Error', 'An unexpected error occurred. Please try again.');
-    }
-  };
-  
-  const handleEditDare = async (dare) => {
-    if (!dare.text.trim()) return;
-    
-    try {
-      await removeCustomDare(selectedPack.name, dare.id);
-      const success = await addCustomDare(selectedPack.name, dare.text);
-      if (success) {
-        const updatedDares = await getCustomDares(selectedPack.name);
-        setCustomDares(updatedDares);
-        setEditingDare(null);
-      }
-    } catch (error) {
-      console.error('Error editing dare:', error);
-      Alert.alert('Error', 'Failed to edit the dare. Please try again.');
-    }
-  };
-  
-  const handleSelectPack = useCallback(
-    debounce(async (pack) => {
-      try {
-        console.log('Pack selected:', pack.name);
-        if (modalVisible) return;
-        const now = Date.now();
-        if (now - lastTap < 300) return;
-        setLastTap(now);
-        setSelectedPack(pack);
-        setDareCount(5);
-        setModalVisible(true);
-        setTimeout(() => {
-          setIsFlipped(true);
-        }, Platform.OS === 'android' ? 50 : 100);
-        
-        try {
-          const dares = await getPreviewDares(pack);
-          setPreviewDares(dares);
-        } catch (error) {
-          console.error('Error loading preview dares:', error);
-        }
-      } catch (error) {
-        console.error('Error in handleSelectPack:', error);
-      }
-    }, 300, { leading: true, trailing: false }),
-    [modalVisible, lastTap, getPreviewDares]
-  );
-  
-  const handleConfirmDares = useCallback(() => {
-    setShowDealAnimation(true);
-    
-    setTimeout(() => {
-      navigation.navigate('DareOnlyScreen', { 
-        packName: selectedPack.name, 
-        dareCount,
-        ...(Platform.OS === 'android' ? {
-          animation: 'slide_from_right'
-        } : {})
-      });
-      setModalVisible(false);
-      setIsFlipped(false);
-      setShowDealAnimation(false);
-      setShowCustomDareInput(false);
-      setCustomDareText('');
-    }, Platform.OS === 'android' ? 800 : 1000);
-  }, [selectedPack, dareCount, navigation]);
-  
   const handleBack = useCallback(() => {
     if (Platform.OS === 'android') {
       Keyboard.dismiss();
     }
-    
     setIsFlipped(false);
-    setTimeout(() => {
+    scheduleTimer(() => {
       setModalVisible(false);
       setShowPreview(false);
       setShowCustomDareInput(false);
       setCustomDareText('');
-    }, Platform.OS === 'android' ? 600 : 800);
+    }, Platform.OS === 'android' ? 350 : 450);
+  }, [scheduleTimer]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (Platform.OS !== 'android') return undefined;
+
+      const onBackPress = () => {
+        if (showPurchaseDialog) {
+          setShowPurchaseDialog(false);
+          return true;
+        }
+        if (showCustomDaresModal) {
+          setShowCustomDaresModal(false);
+          scheduleTimer(() => {
+            setModalVisible(true);
+            setIsFlipped(true);
+          }, 220);
+          return true;
+        }
+        if (modalVisible) {
+          handleBack();
+          return true;
+        }
+        return false;
+      };
+
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => subscription?.remove?.();
+    }, [modalVisible, showCustomDaresModal, showPurchaseDialog, handleBack, scheduleTimer])
+  );
+
+  const setPackPurchasing = useCallback((key, active) => {
+    if (!isMountedRef.current) return;
+    setPurchasingPacks((prev) => {
+      const next = new Set(prev);
+      if (active) next.add(key);
+      else next.delete(key);
+      return next;
+    });
   }, []);
 
-  const handleTitleLongPress = () => {
-    const timer = setTimeout(() => {
-      setShowDareCounts(prev => !prev);
-      
-      try {
-        if (Platform.OS === 'ios') {
-          const ReactNative = require('react-native');
-          if (ReactNative.Haptics) {
-            ReactNative.Haptics.impactAsync(ReactNative.Haptics.ImpactFeedbackStyle.Medium);
-          }
-        } else if (Platform.OS === 'android') {
-          const { Vibration } = require('react-native');
-          Vibration.vibrate(100);
+  const handlePurchase = useCallback((pack) => {
+    const productId = pack.productKey ? DARES_TO_PRODUCT_MAP[pack.productKey] : null;
+    if (!productId) {
+      Alert.alert('Purchase Error', 'Could not find product information for this pack.');
+      return;
+    }
+
+    setPendingProduct({
+      ...pack,
+      productId,
+      price: pack.price ? `$${pack.price}` : '$3.99',
+    });
+    setShowPurchaseDialog(true);
+  }, []);
+
+  const handleEverythingBundlePurchase = useCallback(() => {
+    setPendingProduct({
+      name: 'Everything Bundle',
+      productId: PRODUCT_IDS.EVERYTHING_BUNDLE,
+      price: '$49.99',
+      description: 'All Premium Trivia & Dare Packs + Future Updates',
+      isBundle: true,
+    });
+    setShowPurchaseDialog(true);
+  }, []);
+
+  const confirmPurchase = useCallback(async () => {
+    if (!pendingProduct) return;
+    const product = pendingProduct;
+    const trackingKey =
+      product.productId === PRODUCT_IDS.EVERYTHING_BUNDLE ? 'everything_bundle' : product.name;
+
+    setShowPurchaseDialog(false);
+    setPendingProduct(null);
+    setPackPurchasing(trackingKey, true);
+    showToastMessage(`Starting purchase for ${product.name}...`);
+
+    try {
+      await revenueCatManager.purchaseProductWithCallback(product.productId, (result) => {
+        setPackPurchasing(trackingKey, false);
+
+        if (result?.success) {
+          showToastMessage('Purchase unlocked!');
+          scheduleTimer(() => {
+            checkPurchaseStates();
+          }, 800);
+        } else if (!result?.cancelled) {
+          showToastMessage(`Purchase failed: ${result?.error || 'Please try again.'}`);
         }
-      } catch (error) {
-        console.log('Haptic feedback error:', error);
+      });
+    } catch {
+      setPackPurchasing(trackingKey, false);
+      showToastMessage('Failed to start purchase. Please try again.');
+    }
+  }, [pendingProduct, setPackPurchasing, showToastMessage, scheduleTimer, checkPurchaseStates]);
+
+  const getPreviewDares = useCallback(
+    async (pack, count = 2) => {
+      if (!pack || !Array.isArray(pack.dares)) return [];
+      try {
+        const custom = await getCustomDares(pack.name);
+        const allDares = [...pack.dares, ...custom.map((d) => d.text)];
+        return allDares.sort(() => 0.5 - Math.random()).slice(0, count);
+      } catch {
+        return [];
       }
-    }, 5000);
-    
-    return () => clearTimeout(timer);
-  };
+    },
+    [getCustomDares]
+  );
 
-  const packs = [
-    {
-      name: 'Family Friendly',
-      image: require('../assets/DaresOnly/familyfun.jpg'),
-      description: 'Fun for the whole family! Dares suitable for all ages.',
-      dares: require('../Packs/DaresOnly/family_friendly.json'),
-      isPremium: false
-    },
-    {
-      name: 'IceBreakers',
-      image: require('../assets/DaresOnly/icebreakers.jpg'),
-      description: 'More of a Truth than a dare, just simple questions to learn about one another.',
-      dares: require('../Packs/DaresOnly/icebreakers.json'),
-      isPremium: false
-    },
-    {
-      name: 'Out In Public',
-      image: require('../assets/DaresOnly/public.jpg'),
-      description: 'Dares that involve interactions in social settings.',
-      dares: require('../Packs/DaresOnly/out_in_public.json'),
-      isPremium: false
-    },
-    {
-      name: 'Music Mania',
-      image: require('../assets/DaresOnly/music.jpg'),
-      description: 'For music lovers, dares involve singing, dancing, or performing to your favorite tunes.',
-      dares: require('../Packs/DaresOnly/music_mania.json'),
-      isPremium: false
-    },
-    {
-      name: 'Office Fun',
-      image: require('../assets/DaresOnly/office.jpg'),
-      description: 'Lighten up the workday with office-appropriate dares that build teamwork and camaraderie.',
-      dares: require('../Packs/DaresOnly/office_fun.json'),
-      isPremium: false
-    },
-    {
-      name: 'Adventure Seekers',
-      image: require('../assets/DaresOnly/adventure.jpg'),
-      description: 'Challenge your limits with thrilling and adventurous dares perfect for the fearless.',
-      dares: require('../Packs/DaresOnly/adventure_seekers.json'),
-      isPremium: false
-    },
-    {
-      name: 'Couples',
-      image: require('../assets/DaresOnly/couples.jpg'),
-      description: 'Strengthen your bond with fun and romantic dares.',
-      ageRestricted: true,
-      dares: require('../Packs/DaresOnly/couples.json'),
-      isPremium: true,
-      price: '3.99'
-    },
-    {
-      name: 'Bar',
-      image: require('../assets/DaresOnly/bar.jpg'),
-      description: 'Night out? Spice it up with these bar-themed dares. 18+ only.',
-      ageRestricted: true,
-      dares: require('../Packs/DaresOnly/bar.json'),
-      isPremium: true,
-      price: '3.99'
-    },
-    {
-      name: 'House Party',
-      image: require('../assets/DaresOnly/houseparty.jpg'),
-      description: 'Wanting to make the house party even more crazy? This pack is for you!',
-      ageRestricted: true,
-      dares: require('../Packs/DaresOnly/house_party.json'),
-      isPremium: true,
-      price: '3.99'
-    },
-    {
-      name: 'Spicy',
-      image: require('../assets/DaresOnly/spicy.jpg'),
-      description: 'Turn up the heat with these daring challenges. 18+ only.',
-      ageRestricted: true,
-      dares: require('../Packs/DaresOnly/spicy.json'),
-      isPremium: true,
-      price: '3.99'
-    },
-  ];
+  const handleSelectPack = useMemo(
+    () =>
+      debounce(
+        async (pack) => {
+          if (modalVisible) return;
+          const now = Date.now();
+          if (now - lastTapRef.current < 300) return;
+          lastTapRef.current = now;
 
-  const renderItem = useCallback(({ item, index }) => {
-    const animationDelay = index * 100;
-    
-    const isPurchased = purchaseStates[item.name] === true;
-    const isCurrentlyPurchasing = isPurchasing(item.name);
-    
-    return (
-      <Animated.View 
-        style={{
-          opacity: cardsAnimation,
-          transform: [
-            {
-              translateY: cardsAnimation.interpolate({
-                inputRange: [0, 1],
-                outputRange: [50, 0]
-              })
-            }
-          ]
-        }}
-      >
-        <PackCard
-          item={item}
-          packCounts={packCounts}
-          customCounts={customCounts}
-          onPress={handleSelectPack}
-          showDareCounts={showDareCounts}
-          isPurchased={isPurchased}
-          price={item.isPremium ? item.price : null}
-          onPurchase={handlePurchase}
-          isPurchasing={isCurrentlyPurchasing}
-        />
-      </Animated.View>
-    );
-  }, [packCounts, customCounts, handleSelectPack, cardsAnimation, showDareCounts, purchaseStates, handlePurchase, isPurchasing]);
+          setSelectedPack(pack);
+          setDareCount(5);
+          setModalVisible(true);
+          scheduleTimer(() => setIsFlipped(true), Platform.OS === 'android' ? 50 : 100);
+
+          const dares = await getPreviewDares(pack);
+          if (isMountedRef.current) {
+            setPreviewDares(dares);
+          }
+        },
+        300,
+        { leading: true, trailing: false }
+      ),
+    [modalVisible, getPreviewDares, scheduleTimer]
+  );
+
+  useEffect(() => () => handleSelectPack.cancel(), [handleSelectPack]);
+
+  const handleCreateCustomDare = useCallback(async () => {
+    if (!customDareText.trim() || !selectedPack) return;
+    if (Platform.OS === 'android') {
+      Keyboard.dismiss();
+    }
+
+    try {
+      const success = await addCustomDare(selectedPack.name, customDareText.trim());
+      if (!success) {
+        Alert.alert('Error', 'Failed to add custom dare. Please try again.');
+        return;
+      }
+
+      setCustomDareSuccess(true);
+      setCustomDareText('');
+      const newCount = await getCustomDareCount(selectedPack.name);
+      setDareCounts((prev) => ({
+        ...prev,
+        [selectedPack.name]: {
+          base: prev[selectedPack.name]?.base ?? selectedPack.dares?.length ?? 0,
+          custom: Number(newCount) || 0,
+        },
+      }));
+      setPreviewDares(await getPreviewDares(selectedPack));
+
+      scheduleTimer(() => {
+        setCustomDareSuccess(false);
+        setShowCustomDareInput(false);
+      }, 1800);
+    } catch {
+      Alert.alert('Error', 'An unexpected error occurred. Please try again.');
+    }
+  }, [
+    addCustomDare,
+    customDareText,
+    getCustomDareCount,
+    getPreviewDares,
+    scheduleTimer,
+    selectedPack,
+  ]);
+
+  const handleEditDare = useCallback(
+    async (dare) => {
+      if (!dare?.text?.trim() || !selectedPack) return;
+      try {
+        await removeCustomDare(selectedPack.name, dare.id);
+        const success = await addCustomDare(selectedPack.name, dare.text.trim());
+        if (success) {
+          const updatedDares = await getCustomDares(selectedPack.name);
+          setCustomDares(updatedDares);
+          setEditingDare(null);
+        }
+      } catch {
+        Alert.alert('Error', 'Failed to edit the dare. Please try again.');
+      }
+    },
+    [addCustomDare, getCustomDares, removeCustomDare, selectedPack]
+  );
+
+  const handleConfirmDares = useCallback(() => {
+    if (!selectedPack) return;
+    const packName = selectedPack.name;
+    const count = dareCount;
+
+    setModalVisible(false);
+    setIsFlipped(false);
+    setShowPreview(false);
+    setShowCustomDareInput(false);
+    setCustomDareText('');
+
+    navigation.navigate('DareOnlyScreen', {
+      packName,
+      dareCount: count,
+    });
+  }, [selectedPack, dareCount, navigation]);
+
+  const handleTitleLongPress = useCallback(() => {
+    if (longPressTimerRef.current) {
+      clearTimeout(longPressTimerRef.current);
+    }
+    longPressTimerRef.current = setTimeout(() => {
+      if (!isMountedRef.current) return;
+      setShowDareCounts((prev) => !prev);
+      if (Platform.OS === 'android') {
+        try {
+          Vibration.vibrate(80);
+        } catch {
+          // Ignore
+        }
+      }
+    }, 1500);
+  }, []);
+
+  const renderItem = useCallback(
+    ({ item }) => {
+      const isPurchased = purchaseStates[item.name] === true;
+      const isCurrentlyPurchasing = purchasingPacks.has(item.name);
+
+      return (
+        <Animated.View
+          style={{
+            opacity: cardsAnimation,
+            transform: [
+              {
+                translateY: cardsAnimation.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [28, 0],
+                }),
+              },
+            ],
+          }}
+        >
+          <PackCard
+            item={item}
+            counts={dareCounts[item.name]}
+            onPress={handleSelectPack}
+            showDareCounts={showDareCounts}
+            isPurchased={isPurchased}
+            onPurchase={handlePurchase}
+            isPurchasing={isCurrentlyPurchasing}
+          />
+        </Animated.View>
+      );
+    },
+    [
+      cardsAnimation,
+      dareCounts,
+      handlePurchase,
+      handleSelectPack,
+      purchasingPacks,
+      purchaseStates,
+      showDareCounts,
+    ]
+  );
 
   const renderEverythingBundle = () => {
-    const isEverythingBundlePurchased = purchaseStates[PRODUCT_IDS.EVERYTHING_BUNDLE] === true;
-    const isBundlePurchasing = isPurchasing('everything_bundle');
-    
-    if (isEverythingBundlePurchased) {
+    const isBundleOwned = purchaseStates[PRODUCT_IDS.EVERYTHING_BUNDLE] === true;
+    const isBundlePurchasing = purchasingPacks.has('everything_bundle');
+
+    if (isBundleOwned) {
       return (
         <View style={styles.everythingBundlePurchasedBar}>
-          <Text style={styles.bundlePurchasedBarText}>Everything Bundle Was Purchased</Text>
+          <Ionicons name="checkmark-circle" size={18} color={ARCADE.mint} />
+          <Text style={styles.bundlePurchasedBarText}>Everything Bundle Unlocked</Text>
         </View>
       );
     }
-    
+
     return (
-      <TouchableOpacity 
+      <TouchableOpacity
         style={styles.everythingBundleButton}
         onPress={handleEverythingBundlePurchase}
         disabled={isBundlePurchasing}
-        activeOpacity={0.8}
+        activeOpacity={0.85}
       >
-        <ImageBackground 
-          source={require('../assets/DaresOnly/spicy.jpg')}
-          style={styles.bundleBackground}
-          imageStyle={{ borderRadius: 15 }}
+        <LinearGradient
+          colors={[ARCADE.bgElevated, ARCADE.bgSurface, ARCADE.bgDeep]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.bundleGradient}
         >
-          <View style={styles.bundleOverlay} />
-          
+          <View style={styles.bundleTopAccent} />
+
           {isBundlePurchasing && (
             <View style={styles.bundlePurchasingOverlay}>
-              <ActivityIndicator size="large" color="#FFD700" />
-              <Text style={styles.bundlePurchasingText}>Purchasing Bundle...</Text>
+              <ActivityIndicator size="large" color={ARCADE.cyan} />
+              <Text style={styles.bundlePurchasingText}>Unlocking Bundle...</Text>
             </View>
           )}
-          
+
           <View style={styles.bundleContent}>
-            <View style={styles.bundleTitleContainer}>
-              <Text style={styles.bundleTitle}>EVERYTHING BUNDLE</Text>
-              <Text style={styles.bundleSubtitle}>All Premium Dare Packs + Future Updates</Text>
+            <View style={styles.bundleIconBadge}>
+              <Ionicons name="diamond" size={26} color={ARCADE.gold} />
+              <View style={styles.bundleIconSparkle}>
+                <Ionicons name="sparkles" size={12} color={ARCADE.cyan} />
+              </View>
             </View>
-            
+
+            <View style={styles.bundleTitleContainer}>
+              <View style={styles.bundleTag}>
+                <Ionicons name="flash" size={11} color={ARCADE.bgDeep} />
+                <Text style={styles.bundleTagText}>VIP ALL-ACCESS</Text>
+              </View>
+              <Text style={styles.bundleTitle} numberOfLines={1} adjustsFontSizeToFit>
+                EVERYTHING BUNDLE
+              </Text>
+              <Text style={styles.bundleSubtitle}>
+                All 20+ Trivia &amp; Dare Packs + Future Drops
+              </Text>
+            </View>
+
             <View style={styles.bundlePriceContainer}>
               <Text style={styles.bundlePrice}>$49.99</Text>
-              <Text style={styles.bundleSavings}>Save over 80%</Text>
+              <View style={styles.bundleSavingsPill}>
+                <Text style={styles.bundleSavings}>SAVE 80%+</Text>
+              </View>
             </View>
           </View>
-        </ImageBackground>
+        </LinearGradient>
       </TouchableOpacity>
     );
   };
 
-  // Purchase Confirmation Dialog
-  const PurchaseDialog = () => {
-    if (!showPurchaseDialog || !pendingProduct) return null;
-    
-    return (
-      <Modal
-        visible={showPurchaseDialog}
-        transparent={true}
-        animationType="fade"
-      >
-        <View style={styles.dialogOverlay}>
-          <View style={styles.purchaseDialog}>
-            <View style={styles.dialogHeader}>
-              <Text style={styles.dialogTitle}>Confirm Purchase</Text>
-              <TouchableOpacity onPress={() => setShowPurchaseDialog(false)}>
-                <Ionicons name="close" size={24} color="#666" />
-              </TouchableOpacity>
-            </View>
-            
-            <View style={styles.productPreview}>
-              <Image source={pendingProduct.image} style={styles.previewImage} />
-              <View style={styles.previewInfo}>
-                <Text style={styles.previewName}>{pendingProduct.name}</Text>
-                <Text style={styles.previewPrice}>{pendingProduct.price}</Text>
-              </View>
-            </View>
-            
-            <View style={styles.purchaseDetails}>
-              <Text style={styles.detailsTitle}>What you'll get:</Text>
-              <View style={styles.benefitsList}>
-                <View style={styles.benefit}>
-                  <Ionicons name="checkmark-circle" size={16} color="#00C853" />
-                  <Text style={styles.benefitText}>Permanent access to all dares</Text>
-                </View>
-                <View style={styles.benefit}>
-                  <Ionicons name="checkmark-circle" size={16} color="#00C853" />
-                  <Text style={styles.benefitText}>Available on all your devices</Text>
-                </View>
-                <View style={styles.benefit}>
-                  <Ionicons name="checkmark-circle" size={16} color="#00C853" />
-                  <Text style={styles.benefitText}>Create custom dares</Text>
-                </View>
-                {pendingProduct.name === 'Everything Bundle' && (
-                  <View style={styles.benefit}>
-                    <Ionicons name="checkmark-circle" size={16} color="#00C853" />
-                    <Text style={styles.benefitText}>All future packs included</Text>
-                  </View>
-                )}
-              </View>
-            </View>
-            
-            <View style={styles.dialogActions}>
-              <TouchableOpacity 
-                style={styles.cancelDialogButton}
-                onPress={() => setShowPurchaseDialog(false)}
-              >
-                <Text style={styles.cancelDialogText}>Cancel</Text>
-              </TouchableOpacity>
-              
-              <TouchableOpacity 
-                style={styles.confirmButton}
-                onPress={confirmPurchase}
-              >
-                <Text style={styles.confirmButtonText}>Purchase {pendingProduct.price}</Text>
-              </TouchableOpacity>
-            </View>
-            
-            <Text style={styles.securityNote}>
-              🔒 Secure payment processed by {Platform.OS === 'ios' ? 'Apple' : 'Google Play'}
-            </Text>
-          </View>
-        </View>
-      </Modal>
-    );
-  };
+  const selectedPackCounts = selectedPack ? dareCounts[selectedPack.name] : null;
+  const selectedTotalDares =
+    (selectedPackCounts?.base || 0) + (selectedPackCounts?.custom || 0);
 
   return (
     <View style={styles.container}>
-      <ImageBackground 
-        source={require('../assets/redfelt.jpg')} 
+      <ImageBackground
+        source={require('../assets/questionscreen.jpg')}
         style={styles.backgroundImage}
-        fadeDuration={Platform.OS === 'android' ? 300 : 0}
+        fadeDuration={Platform.OS === 'android' ? 250 : 0}
       >
-        <View style={styles.feltOverlay} />
-        <View style={styles.mainContent}>
-          <View style={styles.header}>
-            <TouchableOpacity
-              style={styles.backButton}
-              onPress={() => {
-                navigation.dispatch(CommonActions.goBack());
-              }}
-              hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
-            >
-              <Ionicons name="arrow-back" size={24} color="#FFD700" />
-            </TouchableOpacity>
-            
-            <View style={styles.headerSpacer} />
-            
-            <View style={styles.titleContainerCentered}>
+        <View style={styles.scrim} />
+
+        <View
+          style={[
+            styles.mainContent,
+            {
+              paddingTop: Math.max(insets.top + 8, 22),
+              paddingBottom: Math.max(insets.bottom, 10),
+            },
+          ]}
+        >
+          <View style={styles.topChrome}>
+            <MarqueeBulbBar count={14} />
+
+            <View style={styles.header}>
+              <TouchableOpacity
+                style={styles.backButton}
+                onPress={() => navigation.dispatch(CommonActions.goBack())}
+                hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+              >
+                <Ionicons name="arrow-back" size={20} color={ARCADE.gold} />
+              </TouchableOpacity>
+
               <Pressable
                 onLongPress={handleTitleLongPress}
                 delayLongPress={1000}
-                style={styles.titlePressable}
+                style={styles.titleCard}
               >
-                <Text style={styles.title}>Dare Pack</Text>
-                <View style={styles.titleDecoration}>
-                  <View style={styles.titleLine} />
-                  <Ionicons name="diamond" size={24} color="#FFD700" />
-                  <View style={styles.titleLine} />
+                <Text style={styles.title}>DARE DECKS</Text>
+                <View style={styles.modeChip}>
+                  <Ionicons name="sparkles" size={11} color={ARCADE.cyan} />
+                  <Text style={styles.modeChipText}>DARES ONLY • VIP TABLE</Text>
                 </View>
                 {showDareCounts && (
-                  <Text style={styles.developerModeText}>Developer Mode</Text>
+                  <Text style={styles.developerModeText}>DEV COUNTS ACTIVE</Text>
                 )}
               </Pressable>
+
+              <View style={styles.headerSpacer} />
             </View>
-            
-            <View style={styles.headerSpacer} />
           </View>
 
           {isLoading ? (
             <View style={styles.loadingContainer}>
-              <ActivityIndicator size="large" color="#FFD700" />
-              <Animatable.Text 
-                animation="pulse" 
-                iterationCount="infinite" 
-                style={styles.loadingText}
-              >
-                Loading dare packs...
-              </Animatable.Text>
+              <ActivityIndicator size="large" color={ARCADE.cyan} />
+              <Text style={styles.loadingText}>Loading dare decks...</Text>
             </View>
           ) : (
             <FlatList
-              data={packs}
+              data={DARE_PACKS}
               renderItem={renderItem}
-              keyExtractor={item => item.name}
+              keyExtractor={(item) => item.name}
               numColumns={COLUMNS}
               contentContainerStyle={styles.gridContent}
               showsVerticalScrollIndicator={false}
               columnWrapperStyle={styles.row}
               ListHeaderComponent={
-                <Animatable.View 
-                  animation="fadeIn" 
-                  duration={800} 
-                  delay={300}
-                >
-                  <Text style={styles.instruction}>
-                    Select a dare pack to begin
-                  </Text>
-                </Animatable.View>
+                <View style={styles.instructionPill}>
+                  <Text style={styles.instruction}>Pick a foil deck to deal dares</Text>
+                </View>
               }
               ListFooterComponent={
                 <View style={styles.footerContainer}>
                   {renderEverythingBundle()}
-                  <View style={{ height: 20 }} />
+                  <View style={{ height: 18 }} />
                 </View>
               }
               initialNumToRender={Platform.OS === 'android' ? 4 : 6}
-              maxToRenderPerBatch={Platform.OS === 'android' ? 2 : 4}
-              windowSize={Platform.OS === 'android' ? 3 : 5}
+              maxToRenderPerBatch={Platform.OS === 'android' ? 4 : 6}
+              windowSize={Platform.OS === 'android' ? 4 : 5}
               removeClippedSubviews={Platform.OS === 'android'}
             />
           )}
         </View>
 
+        {/* Pack Detail & Deal Modal */}
         <Modal
-          animationType={Platform.OS === 'android' ? "fade" : "fade"}
-          transparent={true}
+          animationType="fade"
+          transparent
           visible={modalVisible}
           onRequestClose={handleBack}
           statusBarTranslucent={Platform.OS === 'android'}
         >
-          <TouchableWithoutFeedback onPress={Platform.OS === 'android' ? Keyboard.dismiss : undefined}>
-            <Animated.View 
-              style={[
-                styles.centeredView,
-                {
-                  backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                }
-              ]}
+          <KeyboardAvoidingView
+            style={styles.centeredView}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          >
+            <TouchableWithoutFeedback
+              onPress={Platform.OS === 'android' ? Keyboard.dismiss : undefined}
             >
-              <Animatable.View
-                animation={isFlipped ? 'fadeIn' : 'fadeOut'}
-                duration={Platform.OS === 'android' ? 200 : 300}
-                style={[styles.modalContainer, { width: getModalWidth(), maxWidth: getModalMaxWidth() }]}
-                useNativeDriver
-              >
+              <View style={styles.centeredViewInner}>
                 <Animatable.View
-                  animation={isFlipped ? 'flipInY' : 'flipOutY'}
-                  duration={Platform.OS === 'android' ? 500 : 600}
-                  style={[styles.modalView]}
+                  animation={isFlipped ? 'flipInY' : 'fadeOut'}
+                  duration={Platform.OS === 'android' ? 400 : 500}
+                  style={[
+                    styles.modalView,
+                    { width: getModalWidth(), maxWidth: getModalMaxWidth() },
+                  ]}
                   useNativeDriver
                 >
-                  <Animated.View
-                    style={[
-                      styles.modalContent,
-                      {
-                        opacity: contentOpacity,
-                        transform: [{
-                          scale: contentOpacity.interpolate({
-                            inputRange: [0, 1],
-                            outputRange: [0.95, 1]
-                          })
-                        }]
-                      }
-                    ]}
-                  >
+                  <Animated.View style={[styles.modalContent, { opacity: contentOpacity }]}>
                     <TouchableOpacity
                       style={styles.closeButton}
                       onPress={handleBack}
-                      hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
+                      hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                     >
-                      <Ionicons name="close-circle" size={24} color="#FFD700" />
+                      <Ionicons name="close-circle" size={26} color={ARCADE.magenta} />
                     </TouchableOpacity>
 
                     <Text style={styles.modalTitle}>{selectedPack?.name}</Text>
-                    <View style={styles.casinoSeparator}>
-                      <View style={styles.separatorLine} />
-                      <Ionicons name="diamond" size={16} color="#FFD700" />
-                      <View style={styles.separatorLine} />
-                    </View>
+                    <MarqueeBulbBar count={10} />
+
                     {showDareCounts && (
                       <Text style={styles.modalSubtitle}>
-                        {(packCounts[selectedPack?.name] || 0) + (customCounts[selectedPack?.name] || 0)} Dares Available
-                        {customCounts[selectedPack?.name] > 0 && ` (${customCounts[selectedPack?.name]} Custom)`}
+                        {selectedTotalDares} Dares Available
+                        {(selectedPackCounts?.custom || 0) > 0
+                          ? ` (${selectedPackCounts.custom} Custom)`
+                          : ''}
                       </Text>
                     )}
+
                     <Text style={styles.modalDescription}>{selectedPack?.description}</Text>
 
                     <View style={styles.customDareButtonsContainer}>
                       <TouchableOpacity
-                        style={[styles.customDareButton, showCustomDareInput && styles.customDareButtonActive]}
+                        style={[
+                          styles.customDareButton,
+                          showCustomDareInput && styles.customDareButtonActive,
+                        ]}
                         onPress={() => {
-                          setShowCustomDareInput(!showCustomDareInput);
+                          setShowCustomDareInput((prev) => !prev);
                           if (showCustomDaresModal) setShowCustomDaresModal(false);
-                          if (Platform.OS === 'android' && showCustomDareInput) {
-                            Keyboard.dismiss();
-                          }
                         }}
-                        activeOpacity={0.7}
+                        activeOpacity={0.75}
                       >
                         <Text style={styles.customDareButtonText}>
-                          {showCustomDareInput ? 'Cancel Custom Dare' : 'Create Custom Dare'}
+                          {showCustomDareInput ? 'Cancel Custom' : '+ Custom Dare'}
                         </Text>
                       </TouchableOpacity>
 
                       <TouchableOpacity
-                        style={[styles.viewCustomButton, showCustomDaresModal && styles.viewCustomButtonActive]}
+                        style={styles.viewCustomButton}
                         onPress={async () => {
-                          if (Platform.OS === 'android') {
-                            Keyboard.dismiss();
-                          }
+                          if (!selectedPack) return;
+                          if (Platform.OS === 'android') Keyboard.dismiss();
                           try {
                             const dares = await getCustomDares(selectedPack.name);
                             setCustomDares(dares);
                             setModalVisible(false);
-                            setTimeout(() => {
-                              setShowCustomDaresModal(true);
-                            }, 100);
-                          } catch (error) {
-                            console.error('Error loading custom dares:', error);
-                            Alert.alert('Error', 'Failed to load custom dares');
+                            scheduleTimer(() => setShowCustomDaresModal(true), 120);
+                          } catch {
+                            Alert.alert('Error', 'Failed to load custom dares.');
                           }
                         }}
-                        activeOpacity={0.7}
+                        activeOpacity={0.75}
                       >
-                        <Text style={styles.viewCustomButtonText}>View Custom Dares</Text>
+                        <Text style={styles.viewCustomButtonText}>View Custom</Text>
                       </TouchableOpacity>
                     </View>
 
                     {showCustomDareInput && (
-                      <Animatable.View
-                        animation="fadeIn"
-                        duration={Platform.OS === 'android' ? 200 : 300}
-                        style={styles.customDareInputContainer}
-                      >
+                      <View style={styles.customDareInputContainer}>
                         <TextInput
                           style={styles.customDareInput}
                           value={customDareText}
                           onChangeText={setCustomDareText}
                           placeholder="Type your custom dare here..."
+                          placeholderTextColor={ARCADE.textMuted}
                           multiline
                           maxLength={200}
-                          autoFocus={!Platform.OS === 'android'}
+                          autoFocus={Platform.OS !== 'android'}
                           blurOnSubmit={Platform.OS === 'android'}
                           returnKeyType="done"
                         />
                         <TouchableOpacity
                           style={[
                             styles.createDareButton,
-                            !customDareText.trim() && styles.createDareButtonDisabled
+                            !customDareText.trim() && styles.createDareButtonDisabled,
                           ]}
                           onPress={handleCreateCustomDare}
                           disabled={!customDareText.trim()}
-                          activeOpacity={0.7}
+                          activeOpacity={0.75}
                         >
                           <Text style={styles.createDareButtonText}>Add Custom Dare</Text>
                         </TouchableOpacity>
-                      </Animatable.View>
+                      </View>
                     )}
 
                     {customDareSuccess && (
-                      <Animatable.View
-                        animation="fadeIn"
-                        duration={300}
-                        style={styles.successMessage}
-                      >
-                        <Text style={styles.successText}>✓ Custom Dare Added!</Text>
-                      </Animatable.View>
+                      <View style={styles.successMessage}>
+                        <Text style={styles.successText}>Custom Dare Added!</Text>
+                      </View>
                     )}
 
                     <TouchableOpacity
                       style={[styles.previewButton, showPreview && styles.previewButtonActive]}
-                      onPress={() => setShowPreview(!showPreview)}
-                      activeOpacity={0.7}
+                      onPress={() => setShowPreview((prev) => !prev)}
+                      activeOpacity={0.75}
                     >
                       <Text style={styles.previewButtonText}>
-                        {showPreview ? 'Hide Preview' : 'Show Preview'}
+                        {showPreview ? 'Hide Preview' : 'Preview Dares'}
                       </Text>
                     </TouchableOpacity>
 
                     {showPreview && (
-                      <Animatable.View
-                        animation="fadeIn"
-                        duration={Platform.OS === 'android' ? 200 : 300}
-                        style={styles.previewContainer}
-                      >
+                      <View style={styles.previewContainer}>
                         {previewDares.map((dare, index) => (
-                          <Text key={index} style={styles.previewDare}>• {dare}</Text>
+                          <Text key={index} style={styles.previewDare}>
+                            • {dare}
+                          </Text>
                         ))}
-                      </Animatable.View>
+                      </View>
                     )}
 
                     <View style={styles.counterContainer}>
                       <TouchableOpacity
                         style={styles.counterButton}
-                        onPress={() => setDareCount(Math.max(dareCount - 1, 1))}
+                        onPress={() => setDareCount((prev) => Math.max(prev - 1, 1))}
                         hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                       >
                         <Text style={styles.counterButtonText}>-</Text>
                       </TouchableOpacity>
+
                       <View style={styles.counterTextContainer}>
-                        <Text style={styles.counterText}>{dareCount}</Text>
+                        <Text style={styles.counterText}>{dareCount} CARDS</Text>
                       </View>
+
                       <TouchableOpacity
                         style={styles.counterButton}
-                        onPress={() => setDareCount(Math.min(dareCount + 1, 10))}
+                        onPress={() => setDareCount((prev) => Math.min(prev + 1, 10))}
                         hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                       >
                         <Text style={styles.counterButtonText}>+</Text>
@@ -1188,174 +1047,244 @@ const DarePackSelectionScreen = ({ navigation }) => {
                     </View>
 
                     <TouchableOpacity
-                      style={[styles.buttonClose, styles.dealDaresButton]}
+                      style={styles.dealDaresButton}
                       onPress={handleConfirmDares}
-                      activeOpacity={0.7}
+                      activeOpacity={0.8}
                     >
-                      <Text style={styles.dealDaresButtonText}>Deal Dares</Text>
-                      <Ionicons name="card" size={20} color="white" style={{ marginLeft: 8 }} />
+                      <Text style={styles.dealDaresButtonText}>DEAL DARES</Text>
+                      <Ionicons name="card" size={19} color={ARCADE.bgDeep} />
                     </TouchableOpacity>
                   </Animated.View>
                 </Animatable.View>
-              </Animatable.View>
-            </Animated.View>
-          </TouchableWithoutFeedback>
+              </View>
+            </TouchableWithoutFeedback>
+          </KeyboardAvoidingView>
         </Modal>
 
+        {/* Custom Dares List Modal */}
         <Modal
           visible={showCustomDaresModal}
-          transparent={true}
+          transparent
           animationType="slide"
           onRequestClose={() => {
             setShowCustomDaresModal(false);
-            setTimeout(() => {
+            scheduleTimer(() => {
               setModalVisible(true);
               setIsFlipped(true);
-            }, 300);
+            }, 220);
           }}
           statusBarTranslucent={Platform.OS === 'android'}
         >
-          <TouchableWithoutFeedback onPress={Platform.OS === 'android' ? Keyboard.dismiss : undefined}>
-            <TouchableOpacity 
-              style={styles.centeredView} 
-              activeOpacity={1} 
-              onPress={() => {
-                if (Platform.OS === 'android') {
-                  Keyboard.dismiss();
-                }
-              }}
+          <View style={styles.centeredView}>
+            <View
+              style={[
+                styles.modalView,
+                styles.customDaresModalView,
+                { width: getModalWidth(), maxWidth: getModalMaxWidth() },
+              ]}
             >
-              <Animatable.View
-                animation="slideInUp"
-                duration={Platform.OS === 'android' ? 200 : 300}
-                style={[styles.modalView, styles.customDaresModalView, { width: getModalWidth(), maxWidth: getModalMaxWidth() }]}
+              <TouchableOpacity
+                style={styles.closeButton}
+                onPress={() => {
+                  if (Platform.OS === 'android') Keyboard.dismiss();
+                  setShowCustomDaresModal(false);
+                  scheduleTimer(() => {
+                    setModalVisible(true);
+                    setIsFlipped(true);
+                  }, 220);
+                }}
+                hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
               >
-                <TouchableOpacity
-                  style={styles.closeButton}
-                  onPress={() => {
-                    if (Platform.OS === 'android') {
-                      Keyboard.dismiss();
-                    }
-                    setShowCustomDaresModal(false);
-                    setTimeout(() => {
-                      setModalVisible(true);
-                      setIsFlipped(true);
-                    }, 300);
-                  }}
-                  hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
-                >
-                  <Ionicons name="close-circle" size={24} color="#FFD700" />
-                </TouchableOpacity>
+                <Ionicons name="close-circle" size={26} color={ARCADE.magenta} />
+              </TouchableOpacity>
 
-                <Text style={styles.modalTitle}>Custom Dares</Text>
-                <View style={styles.casinoSeparator}>
-                  <View style={styles.separatorLine} />
-                  <Ionicons name="diamond" size={16} color="#FFD700" />
-                  <View style={styles.separatorLine} />
-                </View>
-                
-                {customDares.length === 0 ? (
-                  <Text style={styles.noDaresText}>No custom dares yet</Text>
-                ) : (
-                  <ScrollView 
-                    style={styles.daresList}
-                    showsVerticalScrollIndicator={true}
-                    bounces={false}
-                    keyboardShouldPersistTaps="handled"
-                  >
-                    {customDares.map((dare) => (
-                      <View key={dare.id} style={styles.dareItem}>
+              <Text style={styles.modalTitle}>Custom Dares</Text>
+              <MarqueeBulbBar count={10} />
+
+              {customDares.length === 0 ? (
+                <Text style={styles.noDaresText}>No custom dares yet</Text>
+              ) : (
+                <ScrollView
+                  style={styles.daresList}
+                  showsVerticalScrollIndicator
+                  bounces={false}
+                  keyboardShouldPersistTaps="handled"
+                >
+                  {customDares.map((dare) => (
+                    <View key={dare.id} style={styles.dareItem}>
+                      {editingDare?.id === dare.id ? (
+                        <TextInput
+                          style={styles.editDareInput}
+                          value={editingDare.text}
+                          onChangeText={(text) => setEditingDare({ ...editingDare, text })}
+                          multiline
+                          autoFocus={Platform.OS !== 'android'}
+                          returnKeyType="done"
+                          blurOnSubmit={Platform.OS === 'android'}
+                        />
+                      ) : (
+                        <Text style={styles.dareText}>{dare.text}</Text>
+                      )}
+
+                      <View style={styles.dareActions}>
                         {editingDare?.id === dare.id ? (
-                          <TextInput
-                            style={styles.editDareInput}
-                            value={editingDare.text}
-                            onChangeText={(text) => setEditingDare({...editingDare, text})}
-                            multiline
-                            autoFocus={!Platform.OS === 'android'}
-                            returnKeyType="done"
-                            blurOnSubmit={Platform.OS === 'android'}
-                          />
+                          <>
+                            <TouchableOpacity
+                              style={styles.iconActionBtn}
+                              onPress={() => handleEditDare(editingDare)}
+                            >
+                              <Ionicons name="checkmark" size={20} color={ARCADE.mint} />
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                              style={styles.iconActionBtn}
+                              onPress={() => {
+                                if (Platform.OS === 'android') Keyboard.dismiss();
+                                setEditingDare(null);
+                              }}
+                            >
+                              <Ionicons name="close" size={20} color={ARCADE.textMuted} />
+                            </TouchableOpacity>
+                          </>
                         ) : (
-                          <Text style={styles.dareText}>{dare.text}</Text>
+                          <>
+                            <TouchableOpacity
+                              style={styles.iconActionBtn}
+                              onPress={() => setEditingDare(dare)}
+                            >
+                              <Ionicons name="pencil" size={18} color={ARCADE.cyan} />
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                              style={styles.iconActionBtn}
+                              onPress={() => {
+                                Alert.alert(
+                                  'Delete Dare',
+                                  'Are you sure you want to delete this dare?',
+                                  [
+                                    { text: 'Cancel', style: 'cancel' },
+                                    {
+                                      text: 'Delete',
+                                      style: 'destructive',
+                                      onPress: async () => {
+                                        if (!selectedPack) return;
+                                        await removeCustomDare(selectedPack.name, dare.id);
+                                        setCustomDares((prev) =>
+                                          prev.filter((d) => d.id !== dare.id)
+                                        );
+                                        const newCount = await getCustomDareCount(
+                                          selectedPack.name
+                                        );
+                                        setDareCounts((prev) => ({
+                                          ...prev,
+                                          [selectedPack.name]: {
+                                            base: prev[selectedPack.name]?.base ?? 0,
+                                            custom: Number(newCount) || 0,
+                                          },
+                                        }));
+                                      },
+                                    },
+                                  ]
+                                );
+                              }}
+                            >
+                              <Ionicons name="trash" size={18} color={ARCADE.magenta} />
+                            </TouchableOpacity>
+                          </>
                         )}
-                        <View style={styles.dareActions}>
-                          {editingDare?.id === dare.id ? (
-                            <>
-                              <TouchableOpacity
-                                style={styles.saveButton}
-                                onPress={() => handleEditDare(editingDare)}
-                                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                              >
-                                <Ionicons name="checkmark" size={20} color="#4CAF50" />
-                              </TouchableOpacity>
-                              <TouchableOpacity
-                                style={styles.cancelButton}
-                                onPress={() => {
-                                  if (Platform.OS === 'android') {
-                                    Keyboard.dismiss();
-                                  }
-                                  setEditingDare(null);
-                                }}
-                                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                              >
-                                <Ionicons name="close" size={20} color="#666" />
-                              </TouchableOpacity>
-                            </>
-                          ) : (
-                            <>
-                              <TouchableOpacity
-                                style={styles.editButton}
-                                onPress={() => setEditingDare(dare)}
-                                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                              >
-                                <Ionicons name="pencil" size={20} color="#2196F3" />
-                              </TouchableOpacity>
-                              <TouchableOpacity
-                                style={styles.deleteButton}
-                                onPress={() => {
-                                  Alert.alert(
-                                    'Delete Dare',
-                                    'Are you sure you want to delete this dare?',
-                                    [
-                                      { text: 'Cancel', style: 'cancel' },
-                                      {
-                                        text: 'Delete',
-                                        style: 'destructive',
-                                        onPress: async () => {
-                                          await removeCustomDare(selectedPack.name, dare.id);
-                                          setCustomDares(dares => dares.filter(d => d.id !== dare.id));
-                                          const newCount = await getCustomDareCount(selectedPack.name);
-                                          setCustomCounts(prev => ({
-                                            ...prev,
-                                            [selectedPack.name]: newCount
-                                          }));
-                                        }
-                                      }
-                                    ]
-                                  );
-                                }}
-                                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                              >
-                                <Ionicons name="trash" size={20} color="#ff0000" />
-                              </TouchableOpacity>
-                            </>
-                          )}
-                        </View>
                       </View>
-                    ))}
-                  </ScrollView>
-                )}
-              </Animatable.View>
-            </TouchableOpacity>
-          </TouchableWithoutFeedback>
+                    </View>
+                  ))}
+                </ScrollView>
+              )}
+            </View>
+          </View>
         </Modal>
 
-        <PurchaseDialog />
+        {/* Purchase Confirmation Modal */}
+        <Modal
+          visible={showPurchaseDialog && Boolean(pendingProduct)}
+          transparent
+          animationType="fade"
+        >
+          <View style={styles.dialogOverlay}>
+            <View style={styles.purchaseDialog}>
+              <View style={styles.dialogHeader}>
+                <Text style={styles.dialogTitle}>Confirm Unlock</Text>
+                <TouchableOpacity onPress={() => setShowPurchaseDialog(false)}>
+                  <Ionicons name="close" size={24} color={ARCADE.textMuted} />
+                </TouchableOpacity>
+              </View>
+
+              {pendingProduct && (
+                <>
+                  <View style={styles.productPreview}>
+                    {pendingProduct.image ? (
+                      <Image source={pendingProduct.image} style={styles.previewImage} />
+                    ) : (
+                      <View style={styles.bundlePreviewIcon}>
+                        <Ionicons name="diamond" size={30} color={ARCADE.gold} />
+                      </View>
+                    )}
+                    <View style={styles.previewInfo}>
+                      <Text style={styles.previewName}>{pendingProduct.name}</Text>
+                      <Text style={styles.previewPrice}>{pendingProduct.price}</Text>
+                    </View>
+                  </View>
+
+                  <View style={styles.purchaseDetails}>
+                    <Text style={styles.detailsTitle}>What you get:</Text>
+                    <View style={styles.benefitsList}>
+                      <View style={styles.benefit}>
+                        <Ionicons name="checkmark-circle" size={16} color={ARCADE.mint} />
+                        <Text style={styles.benefitText}>Permanent access to all dares</Text>
+                      </View>
+                      <View style={styles.benefit}>
+                        <Ionicons name="checkmark-circle" size={16} color={ARCADE.mint} />
+                        <Text style={styles.benefitText}>Available on all your devices</Text>
+                      </View>
+                      <View style={styles.benefit}>
+                        <Ionicons name="checkmark-circle" size={16} color={ARCADE.mint} />
+                        <Text style={styles.benefitText}>Create custom dares</Text>
+                      </View>
+                      {pendingProduct.productId === PRODUCT_IDS.EVERYTHING_BUNDLE && (
+                        <View style={styles.benefit}>
+                          <Ionicons name="checkmark-circle" size={16} color={ARCADE.mint} />
+                          <Text style={styles.benefitText}>
+                            All current &amp; future packs included
+                          </Text>
+                        </View>
+                      )}
+                    </View>
+                  </View>
+
+                  <View style={styles.dialogActions}>
+                    <TouchableOpacity
+                      style={styles.cancelDialogButton}
+                      onPress={() => setShowPurchaseDialog(false)}
+                    >
+                      <Text style={styles.cancelDialogText}>Cancel</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity style={styles.confirmButton} onPress={confirmPurchase}>
+                      <Text style={styles.confirmButtonText}>
+                        Purchase {pendingProduct.price}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+
+                  <Text style={styles.securityNote}>
+                    Secure payment processed by{' '}
+                    {Platform.OS === 'ios' ? 'Apple' : 'Google Play'}
+                  </Text>
+                </>
+              )}
+            </View>
+          </View>
+        </Modal>
 
         {showToast && (
-          <Animated.View style={styles.toastContainer}>
+          <View style={styles.toastContainer}>
             <Text style={styles.toastText}>{toastMessage}</Text>
-          </Animated.View>
+          </View>
         )}
       </ImageBackground>
     </View>
@@ -1365,386 +1294,410 @@ const DarePackSelectionScreen = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: ARCADE.bgDeep,
   },
   backgroundImage: {
     flex: 1,
     resizeMode: 'cover',
   },
-  feltOverlay: {
+  scrim: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.2)',
+    backgroundColor: ARCADE.scrim,
   },
   mainContent: {
     flex: 1,
-    paddingTop: Platform.OS === 'ios' ? 50 : 20,
+  },
+  topChrome: {
+    paddingHorizontal: GRID_PADDING,
+    gap: 10,
+    marginBottom: 8,
+  },
+  marqueeBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.5)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    width: '100%',
+  },
+  marqueeBulb: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.9,
+    shadowRadius: 4,
+    elevation: 2,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    marginBottom: 10,
+    gap: 10,
   },
   backButton: {
-    padding: 8,
-    borderRadius: 20,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    width: 42,
+    height: 42,
+    borderRadius: 13,
+    backgroundColor: ARCADE.bgSurface,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   headerSpacer: {
-    width: 40,
-    height: 30,
+    width: 42,
+    height: 42,
   },
-  titleContainerCentered: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
+  titleCard: {
+    flex: 1,
     alignItems: 'center',
-    paddingTop: 25,
-  },
-  titlePressable: {
-    alignItems: 'center',
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    gap: 4,
   },
   title: {
-    fontSize: scaleFontSize(32),
-    fontWeight: 'bold',
-    color: '#FFD700',
+    fontSize: 22,
+    fontWeight: '900',
+    color: ARCADE.gold,
     textAlign: 'center',
-    textShadowColor: 'rgba(0, 0, 0, 0.75)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 3,
+    letterSpacing: 1.1,
   },
-  titleDecoration: {
+  modeChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 5,
+    gap: 5,
+    backgroundColor: ARCADE.bgElevated,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: ARCADE.cyan,
+    paddingHorizontal: 10,
+    paddingVertical: 2,
   },
-  titleLine: {
-    height: 1,
-    width: 50,
-    backgroundColor: '#FFD700',
-    marginHorizontal: 8,
+  modeChipText: {
+    color: ARCADE.cyan,
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 0.8,
   },
   developerModeText: {
-    color: '#ff4500',
-    fontSize: 12,
-    marginTop: 3,
+    color: ARCADE.mint,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.5,
+  },
+  instructionPill: {
+    alignSelf: 'center',
+    backgroundColor: 'rgba(27, 13, 66, 0.9)',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(196, 181, 253, 0.35)',
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+    marginTop: 2,
+    marginBottom: 12,
   },
   instruction: {
-    color: 'white',
-    fontSize: 16,
+    color: ARCADE.textPrimary,
+    fontSize: 13,
     textAlign: 'center',
-    marginTop: 10,
-    marginBottom: 20,
-    fontWeight: '500',
+    fontWeight: '700',
+    letterSpacing: 0.2,
   },
   gridContent: {
     paddingHorizontal: GRID_PADDING,
-    paddingBottom: 30,
+    paddingBottom: 24,
   },
   row: {
     justifyContent: 'space-between',
-    marginBottom: CARD_MARGIN,
+    marginBottom: CARD_MARGIN * 1.5,
   },
   cardContainer: {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
-    marginVertical: 8,
   },
   card: {
     flex: 1,
-    borderRadius: 10,
+    borderRadius: 16,
     overflow: 'hidden',
-    backgroundColor: '#1a1a1a',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.5,
-    shadowRadius: 5,
-    elevation: 5,
+    backgroundColor: ARCADE.bgSurface,
+    borderWidth: 2,
+    borderColor: ARCADE.gold,
   },
   purchasedCard: {
-    borderColor: '#00C853',
-    borderWidth: 2,
-    shadowColor: '#00C853',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.5,
-    shadowRadius: 5,
-    elevation: 6,
+    borderColor: ARCADE.mint,
+  },
+  lockedCard: {
+    borderColor: 'rgba(0, 229, 255, 0.55)',
   },
   cardImage: {
     flex: 1,
     justifyContent: 'flex-end',
-    padding: 10,
   },
   cardImageStyle: {
-    borderRadius: 10,
+    borderRadius: 14,
     resizeMode: 'cover',
   },
+  cardScrim: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(18, 8, 46, 0.32)',
+  },
   cardOverlay: {
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    padding: 10,
-    borderRadius: 5,
+    backgroundColor: 'rgba(18, 8, 46, 0.92)',
+    paddingHorizontal: 10,
+    paddingVertical: 9,
+    borderTopWidth: 1.5,
+    borderColor: 'rgba(255, 215, 0, 0.5)',
   },
   packName: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
+    color: ARCADE.textPrimary,
+    fontSize: 14.5,
+    fontWeight: '900',
     textAlign: 'center',
   },
   packDareCount: {
-    color: '#FFD700',
-    fontSize: 12,
+    color: ARCADE.cyan,
+    fontSize: 11,
+    fontWeight: '700',
     textAlign: 'center',
-    marginTop: 3,
+    marginTop: 2,
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    gap: 10,
   },
   loadingText: {
-    color: '#FFD700',
-    fontSize: 18,
-    textAlign: 'center',
-    marginTop: 10,
+    color: ARCADE.cyan,
+    fontSize: 16,
+    fontWeight: '800',
   },
   centeredView: {
     flex: 1,
+    backgroundColor: 'rgba(10, 4, 28, 0.86)',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  modalContainer: {
-    padding: 10,
-    height: 'auto',
-  },
-  modalView: {
-    backgroundColor: '#1a1a1a',
-    borderRadius: IS_TABLET ? 25 : 20,
-    padding: IS_TABLET ? 30 : 20,
+  centeredViewInner: {
     width: '100%',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
+    justifyContent: 'center',
+    padding: 12,
+  },
+  modalView: {
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 20,
+    padding: IS_TABLET ? 26 : 18,
+    width: '100%',
+    alignItems: 'center',
     borderWidth: 2,
-    borderColor: '#FFD700',
+    borderColor: ARCADE.gold,
   },
   modalContent: {
     width: '100%',
     alignItems: 'center',
+    gap: 10,
   },
   closeButton: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    padding: 8,
-    zIndex: 10,
+    alignSelf: 'flex-end',
+    padding: 2,
   },
   modalTitle: {
-    color: '#FFD700',
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginTop: 10,
-    marginBottom: 8,
+    color: ARCADE.gold,
+    fontSize: 23,
+    fontWeight: '900',
     textAlign: 'center',
   },
-  casinoSeparator: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '90%',
-    marginBottom: 15,
-  },
-  separatorLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: '#FFD700',
-    marginHorizontal: 10,
-  },
   modalSubtitle: {
-    color: '#FFD700',
-    fontSize: 14,
-    marginBottom: 15,
+    color: ARCADE.cyan,
+    fontSize: 12.5,
+    fontWeight: '800',
     textAlign: 'center',
   },
   modalDescription: {
-    color: 'white',
+    color: ARCADE.textMuted,
     fontSize: 14,
-    marginBottom: 20,
+    lineHeight: 20,
     textAlign: 'center',
   },
   customDareButtonsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
-    marginBottom: 15,
+    gap: 8,
   },
   customDareButton: {
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    padding: 10,
-    borderRadius: 8,
+    backgroundColor: ARCADE.bgCard,
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    borderRadius: 12,
     flex: 1,
-    marginRight: 5,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    borderWidth: 1.5,
+    borderColor: ARCADE.cyan,
   },
   customDareButtonActive: {
-    backgroundColor: 'rgba(255, 215, 0, 0.2)',
+    borderColor: ARCADE.magenta,
+    backgroundColor: ARCADE.bgElevated,
   },
   customDareButtonText: {
-    color: '#FFD700',
-    fontWeight: '500',
+    color: ARCADE.cyan,
+    fontWeight: '800',
     fontSize: 12,
   },
   viewCustomButton: {
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    padding: 10,
-    borderRadius: 8,
+    backgroundColor: ARCADE.bgElevated,
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    borderRadius: 12,
     flex: 1,
-    marginLeft: 5,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
-  },
-  viewCustomButtonActive: {
-    backgroundColor: 'rgba(255, 215, 0, 0.2)',
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
   },
   viewCustomButtonText: {
-    color: '#FFD700',
-    fontWeight: '500',
+    color: ARCADE.gold,
+    fontWeight: '800',
     fontSize: 12,
   },
   customDareInputContainer: {
     width: '100%',
-    marginBottom: 15,
+    gap: 8,
   },
   customDareInput: {
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderRadius: 8,
-    color: 'white',
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 12,
+    color: ARCADE.textPrimary,
     padding: 12,
-    minHeight: 80,
+    minHeight: 74,
     textAlignVertical: 'top',
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    marginBottom: 10,
+    borderWidth: 1.5,
+    borderColor: ARCADE.cyan,
   },
   createDareButton: {
-    backgroundColor: '#FFD700',
-    padding: 10,
-    borderRadius: 8,
+    backgroundColor: ARCADE.mint,
+    paddingVertical: 11,
+    borderRadius: 12,
     alignItems: 'center',
   },
   createDareButtonDisabled: {
-    backgroundColor: 'rgba(255, 215, 0, 0.5)',
+    opacity: 0.45,
   },
   createDareButtonText: {
-    color: 'black',
-    fontWeight: 'bold',
+    color: ARCADE.bgDeep,
+    fontWeight: '900',
+    fontSize: 14,
   },
   successMessage: {
-    backgroundColor: 'rgba(0, 200, 0, 0.3)',
-    padding: 10,
-    borderRadius: 8,
-    marginBottom: 15,
+    backgroundColor: 'rgba(0, 245, 160, 0.16)',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: ARCADE.mint,
     width: '100%',
     alignItems: 'center',
   },
   successText: {
-    color: '#4CAF50',
-    fontWeight: 'bold',
+    color: ARCADE.mint,
+    fontWeight: '800',
+    fontSize: 13,
   },
   previewButton: {
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    padding: 10,
-    borderRadius: 8,
+    backgroundColor: ARCADE.bgCard,
+    paddingVertical: 9,
+    borderRadius: 12,
     width: '100%',
     alignItems: 'center',
-    marginBottom: 15,
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    borderWidth: 1.5,
+    borderColor: 'rgba(255, 215, 0, 0.5)',
   },
   previewButtonActive: {
-    backgroundColor: 'rgba(255, 215, 0, 0.2)',
+    backgroundColor: ARCADE.bgElevated,
+    borderColor: ARCADE.gold,
   },
   previewButtonText: {
-    color: '#FFD700',
-    fontWeight: '500',
+    color: ARCADE.textPrimary,
+    fontWeight: '800',
+    fontSize: 13,
   },
   previewContainer: {
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    padding: 15,
-    borderRadius: 8,
+    backgroundColor: ARCADE.bgCard,
+    padding: 12,
+    borderRadius: 12,
     width: '100%',
-    marginBottom: 15,
     borderWidth: 1,
-    borderColor: '#FFD700',
+    borderColor: 'rgba(0, 229, 255, 0.4)',
+    gap: 6,
   },
   previewDare: {
-    color: 'white',
-    marginBottom: 8,
-    lineHeight: 20,
+    color: ARCADE.textMuted,
+    fontSize: 13,
+    lineHeight: 19,
   },
   counterContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 20,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    borderRadius: 15,
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    padding: 8,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+    padding: 6,
+    gap: 10,
   },
   counterButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: ARCADE.bgElevated,
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    borderWidth: 1.5,
+    borderColor: ARCADE.cyan,
   },
   counterButtonText: {
-    color: '#FFD700',
+    color: ARCADE.cyan,
     fontSize: 20,
-    fontWeight: 'bold',
+    fontWeight: '900',
   },
   counterTextContainer: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 14,
   },
   counterText: {
-    color: 'white',
-    fontSize: 24,
-    fontWeight: 'bold',
+    color: ARCADE.gold,
+    fontSize: 17,
+    fontWeight: '900',
+    letterSpacing: 0.6,
   },
-  buttonClose: {
-    borderRadius: 10,
-    padding: 12,
-    elevation: 2,
+  dealDaresButton: {
+    backgroundColor: ARCADE.gold,
+    borderRadius: 16,
+    paddingVertical: 13,
     width: '100%',
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
-  },
-  dealDaresButton: {
-    backgroundColor: '#FFD700',
+    gap: 8,
   },
   dealDaresButtonText: {
-    color: 'black',
-    fontWeight: 'bold',
+    color: ARCADE.bgDeep,
+    fontWeight: '900',
     fontSize: 16,
+    letterSpacing: 0.7,
   },
   customDaresModalView: {
-    height: '80%',
+    height: '78%',
     alignItems: 'stretch',
+    borderColor: ARCADE.cyan,
   },
   daresList: {
     width: '100%',
@@ -1752,373 +1705,401 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   dareItem: {
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderRadius: 8,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 12,
     padding: 12,
-    marginBottom: 10,
+    marginBottom: 8,
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 215, 0, 0.5)',
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.35)',
   },
   dareText: {
-    color: 'white',
+    color: ARCADE.textPrimary,
     flex: 1,
+    fontSize: 13.5,
   },
   editDareInput: {
-    color: 'white',
+    color: ARCADE.textPrimary,
+    backgroundColor: ARCADE.bgDeep,
     flex: 1,
-    borderWidth: 1,
-    borderColor: '#2196F3',
+    borderWidth: 1.5,
+    borderColor: ARCADE.cyan,
     padding: 8,
-    borderRadius: 5,
+    borderRadius: 8,
     marginRight: 8,
   },
   dareActions: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 6,
   },
-  editButton: {
+  iconActionBtn: {
     padding: 5,
-    marginLeft: 8,
-  },
-  deleteButton: {
-    padding: 5,
-    marginLeft: 8,
-  },
-  saveButton: {
-    padding: 5,
-    marginLeft: 8,
-  },
-  cancelButton: {
-    padding: 5,
-    marginLeft: 8,
   },
   noDaresText: {
-    color: 'gray',
+    color: ARCADE.textMuted,
     textAlign: 'center',
-    marginTop: 20,
-    fontSize: 16,
+    marginTop: 24,
+    fontSize: 15,
   },
   priceBadge: {
     position: 'absolute',
-    top: 10,
-    right: 10,
-    backgroundColor: '#FFD700',
+    top: 8,
+    right: 8,
+    backgroundColor: ARCADE.bgElevated,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
     paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 15,
+    paddingVertical: 3,
+    borderRadius: 12,
     zIndex: 2,
   },
   priceText: {
-    color: 'black',
-    fontWeight: 'bold',
+    color: ARCADE.gold,
+    fontWeight: '900',
     fontSize: 12,
   },
   ageRestrictedBadge: {
     position: 'absolute',
-    top: 10,
-    left: 10,
-    backgroundColor: 'red',
-    paddingHorizontal: 6,
+    top: 8,
+    left: 8,
+    backgroundColor: ARCADE.magenta,
+    paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 10,
     zIndex: 2,
   },
   ageRestrictedText: {
-    color: 'white',
-    fontWeight: 'bold',
+    color: ARCADE.textPrimary,
+    fontWeight: '900',
     fontSize: 10,
   },
   lockOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    backgroundColor: 'rgba(18, 8, 46, 0.52)',
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 1,
   },
+  lockCircle: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: ARCADE.bgSurface,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   purchasedBadge: {
     position: 'absolute',
-    top: 10,
-    left: 10,
-    backgroundColor: '#00C853',
-    paddingHorizontal: 6,
+    top: 8,
+    right: 8,
+    backgroundColor: ARCADE.bgDeep,
+    borderWidth: 1.5,
+    borderColor: ARCADE.mint,
+    paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 10,
     zIndex: 3,
   },
   purchasedText: {
-    color: 'white',
+    color: ARCADE.mint,
     fontSize: 10,
-    fontWeight: 'bold',
+    fontWeight: '900',
   },
-  
-  // NEW: Purchasing overlay styles
   purchasingOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: 'rgba(18, 8, 46, 0.82)',
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 5,
+    gap: 6,
   },
   purchasingText: {
-    color: '#FFD700',
-    fontSize: 16,
-    fontWeight: 'bold',
-    marginTop: 10,
+    color: ARCADE.cyan,
+    fontSize: 13,
+    fontWeight: '800',
     textAlign: 'center',
   },
-
-  // Toast styles
   toastContainer: {
     position: 'absolute',
-    top: 100,
-    left: 20,
-    right: 20,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-    paddingHorizontal: 15,
-    paddingVertical: 10,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    zIndex: 10000,
+    bottom: 28,
+    left: 24,
+    right: 24,
+    backgroundColor: ARCADE.bgElevated,
+    paddingHorizontal: 16,
+    paddingVertical: 11,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: ARCADE.cyan,
+    zIndex: 1000,
   },
   toastText: {
-    color: '#FFD700',
-    fontSize: 16,
-    fontWeight: 'bold',
+    color: ARCADE.textPrimary,
+    fontSize: 14,
+    fontWeight: '800',
     textAlign: 'center',
   },
-
-  // Footer container for Everything Bundle
   footerContainer: {
-    paddingHorizontal: 8,
-    marginTop: 15,
+    marginTop: 10,
   },
-
-  // Everything Bundle styles
   everythingBundleButton: {
     width: '100%',
-    height: 120,
-    borderRadius: 15,
+    borderRadius: 20,
     overflow: 'hidden',
-    borderWidth: 3,
-    borderColor: '#FFD700',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#FFD700',
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.6,
-        shadowRadius: 10,
-      },
-      android: {
-        elevation: 8,
-      }
-    }),
+    borderWidth: 2,
+    borderColor: ARCADE.gold,
   },
-  bundleBackground: {
+  bundleGradient: {
     width: '100%',
-    height: '100%',
     justifyContent: 'center',
   },
-  bundleOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  bundleTopAccent: {
+    height: 3,
+    width: '100%',
+    backgroundColor: ARCADE.cyan,
   },
   bundlePurchasingOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: 'rgba(18, 8, 46, 0.9)',
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 5,
-    borderRadius: 15,
+    gap: 6,
   },
   bundlePurchasingText: {
-    color: '#FFD700',
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginTop: 15,
-    textAlign: 'center',
+    color: ARCADE.cyan,
+    fontSize: 14,
+    fontWeight: '800',
   },
   bundleContent: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 15,
+    gap: 12,
+  },
+  bundleIconBadge: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: ARCADE.bgDeep,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bundleIconSparkle: {
+    position: 'absolute',
+    top: -5,
+    right: -5,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 9,
+    padding: 2,
+    borderWidth: 1,
+    borderColor: ARCADE.cyan,
   },
   bundleTitleContainer: {
     flex: 1,
+    gap: 4,
+  },
+  bundleTag: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 4,
+    backgroundColor: ARCADE.gold,
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+  },
+  bundleTagText: {
+    color: ARCADE.bgDeep,
+    fontSize: 9.5,
+    fontWeight: '900',
+    letterSpacing: 0.6,
   },
   bundleTitle: {
-    color: '#FFD700',
-    fontSize: 26,
-    fontWeight: 'bold',
-    textShadowColor: 'rgba(0, 0, 0, 0.8)',
-    textShadowOffset: { width: 2, height: 2 },
-    textShadowRadius: 5,
+    color: ARCADE.textPrimary,
+    fontSize: 17,
+    fontWeight: '900',
+    letterSpacing: 0.5,
   },
   bundleSubtitle: {
-    color: 'white',
-    fontSize: 16,
-    marginTop: 5,
-    textShadowColor: 'rgba(0, 0, 0, 0.8)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 3,
+    color: ARCADE.textMuted,
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 16,
   },
   bundlePriceContainer: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    paddingHorizontal: 15,
-    paddingVertical: 10,
-    borderRadius: 10,
+    backgroundColor: ARCADE.bgDeep,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    borderRadius: 14,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    borderWidth: 1.5,
+    borderColor: ARCADE.cyan,
+    gap: 4,
   },
   bundlePrice: {
-    color: '#FFD700',
-    fontSize: 24,
-    fontWeight: 'bold',
+    color: ARCADE.gold,
+    fontSize: 19,
+    fontWeight: '900',
+  },
+  bundleSavingsPill: {
+    backgroundColor: 'rgba(0, 245, 160, 0.16)',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: ARCADE.mint,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
   },
   bundleSavings: {
-    color: '#00ff00',
-    fontSize: 14,
-    fontWeight: 'bold',
-    marginTop: 2,
+    color: ARCADE.mint,
+    fontSize: 9.5,
+    fontWeight: '900',
+    letterSpacing: 0.4,
   },
-
-  // Simple Everything Bundle Purchased Bar
   everythingBundlePurchasedBar: {
-    marginTop: 10,
-    marginBottom: 20,
-    backgroundColor: '#00C853',
-    paddingVertical: 15,
-    paddingHorizontal: 20,
-    borderRadius: 10,
+    flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#00C853',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 3,
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: 6,
+    marginBottom: 12,
+    backgroundColor: ARCADE.bgSurface,
+    paddingVertical: 13,
+    paddingHorizontal: 18,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: ARCADE.mint,
   },
   bundlePurchasedBarText: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: 'bold',
-    textAlign: 'center',
+    color: ARCADE.mint,
+    fontSize: 15,
+    fontWeight: '800',
   },
-
-  // Purchase Dialog Styles
   dialogOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(10, 4, 28, 0.88)',
     justifyContent: 'center',
     alignItems: 'center',
+    padding: 18,
   },
   purchaseDialog: {
-    backgroundColor: 'white',
-    borderRadius: 15,
-    padding: 20,
-    width: '90%',
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: ARCADE.gold,
+    padding: 18,
+    width: '100%',
     maxWidth: 400,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.3,
-    shadowRadius: 20,
-    elevation: 10,
+    gap: 14,
   },
   dialogHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 20,
   },
   dialogTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
+    fontSize: 19,
+    fontWeight: '900',
+    color: ARCADE.gold,
   },
   productPreview: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 20,
-    padding: 15,
-    backgroundColor: '#F5F5F5',
-    borderRadius: 10,
+    padding: 12,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.4)',
+    gap: 12,
   },
   previewImage: {
     width: 60,
     height: 60,
-    borderRadius: 10,
-    marginRight: 15,
+    borderRadius: 12,
+  },
+  bundlePreviewIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 12,
+    backgroundColor: ARCADE.bgDeep,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   previewInfo: {
     flex: 1,
   },
   previewName: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 5,
+    fontSize: 17,
+    fontWeight: '900',
+    color: ARCADE.textPrimary,
+    marginBottom: 3,
   },
   previewPrice: {
-    fontSize: 16,
-    color: '#FFD700',
-    fontWeight: 'bold',
+    fontSize: 15,
+    color: ARCADE.cyan,
+    fontWeight: '800',
   },
   purchaseDetails: {
-    marginBottom: 20,
+    gap: 8,
   },
   detailsTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 10,
+    fontSize: 14,
+    fontWeight: '800',
+    color: ARCADE.textPrimary,
   },
   benefitsList: {
-    gap: 8,
+    gap: 7,
   },
   benefit: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
   },
   benefitText: {
-    fontSize: 14,
-    color: '#666',
+    fontSize: 13.5,
+    color: ARCADE.textMuted,
     flex: 1,
   },
   dialogActions: {
     flexDirection: 'row',
     gap: 10,
-    marginBottom: 15,
   },
   cancelDialogButton: {
     flex: 1,
-    padding: 15,
-    borderRadius: 10,
-    backgroundColor: '#E0E0E0',
+    paddingVertical: 13,
+    borderRadius: 12,
+    backgroundColor: ARCADE.bgCard,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.45)',
     alignItems: 'center',
   },
   cancelDialogText: {
-    fontWeight: 'bold',
-    color: '#666',
+    fontWeight: '800',
+    color: ARCADE.cyan,
   },
   confirmButton: {
     flex: 2,
-    padding: 15,
-    borderRadius: 10,
-    backgroundColor: '#FFD700',
+    paddingVertical: 13,
+    borderRadius: 12,
+    backgroundColor: ARCADE.gold,
     alignItems: 'center',
   },
   confirmButtonText: {
-    fontWeight: 'bold',
-    color: '#000',
+    fontWeight: '900',
+    color: ARCADE.bgDeep,
   },
   securityNote: {
-    fontSize: 12,
-    color: '#666',
-    textAlign: 'center', 
+    fontSize: 11.5,
+    color: ARCADE.textMuted,
+    textAlign: 'center',
   },
 });
 

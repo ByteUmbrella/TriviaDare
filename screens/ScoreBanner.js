@@ -1,192 +1,152 @@
-import React, { useState, useEffect, memo, useRef } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  ScrollView, 
-  TouchableOpacity, 
-  Animated, 
+import React, { useState, useEffect, memo, useRef, useMemo } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  Animated,
   Easing,
   Platform,
-  Vibration 
 } from 'react-native';
 
-const AnimatedScore = memo(({ score, isLeader }) => {
-  const animatedValue = React.useRef(new Animated.Value(1)).current;
-  const displayScore = score || 0;
-  const [prevScore, setPrevScore] = useState(displayScore);
+const ARCADE = {
+  bgDeep: '#12082E',
+  bgSurface: '#1B0D42',
+  bgCard: '#231154',
+  bgElevated: '#2D176B',
+  gold: '#FFD700',
+  cyan: '#00E5FF',
+  magenta: '#FF2E93',
+  mint: '#00F5A0',
+  textPrimary: '#FFFFFF',
+  textMuted: '#C4B5FD',
+};
+
+const MARQUEE_BULBS = [ARCADE.gold, ARCADE.cyan, ARCADE.magenta, ARCADE.mint];
+
+const Light = memo(({ delay, color }) => {
+  const opacity = useRef(new Animated.Value(0.35)).current;
 
   useEffect(() => {
-    if (displayScore !== prevScore) {
-      const frictionValue = Platform.OS === 'android' ? 4 : 3;
-      const toValue = Platform.OS === 'android' ? 1.15 : 1.2;
-      
-      Animated.sequence([
-        Animated.spring(animatedValue, {
-          toValue: toValue,
-          useNativeDriver: true,
-          friction: frictionValue,
-          tension: Platform.OS === 'android' ? 40 : 50,
-        }),
-        Animated.spring(animatedValue, {
-          toValue: 1,
-          useNativeDriver: true,
-          friction: frictionValue,
-          tension: Platform.OS === 'android' ? 40 : 50,
-        }),
-      ]).start();
-      setPrevScore(displayScore);
-    }
-    
-    return () => {
-      animatedValue.stopAnimation();
-    };
-  }, [displayScore]);
+    let isMounted = true;
+    let currentAnim = null;
 
-  return (
-    <View style={styles.scoreWrapper}>
-      <Animated.Text 
-        style={[
-          styles.score,
-          { 
-            transform: [{ scale: animatedValue }],
-          },
-          Platform.OS === 'android' ? styles.scoreAndroid : null
-        ]}
-      >
-        {displayScore}
-      </Animated.Text>
-      {isLeader && (
-        <Text style={[
-          styles.leaderIcon,
-          Platform.OS === 'android' ? styles.leaderIconAndroid : null
-        ]}>👑</Text>
-      )}
-    </View>
-  );
-});
-
-const Light = memo(({ delay }) => {
-  const opacity = React.useRef(new Animated.Value(0.3)).current;
-
-  useEffect(() => {
     const animate = () => {
+      if (!isMounted) return;
       const duration = Platform.OS === 'android' ? 500 : 600;
       const delayMs = Platform.OS === 'android' ? delay * 80 : delay * 100;
-      
-      Animated.sequence([
+
+      currentAnim = Animated.sequence([
         Animated.timing(opacity, {
           toValue: 1,
-          duration: duration,
+          duration,
           delay: delayMs,
           useNativeDriver: true,
           easing: Easing.inOut(Easing.ease),
         }),
         Animated.timing(opacity, {
-          toValue: 0.3,
-          duration: duration,
+          toValue: 0.35,
+          duration,
           useNativeDriver: true,
           easing: Easing.inOut(Easing.ease),
         }),
-      ]).start(() => animate());
+      ]);
+
+      currentAnim.start(({ finished }) => {
+        if (finished && isMounted) {
+          animate();
+        }
+      });
     };
 
     animate();
-    
+
     return () => {
+      isMounted = false;
+      currentAnim?.stop();
       opacity.stopAnimation();
     };
-  }, []);
+  }, [delay, opacity]);
 
   return (
-    <Animated.View style={[
-      styles.light, 
-      { opacity },
-      Platform.OS === 'android' ? styles.lightAndroid : null
-    ]} />
+    <Animated.View
+      style={[
+        styles.light,
+        {
+          opacity,
+          backgroundColor: color,
+          shadowColor: color,
+        },
+        Platform.OS === 'android' ? styles.lightAndroid : null,
+      ]}
+    />
   );
 });
 
-const LightStrip = memo(() => (
-  <View style={styles.lightStrip}>
-    {[...Array(Platform.OS === 'android' ? 15 : 20)].map((_, i) => (
-      <Light key={i} delay={i % 5} />
-    ))}
-  </View>
-));
+const LightStrip = memo(() => {
+  const count = Platform.OS === 'android' ? 15 : 20;
+  return (
+    <View style={styles.lightStrip}>
+      {Array.from({ length: count }, (_, i) => (
+        <Light
+          key={`bulb-${i}`}
+          delay={i % 5}
+          color={MARQUEE_BULBS[i % MARQUEE_BULBS.length]}
+        />
+      ))}
+    </View>
+  );
+});
 
 const TimerBar = memo(({ timeLeft, maxTime, isPaused }) => {
-  const progress = timeLeft / maxTime;
-  const scaleAnim = React.useRef(new Animated.Value(1)).current;
-  const flashAnim = React.useRef(new Animated.Value(0)).current;
+  const safeMax = maxTime > 0 ? maxTime : 30;
+  const progress = Math.max(0, Math.min(1, (timeLeft ?? 0) / safeMax));
+  const scaleAnim = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
-    if (!isPaused) {
-      if (timeLeft <= 10) {
-        Animated.loop(
-          Animated.sequence([
-            Animated.timing(flashAnim, {
-              toValue: 1,
-              duration: timeLeft <= 5 ? 300 : 500,
-              useNativeDriver: false,
-            }),
-            Animated.timing(flashAnim, {
-              toValue: 0,
-              duration: timeLeft <= 5 ? 300 : 500,
-              useNativeDriver: false,
-            }),
-          ])
-        ).start();
-        
-        Animated.loop(
-          Animated.sequence([
-            Animated.timing(scaleAnim, {
-              toValue: Platform.OS === 'android' ? 1.05 : 1.08,
-              duration: timeLeft <= 5 ? 300 : 500,
-              useNativeDriver: true,
-            }),
-            Animated.timing(scaleAnim, {
-              toValue: 1,
-              duration: timeLeft <= 5 ? 300 : 500,
-              useNativeDriver: true,
-            }),
-          ])
-        ).start();
-        
-        if (Platform.OS === 'android' && timeLeft === 5) {
-          try {
-            Vibration.vibrate(50);
-          } catch (e) {
-          }
-        }
-      } else {
-        flashAnim.setValue(0);
-        scaleAnim.setValue(1);
-      }
+    let loopAnim = null;
+
+    if (!isPaused && typeof timeLeft === 'number' && timeLeft <= 10 && timeLeft > 0) {
+      loopAnim = Animated.loop(
+        Animated.sequence([
+          Animated.timing(scaleAnim, {
+            toValue: Platform.OS === 'android' ? 1.06 : 1.1,
+            duration: timeLeft <= 5 ? 280 : 480,
+            useNativeDriver: true,
+          }),
+          Animated.timing(scaleAnim, {
+            toValue: 1,
+            duration: timeLeft <= 5 ? 280 : 480,
+            useNativeDriver: true,
+          }),
+        ])
+      );
+      loopAnim.start();
+    } else {
+      scaleAnim.setValue(1);
     }
-    
+
     return () => {
+      loopAnim?.stop();
       scaleAnim.stopAnimation();
-      flashAnim.stopAnimation();
     };
-  }, [timeLeft, isPaused]);
+  }, [timeLeft, isPaused, scaleAnim]);
 
   return (
-    <View style={styles.timerContainer}>
+    <View style={styles.timerContainer} pointerEvents="none">
       <View style={styles.gameShowLights}>
-        {Array.from({ length: 10 }).map((_, index) => {
+        {Array.from({ length: 10 }, (_, index) => {
           const lightPosition = index / 10;
           const isLightOn = lightPosition <= progress;
-          
+          const isUrgent = (timeLeft ?? 0) <= 5;
+
           return (
-            <Animated.View 
-              key={`light-${index}`} 
+            <Animated.View
+              key={`light-${index}`}
               style={[
                 styles.gameShowLight,
-                isLightOn && (timeLeft <= 5 ? styles.gameShowLightUrgent : styles.gameShowLightOn),
-                isLightOn && timeLeft <= 5 && {
-                  transform: [{ scale: scaleAnim }]
-                }
+                isLightOn && (isUrgent ? styles.gameShowLightUrgent : styles.gameShowLightOn),
+                isLightOn && isUrgent && { transform: [{ scale: scaleAnim }] },
               ]}
             />
           );
@@ -196,342 +156,195 @@ const TimerBar = memo(({ timeLeft, maxTime, isPaused }) => {
   );
 });
 
-const FireText = memo(({ text, isHot }) => {
-  const scaleAnim = React.useRef(new Animated.Value(1)).current;
+const CompactPlayerScore = memo(({ playerName, score, isCurrentPlayer, isLeader }) => {
+  const scaleAnim = useRef(new Animated.Value(1)).current;
+  const displayScore = Number(score) || 0;
 
   useEffect(() => {
-    if (isHot) {
-      const duration = Platform.OS === 'android' ? 400 : 500;
-      
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(scaleAnim, {
-            toValue: Platform.OS === 'android' ? 1.03 : 1.05,
-            duration: duration,
-            useNativeDriver: true,
-          }),
-          Animated.timing(scaleAnim, {
-            toValue: 1,
-            duration: duration,
-            useNativeDriver: true,
-          }),
-        ])
-      ).start();
-    } else {
-      scaleAnim.setValue(1);
-    }
-    
-    return () => {
-      scaleAnim.stopAnimation();
-    };
-  }, [isHot]);
+    let springAnim = null;
 
-  return (
-    <View style={styles.nameContainer}>
-      <Animated.Text
-        style={[
-          styles.playerName,
-          {
-            transform: [{ scale: scaleAnim }],
-            color: isHot ? '#FFA500' : '#FFFFFF',
-          },
-          Platform.OS === 'android' ? styles.playerNameAndroid : null
-        ]}
-      >
-        {text}
-      </Animated.Text>
-      {isHot && (
-        <Text style={[
-          styles.streakIcon,
-          Platform.OS === 'android' ? styles.streakIconAndroid : null
-        ]}>🔥</Text>
-      )}
-    </View>
-  );
-});
-
-const PlayerScore = memo(({ 
-  playerName, 
-  score, 
-  showScores, 
-  isLeader,
-  streakCount = 0,
-  isHighlighted 
-}) => {
-  const scaleAnim = React.useRef(new Animated.Value(1)).current;
-  const isHot = streakCount >= 3;
-  const displayScore = score || 0;
-
-  useEffect(() => {
-    if (isHighlighted) {
-      const frictionValue = Platform.OS === 'android' ? 4 : 3;
-      const toValue = Platform.OS === 'android' ? 1.05 : 1.1;
-      
-      Animated.sequence([
+    if (isCurrentPlayer) {
+      springAnim = Animated.sequence([
         Animated.spring(scaleAnim, {
-          toValue: toValue,
+          toValue: Platform.OS === 'android' ? 1.07 : 1.1,
           useNativeDriver: true,
-          friction: frictionValue,
+          friction: 5,
         }),
         Animated.spring(scaleAnim, {
           toValue: 1,
           useNativeDriver: true,
-          friction: frictionValue,
+          friction: 5,
         }),
-      ]).start();
+      ]);
+      springAnim.start();
     }
-    
+
     return () => {
+      springAnim?.stop();
       scaleAnim.stopAnimation();
     };
-  }, [isHighlighted]);
+  }, [isCurrentPlayer, scaleAnim]);
 
   return (
-    <Animated.View style={[
-      styles.playerScore,
-      { transform: [{ scale: scaleAnim }] }
-    ]}>
-      <View style={[
-        styles.scoreContainer,
-        isLeader && styles.leaderContainer,
-        isHot && styles.hotContainer,
-        Platform.OS === 'android' && isLeader && styles.leaderContainerAndroid,
-        Platform.OS === 'android' && isHot && styles.hotContainerAndroid,
-        Platform.OS === 'android' && styles.scoreContainerAndroid
-      ]}>
-        <FireText 
-          text={playerName}
-          isHot={isHot}
-        />
-        {showScores && (
-          <AnimatedScore 
-            score={displayScore} 
-            isLeader={isLeader}
-          />
-        )}
-      </View>
-      <View style={[
-        styles.lightBar,
-        isHot && styles.hotLightBar,
-        Platform.OS === 'android' && isHot && styles.hotLightBarAndroid
-      ]} />
+    <Animated.View
+      style={[
+        styles.compactPlayerContainer,
+        isCurrentPlayer && styles.currentPlayerContainer,
+        isLeader && !isCurrentPlayer && styles.leaderPlayerContainer,
+        { transform: [{ scale: scaleAnim }] },
+      ]}
+    >
+      <Text
+        style={[
+          styles.compactPlayerName,
+          isCurrentPlayer && styles.currentPlayerName,
+        ]}
+        numberOfLines={1}
+      >
+        {playerName}
+      </Text>
+      <Text
+        style={[
+          styles.compactScore,
+          isCurrentPlayer && styles.currentScore,
+          isLeader && styles.leaderScore,
+        ]}
+      >
+        {isLeader ? '👑 ' : ''}
+        {displayScore}
+      </Text>
     </Animated.View>
   );
 });
 
-const ScoreBanner = ({ 
-  players = [], 
-  scores = [], 
-  showScores = true, 
-  toggleScores,
+const ScoreBanner = ({
+  players = [],
+  scores = [],
   currentPlayer = null,
   timeLeft,
   maxTime,
-  isPaused = false
+  isPaused = false,
 }) => {
-  const [streaks, setStreaks] = useState(new Array(players.length).fill(0));
-  const [previousScores, setPreviousScores] = useState(new Array(players.length).fill(0));
-  
-  const safeScores = React.useMemo(() => {
-    return scores.map(score => score || 0);
-  }, [scores]);
-  
-  const maxScore = React.useMemo(() => {
-    return Math.max(...safeScores);
-  }, [safeScores]);
-  
   const scrollViewRef = useRef(null);
-  const scrollTimer = useRef(null);
-  const scrollPosition = useRef(0);
-  const scrollWidth = useRef(0);
-  const containerWidth = useRef(0);
-  const isScrolling = useRef(false);
+  const scrollX = useRef(new Animated.Value(0)).current;
+  const [contentWidth, setContentWidth] = useState(0);
+  const [containerWidth, setContainerWidth] = useState(0);
+  const scrollAnimationRef = useRef(null);
+
+  const safeScores = useMemo(
+    () => players.map((_, index) => Number(scores[index]) || 0),
+    [players, scores]
+  );
+
+  const maxScore = useMemo(
+    () => (safeScores.length ? Math.max(...safeScores) : 0),
+    [safeScores]
+  );
+
+  const shouldScroll = contentWidth > containerWidth && containerWidth > 0;
 
   useEffect(() => {
-    if (players.length > 3 && scrollViewRef.current) {
-      const startAutoScroll = () => {
-        if (scrollTimer.current) {
-          clearInterval(scrollTimer.current);
-        }
+    scrollAnimationRef.current?.stop();
+    scrollX.setValue(0);
 
-        if (scrollWidth.current > containerWidth.current) {
-          scrollTimer.current = setInterval(() => {
-            if (!isScrolling.current) {
-              scrollPosition.current += 1;
-              
-              if (scrollPosition.current > scrollWidth.current - containerWidth.current) {
-                scrollPosition.current = 0;
-                
-                scrollViewRef.current?.scrollTo({
-                  x: 0,
-                  animated: false
-                });
-              } else {
-                scrollViewRef.current?.scrollTo({
-                  x: scrollPosition.current,
-                  animated: true
-                });
-              }
-            }
-          }, 50);
-        }
-      };
-
-      const initTimer = setTimeout(() => {
-        startAutoScroll();
-      }, 1000);
-
-      setTimeout(() => {
-        if (scrollViewRef.current) {
-          scrollViewRef.current.measure((x, y, width, height, pageX, pageY) => {
-            containerWidth.current = width;
-          });
-        }
-      }, 500);
-
-      return () => {
-        clearTimeout(initTimer);
-        if (scrollTimer.current) {
-          clearInterval(scrollTimer.current);
-        }
-      };
+    if (!shouldScroll) {
+      return undefined;
     }
-  }, [players.length]);
+
+    const maxScroll = contentWidth - containerWidth;
+
+    const anim = Animated.loop(
+      Animated.sequence([
+        Animated.timing(scrollX, {
+          toValue: maxScroll,
+          duration: maxScroll * 30,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }),
+        Animated.delay(1000),
+        Animated.timing(scrollX, {
+          toValue: 0,
+          duration: 0,
+          useNativeDriver: true,
+        }),
+        Animated.delay(1000),
+      ])
+    );
+
+    scrollAnimationRef.current = anim;
+    anim.start();
+
+    return () => {
+      anim.stop();
+      scrollX.stopAnimation();
+    };
+  }, [shouldScroll, contentWidth, containerWidth, scrollX]);
 
   const handleContentSizeChange = (width) => {
-    scrollWidth.current = width;
+    setContentWidth(width);
   };
 
   const handleLayout = (event) => {
-    containerWidth.current = event.nativeEvent.layout.width;
-  };
-
-  const handleScrollBeginDrag = () => {
-    isScrolling.current = true;
-  };
-
-  const handleScrollEndDrag = (event) => {
-    scrollPosition.current = event.nativeEvent.contentOffset.x;
-    
-    setTimeout(() => {
-      isScrolling.current = false;
-    }, 3000);
-  };
-
-  useEffect(() => {
-    if (currentPlayer !== null && currentPlayer < safeScores.length) {
-      const newStreaks = [...streaks];
-      
-      const currentPlayerScore = safeScores[currentPlayer];
-      const previousPlayerScore = previousScores[currentPlayer] || 0;
-      
-      if (currentPlayerScore > previousPlayerScore) {
-        newStreaks[currentPlayer]++;
-        
-        if (Platform.OS === 'android' && newStreaks[currentPlayer] === 3) {
-          try {
-            Vibration.vibrate(100);
-          } catch (e) {
-          }
-        }
-      } else {
-        newStreaks[currentPlayer] = 0;
-      }
-
-      players.forEach((_, index) => {
-        if (index !== currentPlayer) {
-          newStreaks[index] = 0;
-        }
-      });
-
-      const streaksChanged = JSON.stringify(newStreaks) !== JSON.stringify(streaks);
-      const scoresChanged = JSON.stringify(safeScores) !== JSON.stringify(previousScores);
-      
-      if (streaksChanged) {
-        setStreaks(newStreaks);
-      }
-      
-      if (scoresChanged) {
-        setPreviousScores([...safeScores]);
-      }
-    }
-  }, [safeScores, currentPlayer, players.length]);
-
-  const renderToggleButton = () => {
-    if (Platform.OS === 'android') {
-      return (
-        <TouchableOpacity 
-          style={[styles.toggleButton, styles.toggleButtonAndroid]} 
-          onPress={toggleScores}
-          activeOpacity={0.6}
-          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-        >
-          <Text style={[styles.toggleButtonText, styles.toggleButtonTextAndroid]}>
-            {showScores ? "↑" : "↓"}
-          </Text>
-        </TouchableOpacity>
-      );
-    }
-    
-    return (
-      <TouchableOpacity 
-        style={styles.toggleButton} 
-        onPress={toggleScores}
-        activeOpacity={0.7}
-      >
-        <Text style={styles.toggleButtonText}>
-          {showScores ? "↑" : "↓"}
-        </Text>
-      </TouchableOpacity>
-    );
+    setContainerWidth(event.nativeEvent.layout.width);
   };
 
   return (
     <View style={styles.wrapper}>
-      <View style={[
-        styles.bannerContainer,
-        Platform.OS === 'android' ? styles.bannerContainerAndroid : null
-      ]}>
+      <View
+        style={[
+          styles.bannerContainer,
+          Platform.OS === 'android' ? styles.bannerContainerAndroid : null,
+        ]}
+      >
         <View style={styles.topDecoration}>
           <LightStrip />
         </View>
-        
-        <View style={styles.mainContent}>
-          {renderToggleButton()}
-          
-          <ScrollView 
-            ref={scrollViewRef}
-            horizontal 
-            showsHorizontalScrollIndicator={false} 
-            contentContainerStyle={styles.scrollContainer}
-            overScrollMode={Platform.OS === 'android' ? 'never' : 'auto'}
-            bounces={Platform.OS === 'ios'}
-            removeClippedSubviews={Platform.OS === 'android'}
-            onScrollBeginDrag={handleScrollBeginDrag}
-            onScrollEndDrag={handleScrollEndDrag}
-            onContentSizeChange={handleContentSizeChange}
-            onLayout={handleLayout}
-          >
-            {players.map((playerName, index) => (
-              <PlayerScore
-                key={`player-${index}`}
-                playerName={playerName}
-                score={safeScores[index]}
-                showScores={showScores}
-                isLeader={safeScores[index] === maxScore && maxScore > 0}
-                streakCount={streaks[index]}
-                isHighlighted={currentPlayer === index}
-              />
-            ))}
-          </ScrollView>
+
+        <View style={styles.mainContent} onLayout={handleLayout}>
+          {shouldScroll ? (
+            <Animated.ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              scrollEnabled={false}
+              contentContainerStyle={styles.scrollContainer}
+              onContentSizeChange={handleContentSizeChange}
+              style={{ transform: [{ translateX: Animated.multiply(scrollX, -1) }] }}
+            >
+              {players.map((playerName, index) => (
+                <CompactPlayerScore
+                  key={`player-${index}`}
+                  playerName={playerName}
+                  score={safeScores[index]}
+                  isCurrentPlayer={currentPlayer === index}
+                  isLeader={safeScores[index] === maxScore && maxScore > 0}
+                />
+              ))}
+            </Animated.ScrollView>
+          ) : (
+            <ScrollView
+              ref={scrollViewRef}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.scrollContainer}
+              overScrollMode={Platform.OS === 'android' ? 'never' : 'auto'}
+              bounces={Platform.OS === 'ios'}
+              onContentSizeChange={handleContentSizeChange}
+            >
+              {players.map((playerName, index) => (
+                <CompactPlayerScore
+                  key={`player-${index}`}
+                  playerName={playerName}
+                  score={safeScores[index]}
+                  isCurrentPlayer={currentPlayer === index}
+                  isLeader={safeScores[index] === maxScore && maxScore > 0}
+                />
+              ))}
+            </ScrollView>
+          )}
         </View>
 
         {timeLeft !== undefined && (
-          <TimerBar
-            timeLeft={timeLeft}
-            maxTime={maxTime}
-            isPaused={isPaused}
-          />
+          <TimerBar timeLeft={timeLeft} maxTime={maxTime} isPaused={isPaused} />
         )}
       </View>
     </View>
@@ -545,20 +358,22 @@ const styles = StyleSheet.create({
   },
   bannerContainer: {
     width: '100%',
-    backgroundColor: 'rgba(0, 0, 0, 0.85)',
+    backgroundColor: ARCADE.bgSurface,
     borderBottomWidth: 2,
-    borderColor: '#FFD700',
+    borderColor: ARCADE.gold,
     paddingBottom: 10,
   },
   bannerContainerAndroid: {
     borderBottomWidth: 1.5,
-    paddingBottom: 8,
+    paddingBottom: 9,
     elevation: 6,
   },
   topDecoration: {
-    height: 8,
+    height: 11,
     width: '100%',
-    backgroundColor: '#FFD700',
+    backgroundColor: ARCADE.bgCard,
+    borderBottomWidth: 1,
+    borderColor: 'rgba(0, 229, 255, 0.35)',
     overflow: 'hidden',
   },
   lightStrip: {
@@ -566,13 +381,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     height: '100%',
+    paddingHorizontal: 6,
   },
   light: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#FFFFFF',
-    marginHorizontal: 2,
+    marginHorizontal: 1,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.9,
+    shadowRadius: 4,
+    elevation: 2,
   },
   lightAndroid: {
     width: 5,
@@ -580,224 +399,118 @@ const styles = StyleSheet.create({
     borderRadius: 2.5,
   },
   mainContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingTop: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 7,
+    overflow: 'hidden',
   },
   scrollContainer: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    paddingRight: 20,
-  },
-  playerScore: {
-    marginHorizontal: 5,
-    minWidth: 100,
-  },
-  scoreContainer: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    borderRadius: 8,
-    padding: 8,
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  scoreContainerAndroid: {
-    padding: 6,
-    borderWidth: 1,
-    elevation: 3,
-  },
-  nameContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 4,
+    gap: 8,
+    paddingRight: 8,
   },
-  scoreWrapper: {
+  compactPlayerContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.35)',
+    gap: 8,
   },
-  playerName: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    textShadowColor: '#000',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+  leaderPlayerContainer: {
+    borderColor: 'rgba(0, 245, 160, 0.65)',
   },
-  playerNameAndroid: {
-    fontSize: 14,
-    fontWeight: '700',
-    textShadowColor: undefined,
-    textShadowOffset: undefined,
-    textShadowRadius: undefined,
-    elevation: 2,
+  currentPlayerContainer: {
+    backgroundColor: ARCADE.bgElevated,
+    borderColor: ARCADE.gold,
+    borderWidth: 2,
+    ...Platform.select({
+      android: {
+        elevation: 4,
+      },
+      ios: {
+        shadowColor: ARCADE.gold,
+        shadowOffset: { width: 0, height: 0 },
+        shadowOpacity: 0.55,
+        shadowRadius: 6,
+      },
+    }),
   },
-  score: {
-    color: '#FFD700',
-    fontSize: 24,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    textShadowColor: '#000',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+  compactPlayerName: {
+    color: ARCADE.textPrimary,
+    fontSize: Platform.OS === 'android' ? 12 : 13,
+    fontWeight: Platform.OS === 'android' ? '700' : '800',
+    maxWidth: 84,
   },
-  scoreAndroid: {
-    fontSize: 22,
-    fontWeight: '700',
-    textShadowColor: undefined,
-    textShadowOffset: undefined,
-    textShadowRadius: undefined,
-    elevation: 3,
+  currentPlayerName: {
+    color: ARCADE.gold,
   },
-  toggleButton: {
-    width: 30,
-    height: 30,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#FFD700',
-    borderRadius: 15,
-    marginRight: 10,
+  compactScore: {
+    color: ARCADE.cyan,
+    fontSize: Platform.OS === 'android' ? 13 : 14,
+    fontWeight: '900',
+    minWidth: 35,
+    textAlign: 'right',
   },
-  toggleButtonAndroid: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    elevation: 4,
+  leaderScore: {
+    color: ARCADE.mint,
   },
-  toggleButtonText: {
-    color: '#000',
-    fontSize: 18,
-    fontWeight: 'bold',
+  currentScore: {
+    color: ARCADE.gold,
   },
-  toggleButtonTextAndroid: {
-    fontSize: 16,
-    fontWeight: '700',
-  },
-  leaderIcon: {
-    fontSize: 16,
-    marginLeft: 5,
-  },
-  leaderIconAndroid: {
-    fontSize: 14,
-  },
-  streakIcon: {
-    fontSize: 14,
-    marginLeft: 5,
-  },
-  streakIconAndroid: {
-    fontSize: 12,
-  },
-
   timerContainer: {
     width: '100%',
     position: 'absolute',
-    bottom: -2,
+    bottom: -4,
     alignItems: 'center',
   },
-  
   gameShowLights: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '96%',
-    position: 'absolute',
-    bottom: -5,
     alignSelf: 'center',
   },
   gameShowLight: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.3)',
+    width: Platform.OS === 'android' ? 14 : 16,
+    height: Platform.OS === 'android' ? 14 : 16,
+    borderRadius: 999,
+    backgroundColor: ARCADE.bgDeep,
     borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.5)',
-    marginHorizontal: 2,
+    borderColor: 'rgba(196, 181, 253, 0.45)',
+    marginHorizontal: 1,
   },
   gameShowLightOn: {
-    backgroundColor: '#FFD700',
-    borderColor: '#FFD700',
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 1,
-    shadowRadius: 8,
+    backgroundColor: ARCADE.cyan,
+    borderColor: ARCADE.gold,
     ...Platform.select({
+      ios: {
+        shadowColor: ARCADE.cyan,
+        shadowOffset: { width: 0, height: 0 },
+        shadowOpacity: 0.95,
+        shadowRadius: 6,
+      },
       android: {
-        elevation: 6,
-      }
+        elevation: 5,
+      },
     }),
   },
   gameShowLightUrgent: {
-    backgroundColor: '#FF3D00',
-    borderColor: '#FF3D00',
-    shadowColor: '#FF3D00',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 1,
-    shadowRadius: 8,
+    backgroundColor: ARCADE.magenta,
+    borderColor: ARCADE.gold,
     ...Platform.select({
+      ios: {
+        shadowColor: ARCADE.magenta,
+        shadowOffset: { width: 0, height: 0 },
+        shadowOpacity: 1,
+        shadowRadius: 7,
+      },
       android: {
-        elevation: 6,
-      }
+        elevation: 5,
+      },
     }),
-  },
-  
-  leaderContainer: {
-    borderColor: '#FFD700',
-    borderWidth: 2,
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.5,
-    shadowRadius: 5,
-    elevation: 5,
-  },
-  leaderContainerAndroid: {
-    borderWidth: 1.5,
-    shadowColor: undefined,
-    shadowOffset: undefined,
-    shadowOpacity: undefined,
-    shadowRadius: undefined,
-    elevation: 6,
-  },
-  hotContainer: {
-    borderColor: '#FF4500',
-    borderWidth: 2,
-    shadowColor: '#FF4500',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.5,
-    shadowRadius: 5,
-    elevation: 5,
-  },
-  hotContainerAndroid: {
-    borderWidth: 1.5,
-    shadowColor: undefined,
-    shadowOffset: undefined,
-    shadowOpacity: undefined,
-    shadowRadius: undefined,
-    elevation: 6,
-  },
-  lightBar: {
-    height: 2,
-    width: '100%',
-    backgroundColor: '#FFD700',
-    marginTop: 2,
-    opacity: 0.7,
-  },
-  hotLightBar: {
-    backgroundColor: '#FF4500',
-    shadowColor: '#FF4500',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
-    shadowRadius: 5,
-    elevation: 5,
-  },
-  hotLightBarAndroid: {
-    shadowColor: undefined,
-    shadowOffset: undefined,
-    shadowOpacity: undefined,
-    shadowRadius: undefined,
-    elevation: 4,
   },
 });
 

@@ -1,93 +1,1538 @@
 {
-  "spicy": [
-    { "min": 0, "max": 0, "accolades": ["Better luck next time!", "Nice try!", "Keep trying!"] },
-    { "min": 1, "max": 2, "accolades": ["Dare Beginner", "Getting Started", "First Steps"] },
-    { "min": 3, "max": 4, "accolades": ["Dare Enthusiast", "On a Roll", "Heating Up"] },
-    { "min": 5, "max": 7, "accolades": ["Dare Master", "Daredevil in Training", "Spicy Specialist"] },
-    { "min": 8, "max": 10, "accolades": ["Dare Champion", "Fearless Challenger", "Hotshot"] },
-    { "min": 11, "max": 15, "accolades": ["Dare Legend", "Ultimate Daredevil", "Blazing Star"] },
-    { "min": 16, "max": 20, "accolades": ["Dare Overlord", "Dare Supreme", "Inferno King/Queen"] },
-    { "min": 21, "max": 25, "accolades": ["Dare Emperor", "Dare King/Queen", "Flame Master"] }
-  ],
-  "adventureSeekers": [
-    { "min": 0, "max": 0, "accolades": ["Better luck next time!", "Nice try!", "Keep exploring!"] },
-    { "min": 1, "max": 2, "accolades": ["Explorer Novice", "Trailblazer", "Rookie Adventurer"] },
-    { "min": 3, "max": 4, "accolades": ["Adventure Enthusiast", "Pathfinder", "Trail Seeker"] },
-    { "min": 5, "max": 7, "accolades": ["Journey Master", "Quest Conqueror", "Adventure Ace"] },
-    { "min": 8, "max": 10, "accolades": ["Adventure Champion", "Fearless Explorer", "Trailblazing Hero"] },
-    { "min": 11, "max": 15, "accolades": ["Adventure Legend", "Ultimate Explorer", "Epic Voyager"] },
-    { "min": 16, "max": 20, "accolades": ["Adventure Overlord", "Quest Supreme", "Legendary Pathfinder"] },
-    { "min": 21, "max": 25, "accolades": ["Adventure Emperor", "Quest King/Queen", "Supreme Explorer"] }
+  "adventure_seekers": [
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "All-Inclusive Resort Guest",
+        "Lost in the Parking Lot",
+        "Refused to Leave the Wi-Fi",
+        "Scenic Overlook Photographer",
+        "Bought Gear, Never Used It",
+        "Waited in the Rental Car",
+        "Google Maps Reviewer",
+        "Indoor Enthusiast"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "Packed Three Jackets",
+        "Suburban Trailblazer",
+        "Asked 'Are We There Yet?'",
+        "Forgot the Bug Spray",
+        "Paved Path Pioneer",
+        "Took a Wrong Turn Successfully",
+        "Hotel Pool Explorer",
+        "Carabiner Keychain Owner"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Ignored the 'Do Not Enter' Sign",
+        "Drove Without Checking Gas",
+        "Questionable Shortcut Taker",
+        "Touched Something Weird",
+        "No Plan, Just Vibes",
+        "Survived on Gas Station Snacks",
+        "Mildly Unsupervised",
+        "Spontaneous Detour King"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Hold My Compass",
+        "Zero Survival Instincts",
+        "Climbed It Just Because",
+        "Allergic to Sitting Still",
+        "Borderline Trespasser",
+        "Signed the Waiver Blindfolded",
+        "No Guardrails Needed",
+        "Walking Travel Insurance Claim"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "Feral Side Quest Magnet",
+        "Banned from Three State Parks",
+        "Human GoPro Commercial",
+        "Doesn't Believe in Maps",
+        "Main Character in a Survival Doc",
+        "Adrenaline Junkie on a Budget",
+        "Ate Mystery Street Food",
+        "Outran Bad Decisions"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Actually Raised by Wolves",
+        "Fear Is a Social Construct",
+        "Would Pet a Bear",
+        "Certified Wildcard Nomad",
+        "Emergency Contacts Exhausted",
+        "Cliffhanger Enthusiast",
+        "Off-Grid Menace",
+        "Too Reckless for Reality TV"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "Bigfoot's Drinking Buddy",
+        "Defied Gravity Twice",
+        "Uninsurable Human Being",
+        "National Geographic Cryptid",
+        "Started a Quest at 2 AM",
+        "Apex Thrill Goblin",
+        "Immune to Common Sense",
+        "Legend of the Group Chat"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "Indiana Jones Without a Hat",
+        "Conquered Every Bad Idea",
+        "Mythic Side-Quest Overlord",
+        "Walked Through Fire for Fun",
+        "Certified Adrenaline Cryptid",
+        "Refused to Go Home",
+        "Hall of Fame Recklessness",
+        "Supreme Chaos Explorer"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Literally Unstoppable",
+        "Final Boss of Bad Ideas",
+        "Ascended Beyond Fear",
+        "World Record Risk Taker",
+        "Undisputed Thrill Deity",
+        "Too Wild for the Rules",
+        "Absolute Force of Nature",
+        "Neon Nomad of the Year"
+      ]
+    }
   ],
   "bar": [
-    { "min": 0, "max": 0, "accolades": ["Better luck next time!", "Nice try!", "Keep it up!"] },
-    { "min": 1, "max": 2, "accolades": ["Bar Beginner", "First Round", "Starting Sipper"] },
-    { "min": 3, "max": 4, "accolades": ["Bar Enthusiast", "Happy Hour Hero", "Drink Dynamo"] },
-    { "min": 5, "max": 7, "accolades": ["Bar Master", "Cocktail Connoisseur", "Mixology Maverick"] },
-    { "min": 8, "max": 10, "accolades": ["Bar Champion", "Beverage Boss", "Drink King/Queen"] },
-    { "min": 11, "max": 15, "accolades": ["Bar Legend", "Ultimate Bartender", "Mix Master"] },
-    { "min": 16, "max": 20, "accolades": ["Bar Overlord", "Drink Supreme", "Cocktail Emperor"] },
-    { "min": 21, "max": 25, "accolades": ["Bar Emperor", "Drink King/Queen", "Ultimate Mixologist"] }
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "Ordered a Water with Lemon",
+        "Designated Driver by Default",
+        "Left Before Happy Hour Ended",
+        "Guarding Everyone's Coats",
+        "Closed Tab at 8:45 PM",
+        "Milk at the Dive Bar",
+        "Here for the Free Peanuts",
+        "Strictly Sparkling Water"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "One Drink Lightweight",
+        "Tipped 20% and Panicked",
+        "Sticky Floor Survivor",
+        "Asked What's on Tap Twice",
+        "Warming Up the Barstool",
+        "Lime Wedge Collector",
+        "Still Reading the Menu",
+        "Casual Sipper"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Started a Tab With No Regrets",
+        "Besties With the Bouncer",
+        "Jukebox Hijacker",
+        "Ordered Shots 'For the Table'",
+        "Bathroom Line Philosopher",
+        "Forgotten Coaster Artist",
+        "Happy Hour Hazard",
+        "Neon Sign Enthusiast"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Bartender Knows Your Order",
+        "Double-Fisting Champion",
+        "No Memory of Round Four",
+        "Lost Debit Card Specialist",
+        "Karaoke Mic Menace",
+        "Top-Shelf Bad Influence",
+        "Started Dancing on the Booth",
+        "Closing Time Contender"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "Menace to the Taproom",
+        "Bought a Round for Strangers",
+        "Survived the Well Tequila",
+        "Chair-Dancing Hazard",
+        "Unmatched Barstool Stamina",
+        "VIP of Questionable Choices",
+        "Loudest Laugh in the Venue",
+        "After-Hours Instigator"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Banned From the Jukebox",
+        "Tab Looks Like a Mortgage",
+        "Woke Up With a Stamp and a Story",
+        "Human Neon Sign",
+        "Last Call Overlord",
+        "Bartender's Favorite Problem",
+        "Immune to Hangovers (Allegedly)",
+        "Legendary Dive Bar Cryptid"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "Owns 10% of the Bar Now",
+        "Named a Drink After You",
+        "3 AM Taco Bell Ambassador",
+        "Undefeated Taproom Menace",
+        "Velvet Rope Royalty",
+        "Closing Crew Honorary Member",
+        "Supreme Nightlife Goblin",
+        "Hall of Fame Tab Wrecker"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "Mayor of Last Call",
+        "Mythic Barstool Deity",
+        "Never Seen the Sun",
+        "Final Boss of Happy Hour",
+        "Untouchable Dive Bar Icon",
+        "Absolute Nightlife Legend",
+        "Supreme Mixology Menace",
+        "Grand Champion of the Night"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Written Into Bar Folklore",
+        "Immortalized Behind the Counter",
+        "The Reason They Lock the Doors",
+        "Apex Nightlife Creature",
+        "Undisputed Ruler of the Night",
+        "Beyond Last Call",
+        "Infinite Tab Energy",
+        "Neon Nightlife Hall of Famer"
+      ]
+    }
   ],
   "couples": [
-    { "min": 0, "max": 0, "accolades": ["Better luck next time!", "Nice try!", "Keep it romantic!"] },
-    { "min": 1, "max": 2, "accolades": ["Love Beginner", "Romance Rookie", "First Date"] },
-    { "min": 3, "max": 4, "accolades": ["Love Enthusiast", "Romantic Explorer", "Date Night Pro"] },
-    { "min": 5, "max": 7, "accolades": ["Love Master", "Romance Expert", "Couple's Champion"] },
-    { "min": 8, "max": 10, "accolades": ["Love Champion", "Romantic Hero", "Date Night King/Queen"] },
-    { "min": 11, "max": 15, "accolades": ["Love Legend", "Ultimate Romantic", "Heartthrob"] },
-    { "min": 16, "max": 20, "accolades": ["Love Overlord", "Romance Supreme", "Cupid's Favorite"] },
-    { "min": 21, "max": 25, "accolades": ["Love Emperor", "Romance King/Queen", "Ultimate Lover"] }
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "Sleeping on the Couch Tonight",
+        "Left on Read in Person",
+        "Strict Side-Hug Policy",
+        "Failed the Vibe Check",
+        "Friend-Zoned Mid-Game",
+        "Awkward Eye Contact Only",
+        "Playing Hard to Get (Too Hard)",
+        "Rain Check Enthusiast"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "First Date Nervous Sweat",
+        "Held Hands Once",
+        "PG-Rated Romance",
+        "Still Splitting the Check",
+        "Shy Flirt Rookie",
+        "Butterflies and Panic",
+        "Soft Launch Energy",
+        "Testing the Waters"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Smooth Talker in Training",
+        "Dangerous Eye Contact",
+        "Forehead Kiss Specialist",
+        "Passed the Chemistry Test",
+        "Date Night Contender",
+        "Mildly Intoxicating",
+        "Stealing the Blanket",
+        "Getting Cozy Fast"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Certified Heartbreaker",
+        "Get a Room Energy",
+        "Zero Personal Space",
+        "Dangerously Charming",
+        "After-Hours Spark",
+        "Top-Tier Rizz",
+        "Making Everyone Third-Wheel",
+        "Magnetic Menace"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "Unstoppable Power Couple",
+        "All-In Romantic",
+        "No Shame, Full PDA",
+        "Hopeless Romantic on Overdrive",
+        "Stealing the Spotlight",
+        "Late-Night Trouble",
+        "Too Hot for Couples Therapy",
+        "Certified Charmer"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Main Character Romance",
+        "Electric Chemistry",
+        "Cupid's Favorite Problem",
+        "Rated R for Romance",
+        "Velvet Rope Date Night",
+        "Off-the-Charts Rizz",
+        "Unmatched Chemistry",
+        "After-Hours Headliner"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "Romance Novel Cover Model",
+        "Supreme Heartthrob",
+        "Banned From Family Game Night",
+        "Undefeated Flirt",
+        "Dangerous Levels of Rizz",
+        "Midnight Casanova",
+        "Hall of Fame Lover",
+        "VIP Date Night Royalty"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "Cupid Retired Because of You",
+        "Apex Romantic Menace",
+        "Legend of Date Night",
+        "Ultimate Partner in Crime",
+        "Supreme After-Hours Icon",
+        "Untouchable Chemistry",
+        "Hall of Fame Charmer",
+        "Final Boss of Romance"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Written in the Stars (and Group Chat)",
+        "Immortalized in Romance Lore",
+        "Infinite Rizz unlocked",
+        "Undisputed Love Legend",
+        "Peak Couple Goals",
+        "Too Iconic for Reality",
+        "Supreme Velvet Rope Icon",
+        "Neon Romance Hall of Famer"
+      ]
+    }
   ],
-  "familyFriendly": [
-    { "min": 0, "max": 0, "accolades": ["Better luck next time!", "Nice try!", "Keep it fun!"] },
-    { "min": 1, "max": 2, "accolades": ["Family Beginner", "Fun Starter", "First Timer"] },
-    { "min": 3, "max": 4, "accolades": ["Family Enthusiast", "Fun Seeker", "Family Fun Pro"] },
-    { "min": 5, "max": 7, "accolades": ["Family Master", "Fun Expert", "Family Champion"] },
-    { "min": 8, "max": 10, "accolades": ["Family Champion", "Fun Hero", "Family King/Queen"] },
-    { "min": 11, "max": 15, "accolades": ["Family Legend", "Ultimate Funster", "Family Star"] },
-    { "min": 16, "max": 20, "accolades": ["Family Overlord", "Fun Supreme", "Family Emperor"] },
-    { "min": 21, "max": 25, "accolades": ["Family Emperor", "Fun King/Queen", "Ultimate Fun Master"] }
+  "family_friendly": [
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "In Charge of the Snacks",
+        "Official Scorekeeper",
+        "Moral Support Mascot",
+        "Just Happy to Be Here",
+        "Clapped Really Loudly",
+        "Couch Potato Captain",
+        "Refused to Leave the Kitchen",
+        "Best Spectator Award"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "Participation Trophy Winner",
+        "Warming Up the Living Room",
+        "Good Sport Rookie",
+        "Kid-Approved Contender",
+        "First Time on the Carpet",
+        "Smiling Through the Chaos",
+        "Beginner Goofball",
+        "Family Photo Smiler"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Certified Goofball",
+        "Living Room Legend",
+        "Chief Silliness Officer",
+        "No Embarrassment Detected",
+        "Pizza Night MVP",
+        "Crowd-Pleasing Comedian",
+        "Wholesome Wildcard",
+        "Giggle Instigator"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Funniest Person at the Table",
+        "Unstoppable Goof Troop",
+        "Master of Dad Jokes",
+        "Game Night Superstar",
+        "Zero Stage Fright",
+        "All-Around Good Sport",
+        "Human Cartwheel",
+        "Family Reunion Headliner"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "Undisputed Living Room Champ",
+        "Pure Chaos (PG Edition)",
+        "Legendary Family Clown",
+        "Grandma's Favorite",
+        "Nonstop Laugh Factory",
+        "Superstar Showman",
+        "Kitchen Table Icon",
+        "Unmatched Energy"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Hall of Fame Goofball",
+        "Ultimate Game Night Captain",
+        "Too Funny for Bedtime",
+        "All-Time Family Icon",
+        "Grand Slam Entertainer",
+        "Chief Fun Officer",
+        "Living Room Royalty",
+        "Unstoppable Comedy Machine"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "Supreme Game Night Legend",
+        "Put Them on the Fridge",
+        "Mythic Family Superstar",
+        "Undefeated Fun Machine",
+        "Living Room Hall of Famer",
+        "Apex Goofball",
+        "Holiday Dinner Legend",
+        "Champion of Everything"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "Greatest of All Game Nights",
+        "Wholesome Overlord",
+        "Retired the Trophy",
+        "Legendary Living Room MVP",
+        "Infinite Fun Energy",
+        "Supreme Family Champion",
+        "Untouchable Good Sport",
+        "Arcade Superstar"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Family Folklore Forever",
+        "Immortalized on the Mantle",
+        "Final Boss of Family Fun",
+        "Undisputed King/Queen of Fun",
+        "Beyond Legendary",
+        "Peak Wholesome Chaos",
+        "All-Time Hall of Famer",
+        "Neon Arcade Legend"
+      ]
+    }
+  ],
+  "girls_night_out": [
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "Designated Purse Holder",
+        "Here for the Aesthetic Photos",
+        "Left Before the Heels Came Off",
+        "Strict Water-Only Bestie",
+        "Camera Roll Director",
+        "Texting 'Make It Home Safe' Early",
+        "Chill Lounge Observer",
+        "Guarding the Booth"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "Pre-Game Warmup",
+        "First Champagne Toast",
+        "Lip Gloss Touch-Up Rookie",
+        "Testing the Dance Floor",
+        "Cute Outfit, Low Risk",
+        "Warming Up the Squad",
+        "Brunch Energy at Night",
+        "Soft Launch Diva"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Group Chat Legend",
+        "Hype Woman of the Year",
+        "Bathroom Bestie to Strangers",
+        "No-Skip Playlist Curator",
+        "Took 400 Photos, Posted One",
+        "Heels Off, Chaos On",
+        "Vibe Check Passed",
+        "Sparkling Menace"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Main Character Energy",
+        "VIP Booth Magnet",
+        "Zero Shame, 100% Glam",
+        "Spotlight Stealer",
+        "Certified Showstopper",
+        "Unstoppable Bestie",
+        "Fearless Dance Floor Diva",
+        "Squad Instigator"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "Queen of the Night",
+        "Iconic Behavior Only",
+        "Menace in Designer Heels",
+        "Bought Shots for the Adjacent Booth",
+        "Unmatched Squad Stamina",
+        "Velvet Rope Favorite",
+        "Afterparty Coordinator",
+        "Untamed Glam Icon"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Too Iconic for One Venue",
+        "3 AM Waffle House Royalty",
+        "Legendary Group Chat Lore",
+        "Supreme Showstopper",
+        "DJ Booth Bestie",
+        "Midnight Royalty",
+        "Hall of Fame Bestie",
+        "Unstoppable Diva"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "Empress of the Night",
+        "Banned From Quiet Lounges",
+        "Mythic Squad Headliner",
+        "Ultimate VIP Energy",
+        "Flawless Chaos Queen",
+        "Undefeated Afterparty Icon",
+        "Velvet Rope Royalty",
+        "Supreme Glam Legend"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "Apex Showstopper",
+        "Final Boss of Girls Night",
+        "Retired the Crown",
+        "Ultimate GNO MVP",
+        "Untouchable Icon",
+        "Hall of Fame Diva",
+        "Legend of the City",
+        "Neon Empress"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Written Into Squad History",
+        "Immortalized in the Group Chat",
+        "Infinite Main Character Energy",
+        "Undisputed Queen of Everything",
+        "Beyond Iconic",
+        "Peak VIP Legend",
+        "All-Time GNO Hall of Famer",
+        "Supreme Neon Icon"
+      ]
+    }
+  ],
+  "guys_night_out": [
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "Permanent Benchwarmer",
+        "Holding Everyone's Wings",
+        "Checked the Score Twice, Left",
+        "Designated Uber Caller",
+        "Playing Zone Defense",
+        "Here for the Nachos",
+        "Refused to Leave the Booth",
+        "Spectator Mode"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "Rookie Draft Pick",
+        "First Round Warmup",
+        "Took One for the Team",
+        "On the Board",
+        "Mildly Competitive",
+        "Pre-Game Contender",
+        "Casual Wingman",
+        "Testing the Waters"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Solid Wingman",
+        "Clutch Fourth Quarter",
+        "Locker Room Hype Man",
+        "Started a Chant for No Reason",
+        "Dapped Up 15 Strangers",
+        "Momentum Builder",
+        "Zero Hesitation",
+        "Certified Bro"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Certified Wildcard",
+        "No Backing Down",
+        "Prime Time Menace",
+        "Heavy Hitter",
+        "Hold My Drink Energy",
+        "Unmatched Confidence",
+        "Highlight Reel Material",
+        "Squad Instigator"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "Undisputed Wingman",
+        "Night Out Captain",
+        "Fearless Competitor",
+        "VIP Table Boss",
+        "All-Star Stamina",
+        "Zero Regrets, Full Send",
+        "Unstoppable Force",
+        "Barstool Legend"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Franchise Player",
+        "Legendary Wildcard",
+        "3 AM Kebab Ambassador",
+        "Banned From Arm Wrestling",
+        "Hall of Fame Wingman",
+        "Midnight Champion",
+        "Peak Bro Energy",
+        "Supreme Contender"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "First-Ballot Hall of Famer",
+        "Apex Competitor",
+        "Mythic Night Out Boss",
+        "Undefeated Legend",
+        "Jersey Retired in the rafters",
+        "Supreme Wildcard",
+        "Uninsurable Wingman",
+        "Midnight Overlord"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "GOAT of Guys Night",
+        "Final Boss of Full Send",
+        "Ultimate GNO MVP",
+        "Untouchable Legend",
+        "Supreme Franchise Icon",
+        "Hall of Fame Menace",
+        "Champion of the Boys",
+        "Neon Titan"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Written Into Bro Folklore",
+        "Immortalized in the Group Chat",
+        "Infinite Full-Send Energy",
+        "Undisputed Ruler of the Night",
+        "Beyond Legendary",
+        "Peak Apex Wildcard",
+        "All-Time GNO Hall of Famer",
+        "Supreme Neon Titan"
+      ]
+    }
+  ],
+  "house_party": [
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "Petting the Dog All Night",
+        "Guarding the Chip Bowl",
+        "Left Without Saying Goodbye",
+        "Wallflower Champion",
+        "Stuck in a Kitchen Debate",
+        "Couch Corner Ornament",
+        "Coaster Police",
+        "Quietly People-Watching"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "Brought Ice, Did Nothing Else",
+        "Red Solo Cup Rookie",
+        "Doorbell Arrival",
+        "Warming Up the Living Room",
+        "Standing Near the Fridge",
+        "Casual Mingler",
+        "First Round Participant",
+        "Testing the Vibes"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Aux Cord Contender",
+        "Living Room MVP",
+        "Basement Ping-Pong Pro",
+        "Vibe Curator",
+        "Crowd Pleaser",
+        "Balcony Philosopher",
+        "Kitchen Crowd Magnet",
+        "Party Starter"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Life of the Party",
+        "Human Noise Complaint",
+        "After-Hours Catalyst",
+        "Spilled Nothing, Did Everything",
+        "Unmatched House Energy",
+        "Rooftop Legend",
+        "Certified Party Menace",
+        "Spotlight Magnet"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "Reason the Neighbors Called",
+        "3 AM Survivor",
+        "Unstoppable Party Animal",
+        "Headliner of the Living Room",
+        "Zero Chill, Maximum Fun",
+        "Peak Chaos Coordinator",
+        "All-Night Icon",
+        "Legendary Guest"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Basically Lives Here Now",
+        "Mythic Party Animal",
+        "After-Hours Supreme",
+        "Unmatched Stamina",
+        "Hall of Fame Guest",
+        "Kitchen Counter Performer",
+        "Sunrise Survivor",
+        "House Legend"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "Banned From Future Lease Renewals",
+        "Apex Party Goblin",
+        "Supreme Living Room Royalty",
+        "Undefeated Host Energy",
+        "Midnight Overlord",
+        "Legend of the Cul-de-Sac",
+        "Untouchable Headliner",
+        "VIP of Every Room"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "Final Boss of House Parties",
+        "Ultimate Party MVP",
+        "Retired the Red Solo Cup",
+        "Supreme After-Hours Icon",
+        "Hall of Fame Menace",
+        "Undisputed House Champion",
+        "Infinite Party Stamina",
+        "Neon Icon"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Written Into House Folklore",
+        "Immortalized on the Fridge",
+        "The Reason Security Deposits Exist",
+        "Undisputed Ruler of the Party",
+        "Beyond Legendary",
+        "Peak After-Hours Deity",
+        "All-Time Party Hall of Famer",
+        "Supreme Neon Legend"
+      ]
+    }
   ],
   "icebreakers": [
-    { "min": 0, "max": 0, "accolades": ["Better luck next time!", "Nice try!", "Keep breaking the ice!"] },
-    { "min": 1, "max": 2, "accolades": ["Icebreaker Beginner", "Conversation Starter", "First Chat"] },
-    { "min": 3, "max": 4, "accolades": ["Icebreaker Enthusiast", "Chat Champion", "Conversation Pro"] },
-    { "min": 5, "max": 7, "accolades": ["Icebreaker Master", "Social Expert", "Chat King/Queen"] },
-    { "min": 8, "max": 10, "accolades": ["Icebreaker Champion", "Social Hero", "Conversation King/Queen"] },
-    { "min": 11, "max": 15, "accolades": ["Icebreaker Legend", "Ultimate Socialite", "Chat Star"] },
-    { "min": 16, "max": 20, "accolades": ["Icebreaker Overlord", "Social Supreme", "Conversation Emperor"] },
-    { "min": 21, "max": 25, "accolades": ["Icebreaker Emperor", "Social King/Queen", "Ultimate Chat Master"] }
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "Witness Protection Program",
+        "Aggressive Nodder",
+        "Pretending to Check Texts",
+        "Staring at the Ceiling Fan",
+        "Strict One-Word Answers",
+        "Invisible Man/Woman",
+        "Waiting for Someone Else to Go",
+        "Sipping Slowly in Silence"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "Said 'Crazy Weather Lately'",
+        "First Hello Rookie",
+        "Mildly Socialized",
+        "Small Talk Survivor",
+        "Name-Tag Wearer",
+        "Breaking the Frost",
+        "Polite Laugh Specialist",
+        "Warming Up"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Room Connector",
+        "Zero Awkward Silences",
+        "Vibe Builder",
+        "Easy Talker",
+        "Instant Bestie",
+        "Social Spark",
+        "Conversation Catalyst",
+        "Crowd Warmer"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Certified Socialite",
+        "Knows Everyone's Life Story",
+        "Human Golden Retriever",
+        "Storyteller Supreme",
+        "Crowd Connector",
+        "Zero Filter, All Charm",
+        "Unstoppable Mingler",
+        "Social Glue"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "Life of the Room",
+        "Charisma Magnet",
+        "Could Befriend a Brick Wall",
+        "Social Hero",
+        "Unstoppable Host",
+        "Spotlight Magnet",
+        "Master of the Room",
+        "Certified Extrovert"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Mayor of the Building",
+        "Social Legend",
+        "All-Star Mingler",
+        "Charisma on Overdrive",
+        "Hall of Fame Host",
+        "Human Ice-Melter",
+        "Room Headliner",
+        "Supreme Connector"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "Charisma Icon",
+        "Undefeated Socialite",
+        "Apex Extrovert",
+        "Social Supreme",
+        "Everyone's Emergency Contact",
+        "Legend of the Room",
+        "Untouchable Host",
+        "VIP Mingler"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "Final Boss of Small Talk",
+        "Ultimate Icebreaker MVP",
+        "Retired the Ice Pick",
+        "Supreme Charisma Deity",
+        "Hall of Fame Connector",
+        "Undisputed Social Champion",
+        "Infinite Rizz",
+        "Neon Host"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Knows Everyone on Earth",
+        "Immortalized in Group Chats",
+        "The Ultimate Vibe Setter",
+        "Undisputed Ruler of the Room",
+        "Beyond Legendary",
+        "Peak Charisma Icon",
+        "All-Time Social Hall of Famer",
+        "Supreme Neon Host"
+      ]
+    }
   ],
-  "musicMania": [
-    { "min": 0, "max": 0, "accolades": ["Better luck next time!", "Nice try!", "Keep jamming!"] },
-    { "min": 1, "max": 2, "accolades": ["Music Beginner", "First Note", "Rookie Rocker"] },
-    { "min": 3, "max": 4, "accolades": ["Music Enthusiast", "Tune Seeker", "Melody Pro"] },
-    { "min": 5, "max": 7, "accolades": ["Music Master", "Tune Expert", "Melody King/Queen"] },
-    { "min": 8, "max": 10, "accolades": ["Music Champion", "Tune Hero", "Melody King/Queen"] },
-    { "min": 11, "max": 15, "accolades": ["Music Legend", "Ultimate Rocker", "Melody Star"] },
-    { "min": 16, "max": 20, "accolades": ["Music Overlord", "Tune Supreme", "Melody Emperor"] },
-    { "min": 21, "max": 25, "accolades": ["Music Emperor", "Tune King/Queen", "Ultimate Melody Master"] }
+  "music_mania": [
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "Forgot the Lyrics to 'Happy Birthday'",
+        "Clapping on Beats 1 and 3",
+        "AirPods Still In",
+        "Tone-Deaf Bystander",
+        "Silent Disco Dropout",
+        "Lip-Sync Failure",
+        "Left Before the Encore",
+        "Strictly Elevator Music"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "Shower Singer Rookie",
+        "Hummed the Wrong Song",
+        "Opening Act Energy",
+        "Air Guitar Beginner",
+        "Warmup Verse",
+        "Car Radio Soloist",
+        "One-Hit Wonder",
+        "First Note"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Hook Singer",
+        "Jukebox Contender",
+        "Rhythm Keeper",
+        "Playlist Pro",
+        "Chorus Champion",
+        "Aux Cord Trustworthy",
+        "Karaoke Warmup",
+        "Beat Dropper"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Mic Dropper",
+        "Jukebox Hero",
+        "Unapologetic Karaoke Diva",
+        "Stage Presence",
+        "Melody Ace",
+        "Air Drums Virtuoso",
+        "Crowd Hypeman",
+        "Top-40 Menace"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "Crowd Surfer",
+        "Encore Performer",
+        "Chart Topper",
+        "Vocal Star",
+        "Refused to Give Back the Mic",
+        "Festival Energy",
+        "Platinum Vibe",
+        "Showstopper"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Sold Out the Living Room",
+        "Platinum Artist",
+        "Arena Headliner",
+        "Rockstar Legend",
+        "Unstoppable Solo",
+        "Grammy Snub Victim",
+        "Hall of Fame Vocalist",
+        "Supreme Headliner"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "Diamond Record Icon",
+        "Festival Headliner",
+        "Music Supreme",
+        "Undefeated Karaoke Boss",
+        "Acoustic Icon",
+        "Apex Rockstar",
+        "World Tour Ready",
+        "Legend of the Stage"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "Final Boss of Karaoke",
+        "Ultimate Music MVP",
+        "Retired the Microphone",
+        "Supreme Rockstar Deity",
+        "Hall of Fame Headliner",
+        "Undisputed Chart Champion",
+        "Infinite Encore Energy",
+        "Neon Headliner"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Inducted Into Rock Hall of Fame",
+        "Immortalized on Vinyl",
+        "The Voice of a Generation",
+        "Undisputed Ruler of the Stage",
+        "Beyond Legendary",
+        "Peak Rockstar Icon",
+        "All-Time Music Hall of Famer",
+        "Supreme Neon Legend"
+      ]
+    }
   ],
-  "officeFun": [
-    { "min": 0, "max": 0, "accolades": ["Better luck next time!", "Nice try!", "Keep it fun!"] },
-    { "min": 1, "max": 2, "accolades": ["Office Rookie", "Cubicle Starter", "First Task"] },
-    { "min": 3, "max": 4, "accolades": ["Office Enthusiast", "Cubicle Hero", "Task Master"] },
-    { "min": 5, "max": 7, "accolades": ["Office Master", "Cubicle Expert", "Task King/Queen"] },
-    { "min": 8, "max": 10, "accolades": ["Office Champion", "Cubicle Hero", "Task King/Queen"] },
-    { "min": 11, "max": 15, "accolades": ["Office Legend", "Ultimate Worker", "Task Star"] },
-    { "min": 16, "max": 20, "accolades": ["Office Overlord", "Cubicle Supreme", "Task Emperor"] },
-    { "min": 21, "max": 25, "accolades": ["Office Emperor", "Cubicle King/Queen", "Ultimate Task Master"] }
+  "office_fun": [
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "On Mute Since 9:00 AM",
+        "Out of Office Forever",
+        "This Could Have Been an Email",
+        "Camera Off, Hoodie On",
+        "Calendar Blocked",
+        "Lurking in the Slack Thread",
+        "Per My Last Email",
+        "Quiet Quitting Champion"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "New Hire Energy",
+        "First Standup Survivor",
+        "Coffee Break Rookie",
+        "Replied 'Sounds Good!'",
+        "Desk Starter",
+        "Mildly Synergized",
+        "Mic Check Passed",
+        "Printer Jam Survivor"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Slack Emoji Pro",
+        "Breakroom Hero",
+        "Team Player",
+        "Culture Builder",
+        "Circling Back Champion",
+        "Donut Box Locator",
+        "Meeting Survivor",
+        "Spreadsheet Wrangler"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Employee of the Month",
+        "HR's Favorite Problem",
+        "Morale Booster",
+        "Office All-Star",
+        "Unlimited PTO Energy",
+        "Happy Hour Instigator",
+        "Zero Corporate Filter",
+        "Cubicle Legend"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "Corner Office Vibe",
+        "Culture Champion",
+        "Happy Hour Captain",
+        "Unstoppable Pro",
+        "Promoted Without Asking",
+        "King/Queen of the Breakroom",
+        "All-Hands Showstopper",
+        "Workplace Menace"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Executive Legend",
+        "Company Icon",
+        "All-Hands Headliner",
+        "Workplace MVP",
+        "Owns the Coffee Machine",
+        "Hall of Fame Colleague",
+        "C-Suite Energy",
+        "Supreme Team Player"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "Boardroom Supreme",
+        "Office Royalty",
+        "Banned From Reply-All",
+        "Apex Colleague",
+        "Undefeated Culture Boss",
+        "Legend of Q4",
+        "Untouchable MVP",
+        "VIP Badge Holder"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "Final Boss of Corporate",
+        "Ultimate Office MVP",
+        "Founder Status",
+        "Supreme Breakroom Deity",
+        "Hall of Fame Legend",
+        "Undisputed Workplace Champ",
+        "Infinite Synergy",
+        "Neon Executive"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Named the Building After You",
+        "Immortalized in the Handbook",
+        "CEO of Fun",
+        "Undisputed Ruler of the Office",
+        "Beyond Legendary",
+        "Peak Corporate Icon",
+        "All-Time Office Hall of Famer",
+        "Supreme Neon Founder"
+      ]
+    }
   ],
-  "outInPublic": [
-    { "min": 0, "max": 0, "accolades": ["Better luck next time!", "Nice try!", "Keep it public!"] },
-    { "min": 1, "max": 2, "accolades": ["Public Beginner", "First Step", "Rookie Performer"] },
-    { "min": 3, "max": 4, "accolades": ["Public Enthusiast", "Street Hero", "Performer Pro"] },
-    { "min": 5, "max": 7, "accolades": ["Public Master", "Street Expert", "Performer King/Queen"] },
-    { "min": 8, "max": 10, "accolades": ["Public Champion", "Street Hero", "Performer King/Queen"] },
-    { "min": 11, "max": 15, "accolades": ["Public Legend", "Ultimate Performer", "Street Star"] },
-    { "min": 16, "max": 20, "accolades": ["Public Overlord", "Street Supreme", "Performer Emperor"] },
-    { "min": 21, "max": 25, "accolades": ["Public Emperor", "Street King/Queen", "Ultimate Performer"] }
+  "out_in_public": [
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "Witness Protection Mode",
+        "Sunglasses Indoors",
+        "Pretended Not to Know You",
+        "Blending Into the Wallpaper",
+        "Sidewalk Observer",
+        "Strictly Low Profile",
+        "Hid Behind the Menu",
+        "Zero Public Footprint"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "First Step Out",
+        "Street Rookie",
+        "Quick Glance Over Shoulder",
+        "Public Warmup",
+        "Mildly Noticeable",
+        "No Turning Back",
+        "Sidewalk Contender",
+        "Testing the Crowd"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Zero Embarrassment",
+        "Sidewalk Star",
+        "Bold Performer",
+        "Crowd Catcher",
+        "Made Strangers Laugh",
+        "Unbothered Citizen",
+        "Public Spark",
+        "Street Contender"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Public Menace",
+        "Street Performer",
+        "Fearless in Public",
+        "Head Turner",
+        "Zero Social Anxiety",
+        "Ended Up in Strangers' Stories",
+        "Downtown Wildcard",
+        "Main Character in Public"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "No Shame Icon",
+        "Downtown Legend",
+        "Spotlight Magnet",
+        "Unbothered Pro",
+        "Free Entertainment for the Block",
+        "Certified Scene Stealer",
+        "Unstoppable Citizen",
+        "Public Instigator"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Viral Moment",
+        "City Block Boss",
+        "Untamed Performer",
+        "Public Legend",
+        "Honorary Street Busker",
+        "Hall of Fame Boldness",
+        "Mayor of the Sidewalk",
+        "Supreme Showman"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "Street Supreme",
+        "Undefeated Showman",
+        "Citywide Icon",
+        "Apex Daredevil",
+        "Banned From Quiet Elevators",
+        "Legend of Downtown",
+        "Untouchable Performer",
+        "VIP of the Streets"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "Final Boss of Public Dares",
+        "Ultimate Public MVP",
+        "Key to the City",
+        "Supreme Sidewalk Deity",
+        "Hall of Fame Showstopper",
+        "Undisputed Street Champ",
+        "Infinite Confidence",
+        "Neon Street Legend"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Written Into City Folklore",
+        "Immortalized on Security Cam",
+        "Zero Shame Hall of Famer",
+        "Undisputed Ruler of the Block",
+        "Beyond Legendary",
+        "Peak Public Icon",
+        "All-Time Street Hall of Famer",
+        "Supreme Neon Daredevil"
+      ]
+    }
+  ],
+  "spicy": [
+    {
+      "min": 0,
+      "max": 0,
+      "accolades": [
+        "Ordered Mild at the Wing Spot",
+        "PG-13 Bystander",
+        "Clutching Pearls",
+        "Strictly Observing",
+        "Cold Water Only",
+        "Left Before the Lights Dimmed",
+        "Safe Word Was 'No'",
+        "Blushed at the Instructions"
+      ]
+    },
+    {
+      "min": 1,
+      "max": 2,
+      "accolades": [
+        "Mild Salsa",
+        "First Blush",
+        "Warming Up",
+        "Curious Bystander",
+        "One Toe Over the Line",
+        "After-Hours Rookie",
+        "Testing the Heat",
+        "Nervous Giggle"
+      ]
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "accolades": [
+        "Turning Up the Heat",
+        "No Shame Zone",
+        "Bold Move",
+        "Questionable Morals",
+        "Started Sweating",
+        "Dangerously Close to PG-18",
+        "Spicy Contender",
+        "Late-Night Spark"
+      ]
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "accolades": [
+        "Certified Menace",
+        "Zero Filter",
+        "Late-Night Trouble",
+        "Spicy Specialist",
+        "HR's Worst Nightmare",
+        "Delete the Evidence",
+        "Unfiltered Chaos",
+        "After-Hours Problem"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 10,
+      "accolades": [
+        "No Boundaries",
+        "After-Hours Icon",
+        "Fearless Instigator",
+        "Too Hot for Broadcast",
+        "Menace After Midnight",
+        "Pure Unhinged Energy",
+        "VIP Sinners Club",
+        "Walking Plot Twist"
+      ]
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "accolades": [
+        "Main Character Menace",
+        "Too Hot to Handle",
+        "Untamed Legend",
+        "Banned From Sunday Brunch",
+        "Hall of Infamy",
+        "Absolute Menace",
+        "Inferno Headliner",
+        "After-Hours Royalty"
+      ]
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "accolades": [
+        "Unhinged Royalty",
+        "After-Hours Supreme",
+        "Apex Instigator",
+        "Undefeated Menace",
+        "No Regrets, No Witnesses",
+        "Legend After Dark",
+        "Untouchable Icon",
+        "VIP Velvet Rope Boss"
+      ]
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "accolades": [
+        "Final Boss of After-Hours",
+        "Ultimate Spicy MVP",
+        "Retired the Rulebook",
+        "Supreme Inferno Deity",
+        "Hall of Infamy Legend",
+        "Undisputed Midnight Champ",
+        "Infinite Heat",
+        "Neon After-Hours Icon"
+      ]
+    },
+    {
+      "min": 26,
+      "max": 999,
+      "accolades": [
+        "Written Into Group Chat Folklore",
+        "Immortalized After Midnight",
+        "The Reason This Pack Is 18+",
+        "Undisputed Ruler of After-Hours",
+        "Beyond Unhinged",
+        "Peak Inferno Icon",
+        "All-Time Hall of Infamy",
+        "Supreme Neon Menace"
+      ]
+    }
   ]
 }
-

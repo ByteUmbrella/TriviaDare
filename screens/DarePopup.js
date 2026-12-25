@@ -1,17 +1,16 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  TouchableOpacity, 
+import React, { useEffect, useState, useRef, useCallback } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
   Modal,
   Platform,
   BackHandler,
   Vibration,
-  TouchableNativeFeedback,
   Animated,
   Dimensions,
-  ActivityIndicator
+  ActivityIndicator,
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -21,143 +20,127 @@ import { achievementTracker } from '../Context/AchievementTracker';
 
 const { width, height } = Dimensions.get('window');
 
-// Device type detection and responsive functions
 const getDeviceType = () => {
   const aspectRatio = height / width;
-  
   if (Platform.OS === 'ios') {
     if ((width >= 768 && height >= 1024) || aspectRatio < 1.6) {
       return 'tablet';
     }
-  } else {
-    if (width >= 600 || aspectRatio < 1.6) {
-      return 'tablet';
-    }
+  } else if (width >= 600 || aspectRatio < 1.6) {
+    return 'tablet';
   }
-  
   return 'phone';
 };
 
 const isTablet = () => getDeviceType() === 'tablet';
 const isSmallScreen = () => height < 700;
 
-// Responsive scaling functions
 const responsiveFont = (phoneSize) => {
-  if (isTablet()) {
-    return Math.round(phoneSize * 1.3);
-  } else if (isSmallScreen()) {
-    return Math.round(phoneSize * 0.9);
-  }
+  if (isTablet()) return Math.round(phoneSize * 1.3);
+  if (isSmallScreen()) return Math.round(phoneSize * 0.9);
   return phoneSize;
 };
 
 const responsiveSpacing = (phoneSize) => {
-  if (isTablet()) {
-    return Math.round(phoneSize * 1.4);
-  } else if (isSmallScreen()) {
-    return Math.round(phoneSize * 0.8);
-  }
+  if (isTablet()) return Math.round(phoneSize * 1.4);
+  if (isSmallScreen()) return Math.round(phoneSize * 0.8);
   return phoneSize;
 };
 
 const responsiveSize = (phoneSize) => {
-  if (isTablet()) {
-    return Math.round(phoneSize * 1.25);
-  } else if (isSmallScreen()) {
-    return Math.round(phoneSize * 0.9);
-  }
+  if (isTablet()) return Math.round(phoneSize * 1.25);
+  if (isSmallScreen()) return Math.round(phoneSize * 0.9);
   return phoneSize;
 };
 
-const DarePopup = ({ 
-  visible, 
-  onClose, 
-  currentPlayer, 
+const vibrateSafely = (durationMs) => {
+  if (Platform.OS !== 'android') return;
+  try {
+    Vibration.vibrate(durationMs);
+  } catch {
+    // Ignore vibration errors on unsupported devices
+  }
+};
+
+const DarePopup = ({
+  visible,
+  onClose,
+  currentPlayer,
   timerConfig,
-  // New multiplayer support props
   isMultiplayer = false,
   isPerformingDare = false,
   onVote = null,
   votes = {},
   totalPlayers = 1,
-  // NEW: Dynamic dare scoring props
   calculatedDarePoints = null,
   streakInfo = null,
   showDynamicPoints = false,
-  darePointsBreakdown = null
+  darePointsBreakdown = null,
 }) => {
   const [randomDare, setRandomDare] = useState(null);
-  const [usedDares, setUsedDares] = useState(new Set());
-  const [fadeAnim] = useState(new Animated.Value(0));
-  
-  // New UI state for collapsible points
+  const [usedDares, setUsedDares] = useState(() => new Set());
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const resultFadeAnim = useRef(new Animated.Value(0)).current;
+
   const [showPointsBreakdown, setShowPointsBreakdown] = useState(false);
-  
-  // New multiplayer state
   const [hasVoted, setHasVoted] = useState(false);
-  const [voteResult, setVoteResult] = useState(null); // 'awarded' or 'denied'
+  const [voteResult, setVoteResult] = useState(null);
   const [isClosing, setIsClosing] = useState(false);
   const dareProcessedRef = useRef(false);
-  const resultFadeAnim = useRef(new Animated.Value(0)).current;
-  
-  // ACHIEVEMENT TRACKING: Dare timing state
+  const closeTimerRef = useRef(null);
+  const isMountedRef = useRef(true);
   const [dareStartTime, setDareStartTime] = useState(null);
-  
-  // Handle Android back button when modal is visible
-  useFocusEffect(
-    React.useCallback(() => {
-      const onBackPress = () => {
-        if (visible && Platform.OS === 'android') {
-          // Don't allow back button to dismiss the modal
-          return true;
-        }
-        return false;
-      };
 
-      BackHandler.addEventListener('hardwareBackPress', onBackPress);
-      return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      fadeAnim.stopAnimation();
+      resultFadeAnim.stopAnimation();
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, [fadeAnim, resultFadeAnim]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (Platform.OS !== 'android') return undefined;
+
+      const onBackPress = () => Boolean(visible);
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => {
+        subscription?.remove?.();
+      };
     }, [visible])
   );
 
-  const getRandomDare = () => {
-    // Reset used dares if we've used them all
-    if (usedDares.size >= daresData.length) {
-      setUsedDares(new Set());
-    }
-    
-    // Filter out used dares
-    const availableDares = daresData.filter((_, index) => !usedDares.has(index));
-    
-    if (availableDares.length === 0) {
-      setUsedDares(new Set());
-      return daresData[Math.floor(Math.random() * daresData.length)];
-    }
-    
-    const selectedIndex = Math.floor(Math.random() * availableDares.length);
-    const selectedDare = availableDares[selectedIndex];
-    const originalIndex = daresData.indexOf(selectedDare);
-    
-    setUsedDares(prev => new Set([...prev, originalIndex]));
-    return selectedDare;
-  };
+  const pickNextDare = useCallback(() => {
+    const list = Array.isArray(daresData) ? daresData : [];
+    if (list.length === 0) return 'Complete a fun party dare!';
+
+    setUsedDares((prev) => {
+      const baseSet = prev.size >= list.length ? new Set() : new Set(prev);
+      const availableIndices = [];
+      for (let i = 0; i < list.length; i += 1) {
+        if (!baseSet.has(i)) availableIndices.push(i);
+      }
+      const chosenIndex =
+        availableIndices.length > 0
+          ? availableIndices[Math.floor(Math.random() * availableIndices.length)]
+          : Math.floor(Math.random() * list.length);
+      baseSet.add(chosenIndex);
+      setRandomDare(list[chosenIndex]);
+      return baseSet;
+    });
+  }, []);
 
   useEffect(() => {
+    fadeAnim.stopAnimation();
     if (visible) {
-      setRandomDare(getRandomDare());
-      
-      // ACHIEVEMENT TRACKING: Start dare timer when modal opens
+      pickNextDare();
       setDareStartTime(Date.now());
-      
-      // NEW: Log dynamic dare scoring info
-      if (showDynamicPoints && darePointsBreakdown) {
-        console.log('🎯 DarePopup opened with dynamic scoring:', {
-          calculatedDarePoints,
-          darePointsBreakdown,
-          streakInfo
-        });
-      }
-      
-      // Reset multiplayer state
+
       if (isMultiplayer) {
         setHasVoted(false);
         setVoteResult(null);
@@ -165,155 +148,124 @@ const DarePopup = ({
         dareProcessedRef.current = false;
         resultFadeAnim.setValue(0);
       }
-      
-      // Reset UI state
+
       setShowPointsBreakdown(false);
-      
-      // Start fade-in animation
       Animated.timing(fadeAnim, {
         toValue: 1,
         duration: Platform.OS === 'android' ? 200 : 300,
         useNativeDriver: true,
       }).start();
     } else {
-      // Reset fade animation when not visible
       fadeAnim.setValue(0);
-      // Reset dare timing
       setDareStartTime(null);
     }
-  }, [visible, showDynamicPoints, darePointsBreakdown, calculatedDarePoints, streakInfo]);
-  
-  // Process votes when all players have voted in multiplayer mode
+  }, [fadeAnim, isMultiplayer, pickNextDare, resultFadeAnim, visible]);
+
   useEffect(() => {
-    if (!isMultiplayer) return;
-    
-    // Check if all votes are in
-    const votesReceived = Object.keys(votes).length;
-    
-    // Only process UI updates here - NOT score updates!
-    if (visible && votesReceived >= totalPlayers && !isClosing && !dareProcessedRef.current) {
-      // Mark as closing and processed to prevent multiple triggers
+    if (!isMultiplayer || !visible) return undefined;
+
+    const voteEntries = Object.values(votes || {});
+    const votesReceived = voteEntries.length;
+
+    if (votesReceived >= totalPlayers && !isClosing && !dareProcessedRef.current) {
       setIsClosing(true);
       dareProcessedRef.current = true;
-      
-      // Count positive votes
-      const yesVotes = Object.values(votes).filter(v => v === true).length;
-      const totalVoteCount = Object.values(votes).length;
-      const majorityCompleted = yesVotes >= Math.ceil(totalVoteCount / 2);
-      
-      // Show result and animate it
+
+      const yesVotes = voteEntries.filter((v) => v === true).length;
+      const majorityCompleted = yesVotes >= Math.ceil(votesReceived / 2);
+
       setVoteResult(majorityCompleted ? 'awarded' : 'denied');
-      
-      // Animate result appearance
       Animated.timing(resultFadeAnim, {
         toValue: 1,
         duration: 500,
-        useNativeDriver: true
+        useNativeDriver: true,
       }).start();
-      
-      // ACHIEVEMENT TRACKING: Track dare completion with timing for multiplayer
+
       if (majorityCompleted && dareStartTime) {
         const completionTimeMs = Date.now() - dareStartTime;
-        achievementTracker.trackDareCompleted(completionTimeMs).catch(error => {
-          console.error('Error tracking dare completion:', error);
-        });
+        achievementTracker.trackDareCompleted?.(completionTimeMs).catch(() => {});
       }
-      
-      // Pass the result to parent after a delay
-      setTimeout(() => {
-        if (onClose) {
+
+      closeTimerRef.current = setTimeout(() => {
+        if (isMountedRef.current && typeof onClose === 'function') {
           onClose(majorityCompleted);
         }
       }, 2000);
     }
-  }, [votes, visible, isMultiplayer, totalPlayers, isClosing, onClose, dareStartTime]);
 
-  const handleDareCompleted = async (dareCompleted) => {
-    // Prevent voting multiple times in multiplayer
-    if (isMultiplayer && hasVoted) return;
-    
-    // Android haptic feedback
-    if (Platform.OS === 'android') {
-      try {
-        Vibration.vibrate(dareCompleted ? 100 : 200);
-      } catch (e) {
-        console.log('Vibration not available');
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
       }
-    }
-    
-    // NEW: Log dare completion with dynamic points
-    console.log('🎯 Dare completion attempted:', {
-      dareCompleted,
-      dynamicPoints: calculatedDarePoints,
-      staticFallback: timerConfig ? Math.floor(timerConfig.baseScore * 0.5) : 50
-    });
-    
-    // ACHIEVEMENT TRACKING: Track dare completion for single player mode
-    if (!isMultiplayer && dareCompleted && dareStartTime) {
-      try {
-        const completionTimeMs = Date.now() - dareStartTime;
-        await achievementTracker.trackDareCompleted(completionTimeMs);
-        console.log('🎯 Dare completion tracked successfully:', completionTimeMs + 'ms');
-      } catch (error) {
-        console.error('Error tracking dare completion:', error);
+    };
+  }, [dareStartTime, isClosing, isMultiplayer, onClose, resultFadeAnim, totalPlayers, visible, votes]);
+
+  const handleDareCompleted = useCallback(
+    async (dareCompleted) => {
+      if (isMultiplayer && hasVoted) return;
+
+      vibrateSafely(dareCompleted ? 100 : 200);
+
+      if (!isMultiplayer && dareCompleted && dareStartTime) {
+        try {
+          const completionTimeMs = Date.now() - dareStartTime;
+          await achievementTracker.trackDareCompleted?.(completionTimeMs);
+        } catch {
+          // Non-fatal tracking error
+        }
       }
-    }
-    
-    if (isMultiplayer && onVote) {
-      // In multiplayer, send your vote instead of immediately closing
-      onVote(dareCompleted);
-      setHasVoted(true);
-    } else {
-      // Single player mode - close as usual
-      // Fade out animation before closing
-      Animated.timing(fadeAnim, {
-        toValue: 0,
-        duration: Platform.OS === 'android' ? 150 : 200,
-        useNativeDriver: true,
-      }).start(() => {
-        onClose(dareCompleted);
-      });
-    }
-  };
+
+      if (isMultiplayer && typeof onVote === 'function') {
+        onVote(dareCompleted);
+        setHasVoted(true);
+      } else {
+        Animated.timing(fadeAnim, {
+          toValue: 0,
+          duration: Platform.OS === 'android' ? 150 : 200,
+          useNativeDriver: true,
+        }).start(({ finished }) => {
+          if (finished && isMountedRef.current && typeof onClose === 'function') {
+            onClose(dareCompleted);
+          }
+        });
+      }
+    },
+    [dareStartTime, fadeAnim, hasVoted, isMultiplayer, onClose, onVote]
+  );
 
   if (!randomDare) return null;
-  
-  // NEW: Calculate points - use dynamic if available, otherwise fallback to static
-  const getDarePoints = () => {
-    if (showDynamicPoints && calculatedDarePoints !== null) {
-      console.log('🎯 Using dynamic dare points:', calculatedDarePoints);
-      return calculatedDarePoints;
-    }
-    
-    // Fallback to static calculation
-    const staticPoints = timerConfig ? Math.floor(timerConfig.baseScore * 0.5) : 50;
-    console.log('🎯 Using static fallback dare points:', staticPoints);
-    return staticPoints;
-  };
 
-  const darePoints = getDarePoints();
+  const darePoints =
+    showDynamicPoints && typeof calculatedDarePoints === 'number'
+      ? calculatedDarePoints
+      : timerConfig?.baseScore
+        ? Math.floor(timerConfig.baseScore * 0.5)
+        : 50;
 
-  // For multiplayer vote tracking
-  const voteYesCount = isMultiplayer ? Object.values(votes).filter(v => v === true).length : 0;
-  const voteNoCount = isMultiplayer ? Object.values(votes).filter(v => v === false).length : 0;
+  const voteEntries = Object.values(votes || {});
+  const voteYesCount = isMultiplayer ? voteEntries.filter((v) => v === true).length : 0;
+  const voteNoCount = isMultiplayer ? voteEntries.filter((v) => v === false).length : 0;
   const votesReceived = voteYesCount + voteNoCount;
   const votingProgress = totalPlayers > 0 ? votesReceived / totalPlayers : 0;
 
-  // NEW: Render dynamic points breakdown
   const renderPointsBreakdown = () => {
-    if (!showDynamicPoints || !darePointsBreakdown) {
+    if (!showDynamicPoints || !darePointsBreakdown || typeof darePointsBreakdown !== 'object') {
       return null;
     }
 
-    const { 
-      baseDarePoints, 
-      questionCountMultiplier, 
-      adjustedBaseDarePoints,
-      catchUpBonus, 
-      streakMultiplier, 
-      finalDarePoints, 
-      streakInfo 
-    } = darePointsBreakdown;
+    const baseDarePoints = Number(darePointsBreakdown.baseDarePoints) || 0;
+    const questionCountMultiplier = Number(darePointsBreakdown.questionCountMultiplier) || 1;
+    const adjustedBaseDarePoints =
+      Number(darePointsBreakdown.adjustedBaseDarePoints) || baseDarePoints;
+    const catchUpBonus = Number(darePointsBreakdown.catchUpBonus) || 0;
+    const streakBonus = Number(darePointsBreakdown.streakBonus) || 0;
+    const breakdownStreak =
+      darePointsBreakdown.streakInfo && typeof darePointsBreakdown.streakInfo === 'object'
+        ? darePointsBreakdown.streakInfo
+        : streakInfo && typeof streakInfo === 'object'
+          ? streakInfo
+          : null;
+    const currentStreak = Number(breakdownStreak?.currentStreak) || 0;
 
     return (
       <View style={styles.pointsBreakdownContainer}>
@@ -321,85 +273,80 @@ const DarePopup = ({
           <Text style={styles.pointsBreakdownLabel}>Base Points:</Text>
           <Text style={styles.pointsBreakdownValue}>+{Math.round(baseDarePoints)}</Text>
         </View>
-        
-        {questionCountMultiplier && questionCountMultiplier !== 1 && (
+
+        {questionCountMultiplier !== 1 && (
           <View style={styles.pointsBreakdownRow}>
             <Text style={styles.pointsBreakdownLabel}>
               Game Length Bonus ({questionCountMultiplier.toFixed(1)}x):
             </Text>
-            <Text style={[styles.pointsBreakdownValue, 
-              questionCountMultiplier > 1 ? styles.bonusText : styles.reductionText
-            ]}>
-              {questionCountMultiplier > 1 ? '+' : ''}{Math.round(adjustedBaseDarePoints - baseDarePoints)}
+            <Text
+              style={[
+                styles.pointsBreakdownValue,
+                questionCountMultiplier > 1 ? styles.bonusText : styles.reductionText,
+              ]}
+            >
+              {questionCountMultiplier > 1 ? '+' : ''}
+              {Math.round(adjustedBaseDarePoints - baseDarePoints)}
             </Text>
           </View>
         )}
-        
+
         {catchUpBonus > 0 && (
           <View style={styles.pointsBreakdownRow}>
             <Text style={styles.pointsBreakdownLabel}>Catch-up Bonus:</Text>
-            <Text style={[styles.pointsBreakdownValue, styles.bonusText]}>+{Math.round(catchUpBonus)}</Text>
+            <Text style={[styles.pointsBreakdownValue, styles.bonusText]}>
+              +{Math.round(catchUpBonus)}
+            </Text>
           </View>
         )}
-        
-        {streakInfo && streakInfo.currentStreak > 0 && (
+
+        {currentStreak > 0 && (
           <View style={styles.pointsBreakdownRow}>
-            <Text style={styles.pointsBreakdownLabel}>Streak Bonus ({streakInfo.currentStreak}x):</Text>
-            <Text style={[styles.pointsBreakdownValue, styles.streakText]}>+{Math.round(streakInfo.streakBonus)}</Text>
+            <Text style={styles.pointsBreakdownLabel}>Streak Bonus ({currentStreak}x):</Text>
+            <Text style={[styles.pointsBreakdownValue, styles.streakText]}>
+              +{Math.round(streakBonus)}
+            </Text>
           </View>
         )}
-        
+
         <Text style={styles.streakInfoText}>
-          {streakInfo && streakInfo.currentStreak > 0 
-            ? `Current streak: ${streakInfo.currentStreak} dares`
-            : 'Complete this dare to start a streak!'
-          }
+          {currentStreak > 0
+            ? `Current streak: ${currentStreak} dares`
+            : 'Complete this dare to start a streak!'}
         </Text>
       </View>
     );
   };
 
-  // FIXED: Simplified single player button rendering - remove Android-specific complications
-  const renderSinglePlayerButtons = () => {
-    return (
-      <View style={styles.votingButtons}>
-        <TouchableOpacity
-          style={[styles.button, styles.completedButton]}
-          onPress={() => handleDareCompleted(true)}
-          activeOpacity={0.8}
-        >
-          <Text style={[styles.buttonText, styles.buttonTextCompleted]}>Completed</Text>
-          <Text style={[styles.pointsText, styles.buttonTextCompleted]}>+{darePoints} pts</Text>
-        </TouchableOpacity>
+  const renderSinglePlayerButtons = () => (
+    <View style={styles.votingButtons}>
+      <TouchableOpacity
+        style={[styles.button, styles.completedButton]}
+        onPress={() => handleDareCompleted(true)}
+        activeOpacity={0.8}
+      >
+        <Text style={[styles.buttonText, styles.buttonTextCompleted]}>Completed</Text>
+        <Text style={[styles.pointsText, styles.buttonTextCompleted]}>+{darePoints} pts</Text>
+      </TouchableOpacity>
 
-        <TouchableOpacity
-          style={[styles.button, styles.notCompletedButton]}
-          onPress={() => handleDareCompleted(false)}
-          activeOpacity={0.8}
-        >
-          <Text style={[styles.buttonText, styles.buttonTextNotCompleted]}>Not Completed</Text>
-          <Text style={[styles.pointsText, styles.buttonTextNotCompleted]}>+0 pts</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  };
-  
-  // Render multiplayer voting UI
+      <TouchableOpacity
+        style={[styles.button, styles.notCompletedButton]}
+        onPress={() => handleDareCompleted(false)}
+        activeOpacity={0.8}
+      >
+        <Text style={[styles.buttonText, styles.buttonTextNotCompleted]}>Not Completed</Text>
+        <Text style={[styles.pointsText, styles.buttonTextNotCompleted]}>+0 pts</Text>
+      </TouchableOpacity>
+    </View>
+  );
+
   const renderMultiplayerContent = () => {
     if (hasVoted) {
-      // Show voting status after voting
       return (
         <View style={styles.votingStatusContainer}>
-          <Text style={styles.votingStatusText}>
-            Waiting for other players to vote...
-          </Text>
+          <Text style={styles.votingStatusText}>Waiting for other players to vote...</Text>
           <View style={styles.votingProgressContainer}>
-            <Animated.View 
-              style={[
-                styles.votingProgress, 
-                { width: `${votingProgress * 100}%` }
-              ]} 
-            />
+            <Animated.View style={[styles.votingProgress, { width: `${votingProgress * 100}%` }]} />
           </View>
           <Text style={styles.votingCountText}>
             {votesReceived} of {totalPlayers} votes received
@@ -420,13 +367,12 @@ const DarePopup = ({
         </View>
       );
     }
-    
-    // Show voting buttons if not voted yet
+
     return (
       <>
         <Text style={styles.votingInstructionText}>
-          {isPerformingDare 
-            ? "Complete the dare then press the button below:" 
+          {isPerformingDare
+            ? 'Complete the dare then press the button below:'
             : `Did ${currentPlayer} complete the dare successfully?`}
         </Text>
 
@@ -437,11 +383,7 @@ const DarePopup = ({
             disabled={isClosing}
             activeOpacity={0.8}
           >
-            <Text style={[styles.buttonText, styles.buttonTextCompleted]}>
-              {isPerformingDare 
-                ? "Completed" 
-                : "Completed"}
-            </Text>
+            <Text style={[styles.buttonText, styles.buttonTextCompleted]}>Completed</Text>
             <Text style={[styles.pointsText, styles.buttonTextCompleted]}>+{darePoints} pts</Text>
           </TouchableOpacity>
 
@@ -451,11 +393,7 @@ const DarePopup = ({
             disabled={isClosing}
             activeOpacity={0.8}
           >
-            <Text style={[styles.buttonText, styles.buttonTextNotCompleted]}>
-              {isPerformingDare
-                ? "Not Completed"
-                : "Not Completed"}
-            </Text>
+            <Text style={[styles.buttonText, styles.buttonTextNotCompleted]}>Not Completed</Text>
             <Text style={[styles.pointsText, styles.buttonTextNotCompleted]}>+0 pts</Text>
           </TouchableOpacity>
         </View>
@@ -464,82 +402,48 @@ const DarePopup = ({
   };
 
   return (
-    <Modal
-      visible={visible}
-      transparent={true}
-      animationType="none"
-      onRequestClose={() => {
-        // This prevents the modal from closing on Android back button
-        if (Platform.OS === 'android') {
-          return;
-        }
-      }}
-    >
-      <Animated.View 
-        style={[
-          styles.container,
-          { opacity: fadeAnim }
-        ]}
-      >
+    <Modal visible={Boolean(visible)} transparent animationType="none" onRequestClose={() => {}}>
+      <Animated.View style={[styles.container, { opacity: fadeAnim }]}>
         <LinearGradient
           colors={['#1a0f3d', '#2d1b4e']}
-          style={[
-            styles.popupGradient,
-            Platform.OS === 'android' ? styles.popupGradientAndroid : {}
-          ]}
+          style={[styles.popupGradient, Platform.OS === 'android' && styles.popupGradientAndroid]}
         >
-          {/* Top light bar */}
           <View style={styles.lightBar}>
-            {[...Array(Platform.OS === 'android' ? 8 : 10)].map((_, i) => (
-              <View 
-                key={`top-${i}`} 
-                style={[
-                  styles.light,
-                  Platform.OS === 'android' ? styles.lightAndroid : {}
-                ]} 
+            {Array.from({ length: Platform.OS === 'android' ? 8 : 10 }).map((_, i) => (
+              <View
+                key={`top-${i}`}
+                style={[styles.light, Platform.OS === 'android' && styles.lightAndroid]}
               />
             ))}
           </View>
 
           <View style={styles.content}>
-            <Text style={[
-              styles.playerName,
-              Platform.OS === 'android' ? styles.playerNameAndroid : {}
-            ]}>
+            <Text style={[styles.playerName, Platform.OS === 'android' && styles.playerNameAndroid]}>
               {currentPlayer}
             </Text>
-            
-            <View style={[
-              styles.dareCounter,
-              Platform.OS === 'android' ? styles.dareCounterAndroid : {}
-            ]}>
-              <Text style={[
-                styles.dareCounterText,
-                Platform.OS === 'android' ? styles.dareCounterTextAndroid : {}
-              ]}>
+
+            <View style={[styles.dareCounter, Platform.OS === 'android' && styles.dareCounterAndroid]}>
+              <Text
+                style={[
+                  styles.dareCounterText,
+                  Platform.OS === 'android' && styles.dareCounterTextAndroid,
+                ]}
+              >
                 DARE CHALLENGE
               </Text>
             </View>
 
-            <View style={[
-              styles.dareContainer,
-              Platform.OS === 'android' ? styles.dareContainerAndroid : {}
-            ]}>
-              <Text style={[
-                styles.dareText,
-                Platform.OS === 'android' ? styles.dareTextAndroid : {}
-              ]}>
+            <View
+              style={[styles.dareContainer, Platform.OS === 'android' && styles.dareContainerAndroid]}
+            >
+              <Text style={[styles.dareText, Platform.OS === 'android' && styles.dareTextAndroid]}>
                 {randomDare}
               </Text>
             </View>
 
-            {/* Collapsible Points Section */}
-            <TouchableOpacity 
-              style={[
-                styles.pointsContainer,
-                showPointsBreakdown && styles.pointsContainerExpanded
-              ]}
-              onPress={() => setShowPointsBreakdown(!showPointsBreakdown)}
+            <TouchableOpacity
+              style={[styles.pointsContainer, showPointsBreakdown && styles.pointsContainerExpanded]}
+              onPress={() => setShowPointsBreakdown((prev) => !prev)}
               activeOpacity={0.7}
             >
               <View style={styles.pointsHeader}>
@@ -549,31 +453,27 @@ const DarePopup = ({
                   {showPointsBreakdown ? 'Tap to hide breakdown' : 'Tap to show breakdown'}
                 </Text>
               </View>
-              
+
               {showPointsBreakdown && renderPointsBreakdown()}
             </TouchableOpacity>
 
-            {/* Vote result animation overlay */}
             {isMultiplayer && voteResult && (
-              <Animated.View 
-                style={[
-                  styles.voteResultContainer,
-                  { opacity: resultFadeAnim }
-                ]}
-              >
-                <View style={[
-                  styles.resultBadge,
-                  voteResult === 'awarded' ? styles.awardedBadge : styles.deniedBadge
-                ]}>
-                  <Ionicons 
-                    name={voteResult === 'awarded' ? "checkmark-circle" : "close-circle"} 
-                    size={responsiveSize(40)} 
-                    color={voteResult === 'awarded' ? "#4CAF50" : "#f44336"} 
+              <Animated.View style={[styles.voteResultContainer, { opacity: resultFadeAnim }]}>
+                <View
+                  style={[
+                    styles.resultBadge,
+                    voteResult === 'awarded' ? styles.awardedBadge : styles.deniedBadge,
+                  ]}
+                >
+                  <Ionicons
+                    name={voteResult === 'awarded' ? 'checkmark-circle' : 'close-circle'}
+                    size={responsiveSize(40)}
+                    color={voteResult === 'awarded' ? '#4CAF50' : '#f44336'}
                   />
                   <Text style={styles.resultText}>
-                    {voteResult === 'awarded' 
-                      ? `Points Awarded: +${darePoints}` 
-                      : "No Points Awarded"}
+                    {voteResult === 'awarded'
+                      ? `Points Awarded: +${darePoints}`
+                      : 'No Points Awarded'}
                   </Text>
                 </View>
               </Animated.View>
@@ -582,15 +482,11 @@ const DarePopup = ({
             {isMultiplayer ? renderMultiplayerContent() : renderSinglePlayerButtons()}
           </View>
 
-          {/* Bottom light bar */}
           <View style={styles.lightBar}>
-            {[...Array(Platform.OS === 'android' ? 8 : 10)].map((_, i) => (
-              <View 
-                key={`bottom-${i}`} 
-                style={[
-                  styles.light,
-                  Platform.OS === 'android' ? styles.lightAndroid : {}
-                ]} 
+            {Array.from({ length: Platform.OS === 'android' ? 8 : 10 }).map((_, i) => (
+              <View
+                key={`bottom-${i}`}
+                style={[styles.light, Platform.OS === 'android' && styles.lightAndroid]}
               />
             ))}
           </View>
@@ -677,9 +573,6 @@ const styles = StyleSheet.create({
   playerNameAndroid: {
     fontSize: responsiveFont(28),
     fontWeight: '700',
-    textShadowColor: undefined,
-    textShadowOffset: undefined,
-    textShadowRadius: undefined,
     elevation: 3,
     marginBottom: responsiveSpacing(8),
   },
@@ -747,7 +640,6 @@ const styles = StyleSheet.create({
     fontSize: responsiveFont(16),
     lineHeight: responsiveFont(22),
   },
-  // Collapsible Points Section
   pointsContainer: {
     width: '100%',
     backgroundColor: 'rgba(0, 0, 0, 0.4)',
@@ -791,7 +683,6 @@ const styles = StyleSheet.create({
     color: '#AAA',
     fontStyle: 'italic',
   },
-  // Points Breakdown
   pointsBreakdownContainer: {
     marginTop: responsiveSpacing(10),
     paddingTop: responsiveSpacing(10),
@@ -832,7 +723,6 @@ const styles = StyleSheet.create({
     marginTop: responsiveSpacing(8),
     fontStyle: 'italic',
   },
-  // FIXED: Simplified button styling that works on all platforms
   votingButtons: {
     flexDirection: 'row',
     gap: responsiveSpacing(10),
@@ -866,7 +756,6 @@ const styles = StyleSheet.create({
   notCompletedButton: {
     backgroundColor: '#f44336',
   },
-  // FIXED: Simplified text styling with proper color contrast
   buttonText: {
     fontSize: responsiveFont(15),
     fontWeight: 'bold',
@@ -884,7 +773,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
   },
-  // Multiplayer-specific styles
   votingInstructionText: {
     fontSize: responsiveFont(16),
     color: '#FFFFFF',
@@ -983,7 +871,7 @@ const styles = StyleSheet.create({
     textShadowColor: '#000',
     textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 2,
-  }
+  },
 });
 
 export default DarePopup;

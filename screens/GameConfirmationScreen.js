@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
   Text,
@@ -6,830 +6,625 @@ import {
   TouchableOpacity,
   ImageBackground,
   SafeAreaView,
-  Dimensions,
   Platform,
   Animated,
   Alert,
-  BackHandler
+  BackHandler,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import Slider from '@react-native-community/slider';
 import * as Animatable from 'react-native-animatable';
 import { useFocusEffect } from '@react-navigation/native';
-import { Audio } from 'expo-av';
-
-// ENHANCED AUDIO SYSTEM: Import useSettings hook
+import { Audio } from '../config/AudioPlayer';
 import { useSettings } from '../Context/Settings';
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+const ARCADE = {
+  bgDeep: '#0F0626',
+  bgSurface: '#1A0B3B',
+  bgCard: '#241152',
+  bgElevated: '#2E1766',
+  gold: '#FFD700',
+  cyan: '#00E5FF',
+  magenta: '#FF2E93',
+  mint: '#00F5A0',
+  amber: '#FF9E00',
+  textPrimary: '#FFFFFF',
+  textMuted: '#D6CCFF',
+};
 
-// Fixed particle count to avoid hooks order issues
-const PARTICLE_COUNT = 8;
+const MARQUEE_COLORS = [ARCADE.gold, ARCADE.cyan, ARCADE.magenta, ARCADE.mint];
+const MARQUEE_BULB_COUNT = 16;
 
-// Floating particles background component
-const FloatingParticles = () => {
-  // Create refs at top level to follow Rules of Hooks
-  const particleRefs = Array(PARTICLE_COUNT).fill(0).map(() => ({
-    translateY: useRef(new Animated.Value(SCREEN_HEIGHT)).current,
-    translateX: useRef(new Animated.Value(Math.random() * SCREEN_WIDTH)).current,
-    scale: useRef(new Animated.Value(0)).current,
-    rotate: useRef(new Animated.Value(0)).current,
-    opacity: useRef(new Animated.Value(0)).current,
-  }));
+const PACK_DESCRIPTIONS = {
+  Entertainment: 'Movies, TV shows, celebrities, and pop culture',
+  Science: 'Biology, chemistry, physics, and discoveries',
+  History: 'World events, civilizations, and historical figures',
+  Sports: 'Athletes, teams, records, and sporting events',
+  'Art & Literature': 'Books, paintings, artists, and literary works',
+  Geography: 'Countries, capitals, landmarks, and world facts',
+  Music: 'Artists, songs, albums, and musical history',
+  Technology: 'Innovation, gadgets, computing, and digital world',
+  'Harry Potter Movies': 'The magical world of Harry Potter films',
+  'Marvel Cinematic Universe': 'Superheroes, villains, and MCU adventures',
+  'Star Wars': 'A galaxy far, far away...',
+  'Disney Animated Movies': 'Classic and modern Disney animation',
+  'The Lord of the Rings': 'Middle-earth adventures and lore',
+  'Pixar Movies': 'Animated storytelling at its finest',
+  'Friends Sitcom': 'Could this BE any more fun?',
+  'Video Games': 'Gaming culture, characters, and adventures',
+  'How I Met Your Mother': 'Legendary sitcom moments',
+  'The Office': "That's what she said! Office humor",
+  'Theme Parks': 'Rides, attractions, and magical experiences',
+};
 
-  const particles = particleRefs;
+const TIMER_OPTIONS = [
+  {
+    name: 'Lightning',
+    time: '15s',
+    tag: 'HIGH PACE',
+    value: 'Quick',
+    seconds: 15,
+    icon: 'flash',
+    accent: ARCADE.magenta,
+    gradient: ['#FF2E93', '#C81D77'],
+  },
+  {
+    name: 'Standard',
+    time: '30s',
+    tag: 'CLASSIC',
+    value: 'Standard',
+    seconds: 30,
+    icon: 'time',
+    accent: ARCADE.cyan,
+    gradient: ['#00B4D8', '#0077B6'],
+  },
+  {
+    name: 'Chill',
+    time: '45s',
+    tag: 'NO RUSH',
+    value: 'Relaxed',
+    seconds: 45,
+    icon: 'leaf',
+    accent: ARCADE.mint,
+    gradient: ['#00C896', '#008F6B'],
+  },
+];
 
-  useEffect(() => {
-    particles.forEach((particle, index) => {
-      const duration = 12000 + Math.random() * 4000;
-      const delay = index * 800;
-      
-      const animateParticle = () => {
-        Animated.sequence([
-          Animated.delay(delay),
-          Animated.parallel([
-            Animated.timing(particle.translateY, {
-              toValue: -100,
-              duration: duration,
-              useNativeDriver: true,
-            }),
-            Animated.timing(particle.scale, {
-              toValue: 0.3 + Math.random() * 0.3,
-              duration: 1000,
-              useNativeDriver: true,
-            }),
-            Animated.timing(particle.opacity, {
-              toValue: 0.2 + Math.random() * 0.3,
-              duration: 1000,
-              useNativeDriver: true,
-            }),
-            Animated.loop(
-              Animated.timing(particle.rotate, {
-                toValue: 1,
-                duration: 4000,
-                useNativeDriver: true,
-              })
-            ),
-          ]),
-        ]).start(() => {
-          particle.translateY.setValue(SCREEN_HEIGHT);
-          particle.translateX.setValue(Math.random() * SCREEN_WIDTH);
-          particle.scale.setValue(0);
-          particle.opacity.setValue(0);
-          animateParticle();
-        });
-      };
-      
-      animateParticle();
-    });
-  }, []);
+const PLAYER_ACCENTS = [
+  { border: ARCADE.gold, badgeBg: ARCADE.gold, badgeText: ARCADE.bgDeep },
+  { border: ARCADE.cyan, badgeBg: ARCADE.cyan, badgeText: ARCADE.bgDeep },
+  { border: ARCADE.magenta, badgeBg: ARCADE.magenta, badgeText: ARCADE.textPrimary },
+  { border: ARCADE.mint, badgeBg: ARCADE.mint, badgeText: ARCADE.bgDeep },
+  { border: ARCADE.amber, badgeBg: ARCADE.amber, badgeText: ARCADE.bgDeep },
+  { border: '#A78BFA', badgeBg: '#A78BFA', badgeText: ARCADE.bgDeep },
+];
 
-  return (
-    <View style={styles.particlesContainer}>
-      {particles.map((particle, index) => (
-        <Animated.View
-          key={index}
+const getTimerSeconds = (timerSetting) => {
+  const match = TIMER_OPTIONS.find((opt) => opt.value === timerSetting);
+  return match ? match.seconds : 30;
+};
+
+const MarqueeStrip = () => (
+  <View style={styles.marqueeStrip}>
+    {Array.from({ length: MARQUEE_BULB_COUNT }).map((_, index) => {
+      const color = MARQUEE_COLORS[index % MARQUEE_COLORS.length];
+      return (
+        <View
+          key={`bulb-${index}`}
           style={[
-            styles.particle,
+            styles.marqueeBulb,
             {
-              transform: [
-                { translateX: particle.translateX },
-                { translateY: particle.translateY },
-                { scale: particle.scale },
-                {
-                  rotate: particle.rotate.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: ['0deg', '360deg'],
-                  }),
-                },
-              ],
-              opacity: particle.opacity,
+              backgroundColor: color,
+              shadowColor: color,
             },
           ]}
-        >
-          <Ionicons 
-            name={index % 3 === 0 ? "star" : index % 3 === 1 ? "diamond" : "flash"} 
-            size={8} 
-            color="#FFD700" 
-          />
-        </Animated.View>
-      ))}
-    </View>
-  );
-};
-
-// Premium animated background glow
-const BackgroundGlow = () => {
-  const glowAnim = useRef(new Animated.Value(0)).current;
-  
-  useEffect(() => {
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(glowAnim, {
-          toValue: 1,
-          duration: 4000,
-          useNativeDriver: true,
-        }),
-        Animated.timing(glowAnim, {
-          toValue: 0,
-          duration: 4000,
-          useNativeDriver: true,
-        }),
-      ])
-    ).start();
-  }, []);
-
-  return (
-    <Animated.View
-      style={[
-        styles.backgroundGlow,
-        {
-          opacity: glowAnim.interpolate({
-            inputRange: [0, 1],
-            outputRange: [0.05, 0.15],
-          }),
-        },
-      ]}
-    />
-  );
-};
+        />
+      );
+    })}
+  </View>
+);
 
 const GameConfirmationScreen = ({ navigation, route }) => {
-  const { 
-    selectedPack = "Trivia Pack", 
+  const {
+    selectedPack = 'Trivia Pack',
     players = [],
-    gameMode = "TriviaDare", // Default to TriviaDare to match original
-    packId = null,
-    navigationConfig = null,
-    backgroundMusic = null // This comes from TriviaPackSelection
+    gameMode = 'TriviaDare',
+    backgroundMusic = null,
   } = route.params || {};
 
-  // ENHANCED AUDIO SYSTEM: Get audio controls
   const { getEffectiveVolume, isAudioEnabled, audioVolume, isGloballyMuted } = useSettings();
   const screenId = 'gameConfirmation';
 
+  const initialPlayers = useMemo(
+    () => (Array.isArray(players) ? players.filter((p) => p && p.trim() !== '') : []),
+    [players]
+  );
+
+  const [orderedPlayers, setOrderedPlayers] = useState(initialPlayers);
   const [questionsPerPlayer, setQuestionsPerPlayer] = useState(3);
   const [timerSetting, setTimerSetting] = useState('Standard');
   const [selectedPlayerIndex, setSelectedPlayerIndex] = useState(null);
-  
-  // ENHANCED AUDIO SYSTEM: Background music state
-  const [confirmationMusic, setConfirmationMusic] = useState(null);
+
+  useEffect(() => {
+    setOrderedPlayers(initialPlayers);
+  }, [initialPlayers]);
+
   const backgroundMusicRef = useRef(null);
-  
+  const selectTimerRef = useRef(null);
+
   const fadeAnim = useRef(new Animated.Value(0)).current;
-  const slideAnim = useRef(new Animated.Value(50)).current;
-  const packTitleAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(28)).current;
   const pulseAnim = useRef(new Animated.Value(1)).current;
 
-  // ENHANCED AUDIO SYSTEM: Handle inherited background music and load confirmation music
+  const stopConfirmationMusic = useCallback(async () => {
+    const currentSound = backgroundMusicRef.current;
+    backgroundMusicRef.current = null;
+    if (!currentSound) return;
+
+    try {
+      const status = await currentSound.getStatusAsync().catch(() => ({ isLoaded: false }));
+      if (status?.isLoaded) {
+        await currentSound.stopAsync();
+      }
+      await currentSound.unloadAsync();
+    } catch (error) {
+      if (__DEV__) {
+        console.warn('Error stopping confirmation music:', error);
+      }
+    }
+  }, []);
+
   useEffect(() => {
     let isMounted = true;
-    
+
     const handleBackgroundMusic = async () => {
       try {
-        // First, stop any inherited background music from TriviaPackSelection
         if (backgroundMusic) {
-          console.log('🎵 Stopping inherited background music from TriviaPackSelection');
           try {
             await backgroundMusic.stopAsync();
             await backgroundMusic.unloadAsync();
-          } catch (error) {
-            console.log('🎵 Background music already stopped/unloaded');
+          } catch {
+            // Inherited sound may already be stopped/unloaded
           }
         }
 
-        // Check if audio is enabled for this screen
+        if (!Audio?.Sound) {
+          return;
+        }
+
         if (!isAudioEnabled || !isAudioEnabled(screenId)) {
-          console.log('🔇 Audio disabled for game confirmation screen');
           return;
         }
 
-        // Get effective volume
         const effectiveVolume = getEffectiveVolume ? getEffectiveVolume(screenId) : 0.6;
-
         if (effectiveVolume === 0) {
-          console.log('🔇 Volume is 0, not loading confirmation music');
           return;
         }
 
-        // Load game confirmation music (same as TriviaPackSelection for consistency)
         const sound = new Audio.Sound();
         await sound.loadAsync(require('../assets/Sounds/TriviaPackSelectionScreenBackground.mp3'));
-        
         await sound.setVolumeAsync(effectiveVolume);
         await sound.setIsLoopingAsync(true);
-        
+
         if (isMounted) {
           backgroundMusicRef.current = sound;
-          setConfirmationMusic(sound);
-          console.log('🎵 Playing game confirmation music with volume:', effectiveVolume);
           await sound.playAsync();
+        } else {
+          await sound.unloadAsync();
         }
       } catch (error) {
-        console.error('Error handling background music:', error);
+        if (__DEV__) {
+          console.warn('Error handling background music:', error);
+        }
       }
     };
-    
+
     handleBackgroundMusic();
-    
+
     return () => {
       isMounted = false;
-      if (backgroundMusicRef.current) {
-        backgroundMusicRef.current.stopAsync().catch(() => {});
-        backgroundMusicRef.current.unloadAsync().catch(() => {});
-        backgroundMusicRef.current = null;
-      }
+      stopConfirmationMusic();
     };
-  }, [backgroundMusic]);
+  }, [backgroundMusic, getEffectiveVolume, isAudioEnabled, screenId, stopConfirmationMusic]);
 
-  // ENHANCED AUDIO SYSTEM: Handle real-time volume and mute changes
   useEffect(() => {
     const handleAudioChange = async () => {
-      if (backgroundMusicRef.current && getEffectiveVolume) {
-        try {
-          const volume = getEffectiveVolume(screenId);
-          
-          if (volume === 0) {
-            // Pause the music when volume is 0 or globally muted
-            await backgroundMusicRef.current.pauseAsync();
-            console.log('🔇 Game confirmation music paused due to mute/volume 0');
-          } else {
-            // Set new volume and resume if paused
-            await backgroundMusicRef.current.setVolumeAsync(volume);
-            const status = await backgroundMusicRef.current.getStatusAsync();
-            if (status.isLoaded && !status.isPlaying) {
-              await backgroundMusicRef.current.playAsync();
-              console.log('🎵 Game confirmation music resumed with volume:', volume);
-            }
+      const sound = backgroundMusicRef.current;
+      if (!sound || !getEffectiveVolume) return;
+
+      try {
+        const volume = getEffectiveVolume(screenId);
+        if (volume === 0) {
+          await sound.pauseAsync();
+        } else {
+          await sound.setVolumeAsync(volume);
+          const status = await sound.getStatusAsync();
+          if (status?.isLoaded && !status.isPlaying) {
+            await sound.playAsync();
           }
-        } catch (error) {
-          console.error('Error handling confirmation music volume change:', error);
+        }
+      } catch (error) {
+        if (__DEV__) {
+          console.warn('Error handling confirmation music volume change:', error);
         }
       }
     };
-    
-    handleAudioChange();
-  }, [isGloballyMuted, audioVolume, getEffectiveVolume]);
 
-  // ENHANCED AUDIO SYSTEM: Function to stop background music before navigation
-  const stopConfirmationMusic = async () => {
-    if (backgroundMusicRef.current) {
-      try {
-        console.log('🎵 Stopping game confirmation music before navigation');
-        const status = await backgroundMusicRef.current.getStatusAsync().catch(() => ({ isLoaded: false }));
-        if (status.isLoaded) {
-          await backgroundMusicRef.current.stopAsync();
-          await backgroundMusicRef.current.unloadAsync();
-          backgroundMusicRef.current = null;
-          setConfirmationMusic(null);
-        }
-      } catch (error) {
-        console.error('Error stopping confirmation music:', error);
-      }
-    }
-  };
+    handleAudioChange();
+  }, [isGloballyMuted, audioVolume, getEffectiveVolume, screenId]);
 
   useEffect(() => {
-    // Main entrance animation
-    Animated.parallel([
+    const entrance = Animated.parallel([
       Animated.timing(fadeAnim, {
         toValue: 1,
-        duration: 800,
+        duration: 450,
         useNativeDriver: true,
       }),
       Animated.timing(slideAnim, {
         toValue: 0,
-        duration: 800,
+        duration: 450,
         useNativeDriver: true,
       }),
-    ]).start();
+    ]);
 
-    // Pack title glow animation
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(packTitleAnim, {
-          toValue: 1,
-          duration: 3000,
-          useNativeDriver: true,
-        }),
-        Animated.timing(packTitleAnim, {
-          toValue: 0,
-          duration: 3000,
-          useNativeDriver: true,
-        }),
-      ])
-    ).start();
-
-    // Pulse animation for start button
-    Animated.loop(
+    const buttonPulse = Animated.loop(
       Animated.sequence([
         Animated.timing(pulseAnim, {
-          toValue: 1.03,
-          duration: 2000,
+          toValue: 1.025,
+          duration: 1600,
           useNativeDriver: true,
         }),
         Animated.timing(pulseAnim, {
           toValue: 1,
-          duration: 2000,
+          duration: 1600,
           useNativeDriver: true,
         }),
       ])
-    ).start();
-  }, []);
+    );
 
-  // Handle Android back button
-  useFocusEffect(
-    React.useCallback(() => {
-      if (Platform.OS === 'android') {
-        const onBackPress = () => {
-          handleBackPress();
-          return true;
-        };
+    entrance.start();
+    buttonPulse.start();
 
-        BackHandler.addEventListener('hardwareBackPress', onBackPress);
-        return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+    return () => {
+      buttonPulse.stop();
+      if (selectTimerRef.current) {
+        clearTimeout(selectTimerRef.current);
       }
-    }, [])
+    };
+  }, [fadeAnim, pulseAnim, slideAnim]);
+
+  const handleBackPress = useCallback(async () => {
+    await stopConfirmationMusic();
+    navigation.reset({
+      index: 0,
+      routes: [
+        {
+          name: 'TriviaPackSelection',
+          params: { restartMusic: true },
+        },
+      ],
+    });
+  }, [navigation, stopConfirmationMusic]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (Platform.OS !== 'android') return undefined;
+
+      const onBackPress = () => {
+        handleBackPress();
+        return true;
+      };
+
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => subscription.remove();
+    }, [handleBackPress])
   );
 
-  // Dynamic grid calculation based on player count
-  const getGridConfig = () => {
-    const playerCount = players.length;
-    
-    if (playerCount <= 2) return { cols: 1, cardHeight: 50, fontSize: 16, spacing: 8 };
-    if (playerCount <= 4) return { cols: 2, cardHeight: 45, fontSize: 15, spacing: 6 };
-    if (playerCount <= 6) return { cols: 2, cardHeight: 42, fontSize: 14, spacing: 5 };
-    if (playerCount <= 9) return { cols: 3, cardHeight: 38, fontSize: 13, spacing: 4 };
-    return { cols: 3, cardHeight: 35, fontSize: 12, spacing: 3 };
-  };
+  const isTriviaOnly =
+    gameMode === 'TriviaONLY' || gameMode === 'triviaOnly' || gameMode === 'trivia';
 
-  const gridConfig = getGridConfig();
+  const totalRounds = orderedPlayers.length * questionsPerPlayer;
+  const activeTimeLimit = getTimerSeconds(timerSetting);
 
-  // Get game mode details
-  const getGameModeInfo = () => {
-    const isTriviaOnly = gameMode === 'triviaOnly' || gameMode === 'trivia';
-    
-    if (isTriviaOnly) {
-      return {
-        name: 'TRIVIA ONLY',
-        description: 'Pure trivia questions - no dares!',
-        icon: 'help-circle',
-        color: '#4CAF50'
-      };
+  const handleShufflePlayers = () => {
+    if (orderedPlayers.length < 2) return;
+    const shuffled = [...orderedPlayers];
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-    
-    return {
-      name: 'TRIVIA DARE',
-      description: 'Questions + exciting dares!',
-      icon: 'flash',
-      color: '#FF6B6B'
-    };
+    setOrderedPlayers(shuffled);
+    setSelectedPlayerIndex(0);
+    if (selectTimerRef.current) {
+      clearTimeout(selectTimerRef.current);
+    }
+    selectTimerRef.current = setTimeout(() => setSelectedPlayerIndex(null), 500);
   };
 
-  const gameModeInfo = getGameModeInfo();
-
-  // Debug logging to check gameMode
-  useEffect(() => {
-    console.log('GameConfirmationScreen - gameMode:', gameMode);
-    console.log('GameConfirmationScreen - gameModeInfo:', gameModeInfo);
-  }, [gameMode, gameModeInfo]);
-
-  // Get pack description based on pack name
-  const getPackDescription = (packName) => {
-    const descriptions = {
-      'Entertainment': 'Movies, TV shows, celebrities, and pop culture',
-      'Science': 'Biology, chemistry, physics, and discoveries',
-      'History': 'World events, civilizations, and historical figures',
-      'Sports': 'Athletes, teams, records, and sporting events',
-      'Art & Literature': 'Books, paintings, artists, and literary works',
-      'Geography': 'Countries, capitals, landmarks, and world facts',
-      'Music': 'Artists, songs, albums, and musical history',
-      'Technology': 'Innovation, gadgets, computing, and digital world',
-      'Harry Potter Movies': 'The magical world of Harry Potter films',
-      'Marvel Cinematic Universe': 'Superheroes, villains, and MCU adventures',
-      'Star Wars': 'A galaxy far, far away...',
-      'Disney Animated Movies': 'Classic and modern Disney animation',
-      'The Lord of the Rings': 'Middle-earth adventures and lore',
-      'Pixar Movies': 'Animated storytelling at its finest',
-      'Friends Sitcom': 'Could this BE any more fun?',
-      'Video Games': 'Gaming culture, characters, and adventures',
-      'How I Met Your Mother': 'Legendary sitcom moments',
-      'The Office': 'That\'s what she said! Office humor',
-      'Theme Parks': 'Rides, attractions, and magical experiences'
-    };
-    
-    return descriptions[packName] || 'Questions and fun challenges await!';
-  };
-
-  // Compact timer options
-  const timerOptions = [
-    { 
-      name: 'Lightning', 
-      time: '15s', 
-      value: 'Quick',
-      icon: 'flash',
-      color: ['#FF6B6B', '#FF8E8E']
-    },
-    { 
-      name: 'Standard', 
-      time: '30s', 
-      value: 'Standard',
-      icon: 'time',
-      color: ['#4ECDC4', '#44A08D']
-    },
-    { 
-      name: 'Chill', 
-      time: '45s', 
-      value: 'Relaxed',
-      icon: 'leaf',
-      color: ['#A8E6CF', '#7FCDCD']
-    },
-  ];
-
-  // 🚀 FIXED: Enhanced handleStartGame with timer conversion and proper parameter passing
   const handleStartGame = async () => {
-    if (players.length === 0) {
+    const validPlayers = orderedPlayers.filter((player) => player && player.trim() !== '');
+    if (validPlayers.length === 0) {
       Alert.alert('No Players', 'Please add players before starting the game.');
       return;
     }
 
-    try {
-      // ENHANCED AUDIO SYSTEM: Stop confirmation music before navigating
-      await stopConfirmationMusic();
-
-      // 🚀 NEW: Convert timer setting to seconds
-      const getTimerSeconds = (timerSetting) => {
-        switch (timerSetting) {
-          case 'Quick': return 15;
-          case 'Standard': return 30;
-          case 'Relaxed': return 45;
-          default: return 30; // fallback to Standard
-        }
-      };
-
-      const timeLimit = getTimerSeconds(timerSetting);
-
-      // Check if TriviaONLY mode
-      const isTriviaOnly = gameMode === 'TriviaONLY' || gameMode === 'triviaOnly' || gameMode === 'trivia';
-
-      // 🚀 FIXED: Match original screen's navigation logic with timer included
-      const gameParams = {
-        selectedPack,
+    const gameParams = {
+      selectedPack,
+      gameMode,
+      numberOfQuestions: questionsPerPlayer,
+      timeLimit: activeTimeLimit,
+      currentQuestionIndex: 0,
+      players: validPlayers,
+      trackingData: {
         gameMode,
-        numberOfQuestions: questionsPerPlayer,
-        timeLimit, // 🚀 NEW: Pass the timer limit in seconds
-        currentQuestionIndex: 0,
-        players: players.filter(player => player && player.trim() !== ''), // 🚀 FIXED: Pass players directly
-        trackingData: {
-          gameMode: gameMode,
-          packName: selectedPack,
-          players: players.filter(player => player && player.trim() !== '')
-        }
-      };
+        packName: selectedPack,
+        players: validPlayers,
+      },
+    };
 
-      console.log('🎮 Navigating to QuestionScreen with timer:', timeLimit, 'seconds');
-      console.log('🎮 Timer setting:', timerSetting, '→', timeLimit, 'seconds');
-      console.log('🎮 Full game params:', gameParams);
-      
-      // Navigate to QuestionScreen like the original does
-      navigation.navigate('QuestionScreen', gameParams);
-    } catch (error) {
-      console.error('Error starting game:', error);
-      
-      // 🚀 FIXED: Fallback navigation even if music stopping fails
-      const getTimerSeconds = (timerSetting) => {
-        switch (timerSetting) {
-          case 'Quick': return 15;
-          case 'Standard': return 30;
-          case 'Relaxed': return 45;
-          default: return 30; // fallback to Standard
-        }
-      };
-      
-      const timeLimit = getTimerSeconds(timerSetting);
-      const gameParams = {
-        selectedPack,
-        gameMode,
-        numberOfQuestions: questionsPerPlayer,
-        timeLimit, // Include timer in fallback too
-        currentQuestionIndex: 0,
-        players: players.filter(player => player && player.trim() !== ''),
-        trackingData: {
-          gameMode: gameMode,
-          packName: selectedPack,
-          players: players.filter(player => player && player.trim() !== '')
-        }
-      };
-      navigation.navigate('QuestionScreen', gameParams);
-    }
+    await stopConfirmationMusic();
+    navigation.navigate('QuestionScreen', gameParams);
   };
-
-  // ENHANCED AUDIO SYSTEM: Enhanced handleBackPress with music cleanup
-  const handleBackPress = async () => {
-    console.log('Back button pressed');
-    
-    try {
-      // ENHANCED AUDIO SYSTEM: Stop confirmation music before navigating back
-      await stopConfirmationMusic();
-      
-      console.log('🎵 Navigating back to TriviaPackSelection after stopping confirmation music');
-      // Original behavior for single player
-      navigation.reset({
-        index: 0,
-        routes: [{ 
-          name: 'TriviaPackSelection',
-          params: { restartMusic: true }
-        }],
-      });
-    } catch (error) {
-      console.error('Error handling back press:', error);
-      // Fallback navigation even if music stopping fails
-      navigation.reset({
-        index: 0,
-        routes: [{ 
-          name: 'TriviaPackSelection',
-          params: { restartMusic: true }
-        }],
-      });
-    }
-  };
-
-  // Test if function is defined
-  useEffect(() => {
-    console.log('🔧 handleBackPress function defined:', typeof handleBackPress);
-  }, []);
 
   const handlePlayerPress = (index) => {
     setSelectedPlayerIndex(index);
-    setTimeout(() => setSelectedPlayerIndex(null), 400);
+    if (selectTimerRef.current) {
+      clearTimeout(selectTimerRef.current);
+    }
+    selectTimerRef.current = setTimeout(() => setSelectedPlayerIndex(null), 400);
   };
+
+  const playerCount = orderedPlayers.length;
+  const useTwoColumns = playerCount >= 4;
 
   const renderPlayerCard = (player, index) => {
     const isSelected = selectedPlayerIndex === index;
-    const animationDelay = index * 80;
-    const isFirstPlace = index === 0;
-
-    const getPlayerColors = () => {
-      if (isFirstPlace) return ['#FFD700', '#FFA500'];
-      if (index === 1) return ['#C0C0C0', '#A8A8A8'];
-      if (index === 2) return ['#CD7F32', '#B8860B'];
-      
-      const colorSets = [
-        ['#667eea', '#764ba2'],
-        ['#f093fb', '#f5576c'],
-        ['#4facfe', '#00f2fe'],
-        ['#43e97b', '#38f9d7'],
-        ['#fa709a', '#fee140'],
-        ['#a8edea', '#fed6e3'],
-      ];
-      
-      return colorSets[index % colorSets.length];
-    };
-
-    const colors = getPlayerColors();
+    const isFirstUp = index === 0;
+    const accent = PLAYER_ACCENTS[index % PLAYER_ACCENTS.length];
+    const isLastFullRow = !useTwoColumns && index === playerCount - 1;
 
     return (
       <Animatable.View
-        key={`player-${index}`}
+        key={`${player}-${index}`}
         animation="fadeInUp"
-        delay={animationDelay}
-        duration={600}
+        delay={index * 60}
+        duration={450}
         style={[
           styles.playerCard,
+          useTwoColumns ? styles.playerCardHalf : styles.playerCardFull,
+          isLastFullRow && styles.playerCardClearance,
           {
-            width: `${(100 / gridConfig.cols) - 1.5}%`,
-            height: gridConfig.cardHeight,
-            marginBottom: gridConfig.spacing,
-          }
+            borderColor: isFirstUp ? ARCADE.gold : accent.border,
+          },
         ]}
       >
         <TouchableOpacity
           onPress={() => handlePlayerPress(index)}
-          activeOpacity={0.9}
+          activeOpacity={0.85}
           style={styles.playerCardTouchable}
         >
           <Animatable.View
-            animation={isSelected ? "pulse" : undefined}
+            animation={isSelected ? 'pulse' : undefined}
             duration={200}
-            style={styles.playerCardAnimatable}
+            style={styles.playerCardInner}
           >
-            <LinearGradient
-              colors={colors}
-              style={styles.playerCardGradient}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-            >
-              <View style={styles.playerCardContent}>
-                <View style={styles.playerInfo}>
-                  <Text style={styles.playerLabel}>
-                    {isFirstPlace ? '👑' : ''} P{index + 1}
-                  </Text>
-                  <Text 
-                    style={[
-                      styles.playerName,
-                      { fontSize: gridConfig.fontSize }
-                    ]}
-                    numberOfLines={1}
-                    adjustsFontSizeToFit
-                  >
-                    {player}
-                  </Text>
-                </View>
-                
-                <View style={styles.rankIndicator}>
-                  <Text style={styles.rankText}>#{index + 1}</Text>
-                </View>
+            <View style={[styles.playerSeedBadge, { backgroundColor: accent.badgeBg }]}>
+              <Text style={[styles.playerSeedText, { color: accent.badgeText }]}>
+                P{index + 1}
+              </Text>
+            </View>
+
+            <Text style={styles.playerName} numberOfLines={1} adjustsFontSizeToFit>
+              {player}
+            </Text>
+
+            {isFirstUp ? (
+              <View style={styles.firstUpPill}>
+                <Text style={styles.firstUpText}>1ST UP</Text>
               </View>
-            </LinearGradient>
+            ) : (
+              <Text style={styles.orderIndexText}>#{index + 1}</Text>
+            )}
           </Animatable.View>
         </TouchableOpacity>
       </Animatable.View>
     );
   };
 
-  const renderTimerOption = (option, index) => {
+  const renderTimerOption = (option) => {
     const isSelected = timerSetting === option.value;
-    
+
     return (
       <TouchableOpacity
         key={option.value}
         style={[
           styles.timerOptionHorizontal,
-          isSelected && styles.timerOptionSelected
+          isSelected
+            ? { borderColor: option.accent, borderWidth: 2 }
+            : styles.timerOptionUnselected,
         ]}
         onPress={() => setTimerSetting(option.value)}
-        activeOpacity={0.8}
+        activeOpacity={0.85}
       >
-        <Animatable.View
-          animation={isSelected ? "pulse" : "fadeIn"}
-          duration={400}
-          style={styles.timerOptionContent}
+        <LinearGradient
+          colors={
+            isSelected
+              ? option.gradient
+              : [ARCADE.bgCard, ARCADE.bgSurface]
+          }
+          style={styles.timerOptionGradient}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
         >
-          <LinearGradient
-            colors={isSelected ? option.color : ['rgba(255,255,255,0.05)', 'rgba(255,255,255,0.1)']}
-            style={styles.timerOptionGradient}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-          >
-            <Ionicons 
-              name={option.icon} 
-              size={20} 
-              color={isSelected ? "#FFFFFF" : "#FFD700"} 
+          <View style={styles.timerTopRow}>
+            <Ionicons
+              name={option.icon}
+              size={18}
+              color={isSelected ? ARCADE.textPrimary : option.accent}
             />
-            <Text style={[
-              styles.timerNameHorizontal,
-              isSelected && styles.timerNameSelected
-            ]}>
-              {option.name}
-            </Text>
-            <Text style={[
-              styles.timerTimeHorizontal,
-              isSelected && styles.timerTimeSelected
-            ]}>
-              {option.time}
-            </Text>
-            
             {isSelected && (
-              <View style={styles.checkmarkSmall}>
-                <Ionicons name="checkmark-circle" size={16} color="#FFFFFF" />
-              </View>
+              <Ionicons name="checkmark-circle" size={16} color={ARCADE.textPrimary} />
             )}
-          </LinearGradient>
-        </Animatable.View>
+          </View>
+
+          <Text style={styles.timerNameHorizontal}>{option.name}</Text>
+          <Text
+            style={[
+              styles.timerTimeHorizontal,
+              !isSelected && { color: option.accent },
+            ]}
+          >
+            {option.time}
+          </Text>
+          <View
+            style={[
+              styles.timerTagPill,
+              isSelected ? styles.timerTagPillSelected : styles.timerTagPillIdle,
+            ]}
+          >
+            <Text style={styles.timerTagText}>{option.tag}</Text>
+          </View>
+        </LinearGradient>
       </TouchableOpacity>
     );
   };
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ImageBackground 
-        source={require('../assets/questionscreen.jpg')} 
+      <ImageBackground
+        source={require('../assets/questionscreen.jpg')}
         style={styles.background}
         resizeMode="cover"
       >
         <View style={styles.overlay} />
-        <BackgroundGlow />
-        <FloatingParticles />
-        
-        <Animated.View 
+
+        <Animated.View
           style={[
             styles.container,
             {
               opacity: fadeAnim,
-              transform: [{ translateY: slideAnim }]
-            }
+              transform: [{ translateY: slideAnim }],
+            },
           ]}
         >
-          {/* Compact Header with Back Button */}
           <View style={styles.header}>
-            <TouchableOpacity 
-                style={styles.backButton}
-                onPress={handleBackPress}
-                hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
-              >
-                <Ionicons name="arrow-back" size={30} color="#FFD700" />
-              </TouchableOpacity>
-          </View>
+            <TouchableOpacity
+              style={styles.backButton}
+              onPress={handleBackPress}
+              hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+            >
+              <Ionicons name="arrow-back" size={24} color={ARCADE.gold} />
+            </TouchableOpacity>
 
-          {/* Premium Pack Display */}
-          <Animatable.View 
-            animation="fadeInDown" 
-            delay={150}
-            style={styles.packSection}
-          >
-            <Animated.View
+            <View
               style={[
-                styles.packTitleContainer,
-                {
-                  shadowOpacity: packTitleAnim.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [0.2, 0.6],
-                  }),
-                },
+                styles.modePill,
+                isTriviaOnly ? styles.modePillTrivia : styles.modePillDare,
               ]}
             >
-              <Text style={styles.packTitle} numberOfLines={1}>
-                {selectedPack}
+              <Ionicons
+                name={isTriviaOnly ? 'bulb' : 'flame'}
+                size={14}
+                color={isTriviaOnly ? ARCADE.cyan : ARCADE.gold}
+              />
+              <Text
+                style={[
+                  styles.modePillText,
+                  { color: isTriviaOnly ? ARCADE.cyan : ARCADE.gold },
+                ]}
+              >
+                {isTriviaOnly ? 'TRIVIA ONLY' : 'TRIVIA + DARES'}
               </Text>
-            </Animated.View>
-            
+            </View>
+
+            <View style={styles.headerSpacer} />
+          </View>
+
+          <MarqueeStrip />
+
+          <Animatable.View animation="fadeInDown" delay={100} style={styles.packCard}>
+            <Text style={styles.packEyebrow}>SELECTED STAGE DECK</Text>
+            <Text style={styles.packTitle} numberOfLines={1} adjustsFontSizeToFit>
+              {selectedPack}
+            </Text>
             <Text style={styles.packSubtitle} numberOfLines={2}>
-              {getPackDescription(selectedPack)}
+              {PACK_DESCRIPTIONS[selectedPack] || 'Questions and fun challenges await!'}
             </Text>
           </Animatable.View>
 
-          {/* Compact Questions Per Player */}
-          <Animatable.View 
-            animation="fadeInLeft" 
-            delay={250}
-            style={styles.sectionCompact}
-          >
-            <View style={styles.sectionHeaderCompact}>
-              <Ionicons name="help-circle-outline" size={18} color="#FFD700" />
-              <Text style={styles.sectionTitleCompact}>QUESTIONS PER PLAYER</Text>
+          <Animatable.View animation="fadeInLeft" delay={180} style={styles.card}>
+            <View style={styles.cardHeaderRow}>
+              <View style={styles.cardTitleGroup}>
+                <Ionicons name="help-circle" size={18} color={ARCADE.gold} />
+                <Text style={styles.sectionTitle}>QUESTIONS PER PLAYER</Text>
+              </View>
+
+              {totalRounds > 0 && (
+                <View style={styles.roundMathPill}>
+                  <Text style={styles.roundMathText}>{totalRounds} TOTAL ROUNDS</Text>
+                </View>
+              )}
             </View>
-            
-            <View style={styles.sliderContainerCompact}>
+
+            <View style={styles.sliderRow}>
               <Slider
-                style={styles.sliderCompact}
+                style={styles.slider}
                 minimumValue={3}
                 maximumValue={10}
                 step={1}
                 value={questionsPerPlayer}
                 onValueChange={setQuestionsPerPlayer}
-                minimumTrackTintColor="#FFD700"
-                maximumTrackTintColor="rgba(255, 255, 255, 0.3)"
-                thumbStyle={styles.sliderThumbCompact}
+                minimumTrackTintColor={ARCADE.gold}
+                maximumTrackTintColor="rgba(214, 204, 255, 0.28)"
+                thumbTintColor={ARCADE.gold}
               />
-              <View style={styles.sliderValueCompact}>
-                <Text style={styles.sliderValueTextCompact}>{questionsPerPlayer}</Text>
+              <View style={styles.sliderValueBadge}>
+                <Text style={styles.sliderValueText}>{questionsPerPlayer}</Text>
               </View>
             </View>
           </Animatable.View>
 
-          {/* Horizontal Timer Setting */}
-          <Animatable.View 
-            animation="fadeInRight" 
-            delay={350}
-            style={[styles.sectionCompact, styles.timerSectionReduced]}
-          >
-            <View style={styles.sectionHeaderCompact}>
-              <Ionicons name="timer-outline" size={18} color="#FFD700" />
-              <Text style={styles.sectionTitleCompact}>TIMER SETTING</Text>
+          <Animatable.View animation="fadeInRight" delay={240} style={styles.card}>
+            <View style={styles.cardHeaderRow}>
+              <View style={styles.cardTitleGroup}>
+                <Ionicons name="timer" size={18} color={ARCADE.cyan} />
+                <Text style={styles.sectionTitle}>SHOT CLOCK PACE</Text>
+              </View>
             </View>
-            
+
             <View style={styles.timerOptionsHorizontal}>
-              {timerOptions.map(renderTimerOption)}
+              {TIMER_OPTIONS.map(renderTimerOption)}
             </View>
           </Animatable.View>
 
-          {/* Compact Players */}
-          <Animatable.View 
-            animation="fadeInUp" 
-            delay={450}
-            style={styles.sectionCompact}
-          >
-            <View style={styles.sectionHeaderCompact}>
-              <Ionicons name="people-outline" size={18} color="#FFD700" />
-              <Text style={styles.sectionTitleCompact}>
-                PLAYERS ({players.length})
-              </Text>
-            </View>
-            
-            <View style={styles.playersContainerCompact}>
-              <View style={styles.playersGrid}>
-                {players.map(renderPlayerCard)}
+          <Animatable.View animation="fadeInUp" delay={300} style={styles.card}>
+            <View style={styles.cardHeaderRow}>
+              <View style={styles.cardTitleGroup}>
+                <Ionicons name="people" size={18} color={ARCADE.magenta} />
+                <Text style={styles.sectionTitle}>
+                  CONTESTANTS ({orderedPlayers.length})
+                </Text>
               </View>
+
+              {orderedPlayers.length > 1 && (
+                <TouchableOpacity
+                  style={styles.shuffleButton}
+                  onPress={handleShufflePlayers}
+                  activeOpacity={0.8}
+                >
+                  <Ionicons name="shuffle" size={14} color={ARCADE.bgDeep} />
+                  <Text style={styles.shuffleButtonText}>SHUFFLE</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+
+            <View style={styles.playersGrid}>
+              {orderedPlayers.map(renderPlayerCard)}
             </View>
           </Animatable.View>
 
-          {/* Premium Start Game Button */}
-          <Animatable.View 
-            animation="fadeInUp" 
-            delay={550}
-            style={styles.startButtonContainer}
-          >
+          <Animatable.View animation="fadeInUp" delay={360} style={styles.startButtonContainer}>
             <Animated.View
               style={[
                 styles.startButtonWrapper,
@@ -844,15 +639,17 @@ const GameConfirmationScreen = ({ navigation, route }) => {
                 activeOpacity={0.9}
               >
                 <LinearGradient
-                  colors={['#4CAF50', '#45A049', '#3D8B40']}
+                  colors={[ARCADE.mint, '#00C880']}
                   style={styles.startButtonGradient}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
                 >
                   <View style={styles.startButtonContent}>
-                    <Ionicons name="play" size={24} color="#FFFFFF" />
-                    <Text style={styles.startButtonText}>START GAME</Text>
-                    <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
+                    <Ionicons name="play" size={22} color={ARCADE.bgDeep} />
+                    <Text style={styles.startButtonText}>
+                      START SHOW • {totalRounds} ROUNDS
+                    </Text>
+                    <Ionicons name="arrow-forward" size={20} color={ARCADE.bgDeep} />
                   </View>
                 </LinearGradient>
               </TouchableOpacity>
@@ -867,289 +664,347 @@ const GameConfirmationScreen = ({ navigation, route }) => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: ARCADE.bgDeep,
   },
   background: {
     flex: 1,
   },
   overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
-  },
-  backgroundGlow: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#FFD700',
-  },
-  particlesContainer: {
-    ...StyleSheet.absoluteFillObject,
-    pointerEvents: 'none',
-  },
-  particle: {
-    position: 'absolute',
+    backgroundColor: 'rgba(15, 6, 38, 0.86)',
   },
   container: {
     flex: 1,
-    paddingHorizontal: 20,
+    paddingHorizontal: 18,
     justifyContent: 'space-between',
   },
-  
-  // Compact Header
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: Platform.OS === 'ios' ? 5 : 50,
-    paddingBottom: 5,
+    justifyContent: 'space-between',
+    paddingTop: Platform.OS === 'ios' ? 6 : 42,
+    paddingBottom: 6,
   },
   backButton: {
-    width: 60,
-    height: 60,
-    borderRadius: 20,
-    backgroundColor: 'rgba(255, 215, 0, 0.15)',
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    backgroundColor: ARCADE.bgSurface,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+  },
+  headerSpacer: {
+    width: 44,
+  },
+  modePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 999,
+    borderWidth: 1.5,
+    backgroundColor: ARCADE.bgSurface,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.45,
+    shadowRadius: 6,
+    elevation: 5,
+  },
+  modePillDare: {
+    borderColor: ARCADE.gold,
+  },
+  modePillTrivia: {
+    borderColor: ARCADE.cyan,
+  },
+  modePillText: {
+    fontSize: 12,
+    fontWeight: '900',
+    letterSpacing: 1,
+  },
+  marqueeStrip: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 999,
     borderWidth: 1,
     borderColor: 'rgba(255, 215, 0, 0.3)',
   },
-
-  // Compact Pack Display - Reduced margin
-  packSection: {
-    alignItems: 'center',
-    marginBottom: 8, // Reduced from 15
-    paddingHorizontal: 10,
-  },
-  packTitleContainer: {
-    marginBottom: 6,
-    shadowColor: '#FFD700',
+  marqueeBulb: {
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
     shadowOffset: { width: 0, height: 0 },
-    shadowRadius: 15,
+    shadowOpacity: 0.9,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  packCard: {
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 18,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: ARCADE.gold,
+    shadowColor: ARCADE.gold,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
     elevation: 6,
   },
+  packEyebrow: {
+    fontSize: 10.5,
+    fontWeight: '900',
+    color: ARCADE.cyan,
+    letterSpacing: 1.4,
+    marginBottom: 4,
+  },
   packTitle: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#FFD700',
+    fontSize: 26,
+    fontWeight: '900',
+    color: ARCADE.gold,
     textAlign: 'center',
-    letterSpacing: 0.8,
-    textShadowColor: 'rgba(255, 215, 0, 0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 6,
+    letterSpacing: 0.6,
+    marginBottom: 4,
   },
   packSubtitle: {
-    fontSize: 14,
-    color: 'rgba(255, 255, 255, 0.8)',
+    fontSize: 13.5,
+    color: ARCADE.textMuted,
     textAlign: 'center',
     lineHeight: 18,
-    marginBottom: 8,
-    fontStyle: 'italic',
+    fontWeight: '600',
   },
-  modeIndicator: {
+  card: {
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 18,
+    padding: 14,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.35)',
+  },
+  cardHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 15,
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  cardTitleGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  sectionTitle: {
+    fontSize: 13.5,
+    fontWeight: '900',
+    color: ARCADE.textPrimary,
+    letterSpacing: 0.8,
+  },
+  roundMathPill: {
+    backgroundColor: 'rgba(255, 215, 0, 0.16)',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
+    borderColor: ARCADE.gold,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    borderRadius: 999,
   },
-  modeText: {
-    fontSize: 11,
-    fontWeight: 'bold',
-    marginLeft: 5,
-    letterSpacing: 0.3,
+  roundMathText: {
+    fontSize: 10.5,
+    fontWeight: '900',
+    color: ARCADE.gold,
+    letterSpacing: 0.6,
   },
-
-  // Compact Section Styles - Reduced margins
-  sectionCompact: {
-    marginBottom: 10, // Reduced from 15
-  },
-  timerSectionReduced: {
-    marginBottom: 5, // Exactly 5px spacing between timer and players
-  },
-  sectionHeaderCompact: {
+  sliderRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
-  },
-  sectionTitleCompact: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    marginLeft: 8,
-    letterSpacing: 0.5,
-  },
-
-  // Compact Slider
-  sliderContainerCompact: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 215, 0, 0.05)',
-    borderRadius: 12,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 215, 0, 0.2)',
-  },
-  sliderCompact: {
-    flex: 1,
-    height: 30,
-  },
-  sliderThumbCompact: {
-    backgroundColor: '#FFD700',
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-  },
-  sliderValueCompact: {
-    backgroundColor: 'rgba(255, 215, 0, 0.2)',
-    borderRadius: 15,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 14,
     paddingHorizontal: 12,
-    paddingVertical: 4,
-    marginLeft: 15,
-    minWidth: 35,
+    paddingVertical: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 215, 0, 0.3)',
+  },
+  slider: {
+    flex: 1,
+    height: 32,
+  },
+  sliderValueBadge: {
+    backgroundColor: ARCADE.gold,
+    borderRadius: 12,
+    paddingHorizontal: 13,
+    paddingVertical: 5,
+    marginLeft: 12,
+    minWidth: 42,
     alignItems: 'center',
   },
-  sliderValueTextCompact: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#FFD700',
+  sliderValueText: {
+    fontSize: 17,
+    fontWeight: '900',
+    color: ARCADE.bgDeep,
   },
-
-  // Horizontal Timer Options
   timerOptionsHorizontal: {
     flexDirection: 'row',
     gap: 8,
   },
   timerOptionHorizontal: {
     flex: 1,
-    borderRadius: 12,
+    borderRadius: 14,
     overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
   },
-  timerOptionSelected: {
-    borderColor: 'rgba(255, 255, 255, 0.3)',
-    elevation: 4,
-  },
-  timerOptionContent: {
-    overflow: 'hidden',
+  timerOptionUnselected: {
+    borderWidth: 1.5,
+    borderColor: 'rgba(214, 204, 255, 0.25)',
   },
   timerOptionGradient: {
-    padding: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 8,
     alignItems: 'center',
-    minHeight: 75,
-    justifyContent: 'center',
+    minHeight: 88,
+    justifyContent: 'space-between',
+  },
+  timerTopRow: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   timerNameHorizontal: {
-    fontSize: 13,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
+    fontSize: 13.5,
+    fontWeight: '900',
+    color: ARCADE.textPrimary,
     marginTop: 4,
     textAlign: 'center',
   },
-  timerNameSelected: {
-    color: '#FFFFFF',
-  },
   timerTimeHorizontal: {
-    fontSize: 11,
-    color: 'rgba(255, 255, 255, 0.7)',
-    marginTop: 2,
+    fontSize: 15,
+    fontWeight: '900',
+    color: ARCADE.textPrimary,
     textAlign: 'center',
   },
-  timerTimeSelected: {
-    color: 'rgba(255, 255, 255, 0.9)',
+  timerTagPill: {
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 6,
+    marginTop: 3,
   },
-  checkmarkSmall: {
-    position: 'absolute',
-    top: 4,
-    right: 4,
+  timerTagPillSelected: {
+    backgroundColor: 'rgba(15, 6, 38, 0.35)',
   },
-
-  // Compact Players
-  playersContainerCompact: {
-    backgroundColor: 'rgba(255, 215, 0, 0.05)',
-    borderRadius: 15,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 215, 0, 0.2)',
-    padding: 12,
+  timerTagPillIdle: {
+    backgroundColor: ARCADE.bgElevated,
+  },
+  timerTagText: {
+    fontSize: 9,
+    fontWeight: '900',
+    color: ARCADE.textPrimary,
+    letterSpacing: 0.6,
+  },
+  shuffleButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: ARCADE.cyan,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+  },
+  shuffleButtonText: {
+    fontSize: 10.5,
+    fontWeight: '900',
+    color: ARCADE.bgDeep,
+    letterSpacing: 0.6,
   },
   playersGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
+    gap: 8,
   },
   playerCard: {
-    borderRadius: 12,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 13,
+    borderWidth: 1.5,
     overflow: 'hidden',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3,
+  },
+  playerCardFull: {
+    width: '100%',
+    height: 46,
+  },
+  playerCardHalf: {
+    width: '48.5%',
+    height: 46,
+  },
+  playerCardClearance: {
+    paddingRight: 54,
   },
   playerCardTouchable: {
     flex: 1,
   },
-  playerCardAnimatable: {
-    flex: 1,
-  },
-  playerCardGradient: {
-    flex: 1,
-  },
-  playerCardContent: {
+  playerCardInner: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 10,
-    paddingVertical: 6,
+    gap: 9,
   },
-  playerInfo: {
-    flex: 1,
+  playerSeedBadge: {
+    borderRadius: 8,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    minWidth: 30,
+    alignItems: 'center',
   },
-  playerLabel: {
-    fontSize: 8,
-    fontWeight: '700',
-    color: 'rgba(255, 255, 255, 0.8)',
-    marginBottom: 2,
-    letterSpacing: 0.5,
+  playerSeedText: {
+    fontSize: 11,
+    fontWeight: '900',
   },
   playerName: {
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    textShadowColor: 'rgba(0, 0, 0, 0.3)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
+    flex: 1,
+    fontSize: 15.5,
+    fontWeight: '800',
+    color: ARCADE.textPrimary,
   },
-  rankIndicator: {
-    backgroundColor: 'rgba(0, 0, 0, 0.3)',
-    borderRadius: 8,
-    paddingHorizontal: 4,
-    paddingVertical: 1,
+  firstUpPill: {
+    backgroundColor: 'rgba(255, 215, 0, 0.2)',
+    borderWidth: 1,
+    borderColor: ARCADE.gold,
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
   },
-  rankText: {
-    fontSize: 8,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
+  firstUpText: {
+    fontSize: 9.5,
+    fontWeight: '900',
+    color: ARCADE.gold,
+    letterSpacing: 0.5,
   },
-
-  // Compact Start Button - Added Android-specific padding
+  orderIndexText: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: ARCADE.textMuted,
+  },
   startButtonContainer: {
-    paddingBottom: Platform.OS === 'ios' ? 15 : 50, // Changed from 10 to 30 for Android (added 20px)
-    paddingTop: 10,
+    paddingBottom: Platform.OS === 'ios' ? 12 : 34,
+    paddingTop: 4,
   },
   startButtonWrapper: {
-    borderRadius: 25,
-    elevation: 8,
-    shadowColor: '#4CAF50',
+    borderRadius: 18,
+    shadowColor: ARCADE.mint,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
+    shadowOpacity: 0.4,
+    shadowRadius: 10,
+    elevation: 8,
   },
   startButton: {
-    borderRadius: 25,
+    borderRadius: 18,
     overflow: 'hidden',
   },
   startButtonGradient: {
-    paddingVertical: 15,
+    paddingVertical: 16,
     paddingHorizontal: 20,
   },
   startButtonContent: {
@@ -1158,11 +1013,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   startButtonText: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    marginHorizontal: 12,
-    letterSpacing: 1,
+    fontSize: 17.5,
+    fontWeight: '900',
+    color: ARCADE.bgDeep,
+    marginHorizontal: 10,
+    letterSpacing: 0.9,
   },
 });
 

@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import React, { createContext, useState, useEffect, useContext, useRef } from 'react';
 import { Alert, Platform } from 'react-native';
 import { 
   signInAnonymously, 
@@ -31,9 +31,25 @@ import { notificationManager } from '../../config/NotificationManager';
 
 const FirebaseContext = createContext();
 
+const DEVICE_PLAYER_ID_KEY = '@triviadare_device_player_id_v1';
+const TAG = '[TD_MP_DIAG]';
+
+const diagLog = (event, payload = {}) => {
+  if (!__DEV__) return;
+  try {
+    console.log(TAG, event, JSON.stringify({ ts: Date.now(), ...payload }));
+  } catch {
+    console.log(TAG, event, payload);
+  }
+};
+
+const createRandomPlayerId = () =>
+  `plr_${Platform.OS}_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 8)}`;
+
 export const FirebaseProvider = ({ children }) => {
   // Core Firebase State
   const [user, setUser] = useState(null);
+  const [playerId, setPlayerId] = useState(() => createRandomPlayerId());
   const [isLoading, setIsLoading] = useState(true);
   const [isConnected, setIsConnected] = useState(false);
   const [currentRoom, setCurrentRoom] = useState(null);
@@ -42,6 +58,10 @@ export const FirebaseProvider = ({ children }) => {
   const [error, setError] = useState(null);
   const [globalDare, setGlobalDare] = useState(null);
   const [dareVotes, setDareVotes] = useState({});
+
+  const playerIdRef = useRef(playerId);
+  const currentRoomRef = useRef(null);
+  const leavingRoomRef = useRef(false);
 
   // User Authentication State
   const [userProfile, setUserProfile] = useState(null);
@@ -53,6 +73,49 @@ export const FirebaseProvider = ({ children }) => {
   const [friends, setFriends] = useState([]);
   const [friendRequests, setFriendRequests] = useState([]);
   const [friendsLoading, setFriendsLoading] = useState(true);
+
+  useEffect(() => {
+    currentRoomRef.current = currentRoom;
+  }, [currentRoom]);
+
+  // Ensure each physical device / simulator has a persistent unique playerId
+  useEffect(() => {
+    let mounted = true;
+    AsyncStorage.getItem(DEVICE_PLAYER_ID_KEY)
+      .then((storedId) => {
+        if (!mounted) return;
+        if (storedId && storedId.startsWith('plr_')) {
+          playerIdRef.current = storedId;
+          setPlayerId(storedId);
+        } else {
+          const freshId = createRandomPlayerId();
+          playerIdRef.current = freshId;
+          setPlayerId(freshId);
+          AsyncStorage.setItem(DEVICE_PLAYER_ID_KEY, freshId).catch(() => {});
+        }
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const getActivePlayerId = async () => {
+    if (playerIdRef.current) return playerIdRef.current;
+    try {
+      const stored = await AsyncStorage.getItem(DEVICE_PLAYER_ID_KEY);
+      if (stored) {
+        playerIdRef.current = stored;
+        setPlayerId(stored);
+        return stored;
+      }
+    } catch {}
+    const fresh = createRandomPlayerId();
+    playerIdRef.current = fresh;
+    setPlayerId(fresh);
+    AsyncStorage.setItem(DEVICE_PLAYER_ID_KEY, fresh).catch(() => {});
+    return fresh;
+  };
 
   // Utility Functions
   const getCurrentWeekStart = () => {
@@ -151,7 +214,7 @@ export const FirebaseProvider = ({ children }) => {
     if (!user || user.isAnonymous) return;
 
     try {
-      const { loadAchievements, saveToFirebase } = require('../AchievementModal');
+      const { loadAchievements } = require('../AchievementModal');
       
       const localAchievements = await loadAchievements({ user, database });
       
@@ -390,6 +453,7 @@ export const FirebaseProvider = ({ children }) => {
       setUser(null);
       setUserProfile(null);
       setIsAuthenticated(false);
+      currentRoomRef.current = null;
       setCurrentRoom(null);
       setGameState(null);
       setPlayers({});
@@ -508,7 +572,6 @@ export const FirebaseProvider = ({ children }) => {
         if (isAuthenticated) {
           await initializeUserAchievements();
         }
-        
       }
     } catch (error) {
       // Silent fail
@@ -555,7 +618,6 @@ export const FirebaseProvider = ({ children }) => {
     try {
       setEmailAuthInProgress(true);
       
-      // Step 1: Validate inputs
       if (!email || !password || !username) {
         throw new Error('Please fill in all fields');
       }
@@ -568,7 +630,6 @@ export const FirebaseProvider = ({ children }) => {
         throw new Error('Username "Player" is not allowed');
       }
       
-      // Step 2: Check username availability
       const isAvailable = await checkUsernameAvailability(username);
       if (!isAvailable) {
         throw new Error('Username already taken');
@@ -579,14 +640,9 @@ export const FirebaseProvider = ({ children }) => {
       let searchIndexCreated = false;
 
       try {
-        // Step 3: Create Firebase auth user
-        console.log('Creating Firebase auth user...');
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         authUser = userCredential.user;
-        console.log('Auth user created:', authUser.uid);
 
-        // Step 4: Create complete database profile with timeout protection
-        console.log('Creating database profile...');
         const profileSuccess = await createUserProfileAtomic(authUser.uid, { 
           username, 
           email, 
@@ -598,10 +654,7 @@ export const FirebaseProvider = ({ children }) => {
           throw new Error('Failed to create user profile in database');
         }
         profileCreated = true;
-        console.log('Database profile created successfully');
 
-        // Step 5: Create user search index entry
-        console.log('Creating search index...');
         const searchIndexSuccess = await createUserSearchIndex(authUser.uid, {
           username,
           email,
@@ -613,30 +666,19 @@ export const FirebaseProvider = ({ children }) => {
           throw new Error('Failed to create user search index');
         }
         searchIndexCreated = true;
-        console.log('Search index created successfully');
 
-        // Step 6: Initialize additional systems
         await Promise.allSettled([
           initializeUserAchievements(),
           backupAuthInfo(email, authUser.uid, 'email')
         ]);
 
-        console.log('Account creation completed successfully');
         return { success: true };
 
       } catch (profileError) {
-        console.error('Profile/Index creation failed:', profileError);
-        
-        // ROLLBACK: Delete auth user if profile creation failed
         if (authUser) {
-          console.log('Rolling back auth user...');
           try {
             await deleteUser(authUser);
-            console.log('Auth user successfully deleted during rollback');
           } catch (deleteError) {
-            console.error('CRITICAL: Failed to delete auth user during rollback:', deleteError);
-            
-            // Log to Firebase for manual cleanup
             try {
               const cleanupRef = ref(database, `system/failedAccountCleanup/${authUser.uid}`);
               await set(cleanupRef, {
@@ -648,22 +690,18 @@ export const FirebaseProvider = ({ children }) => {
                 profileCreated: profileCreated,
                 searchIndexCreated: searchIndexCreated
               });
-              console.log('Logged failed cleanup for manual review');
             } catch (logError) {
-              console.error('Failed to log cleanup error:', logError);
+              // Silent fail
             }
             
             throw new Error('Account creation failed and cleanup failed. Please contact support.');
           }
         }
         
-        // Re-throw the original profile creation error
         throw profileError;
       }
 
     } catch (error) {
-      console.error('Account creation error:', error);
-      
       let errorMessage = error.message;
       if (error.code === 'auth/network-request-failed') {
         errorMessage = 'Network connection failed. Please check your internet connection and try again.';
@@ -681,30 +719,24 @@ export const FirebaseProvider = ({ children }) => {
     }
   };
 
-  // Atomic profile creation with timeout protection
   const createUserProfileAtomic = async (userId, userData) => {
-    const TIMEOUT_MS = 10000; // 10 second timeout
+    const TIMEOUT_MS = 10000;
 
-    // Create timeout promise
     const timeoutPromise = new Promise((_, reject) => {
       setTimeout(() => reject(new Error('Database write timeout after 10 seconds')), TIMEOUT_MS);
     });
 
-    // Create profile data promise
     const createProfilePromise = async () => {
       const userRef = ref(database, `users/${userId}`);
       
       const now = new Date().toISOString();
       const defaultNickname = userData.username || 'User';
       
-      // Complete profile structure as specified in requirements
       const profileData = {
-        // Required top-level fields
         username: userData.username,
         email: userData.email,
         createdAt: now,
         
-        // Profile section
         profile: {
           nickname: defaultNickname,
           defaultNickname: defaultNickname,
@@ -723,7 +755,6 @@ export const FirebaseProvider = ({ children }) => {
           lastWeeklyReset: now
         },
         
-        // Stats section
         stats: {
           totalGamesPlayed: 0,
           totalScore: 0,
@@ -734,10 +765,8 @@ export const FirebaseProvider = ({ children }) => {
         }
       };
       
-      // Write to database
       await set(userRef, profileData);
       
-      // Update local state
       setUserProfile(profileData);
       setIsAuthenticated(true);
       
@@ -745,18 +774,15 @@ export const FirebaseProvider = ({ children }) => {
     };
 
     try {
-      // Race between profile creation and timeout
       await Promise.race([createProfilePromise(), timeoutPromise]);
       return true;
     } catch (error) {
-      console.error('Profile creation failed:', error);
       return false;
     }
   };
 
-  // Create user search index entry
   const createUserSearchIndex = async (userId, userData) => {
-    const TIMEOUT_MS = 5000; // 5 second timeout for search index
+    const TIMEOUT_MS = 5000;
 
     const timeoutPromise = new Promise((_, reject) => {
       setTimeout(() => reject(new Error('Search index timeout')), TIMEOUT_MS);
@@ -781,7 +807,6 @@ export const FirebaseProvider = ({ children }) => {
       await Promise.race([createIndexPromise(), timeoutPromise]);
       return true;
     } catch (error) {
-      console.error('Search index creation failed:', error);
       return false;
     }
   };
@@ -1367,7 +1392,7 @@ export const FirebaseProvider = ({ children }) => {
     }
   };
 
-  // Friends Management - UPDATED getFriends function
+  // Friends Management
   const getFriends = async (userId = null) => {
     const targetUserId = userId || user?.uid;
     if (!targetUserId) return [];
@@ -1380,7 +1405,6 @@ export const FirebaseProvider = ({ children }) => {
       
       const friendsData = snapshot.val();
       
-      // Fetch current user data for each friend to get real-time levels
       const friendPromises = Object.entries(friendsData).map(async ([friendId, friendInfo]) => {
         try {
           const friendUserRef = ref(database, `users/${friendId}`);
@@ -1394,18 +1418,16 @@ export const FirebaseProvider = ({ children }) => {
             return {
               id: friendId,
               ...friendInfo,
-              level: levelData.currentLevel, // Use calculated level instead of stored level
+              level: levelData.currentLevel,
               displayName: userData.profile?.nickname || userData.username || friendInfo.displayName
             };
           }
           
-          // Fallback to stored data if user data can't be fetched
           return {
             id: friendId,
             ...friendInfo
           };
         } catch (error) {
-          // Fallback to stored data on error
           return {
             id: friendId,
             ...friendInfo
@@ -1488,53 +1510,52 @@ export const FirebaseProvider = ({ children }) => {
   };
 
   const sendFriendRequest = async (toUserId, toUserData) => {
-  if (!user || user.isAnonymous || !userProfile) {
-    return { success: false, error: 'User not authenticated' };
-  }
-
-  try {
-    const friendsRef = ref(database, `users/${user.uid}/friends/${toUserId}`);
-    const friendsSnapshot = await get(friendsRef);
-    if (friendsSnapshot.exists()) {
-      return { success: false, error: 'Already friends with this user' };
+    if (!user || user.isAnonymous || !userProfile) {
+      return { success: false, error: 'User not authenticated' };
     }
 
-    const requestsRef = ref(database, 'friendRequests');
-    const requestsSnapshot = await get(requestsRef);
-    
-    if (requestsSnapshot.exists()) {
-      const requests = requestsSnapshot.val();
-      const existingRequest = Object.values(requests).find(req => 
-        (req.from === user.uid && req.to === toUserId && req.status === 'pending') ||
-        (req.from === toUserId && req.to === user.uid && req.status === 'pending')
-      );
-      
-      if (existingRequest) {
-        return { success: false, error: 'Friend request already pending' };
+    try {
+      const friendsRef = ref(database, `users/${user.uid}/friends/${toUserId}`);
+      const friendsSnapshot = await get(friendsRef);
+      if (friendsSnapshot.exists()) {
+        return { success: false, error: 'Already friends with this user' };
       }
+
+      const requestsRef = ref(database, 'friendRequests');
+      const requestsSnapshot = await get(requestsRef);
+      
+      if (requestsSnapshot.exists()) {
+        const requests = requestsSnapshot.val();
+        const existingRequest = Object.values(requests).find(req => 
+          (req.from === user.uid && req.to === toUserId && req.status === 'pending') ||
+          (req.from === toUserId && req.to === user.uid && req.status === 'pending')
+        );
+        
+        if (existingRequest) {
+          return { success: false, error: 'Friend request already pending' };
+        }
+      }
+
+      const requestId = `${user.uid}_${toUserId}_${Date.now()}`;
+      const requestRef = ref(database, `friendRequests/${requestId}`);
+      
+      const requestData = {
+        from: user.uid,
+        to: toUserId,
+        status: 'pending',
+        timestamp: new Date().toISOString(),
+        fromUsername: userProfile.username,
+        toUsername: toUserData.username,
+        respondedAt: null
+      };
+
+      await set(requestRef, requestData);
+      
+      return { success: true };
+    } catch (error) {
+      return { success: false, error: 'Failed to send friend request' };
     }
-
-    const requestId = `${user.uid}_${toUserId}_${Date.now()}`;
-    const requestRef = ref(database, `friendRequests/${requestId}`);
-    
-    const requestData = {
-      from: user.uid,
-      to: toUserId,
-      status: 'pending',
-      timestamp: new Date().toISOString(),
-      fromUsername: userProfile.username,
-      toUsername: toUserData.username,
-      respondedAt: null
-    };
-
-    await set(requestRef, requestData);
-    
-    return { success: true };
-  } catch (error) {
-    return { success: false, error: 'Failed to send friend request' };
-  }
-};
-
+  };
 
   const getFriendRequests = async (type = 'received') => {
     if (!user || user.isAnonymous) return [];
@@ -1609,7 +1630,6 @@ export const FirebaseProvider = ({ children }) => {
       const fromUserData = fromUserSnapshot.val();
       const toUserData = toUserSnapshot.val();
       
-      // Calculate current levels for friendship records
       const fromUserTotalXP = fromUserData.profile?.totalXP || 0;
       const fromUserLevel = XPLevelingService.calculateLevel(fromUserTotalXP).currentLevel;
       
@@ -1626,7 +1646,7 @@ export const FirebaseProvider = ({ children }) => {
         lastInteraction: now,
         displayName: fromUserData.profile?.nickname || fromUserData.username,
         username: fromUserData.username,
-        level: fromUserLevel // Use calculated current level
+        level: fromUserLevel
       };
       
       const fromUserFriendship = {
@@ -1639,7 +1659,7 @@ export const FirebaseProvider = ({ children }) => {
         lastInteraction: now,
         displayName: toUserData.profile?.nickname || toUserData.username,
         username: toUserData.username,
-        level: toUserLevel // Use calculated current level
+        level: toUserLevel
       };
 
       await Promise.all([
@@ -1741,7 +1761,6 @@ export const FirebaseProvider = ({ children }) => {
           if (snapshot.exists()) {
             const friendsData = snapshot.val();
             
-            // Fetch current user data for each friend to get real-time levels
             const friendPromises = Object.entries(friendsData).map(async ([friendId, friendInfo]) => {
               try {
                 const friendUserRef = ref(database, `users/${friendId}`);
@@ -1755,7 +1774,7 @@ export const FirebaseProvider = ({ children }) => {
                   return {
                     id: friendId,
                     ...friendInfo,
-                    level: levelData.currentLevel, // Use calculated level
+                    level: levelData.currentLevel,
                     displayName: userData.profile?.nickname || userData.username || friendInfo.displayName
                   };
                 }
@@ -1808,64 +1827,61 @@ export const FirebaseProvider = ({ children }) => {
 
   // Challenge Management
   const sendChallenge = async (friendId, friendData, gameMode = 'trivia', packName = 'Mixed') => {
-  if (!user || user.isAnonymous || !userProfile) {
-    return { success: false, error: 'User not authenticated' };
-  }
-
-  try {
-    const friendsRef = ref(database, `users/${user.uid}/friends/${friendId}`);
-    const friendsSnapshot = await get(friendsRef);
-    if (!friendsSnapshot.exists()) {
-      return { success: false, error: 'Can only challenge friends' };
+    if (!user || user.isAnonymous || !userProfile) {
+      return { success: false, error: 'User not authenticated' };
     }
 
-    const challengesRef = ref(database, 'challenges');
-    const challengesSnapshot = await get(challengesRef);
-    
-    if (challengesSnapshot.exists()) {
-      const challenges = challengesSnapshot.val();
-      const existingChallenge = Object.values(challenges).find(challenge => 
-        ((challenge.from === user.uid && challenge.to === friendId) ||
-         (challenge.from === friendId && challenge.to === user.uid)) &&
-        challenge.status === 'pending'
-      );
-      
-      if (existingChallenge) {
-        return { success: false, error: 'Challenge already pending with this friend' };
+    try {
+      const friendsRef = ref(database, `users/${user.uid}/friends/${friendId}`);
+      const friendsSnapshot = await get(friendsRef);
+      if (!friendsSnapshot.exists()) {
+        return { success: false, error: 'Can only challenge friends' };
       }
+
+      const challengesRef = ref(database, 'challenges');
+      const challengesSnapshot = await get(challengesRef);
+      
+      if (challengesSnapshot.exists()) {
+        const challenges = challengesSnapshot.val();
+        const existingChallenge = Object.values(challenges).find(challenge => 
+          ((challenge.from === user.uid && challenge.to === friendId) ||
+           (challenge.from === friendId && challenge.to === user.uid)) &&
+          challenge.status === 'pending'
+        );
+        
+        if (existingChallenge) {
+          return { success: false, error: 'Challenge already pending with this friend' };
+        }
+      }
+
+      const challengeId = `${user.uid}_${friendId}_${Date.now()}`;
+      const challengeRef = ref(database, `challenges/${challengeId}`);
+      
+      const expiresAt = new Date();
+      expiresAt.setHours(expiresAt.getHours() + 24);
+      
+      const challengeData = {
+        id: challengeId,
+        from: user.uid,
+        to: friendId,
+        fromUsername: userProfile.username,
+        toUsername: friendData.username || friendData.displayName,
+        gameMode,
+        packName,
+        status: 'pending',
+        createdAt: new Date().toISOString(),
+        expiresAt: expiresAt.toISOString(),
+        roomCode: null
+      };
+
+      await set(challengeRef, challengeData);
+      await incrementChallengesSent();
+      
+      return { success: true, challengeId };
+    } catch (error) {
+      return { success: false, error: 'Failed to send challenge' };
     }
-
-    const challengeId = `${user.uid}_${friendId}_${Date.now()}`;
-    const challengeRef = ref(database, `challenges/${challengeId}`);
-    
-    const expiresAt = new Date();
-    expiresAt.setHours(expiresAt.getHours() + 24);
-    
-    const challengeData = {
-      id: challengeId,
-      from: user.uid,
-      to: friendId,
-      fromUsername: userProfile.username,
-      toUsername: friendData.username || friendData.displayName,
-      gameMode,
-      packName,
-      status: 'pending',
-      createdAt: new Date().toISOString(),
-      expiresAt: expiresAt.toISOString(),
-      roomCode: null
-    };
-
-    await set(challengeRef, challengeData);
-    await incrementChallengesSent();
-    
-    // Firebase Cloud Functions will now handle sending notifications
-    // No local notification calls needed here
-    
-    return { success: true, challengeId };
-  } catch (error) {
-    return { success: false, error: 'Failed to send challenge' };
-  }
-};
+  };
 
   const respondToChallenge = async (challengeId, accept) => {
     if (!user || user.isAnonymous || !userProfile) {
@@ -2068,10 +2084,11 @@ export const FirebaseProvider = ({ children }) => {
         return { success: false, error: 'Not a challenge room' };
       }
       
-      if (roomData.gameStatus !== 'waiting') {
+      if (roomData.gameStatus && roomData.gameStatus !== 'waiting') {
         return { success: false, error: 'Game already started' };
       }
       
+      currentRoomRef.current = roomCode;
       setCurrentRoom(roomCode);
       
       return { success: true, roomCode };
@@ -2109,6 +2126,7 @@ export const FirebaseProvider = ({ children }) => {
       const onDisconnectRef = onDisconnect(playerRef);
       await onDisconnectRef.update({ isConnected: false });
       
+      currentRoomRef.current = roomCode;
       setCurrentRoom(roomCode);
       
       return { success: true, roomCode };
@@ -2797,20 +2815,26 @@ export const FirebaseProvider = ({ children }) => {
           return false;
         };
 
-        const unsubscribe = onAuthStateChanged(auth, async (user) => {
+        const unsubscribe = onAuthStateChanged(auth, async (authUser) => {
           if (!mounted) return;
           
           hasAuthResolved = true;
+          diagLog('onAuthStateChanged', {
+            uid: authUser?.uid || null,
+            devicePlayerId: playerIdRef.current,
+            isAnonymous: authUser?.isAnonymous ?? null,
+            platform: Platform.OS,
+          });
           
-          if (user) {
-            setUser(user);
+          if (authUser) {
+            setUser(authUser);
             setIsConnected(true);
             setIsLoading(false);
             setAuthLoading(false);
             setError(null);
 
-            if (!user.isAnonymous && (user.email || user.providerData.length > 0)) {
-              await loadUserProfile(user.uid);
+            if (!authUser.isAnonymous && (authUser.email || authUser.providerData.length > 0)) {
+              await loadUserProfile(authUser.uid);
               await initializeWeeklyChallengeData();
               await initializeUserAchievements();
             } else {
@@ -2972,29 +2996,31 @@ export const FirebaseProvider = ({ children }) => {
 
   const createRoom = async (playerName, gameSettings) => {
     try {
-      const userId = await signInAnonymouslyIfNeeded();
-      
-      if (!userId) {
+      const authUid = await signInAnonymouslyIfNeeded();
+      if (!authUid) {
         throw new Error('Authentication failed');
       }
-      
+
+      const myPlayerId = await getActivePlayerId();
       const roomCode = Math.random().toString(36).substring(2, 6).toUpperCase();
       
       const roomRef = ref(database, `rooms/${roomCode}`);
-      const playerRef = ref(database, `rooms/${roomCode}/players/${userId}`);
+      const playerRef = ref(database, `rooms/${roomCode}/players/${myPlayerId}`);
       
       const roomData = {
         roomCode,
-        hostId: userId,
+        hostId: myPlayerId,
+        hostAuthUid: authUid,
         createdAt: serverTimestamp(),
         gameStatus: 'waiting',
         gameSettings,
       };
       
-      const displayName = userProfile?.profile?.nickname || userProfile?.username || playerName;
+      const displayName = userProfile?.profile?.nickname || userProfile?.username || playerName.trim();
       
       const playerData = {
-        id: userId,
+        id: myPlayerId,
+        authUid,
         name: displayName,
         isHost: true,
         joinedAt: serverTimestamp(),
@@ -3002,6 +3028,8 @@ export const FirebaseProvider = ({ children }) => {
         platform: Platform.OS,
         score: 0,
       };
+
+      diagLog('createRoom:writeStart', { roomCode, myPlayerId, authUid, displayName, platform: Platform.OS });
       
       await Promise.all([
         set(roomRef, roomData),
@@ -3010,7 +3038,8 @@ export const FirebaseProvider = ({ children }) => {
       
       const onDisconnectRef = onDisconnect(playerRef);
       await onDisconnectRef.update({ isConnected: false });
-      
+
+      currentRoomRef.current = roomCode;
       setCurrentRoom(roomCode);
       return roomCode;
     } catch (error) {
@@ -3027,59 +3056,57 @@ export const FirebaseProvider = ({ children }) => {
     }
     
     try {
-      const userId = await signInAnonymouslyIfNeeded();
-      
-      if (!userId) {
+      const authUid = await signInAnonymouslyIfNeeded();
+      if (!authUid) {
         throw new Error('Authentication failed');
       }
-      
-      roomCode = roomCode.toUpperCase().trim();
-      
-      const roomRef = ref(database, `rooms/${roomCode}`);
-      
-      return new Promise((resolve, reject) => {
-        onValue(roomRef, async (snapshot) => {
-          try {
-            const roomData = snapshot.val();
-            
-            if (!roomData) {
-              reject(new Error('Room not found'));
-              return;
-            }
-            
-            if (roomData.gameStatus !== 'waiting') {
-              reject(new Error('Game already started'));
-              return;
-            }
-            
-            const playerRef = ref(database, `rooms/${roomCode}/players/${userId}`);
-            
-            const displayName = userProfile?.profile?.nickname || userProfile?.username || playerName;
-            
-            const playerData = {
-              id: userId,
-              name: displayName,
-              isHost: false,
-              joinedAt: serverTimestamp(),
-              isConnected: true,
-              platform: Platform.OS,
-              score: 0,
-            };
-            
-            await set(playerRef, playerData);
-            
-            const onDisconnectRef = onDisconnect(playerRef);
-            await onDisconnectRef.update({ isConnected: false });
-            
-            setCurrentRoom(roomCode);
-            resolve(roomCode);
-          } catch (error) {
-            reject(error);
-          }
-        }, {
-          onlyOnce: true
-        });
+
+      const myPlayerId = await getActivePlayerId();
+      const cleanCode = roomCode.toUpperCase().trim();
+      const roomRef = ref(database, `rooms/${cleanCode}`);
+      const snapshot = await get(roomRef);
+      const roomData = snapshot.val();
+
+      diagLog('joinRoom:roomSnapshot', {
+        cleanCode,
+        myPlayerId,
+        authUid,
+        roomHostId: roomData?.hostId || null,
+        existingPlayerKeys: Object.keys(roomData?.players || {}),
+        platform: Platform.OS,
       });
+      
+      if (!roomData) {
+        throw new Error('Room not found');
+      }
+      
+      if (roomData.gameStatus && roomData.gameStatus !== 'waiting') {
+        throw new Error('Game already started');
+      }
+      
+      const playerRef = ref(database, `rooms/${cleanCode}/players/${myPlayerId}`);
+      const displayName = userProfile?.profile?.nickname || userProfile?.username || playerName.trim();
+      const isHostSlot = roomData.hostId === myPlayerId;
+      
+      const playerData = {
+        id: myPlayerId,
+        authUid,
+        name: displayName,
+        isHost: isHostSlot,
+        joinedAt: serverTimestamp(),
+        isConnected: true,
+        platform: Platform.OS,
+        score: 0,
+      };
+      
+      await set(playerRef, playerData);
+      
+      const onDisconnectRef = onDisconnect(playerRef);
+      await onDisconnectRef.update({ isConnected: false });
+
+      currentRoomRef.current = cleanCode;
+      setCurrentRoom(cleanCode);
+      return cleanCode;
     } catch (error) {
       setError(`Failed to join room: ${error.message}`);
       throw error;
@@ -3087,39 +3114,42 @@ export const FirebaseProvider = ({ children }) => {
   };
 
   const leaveRoom = async () => {
-    if (!currentRoom || !user) {
+    const activeRoom = currentRoomRef.current || currentRoom;
+    const myPlayerId = playerIdRef.current || playerId;
+    if (!activeRoom || !myPlayerId || leavingRoomRef.current) {
       return;
     }
+
+    leavingRoomRef.current = true;
     
     try {
-      const playerRef = ref(database, `rooms/${currentRoom}/players/${user.uid}`);
-      
-      const roomRef = ref(database, `rooms/${currentRoom}`);
-      const [roomSnapshot] = await Promise.all([
-        get(roomRef),
-        remove(playerRef)
-      ]);
-      
+      const roomRef = ref(database, `rooms/${activeRoom}`);
+      const roomSnapshot = await get(roomRef);
       const roomData = roomSnapshot.val();
+
+      const playerRef = ref(database, `rooms/${activeRoom}/players/${myPlayerId}`);
+      await remove(playerRef);
       
       if (!roomData) {
+        currentRoomRef.current = null;
         setCurrentRoom(null);
         return;
       }
       
-      if (roomData.hostId === user.uid) {
-        const playersRef = ref(database, `rooms/${currentRoom}/players`);
+      if (roomData.hostId === myPlayerId) {
+        const playersRef = ref(database, `rooms/${activeRoom}/players`);
         const playersSnapshot = await get(playersRef);
-        const players = playersSnapshot.val();
+        const remainingPlayers = playersSnapshot.val();
         
-        if (players && Object.keys(players).length > 0) {
-          const newHostId = Object.keys(players)[0];
+        if (remainingPlayers && Object.keys(remainingPlayers).length > 0) {
+          const newHostId = Object.keys(remainingPlayers)[0];
           await Promise.all([
-            update(ref(database, `rooms/${currentRoom}`), { 
+            update(ref(database, `rooms/${activeRoom}`), { 
               hostId: newHostId,
               gameData: null,
               currentDare: null,
               dareVotes: null,
+              readyReminder: null,
               answers: null,
               gameStatus: 'waiting',
               currentQuestionIndex: 0,
@@ -3128,7 +3158,7 @@ export const FirebaseProvider = ({ children }) => {
               currentDarePlayerId: null,
               gameFinishing: false
             }),
-            update(ref(database, `rooms/${currentRoom}/players/${newHostId}`), { 
+            update(ref(database, `rooms/${activeRoom}/players/${newHostId}`), { 
               isHost: true,
               score: 0,
               rematchVote: null
@@ -3139,6 +3169,7 @@ export const FirebaseProvider = ({ children }) => {
         }
       }
       
+      currentRoomRef.current = null;
       setCurrentRoom(null);
       setGameState(null);
       setPlayers({});
@@ -3147,21 +3178,21 @@ export const FirebaseProvider = ({ children }) => {
       
     } catch (error) {
       setError(`Failed to leave room: ${error.message}`);
+    } finally {
+      leavingRoomRef.current = false;
     }
   };
 
   const cleanupFinishedGame = async () => {
-    if (!currentRoom) {
+    const activeRoom = currentRoomRef.current || currentRoom;
+    const myPlayerId = playerIdRef.current || playerId;
+    if (!activeRoom) {
       return;
     }
     
-    const currentUser = user;
-    const currentGameState = gameState;
-    
     const isUserHost = 
-      (currentGameState?.hostId === currentUser?.uid) ||
-      (players && players[currentUser?.uid]?.isHost) ||
-      isHost;
+      (gameState?.hostId === myPlayerId) ||
+      Boolean(players && players[myPlayerId]?.isHost);
     
     if (!isUserHost) {
       return;
@@ -3172,18 +3203,19 @@ export const FirebaseProvider = ({ children }) => {
         answers: null,
         currentDare: null,
         dareVotes: null,
+        readyReminder: null,
         gameData: null,
         finishedAt: null,
         startedAt: null
       };
       
-      const roomRef = ref(database, `rooms/${currentRoom}`);
+      const roomRef = ref(database, `rooms/${activeRoom}`);
       await update(roomRef, cleanupData);
       
       const playerUpdates = {};
-      Object.keys(players || {}).forEach(playerId => {
-        playerUpdates[`players/${playerId}/score`] = 0;
-        playerUpdates[`players/${playerId}/rematchVote`] = null;
+      Object.keys(players || {}).forEach(pid => {
+        playerUpdates[`players/${pid}/score`] = 0;
+        playerUpdates[`players/${pid}/rematchVote`] = null;
       });
       
       if (Object.keys(playerUpdates).length > 0) {
@@ -3197,6 +3229,7 @@ export const FirebaseProvider = ({ children }) => {
 
   const forceCleanup = async () => {
     try {
+      currentRoomRef.current = null;
       setCurrentRoom(null);
       setGameState(null);
       setPlayers({});
@@ -3217,13 +3250,15 @@ export const FirebaseProvider = ({ children }) => {
     }
   };
 
-  const removePlayerFromRoom = async (playerId) => {
-    if (!currentRoom || !user || !gameState || gameState.hostId !== user.uid) {
-      return;
+  const removePlayerFromRoom = async (targetPlayerId) => {
+    const activeRoom = currentRoomRef.current || currentRoom;
+    const myPlayerId = playerIdRef.current || playerId;
+    if (!activeRoom || !gameState || gameState.hostId !== myPlayerId) {
+      return false;
     }
     
     try {
-      const playerRef = ref(database, `rooms/${currentRoom}/players/${playerId}`);
+      const playerRef = ref(database, `rooms/${activeRoom}/players/${targetPlayerId}`);
       await remove(playerRef);
       return true;
     } catch (error) {
@@ -3233,7 +3268,8 @@ export const FirebaseProvider = ({ children }) => {
   };
 
   const startGame = async (gameMode, packName, questions, timeLimit, rounds = 5) => {
-    if (!currentRoom || !user) {
+    const activeRoom = currentRoomRef.current || currentRoom;
+    if (!activeRoom || !user) {
       throw new Error('No active room or user not authenticated');
     }
     
@@ -3259,7 +3295,7 @@ export const FirebaseProvider = ({ children }) => {
         createdAt: new Date().toISOString()
       };
       
-      const roomRef = ref(database, `rooms/${currentRoom}`);
+      const roomRef = ref(database, `rooms/${activeRoom}`);
       
       const updateData = {
         gameStatus: 'playing',
@@ -3286,71 +3322,66 @@ export const FirebaseProvider = ({ children }) => {
       setDareVotes({});
       return;
     }
+
+    const subscribedRoom = currentRoom;
+    let isActive = true;
     
     try {
-      const roomRef = ref(database, `rooms/${currentRoom}`);
-      const playersRef = ref(database, `rooms/${currentRoom}/players`);
-      const dareRef = ref(database, `rooms/${currentRoom}/currentDare`);
-      const dareVotesRef = ref(database, `rooms/${currentRoom}/dareVotes`);
-      
-      let isActive = true;
+      const roomRef = ref(database, `rooms/${subscribedRoom}`);
+      const playersRef = ref(database, `rooms/${subscribedRoom}/players`);
+      const dareRef = ref(database, `rooms/${subscribedRoom}/currentDare`);
+      const dareVotesRef = ref(database, `rooms/${subscribedRoom}/dareVotes`);
       
       const roomUnsubscribe = onValue(roomRef, (snapshot) => {
-        if (!isActive) return;
+        if (!isActive || currentRoomRef.current !== subscribedRoom) return;
         
         const data = snapshot.val();
         if (data) {
           setGameState(data);
         } else {
-          if (isActive) {
-            setCurrentRoom(null);
-            setGameState(null);
-            setPlayers({});
-            if (Platform.OS === 'ios') {
-              Alert.alert('Room Closed', 'The game room has been closed by the host.');
-            }
+          currentRoomRef.current = null;
+          setCurrentRoom(null);
+          setGameState(null);
+          setPlayers({});
+          if (Platform.OS === 'ios') {
+            Alert.alert('Room Closed', 'The game room has been closed by the host.');
           }
         }
       });
       
       const playersUnsubscribe = onValue(playersRef, (snapshot) => {
-        if (!isActive) return;
+        if (!isActive || currentRoomRef.current !== subscribedRoom) return;
         
-        const data = snapshot.val();
-        if (data) {
-          setPlayers(data);
-        } else {
-          setPlayers({});
-        }
+        const data = snapshot.val() || {};
+        diagLog('listener:players', {
+          subscribedRoom,
+          myPlayerId: playerIdRef.current,
+          keys: Object.keys(data),
+          summary: Object.entries(data).map(([id, p]) => ({ id, name: p?.name, isHost: p?.isHost })),
+        });
+        setPlayers(data);
       });
       
       const dareUnsubscribe = onValue(dareRef, (snapshot) => {
-        if (!isActive) return;
-        
-        const data = snapshot.val();
-        setGlobalDare(data);
+        if (!isActive || currentRoomRef.current !== subscribedRoom) return;
+        setGlobalDare(snapshot.val());
       });
       
       const votesUnsubscribe = onValue(dareVotesRef, (snapshot) => {
-        if (!isActive) return;
-        
-        const data = snapshot.val() || {};
-        setDareVotes(data);
+        if (!isActive || currentRoomRef.current !== subscribedRoom) return;
+        setDareVotes(snapshot.val() || {});
       });
       
       return () => {
         isActive = false;
-        
-        setTimeout(() => {
-          try {
-            roomUnsubscribe();
-            playersUnsubscribe();
-            dareUnsubscribe();
-            votesUnsubscribe();
-          } catch (error) {
-            // Silent fail
-          }
-        }, 100);
+        try {
+          roomUnsubscribe();
+          playersUnsubscribe();
+          dareUnsubscribe();
+          votesUnsubscribe();
+        } catch (error) {
+          // Silent fail
+        }
       };
     } catch (error) {
       setError(`Failed to connect to room: ${error.message}`);
@@ -3358,16 +3389,13 @@ export const FirebaseProvider = ({ children }) => {
   }, [currentRoom, user?.uid]);
 
   const updateGameState = async (updates) => {
-    if (!currentRoom) {
-      return false;
-    }
-    
-    if (!user) {
+    const activeRoom = currentRoomRef.current || currentRoom;
+    if (!activeRoom || !user) {
       return false;
     }
     
     try {
-      const gameStateRef = ref(database, `rooms/${currentRoom}`);
+      const gameStateRef = ref(database, `rooms/${activeRoom}`);
       await update(gameStateRef, updates);
       return true;
     } catch (error) {
@@ -3376,14 +3404,16 @@ export const FirebaseProvider = ({ children }) => {
     }
   };
 
-  const updatePlayerData = async (updates, playerId = null) => {
-    if (!currentRoom || !user) {
-      return;
+  const updatePlayerData = async (updates, targetPlayerId = null) => {
+    const activeRoom = currentRoomRef.current || currentRoom;
+    const myPlayerId = playerIdRef.current || playerId;
+    if (!activeRoom || !myPlayerId) {
+      return false;
     }
     
     try {
-      const targetId = playerId || user.uid;
-      const playerRef = ref(database, `rooms/${currentRoom}/players/${targetId}`);
+      const targetId = targetPlayerId || myPlayerId;
+      const playerRef = ref(database, `rooms/${activeRoom}/players/${targetId}`);
       await update(playerRef, updates);
       return true;
     } catch (error) {
@@ -3392,17 +3422,54 @@ export const FirebaseProvider = ({ children }) => {
     }
   };
 
+  const sendLobbyReadyReminder = async (targetPlayerIds = []) => {
+    const activeRoom = currentRoomRef.current || currentRoom;
+    const myPlayerId = playerIdRef.current || playerId;
+    if (!activeRoom || !myPlayerId) {
+      return false;
+    }
+
+    try {
+      const hostPlayer = players?.[myPlayerId];
+      const hostName =
+        hostPlayer?.name ||
+        userProfile?.profile?.nickname ||
+        userProfile?.username ||
+        'The host';
+
+      const normalizedTargets = Array.isArray(targetPlayerIds)
+        ? targetPlayerIds.filter(Boolean)
+        : [];
+
+      await update(ref(database, `rooms/${activeRoom}`), {
+        readyReminder: {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          fromHostId: myPlayerId,
+          fromHostName: hostName,
+          targetPlayerIds: normalizedTargets,
+          sentAt: new Date().toISOString(),
+        },
+      });
+      return true;
+    } catch (error) {
+      setError(`Failed to send ready reminder: ${error.message}`);
+      return false;
+    }
+  };
+
   const submitAnswer = async (answer, isCorrect) => {
-    if (!currentRoom || !user || !gameState) {
-      return;
+    const activeRoom = currentRoomRef.current || currentRoom;
+    const myPlayerId = playerIdRef.current || playerId;
+    if (!activeRoom || !myPlayerId || !gameState) {
+      return false;
     }
     
     try {
-      const playerRef = ref(database, `rooms/${currentRoom}/players/${user.uid}`);
-      const answerRef = ref(database, `rooms/${currentRoom}/answers/${gameState.currentQuestionIndex}/${user.uid}`);
+      const playerRef = ref(database, `rooms/${activeRoom}/players/${myPlayerId}`);
+      const answerRef = ref(database, `rooms/${activeRoom}/answers/${gameState.currentQuestionIndex}/${myPlayerId}`);
       
       const answerData = {
-        playerId: user.uid,
+        playerId: myPlayerId,
         answer,
         isCorrect,
         timestamp: serverTimestamp()
@@ -3411,7 +3478,7 @@ export const FirebaseProvider = ({ children }) => {
       const operations = [set(answerRef, answerData)];
       
       if (isCorrect) {
-        const currentPlayerData = players[user.uid] || {};
+        const currentPlayerData = players[myPlayerId] || {};
         const currentScore = currentPlayerData.score || 0;
         operations.push(update(playerRef, { score: currentScore + 1 }));
       }
@@ -3425,7 +3492,8 @@ export const FirebaseProvider = ({ children }) => {
   };
 
   const generateAndSetDare = async () => {
-    if (!currentRoom) {
+    const activeRoom = currentRoomRef.current || currentRoom;
+    if (!activeRoom) {
       return null;
     }
     
@@ -3435,7 +3503,7 @@ export const FirebaseProvider = ({ children }) => {
       const randomIndex = Math.floor(Math.random() * daresData.length);
       const selectedDare = daresData[randomIndex];
       
-      const dareRef = ref(database, `rooms/${currentRoom}/currentDare`);
+      const dareRef = ref(database, `rooms/${activeRoom}/currentDare`);
       const dareData = {
         text: selectedDare,
         timestamp: serverTimestamp(),
@@ -3452,12 +3520,14 @@ export const FirebaseProvider = ({ children }) => {
   };
 
   const submitDareVote = async (isCompleted) => {
-    if (!currentRoom || !user) {
+    const activeRoom = currentRoomRef.current || currentRoom;
+    const myPlayerId = playerIdRef.current || playerId;
+    if (!activeRoom || !myPlayerId) {
       return false;
     }
     
     try {
-      const voteRef = ref(database, `rooms/${currentRoom}/dareVotes/${user.uid}`);
+      const voteRef = ref(database, `rooms/${activeRoom}/dareVotes/${myPlayerId}`);
       await set(voteRef, isCompleted);
       
       return true;
@@ -3468,20 +3538,22 @@ export const FirebaseProvider = ({ children }) => {
   };
 
   const processDareVotes = async () => {
-    if (!currentRoom || !gameState || gameState.hostId !== user?.uid) {
+    const activeRoom = currentRoomRef.current || currentRoom;
+    const myPlayerId = playerIdRef.current || playerId;
+    if (!activeRoom || !gameState || gameState.hostId !== myPlayerId) {
       return false;
     }
     
     try {
       const [votesSnapshot, playersSnapshot] = await Promise.all([
-        get(ref(database, `rooms/${currentRoom}/dareVotes`)),
-        get(ref(database, `rooms/${currentRoom}/players`))
+        get(ref(database, `rooms/${activeRoom}/dareVotes`)),
+        get(ref(database, `rooms/${activeRoom}/players`))
       ]);
       
       const votes = votesSnapshot.val() || {};
-      const players = playersSnapshot.val() || {};
+      const roomPlayers = playersSnapshot.val() || {};
       
-      const playerIds = Object.keys(players);
+      const playerIds = Object.keys(roomPlayers);
       const votedIds = Object.keys(votes);
       
       if (votedIds.length >= playerIds.length) {
@@ -3493,14 +3565,14 @@ export const FirebaseProvider = ({ children }) => {
         const operations = [];
         
         if (majority && darePlayerId) {
-          const playerData = players[darePlayerId];
+          const playerData = roomPlayers[darePlayerId];
           
           if (playerData) {
             const currentScore = playerData.score || 0;
             const darePoints = 250;
             
             operations.push(
-              update(ref(database, `rooms/${currentRoom}/players/${darePlayerId}`), {
+              update(ref(database, `rooms/${activeRoom}/players/${darePlayerId}`), {
                 score: currentScore + darePoints
               })
             );
@@ -3508,7 +3580,7 @@ export const FirebaseProvider = ({ children }) => {
         }
         
         operations.push(
-          update(ref(database, `rooms/${currentRoom}`), {
+          update(ref(database, `rooms/${activeRoom}`), {
             currentDare: null,
             dareVotes: null,
             performingDare: false,
@@ -3539,9 +3611,12 @@ export const FirebaseProvider = ({ children }) => {
     setError(null);
   };
 
+  const activePlayerId = playerIdRef.current || playerId;
+
   // Context Value
   const value = {
     user,
+    playerId: activePlayerId,
     isLoading,
     isConnected,
     currentRoom,
@@ -3633,11 +3708,12 @@ export const FirebaseProvider = ({ children }) => {
     removePlayerFromRoom,
     signInAnonymouslyIfNeeded,
     isReady,
-    isHost: gameState?.hostId === user?.uid,
+    isHost: gameState?.hostId === activePlayerId,
     
     startGame,
     updateGameState,
     updatePlayerData,
+    sendLobbyReadyReminder,
     submitAnswer,
     getLeaderboard: getLeaderboardPlayers,
     

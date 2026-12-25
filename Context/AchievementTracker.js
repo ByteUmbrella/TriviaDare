@@ -1,6 +1,15 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ref, get, set } from 'firebase/database';
-import { unlockAchievementHelper, loadAchievements, getUnacknowledgedAchievements } from './AchievementModal';
+import { unlockAchievementHelper, loadAchievements } from './AchievementModal';
+
+const ACKED_ACHIEVEMENTS_KEY = '@triviadare_acked_achievements_v1';
+
+const isSignedInUser = (ctx) => {
+  const user = ctx?.user;
+  if (!user || user.isAnonymous) return false;
+  if (typeof ctx?.isAuthenticated === 'boolean') return ctx.isAuthenticated;
+  return Boolean(user.email || (Array.isArray(user.providerData) && user.providerData.length > 0));
+};
 
 class AchievementTracker {
   constructor() {
@@ -22,58 +31,58 @@ class AchievementTracker {
       quickestDareTime: null,
       lightningAnswerAchieved: false,
     };
-    
+
     this.lastCheckTime = 0;
     this.checkCooldown = 3000;
     this.recentlyUnlocked = new Set();
     this.isChecking = false;
-    
+
     this.isFirebaseEnabled = false;
     this.firebaseContext = null;
     this.lastFirebaseSync = 0;
     this.syncCooldown = 10000;
   }
 
+  canTrackAchievements() {
+    return Boolean(this.isFirebaseEnabled && this.firebaseContext && isSignedInUser(this.firebaseContext));
+  }
+
   async initializeWithFirebase(firebaseContext = null) {
     try {
-      if (firebaseContext && firebaseContext.user && !firebaseContext.user.isAnonymous) {
+      if (isSignedInUser(firebaseContext)) {
         this.firebaseContext = {
           user: firebaseContext.user,
           database: firebaseContext.database,
-          isAuthenticated: firebaseContext.isAuthenticated,
+          isAuthenticated: true,
           userProfile: firebaseContext.userProfile,
-          syncAchievementToFirebase: firebaseContext.syncAchievementToFirebase
+          syncAchievementToFirebase: firebaseContext.syncAchievementToFirebase,
         };
         this.isFirebaseEnabled = true;
-        
+
         await this.loadStats();
         await this.syncWithFirebase();
       } else {
-        this.isFirebaseEnabled = false;
-        this.firebaseContext = null;
-        await this.loadStats();
+        await this.clearFirebaseState();
       }
     } catch (error) {
       console.error('[AchievementTracker] Error initializing with Firebase:', error);
-      this.isFirebaseEnabled = false;
-      this.firebaseContext = null;
-      await this.loadStats();
+      await this.clearFirebaseState();
     }
   }
 
   async syncNewAchievementToFirebase(achievementId) {
-    if (!this.isFirebaseEnabled || !this.firebaseContext) return;
-    
+    if (!this.canTrackAchievements()) return;
+
     try {
       if (this.firebaseContext.syncAchievementToFirebase) {
         await this.firebaseContext.syncAchievementToFirebase(achievementId);
       } else if (this.firebaseContext.database && this.firebaseContext.user) {
         const achievementRef = ref(
-          this.firebaseContext.database, 
+          this.firebaseContext.database,
           `users/${this.firebaseContext.user.uid}/achievements/${achievementId}`
         );
         await set(achievementRef, {
-          unlockedDate: new Date().toISOString()
+          unlockedDate: new Date().toISOString(),
         });
       }
     } catch (error) {
@@ -82,33 +91,25 @@ class AchievementTracker {
   }
 
   async loadStatsFromFirebase() {
-    if (!this.isFirebaseEnabled || !this.firebaseContext) {
-      return null;
-    }
+    if (!this.canTrackAchievements()) return null;
 
     try {
       const database = this.firebaseContext.database;
-      if (!database) {
-        return null;
-      }
-      
+      if (!database) return null;
+
       const statsRef = ref(database, `users/${this.firebaseContext.user.uid}/achievementStats`);
       const snapshot = await get(statsRef);
-      
+
       if (snapshot.exists()) {
         const firebaseStats = snapshot.val();
-        
-        const parsedStats = {
+        return {
           ...firebaseStats,
           purchasedPacks: firebaseStats.purchasedPacks ? JSON.parse(firebaseStats.purchasedPacks) : [],
           usedPacks: firebaseStats.usedPacks ? JSON.parse(firebaseStats.usedPacks) : [],
-          uniquePlayers: firebaseStats.uniquePlayers ? JSON.parse(firebaseStats.uniquePlayers) : []
+          uniquePlayers: firebaseStats.uniquePlayers ? JSON.parse(firebaseStats.uniquePlayers) : [],
         };
-        
-        return parsedStats;
-      } else {
-        return null;
       }
+      return null;
     } catch (error) {
       console.error('[AchievementTracker] Error loading stats from Firebase:', error);
       return null;
@@ -116,26 +117,21 @@ class AchievementTracker {
   }
 
   async saveStatsToFirebase() {
-    if (!this.isFirebaseEnabled || !this.firebaseContext) {
-      return false;
-    }
+    if (!this.canTrackAchievements()) return false;
 
     try {
       const database = this.firebaseContext.database;
-      if (!database) {
-        return false;
-      }
-      
+      if (!database) return false;
+
       const statsRef = ref(database, `users/${this.firebaseContext.user.uid}/achievementStats`);
-      
       const firebaseStats = {
         ...this.gameStats,
         purchasedPacks: JSON.stringify(Array.from(this.gameStats.purchasedPacks || [])),
         usedPacks: JSON.stringify(Array.from(this.gameStats.usedPacks || [])),
         uniquePlayers: JSON.stringify(Array.from(this.gameStats.uniquePlayers || [])),
-        lastSyncedAt: new Date().toISOString()
+        lastSyncedAt: new Date().toISOString(),
       };
-      
+
       await set(statsRef, firebaseStats);
       return true;
     } catch (error) {
@@ -147,80 +143,75 @@ class AchievementTracker {
   mergeStats(localStats, firebaseStats) {
     if (!firebaseStats) return localStats;
     if (!localStats) return firebaseStats;
-    
-    const merged = {
+
+    return {
       gamesPlayed: Math.max(localStats.gamesPlayed || 0, firebaseStats.gamesPlayed || 0),
-      currentCorrectStreak: Math.max(localStats.currentCorrectStreak || 0, firebaseStats.currentCorrectStreak || 0),
+      currentCorrectStreak: Math.max(
+        localStats.currentCorrectStreak || 0,
+        firebaseStats.currentCorrectStreak || 0
+      ),
       maxCorrectStreak: Math.max(localStats.maxCorrectStreak || 0, firebaseStats.maxCorrectStreak || 0),
       perfectGames: Math.max(localStats.perfectGames || 0, firebaseStats.perfectGames || 0),
       daresCompleted: Math.max(localStats.daresCompleted || 0, firebaseStats.daresCompleted || 0),
-      triviaOnlyGamesCompleted: Math.max(localStats.triviaOnlyGamesCompleted || 0, firebaseStats.triviaOnlyGamesCompleted || 0),
-      daresOnlyGamesCompleted: Math.max(localStats.daresOnlyGamesCompleted || 0, firebaseStats.daresOnlyGamesCompleted || 0),
-      triviaDareGamesCompleted: Math.max(localStats.triviaDareGamesCompleted || 0, firebaseStats.triviaDareGamesCompleted || 0),
+      triviaOnlyGamesCompleted: Math.max(
+        localStats.triviaOnlyGamesCompleted || 0,
+        firebaseStats.triviaOnlyGamesCompleted || 0
+      ),
+      daresOnlyGamesCompleted: Math.max(
+        localStats.daresOnlyGamesCompleted || 0,
+        firebaseStats.daresOnlyGamesCompleted || 0
+      ),
+      triviaDareGamesCompleted: Math.max(
+        localStats.triviaDareGamesCompleted || 0,
+        firebaseStats.triviaDareGamesCompleted || 0
+      ),
       gamesInCurrentSession: localStats.gamesInCurrentSession || 0,
-      lightningAnswerAchieved: localStats.lightningAnswerAchieved || firebaseStats.lightningAnswerAchieved || false,
+      lightningAnswerAchieved:
+        localStats.lightningAnswerAchieved || firebaseStats.lightningAnswerAchieved || false,
       currentGameWrongAnswers: localStats.currentGameWrongAnswers || 0,
-      
       fastestAnswerTime: (() => {
         const local = localStats.fastestAnswerTime;
-        const firebase = firebaseStats.fastestAnswerTime;
-        if (!local) return firebase;
-        if (!firebase) return local;
-        return Math.min(local, firebase);
+        const fb = firebaseStats.fastestAnswerTime;
+        if (!local) return fb;
+        if (!fb) return local;
+        return Math.min(local, fb);
       })(),
-      
       quickestDareTime: (() => {
         const local = localStats.quickestDareTime;
-        const firebase = firebaseStats.quickestDareTime;
-        if (!local) return firebase;
-        if (!firebase) return local;
-        return Math.min(local, firebase);
+        const fb = firebaseStats.quickestDareTime;
+        if (!local) return fb;
+        if (!fb) return local;
+        return Math.min(local, fb);
       })(),
-      
       purchasedPacks: new Set([
-        ...(Array.from(localStats.purchasedPacks || [])),
-        ...(firebaseStats.purchasedPacks || [])
+        ...Array.from(localStats.purchasedPacks || []),
+        ...(firebaseStats.purchasedPacks || []),
       ]),
-      
       usedPacks: new Set([
-        ...(Array.from(localStats.usedPacks || [])),
-        ...(firebaseStats.usedPacks || [])
+        ...Array.from(localStats.usedPacks || []),
+        ...(firebaseStats.usedPacks || []),
       ]),
-      
       uniquePlayers: new Set([
-        ...(Array.from(localStats.uniquePlayers || [])),
-        ...(firebaseStats.uniquePlayers || [])
-      ])
+        ...Array.from(localStats.uniquePlayers || []),
+        ...(firebaseStats.uniquePlayers || []),
+      ]),
     };
-    
-    return merged;
   }
 
   async syncWithFirebase() {
-    if (!this.isFirebaseEnabled || !this.firebaseContext) {
-      return false;
-    }
+    if (!this.canTrackAchievements()) return false;
 
     const now = Date.now();
-    if (now - this.lastFirebaseSync < this.syncCooldown) {
-      return false;
-    }
+    if (now - this.lastFirebaseSync < this.syncCooldown) return false;
 
     try {
       const firebaseStats = await this.loadStatsFromFirebase();
-      
       if (firebaseStats) {
-        const mergedStats = this.mergeStats(this.gameStats, firebaseStats);
-        this.gameStats = mergedStats;
+        this.gameStats = this.mergeStats(this.gameStats, firebaseStats);
         await this.saveStatsLocally();
       }
-      
       const success = await this.saveStatsToFirebase();
-      
-      if (success) {
-        this.lastFirebaseSync = now;
-      }
-      
+      if (success) this.lastFirebaseSync = now;
       return success;
     } catch (error) {
       console.error('[AchievementTracker] Error syncing with Firebase:', error);
@@ -229,6 +220,7 @@ class AchievementTracker {
   }
 
   async loadStats() {
+    if (!this.canTrackAchievements()) return;
     try {
       const savedStats = await AsyncStorage.getItem('gameStats');
       if (savedStats) {
@@ -238,7 +230,7 @@ class AchievementTracker {
           ...parsed,
           uniquePlayers: new Set(parsed.uniquePlayers || []),
           purchasedPacks: new Set(parsed.purchasedPacks || []),
-          usedPacks: new Set(parsed.usedPacks || [])
+          usedPacks: new Set(parsed.usedPacks || []),
         };
       }
     } catch (error) {
@@ -247,12 +239,13 @@ class AchievementTracker {
   }
 
   async saveStatsLocally() {
+    if (!this.canTrackAchievements()) return;
     try {
       const statsToSave = {
         ...this.gameStats,
         uniquePlayers: Array.from(this.gameStats.uniquePlayers),
         purchasedPacks: Array.from(this.gameStats.purchasedPacks),
-        usedPacks: Array.from(this.gameStats.usedPacks)
+        usedPacks: Array.from(this.gameStats.usedPacks),
       };
       await AsyncStorage.setItem('gameStats', JSON.stringify(statsToSave));
     } catch (error) {
@@ -261,22 +254,18 @@ class AchievementTracker {
   }
 
   async saveStats() {
+    if (!this.canTrackAchievements()) return;
     try {
       await this.saveStatsLocally();
-      
-      if (this.isFirebaseEnabled && this.firebaseContext) {
-        const now = Date.now();
-        if (now - this.lastFirebaseSync >= this.syncCooldown) {
-          this.saveStatsToFirebase()
-            .then(success => {
-              if (success) {
-                this.lastFirebaseSync = now;
-              }
-            })
-            .catch(error => {
-              console.error('[AchievementTracker] Background Firebase sync failed:', error);
-            });
-        }
+      const now = Date.now();
+      if (now - this.lastFirebaseSync >= this.syncCooldown) {
+        this.saveStatsToFirebase()
+          .then((success) => {
+            if (success) this.lastFirebaseSync = now;
+          })
+          .catch((error) => {
+            console.error('[AchievementTracker] Background Firebase sync failed:', error);
+          });
       }
     } catch (error) {
       console.error('[AchievementTracker] Error saving stats:', error);
@@ -284,19 +273,12 @@ class AchievementTracker {
   }
 
   async unlockAchievement(achievementId) {
+    if (!this.canTrackAchievements()) return null;
     try {
-      let result;
-      
-      if (this.isFirebaseEnabled && this.firebaseContext) {
-        result = await unlockAchievementHelper(achievementId, this.firebaseContext);
-      } else {
-        result = await unlockAchievementHelper(achievementId);
-      }
-      
+      const result = await unlockAchievementHelper(achievementId, this.firebaseContext);
       if (result) {
         await this.syncNewAchievementToFirebase(achievementId);
       }
-      
       return result;
     } catch (error) {
       console.error('[AchievementTracker] Error unlocking achievement:', achievementId, error);
@@ -305,153 +287,87 @@ class AchievementTracker {
   }
 
   async checkAndUnlockAchievements() {
+    if (!this.canTrackAchievements()) return;
+
     const now = Date.now();
-    
-    if (now - this.lastCheckTime < this.checkCooldown) {
-      return;
-    }
-    
-    if (this.isChecking) {
-      return;
-    }
-    
+    if (now - this.lastCheckTime < this.checkCooldown || this.isChecking) return;
+
     this.isChecking = true;
     this.lastCheckTime = now;
-    
+
     try {
       const achievementsToUnlock = [];
 
-      if (this.gameStats.gamesPlayed >= 1 && !this.recentlyUnlocked.has('first_game')) {
-        achievementsToUnlock.push('first_game');
-      }
-
-      if (this.gameStats.gamesPlayed >= 10 && !this.recentlyUnlocked.has('trivia_master')) {
-        achievementsToUnlock.push('trivia_master');
-      }
-      if (this.gameStats.gamesPlayed >= 25 && !this.recentlyUnlocked.has('games_25')) {
-        achievementsToUnlock.push('games_25');
-      }
-      if (this.gameStats.gamesPlayed >= 50 && !this.recentlyUnlocked.has('games_50')) {
-        achievementsToUnlock.push('games_50');
-      }
-      if (this.gameStats.gamesPlayed >= 100 && !this.recentlyUnlocked.has('games_100')) {
-        achievementsToUnlock.push('games_100');
-      }
+      if (this.gameStats.gamesPlayed >= 1 && !this.recentlyUnlocked.has('first_game')) achievementsToUnlock.push('first_game');
+      if (this.gameStats.gamesPlayed >= 10 && !this.recentlyUnlocked.has('trivia_master')) achievementsToUnlock.push('trivia_master');
+      if (this.gameStats.gamesPlayed >= 25 && !this.recentlyUnlocked.has('games_25')) achievementsToUnlock.push('games_25');
+      if (this.gameStats.gamesPlayed >= 50 && !this.recentlyUnlocked.has('games_50')) achievementsToUnlock.push('games_50');
+      if (this.gameStats.gamesPlayed >= 100 && !this.recentlyUnlocked.has('games_100')) achievementsToUnlock.push('games_100');
 
       if (this.gameStats.daresOnlyGamesCompleted >= 1) {
-        if (!this.recentlyUnlocked.has('dares_only')) {
-          achievementsToUnlock.push('dares_only');
-        }
-        if (!this.recentlyUnlocked.has('dares_only_debut')) {
-          achievementsToUnlock.push('dares_only_debut');
-        }
+        if (!this.recentlyUnlocked.has('dares_only')) achievementsToUnlock.push('dares_only');
+        if (!this.recentlyUnlocked.has('dares_only_debut')) achievementsToUnlock.push('dares_only_debut');
       }
-      if (this.gameStats.daresOnlyGamesCompleted >= 10 && !this.recentlyUnlocked.has('dares_only_master')) {
-        achievementsToUnlock.push('dares_only_master');
-      }
-      
-      if (this.gameStats.triviaOnlyGamesCompleted >= 1 && !this.recentlyUnlocked.has('trivia_only_debut')) {
-        achievementsToUnlock.push('trivia_only_debut');
-      }
-      if (this.gameStats.triviaOnlyGamesCompleted >= 10 && !this.recentlyUnlocked.has('trivia_only_master')) {
-        achievementsToUnlock.push('trivia_only_master');
-      }
+      if (this.gameStats.daresOnlyGamesCompleted >= 10 && !this.recentlyUnlocked.has('dares_only_master')) achievementsToUnlock.push('dares_only_master');
 
-      if (this.gameStats.triviaDareGamesCompleted >= 5 && 
-          this.gameStats.triviaOnlyGamesCompleted >= 5 && 
-          this.gameStats.daresOnlyGamesCompleted >= 5 &&
-          !this.recentlyUnlocked.has('mixed_master')) {
+      if (this.gameStats.triviaOnlyGamesCompleted >= 1 && !this.recentlyUnlocked.has('trivia_only_debut')) achievementsToUnlock.push('trivia_only_debut');
+      if (this.gameStats.triviaOnlyGamesCompleted >= 10 && !this.recentlyUnlocked.has('trivia_only_master')) achievementsToUnlock.push('trivia_only_master');
+
+      if (
+        this.gameStats.triviaDareGamesCompleted >= 5 &&
+        this.gameStats.triviaOnlyGamesCompleted >= 5 &&
+        this.gameStats.daresOnlyGamesCompleted >= 5 &&
+        !this.recentlyUnlocked.has('mixed_master')
+      ) {
         achievementsToUnlock.push('mixed_master');
       }
 
-      if (this.gameStats.maxCorrectStreak >= 5 && !this.recentlyUnlocked.has('streak_5')) {
-        achievementsToUnlock.push('streak_5');
-      }
-      if (this.gameStats.maxCorrectStreak >= 10 && !this.recentlyUnlocked.has('streak_10')) {
-        achievementsToUnlock.push('streak_10');
-      }
-      if (this.gameStats.maxCorrectStreak >= 25 && !this.recentlyUnlocked.has('streak_25')) {
-        achievementsToUnlock.push('streak_25');
-      }
+      if (this.gameStats.maxCorrectStreak >= 5 && !this.recentlyUnlocked.has('streak_5')) achievementsToUnlock.push('streak_5');
+      if (this.gameStats.maxCorrectStreak >= 10 && !this.recentlyUnlocked.has('streak_10')) achievementsToUnlock.push('streak_10');
+      if (this.gameStats.maxCorrectStreak >= 25 && !this.recentlyUnlocked.has('streak_25')) achievementsToUnlock.push('streak_25');
 
-      if (this.gameStats.perfectGames >= 1 && !this.recentlyUnlocked.has('perfect_game')) {
-        achievementsToUnlock.push('perfect_game');
-      }
+      if (this.gameStats.perfectGames >= 1 && !this.recentlyUnlocked.has('perfect_game')) achievementsToUnlock.push('perfect_game');
 
       if (this.gameStats.fastestAnswerTime && this.gameStats.fastestAnswerTime < 3000 && !this.recentlyUnlocked.has('speed_demon')) {
         achievementsToUnlock.push('speed_demon');
       }
-      if (this.gameStats.lightningAnswerAchieved && !this.recentlyUnlocked.has('lightning_round')) {
-        achievementsToUnlock.push('lightning_round');
-      }
+      if (this.gameStats.lightningAnswerAchieved && !this.recentlyUnlocked.has('lightning_round')) achievementsToUnlock.push('lightning_round');
 
-      if (this.gameStats.daresCompleted >= 10 && !this.recentlyUnlocked.has('dare_enthusiast')) {
-        achievementsToUnlock.push('dare_enthusiast');
-      }
-      if (this.gameStats.daresCompleted >= 25 && !this.recentlyUnlocked.has('dare_master')) {
-        achievementsToUnlock.push('dare_master');
-      }
-      if (this.gameStats.daresCompleted >= 50 && !this.recentlyUnlocked.has('dare_legend')) {
-        achievementsToUnlock.push('dare_legend');
-      }
+      if (this.gameStats.daresCompleted >= 10 && !this.recentlyUnlocked.has('dare_enthusiast')) achievementsToUnlock.push('dare_enthusiast');
+      if (this.gameStats.daresCompleted >= 25 && !this.recentlyUnlocked.has('dare_master')) achievementsToUnlock.push('dare_master');
+      if (this.gameStats.daresCompleted >= 50 && !this.recentlyUnlocked.has('dare_legend')) achievementsToUnlock.push('dare_legend');
 
       if (this.gameStats.quickestDareTime && this.gameStats.quickestDareTime < 10000 && !this.recentlyUnlocked.has('quick_dare')) {
         achievementsToUnlock.push('quick_dare');
       }
 
-      if (this.gameStats.gamesInCurrentSession >= 3 && !this.recentlyUnlocked.has('session_player')) {
-        achievementsToUnlock.push('session_player');
-      }
-      if (this.gameStats.gamesInCurrentSession >= 5 && !this.recentlyUnlocked.has('marathon_player')) {
-        achievementsToUnlock.push('marathon_player');
-      }
+      if (this.gameStats.gamesInCurrentSession >= 3 && !this.recentlyUnlocked.has('session_player')) achievementsToUnlock.push('session_player');
+      if (this.gameStats.gamesInCurrentSession >= 5 && !this.recentlyUnlocked.has('marathon_player')) achievementsToUnlock.push('marathon_player');
 
-      if (this.gameStats.usedPacks.size >= 3 && !this.recentlyUnlocked.has('pack_explorer')) {
-        achievementsToUnlock.push('pack_explorer');
-      }
+      if (this.gameStats.usedPacks.size >= 3 && !this.recentlyUnlocked.has('pack_explorer')) achievementsToUnlock.push('pack_explorer');
 
-      if (this.gameStats.purchasedPacks.size >= 1 && !this.recentlyUnlocked.has('pack_collector')) {
-        achievementsToUnlock.push('pack_collector');
-      }
-      if (this.gameStats.purchasedPacks.size >= 3 && !this.recentlyUnlocked.has('pack_enthusiast')) {
-        achievementsToUnlock.push('pack_enthusiast');
-      }
-      if (this.gameStats.purchasedPacks.size >= 5 && !this.recentlyUnlocked.has('pack_library')) {
-        achievementsToUnlock.push('pack_library');
-      }
+      if (this.gameStats.purchasedPacks.size >= 1 && !this.recentlyUnlocked.has('pack_collector')) achievementsToUnlock.push('pack_collector');
+      if (this.gameStats.purchasedPacks.size >= 3 && !this.recentlyUnlocked.has('pack_enthusiast')) achievementsToUnlock.push('pack_enthusiast');
+      if (this.gameStats.purchasedPacks.size >= 5 && !this.recentlyUnlocked.has('pack_library')) achievementsToUnlock.push('pack_library');
 
       const TOTAL_PACKS_AVAILABLE = 10;
       if (this.gameStats.purchasedPacks.size >= TOTAL_PACKS_AVAILABLE && !this.recentlyUnlocked.has('pack_completionist')) {
         achievementsToUnlock.push('pack_completionist');
       }
 
-      if (achievementsToUnlock.length > 0) {
-        for (let i = 0; i < achievementsToUnlock.length; i++) {
-          const achievementId = achievementsToUnlock[i];
-          
-          try {
-            const result = await this.unlockAchievement(achievementId);
-            
-            if (result) {
-              this.recentlyUnlocked.add(achievementId);
-              
-              setTimeout(() => {
-                this.recentlyUnlocked.delete(achievementId);
-              }, 60000);
-            }
-            
-            if (i < achievementsToUnlock.length - 1) {
-              await new Promise(resolve => setTimeout(resolve, 200));
-            }
-            
-          } catch (error) {
-            console.error(`[AchievementTracker] Error unlocking achievement ${achievementId}:`, error);
-          }
+      for (let i = 0; i < achievementsToUnlock.length; i++) {
+        const achievementId = achievementsToUnlock[i];
+        const result = await this.unlockAchievement(achievementId);
+        if (result) {
+          this.recentlyUnlocked.add(achievementId);
+          setTimeout(() => this.recentlyUnlocked.delete(achievementId), 60000);
+        }
+        if (i < achievementsToUnlock.length - 1) {
+          await new Promise((resolve) => setTimeout(resolve, 200));
         }
       }
 
       await this.checkCompletionistAchievement();
-      
     } catch (error) {
       console.error('[AchievementTracker] Error in checkAndUnlockAchievements:', error);
     } finally {
@@ -460,30 +376,18 @@ class AchievementTracker {
   }
 
   async checkCompletionistAchievement() {
-    if (this.recentlyUnlocked.has('completionist')) {
-      return;
-    }
-    
+    if (!this.canTrackAchievements() || this.recentlyUnlocked.has('completionist')) return;
+
     try {
-      let achievements;
-      
-      if (this.isFirebaseEnabled && this.firebaseContext) {
-        achievements = await loadAchievements(this.firebaseContext);
-      } else {
-        achievements = await loadAchievements();
-      }
-      
-      const nonCompletionistAchievements = achievements.filter(a => a.id !== 'completionist');
-      const unlockedNonCompletionist = nonCompletionistAchievements.filter(a => a.unlocked);
-      
-      if (unlockedNonCompletionist.length === nonCompletionistAchievements.length) {
+      const achievements = await loadAchievements(this.firebaseContext);
+      const nonCompletionist = achievements.filter((a) => a.id !== 'completionist');
+      const unlocked = nonCompletionist.filter((a) => a.unlocked);
+
+      if (unlocked.length === nonCompletionist.length) {
         const result = await this.unlockAchievement('completionist');
         if (result) {
           this.recentlyUnlocked.add('completionist');
-          
-          setTimeout(() => {
-            this.recentlyUnlocked.delete('completionist');
-          }, 120000);
+          setTimeout(() => this.recentlyUnlocked.delete('completionist'), 120000);
         }
       }
     } catch (error) {
@@ -495,229 +399,153 @@ class AchievementTracker {
     this.isFirebaseEnabled = false;
     this.firebaseContext = null;
     this.lastFirebaseSync = 0;
+    this.recentlyUnlocked.clear();
   }
-  
+
   async trackGameStart(players, gameMode = 'TriviaDare', packName = null) {
+    if (!this.canTrackAchievements()) return;
     await this.loadStats();
-    
-    players.forEach(player => this.gameStats.uniquePlayers.add(player));
-    
-    if (packName) {
-      this.gameStats.usedPacks.add(packName);
-    }
-    
+    players.forEach((player) => this.gameStats.uniquePlayers.add(player));
+    if (packName) this.gameStats.usedPacks.add(packName);
     this.gameStats.currentGameWrongAnswers = 0;
-    
     await this.saveStats();
     await this.checkGameStartAchievements();
   }
 
   async checkGameStartAchievements() {
-    const achievementsToCheck = [];
-    
+    if (!this.canTrackAchievements()) return;
     if (this.gameStats.usedPacks.size >= 3 && !this.recentlyUnlocked.has('pack_explorer')) {
-      achievementsToCheck.push('pack_explorer');
-    }
-    
-    if (achievementsToCheck.length > 0) {
-      for (const achievementId of achievementsToCheck) {
-        const result = await this.unlockAchievement(achievementId);
-        if (result) {
-          this.recentlyUnlocked.add(achievementId);
-          setTimeout(() => this.recentlyUnlocked.delete(achievementId), 60000);
-        }
+      const result = await this.unlockAchievement('pack_explorer');
+      if (result) {
+        this.recentlyUnlocked.add('pack_explorer');
+        setTimeout(() => this.recentlyUnlocked.delete('pack_explorer'), 60000);
       }
     }
   }
 
   async trackGameComplete(gameMode = 'TriviaDare') {
+    if (!this.canTrackAchievements()) return;
     await this.loadStats();
-    
+
     this.gameStats.gamesPlayed++;
     this.gameStats.gamesInCurrentSession++;
-    
-    switch(gameMode) {
-      case 'DaresONLY':
-        this.gameStats.daresOnlyGamesCompleted++;
-        break;
-      case 'TriviaONLY':
-        this.gameStats.triviaOnlyGamesCompleted++;
-        break;
-      case 'TriviaDare':
-      default:
-        this.gameStats.triviaDareGamesCompleted++;
-        break;
-    }
-    
-    if (this.gameStats.currentGameWrongAnswers === 0) {
-      this.gameStats.perfectGames++;
-    }
-    
+
+    const normalizedMode = (gameMode || 'TriviaDare').toLowerCase();
+    if (normalizedMode === 'daresonly') this.gameStats.daresOnlyGamesCompleted++;
+    else if (normalizedMode === 'triviaonly') this.gameStats.triviaOnlyGamesCompleted++;
+    else this.gameStats.triviaDareGamesCompleted++;
+
+    if (this.gameStats.currentGameWrongAnswers === 0) this.gameStats.perfectGames++;
+
     await this.saveStats();
     await this.checkGameCompletionAchievements();
   }
 
   async checkGameCompletionAchievements() {
-    const achievementsToCheck = [];
-    
-    if (this.gameStats.gamesPlayed >= 1 && !this.recentlyUnlocked.has('first_game')) {
-      achievementsToCheck.push('first_game');
-    }
-    if (this.gameStats.gamesPlayed >= 10 && !this.recentlyUnlocked.has('trivia_master')) {
-      achievementsToCheck.push('trivia_master');
-    }
-    if (this.gameStats.gamesPlayed >= 25 && !this.recentlyUnlocked.has('games_25')) {
-      achievementsToCheck.push('games_25');
-    }
-    if (this.gameStats.gamesPlayed >= 50 && !this.recentlyUnlocked.has('games_50')) {
-      achievementsToCheck.push('games_50');
-    }
-    if (this.gameStats.gamesPlayed >= 100 && !this.recentlyUnlocked.has('games_100')) {
-      achievementsToCheck.push('games_100');
-    }
-    
-    if (this.gameStats.perfectGames >= 1 && !this.recentlyUnlocked.has('perfect_game')) {
-      achievementsToCheck.push('perfect_game');
-    }
-    
-    if (this.gameStats.gamesInCurrentSession >= 3 && !this.recentlyUnlocked.has('session_player')) {
-      achievementsToCheck.push('session_player');
-    }
-    if (this.gameStats.gamesInCurrentSession >= 5 && !this.recentlyUnlocked.has('marathon_player')) {
-      achievementsToCheck.push('marathon_player');
-    }
-    
+    if (!this.canTrackAchievements()) return;
+    const toCheck = [];
+    if (this.gameStats.gamesPlayed >= 1 && !this.recentlyUnlocked.has('first_game')) toCheck.push('first_game');
+    if (this.gameStats.gamesPlayed >= 10 && !this.recentlyUnlocked.has('trivia_master')) toCheck.push('trivia_master');
+    if (this.gameStats.gamesPlayed >= 25 && !this.recentlyUnlocked.has('games_25')) toCheck.push('games_25');
+    if (this.gameStats.gamesPlayed >= 50 && !this.recentlyUnlocked.has('games_50')) toCheck.push('games_50');
+    if (this.gameStats.gamesPlayed >= 100 && !this.recentlyUnlocked.has('games_100')) toCheck.push('games_100');
+    if (this.gameStats.perfectGames >= 1 && !this.recentlyUnlocked.has('perfect_game')) toCheck.push('perfect_game');
+    if (this.gameStats.gamesInCurrentSession >= 3 && !this.recentlyUnlocked.has('session_player')) toCheck.push('session_player');
+    if (this.gameStats.gamesInCurrentSession >= 5 && !this.recentlyUnlocked.has('marathon_player')) toCheck.push('marathon_player');
     if (this.gameStats.daresOnlyGamesCompleted >= 1) {
-      if (!this.recentlyUnlocked.has('dares_only')) achievementsToCheck.push('dares_only');
-      if (!this.recentlyUnlocked.has('dares_only_debut')) achievementsToCheck.push('dares_only_debut');
+      if (!this.recentlyUnlocked.has('dares_only')) toCheck.push('dares_only');
+      if (!this.recentlyUnlocked.has('dares_only_debut')) toCheck.push('dares_only_debut');
     }
-    if (this.gameStats.triviaOnlyGamesCompleted >= 1 && !this.recentlyUnlocked.has('trivia_only_debut')) {
-      achievementsToCheck.push('trivia_only_debut');
-    }
-    
-    if (achievementsToCheck.length > 0) {
-      for (const achievementId of achievementsToCheck) {
-        const result = await this.unlockAchievement(achievementId);
-        if (result) {
-          this.recentlyUnlocked.add(achievementId);
-          setTimeout(() => this.recentlyUnlocked.delete(achievementId), 60000);
-        }
-        await new Promise(resolve => setTimeout(resolve, 100));
+    if (this.gameStats.triviaOnlyGamesCompleted >= 1 && !this.recentlyUnlocked.has('trivia_only_debut')) toCheck.push('trivia_only_debut');
+
+    for (const id of toCheck) {
+      const result = await this.unlockAchievement(id);
+      if (result) {
+        this.recentlyUnlocked.add(id);
+        setTimeout(() => this.recentlyUnlocked.delete(id), 60000);
       }
+      await new Promise((resolve) => setTimeout(resolve, 100));
     }
   }
 
   async trackCorrectAnswer(answerTime) {
+    if (!this.canTrackAchievements()) return;
     await this.loadStats();
-    
-    this.gameStats.currentCorrectStreak++;
-    this.gameStats.maxCorrectStreak = Math.max(
-      this.gameStats.maxCorrectStreak, 
-      this.gameStats.currentCorrectStreak
-    );
 
+    this.gameStats.currentCorrectStreak++;
+    this.gameStats.maxCorrectStreak = Math.max(this.gameStats.maxCorrectStreak, this.gameStats.currentCorrectStreak);
     if (!this.gameStats.fastestAnswerTime || answerTime < this.gameStats.fastestAnswerTime) {
       this.gameStats.fastestAnswerTime = answerTime;
     }
+    if (answerTime < 2000) this.gameStats.lightningAnswerAchieved = true;
 
-    if (answerTime < 2000) {
-      this.gameStats.lightningAnswerAchieved = true;
-    }
-    
     await this.saveStats();
     await this.checkAnswerAchievements(answerTime);
   }
 
   async checkAnswerAchievements(answerTime) {
-    const achievementsToCheck = [];
-    
-    if (this.gameStats.maxCorrectStreak >= 5 && !this.recentlyUnlocked.has('streak_5')) {
-      achievementsToCheck.push('streak_5');
-    }
-    if (this.gameStats.maxCorrectStreak >= 10 && !this.recentlyUnlocked.has('streak_10')) {
-      achievementsToCheck.push('streak_10');
-    }
-    if (this.gameStats.maxCorrectStreak >= 25 && !this.recentlyUnlocked.has('streak_25')) {
-      achievementsToCheck.push('streak_25');
-    }
-    
-    if (answerTime < 3000 && !this.recentlyUnlocked.has('speed_demon')) {
-      achievementsToCheck.push('speed_demon');
-    }
-    if (answerTime < 2000 && !this.recentlyUnlocked.has('lightning_round')) {
-      achievementsToCheck.push('lightning_round');
-    }
-    
-    if (achievementsToCheck.length > 0) {
-      for (const achievementId of achievementsToCheck) {
-        const result = await this.unlockAchievement(achievementId);
-        if (result) {
-          this.recentlyUnlocked.add(achievementId);
-          setTimeout(() => this.recentlyUnlocked.delete(achievementId), 60000);
-        }
+    if (!this.canTrackAchievements()) return;
+    const toCheck = [];
+    if (this.gameStats.maxCorrectStreak >= 5 && !this.recentlyUnlocked.has('streak_5')) toCheck.push('streak_5');
+    if (this.gameStats.maxCorrectStreak >= 10 && !this.recentlyUnlocked.has('streak_10')) toCheck.push('streak_10');
+    if (this.gameStats.maxCorrectStreak >= 25 && !this.recentlyUnlocked.has('streak_25')) toCheck.push('streak_25');
+    if (answerTime < 3000 && !this.recentlyUnlocked.has('speed_demon')) toCheck.push('speed_demon');
+    if (answerTime < 2000 && !this.recentlyUnlocked.has('lightning_round')) toCheck.push('lightning_round');
+
+    for (const id of toCheck) {
+      const result = await this.unlockAchievement(id);
+      if (result) {
+        this.recentlyUnlocked.add(id);
+        setTimeout(() => this.recentlyUnlocked.delete(id), 60000);
       }
     }
   }
 
   async trackIncorrectAnswer() {
+    if (!this.canTrackAchievements()) return;
     await this.loadStats();
-    
     this.gameStats.currentCorrectStreak = 0;
     this.gameStats.currentGameWrongAnswers++;
-    
     await this.saveStats();
   }
 
   async trackDareCompleted(completionTime = null) {
+    if (!this.canTrackAchievements()) return;
     await this.loadStats();
-    
     this.gameStats.daresCompleted++;
-    
-    if (completionTime) {
-      if (!this.gameStats.quickestDareTime || completionTime < this.gameStats.quickestDareTime) {
-        this.gameStats.quickestDareTime = completionTime;
-      }
+    if (completionTime && (!this.gameStats.quickestDareTime || completionTime < this.gameStats.quickestDareTime)) {
+      this.gameStats.quickestDareTime = completionTime;
     }
-    
     await this.saveStats();
     await this.checkDareAchievements(completionTime);
   }
 
   async checkDareAchievements(completionTime) {
-    const achievementsToCheck = [];
-    
-    if (this.gameStats.daresCompleted >= 10 && !this.recentlyUnlocked.has('dare_enthusiast')) {
-      achievementsToCheck.push('dare_enthusiast');
-    }
-    if (this.gameStats.daresCompleted >= 25 && !this.recentlyUnlocked.has('dare_master')) {
-      achievementsToCheck.push('dare_master');
-    }
-    if (this.gameStats.daresCompleted >= 50 && !this.recentlyUnlocked.has('dare_legend')) {
-      achievementsToCheck.push('dare_legend');
-    }
-    
-    if (completionTime && completionTime < 10000 && !this.recentlyUnlocked.has('quick_dare')) {
-      achievementsToCheck.push('quick_dare');
-    }
-    
-    if (achievementsToCheck.length > 0) {
-      for (const achievementId of achievementsToCheck) {
-        const result = await this.unlockAchievement(achievementId);
-        if (result) {
-          this.recentlyUnlocked.add(achievementId);
-          setTimeout(() => this.recentlyUnlocked.delete(achievementId), 60000);
-        }
+    if (!this.canTrackAchievements()) return;
+    const toCheck = [];
+    if (this.gameStats.daresCompleted >= 10 && !this.recentlyUnlocked.has('dare_enthusiast')) toCheck.push('dare_enthusiast');
+    if (this.gameStats.daresCompleted >= 25 && !this.recentlyUnlocked.has('dare_master')) toCheck.push('dare_master');
+    if (this.gameStats.daresCompleted >= 50 && !this.recentlyUnlocked.has('dare_legend')) toCheck.push('dare_legend');
+    if (completionTime && completionTime < 10000 && !this.recentlyUnlocked.has('quick_dare')) toCheck.push('quick_dare');
+
+    for (const id of toCheck) {
+      const result = await this.unlockAchievement(id);
+      if (result) {
+        this.recentlyUnlocked.add(id);
+        setTimeout(() => this.recentlyUnlocked.delete(id), 60000);
       }
     }
   }
 
   async trackNewSession() {
+    if (!this.canTrackAchievements()) return;
     await this.loadStats();
     this.gameStats.gamesInCurrentSession = 0;
     await this.saveStats();
   }
 
   async trackPackPurchase(packId) {
+    if (!this.canTrackAchievements()) return;
     await this.loadStats();
     this.gameStats.purchasedPacks.add(packId);
     await this.saveStats();
@@ -725,45 +553,42 @@ class AchievementTracker {
   }
 
   async checkPackAchievements() {
-    const achievementsToCheck = [];
-    
-    if (this.gameStats.purchasedPacks.size >= 1 && !this.recentlyUnlocked.has('pack_collector')) {
-      achievementsToCheck.push('pack_collector');
-    }
-    if (this.gameStats.purchasedPacks.size >= 3 && !this.recentlyUnlocked.has('pack_enthusiast')) {
-      achievementsToCheck.push('pack_enthusiast');
-    }
-    if (this.gameStats.purchasedPacks.size >= 5 && !this.recentlyUnlocked.has('pack_library')) {
-      achievementsToCheck.push('pack_library');
-    }
-    
-    const TOTAL_PACKS_AVAILABLE = 10;
-    if (this.gameStats.purchasedPacks.size >= TOTAL_PACKS_AVAILABLE && !this.recentlyUnlocked.has('pack_completionist')) {
-      achievementsToCheck.push('pack_completionist');
-    }
-    
-    if (achievementsToCheck.length > 0) {
-      for (const achievementId of achievementsToCheck) {
-        const result = await this.unlockAchievement(achievementId);
-        if (result) {
-          this.recentlyUnlocked.add(achievementId);
-          setTimeout(() => this.recentlyUnlocked.delete(achievementId), 60000);
-        }
+    if (!this.canTrackAchievements()) return;
+    const toCheck = [];
+    if (this.gameStats.purchasedPacks.size >= 1 && !this.recentlyUnlocked.has('pack_collector')) toCheck.push('pack_collector');
+    if (this.gameStats.purchasedPacks.size >= 3 && !this.recentlyUnlocked.has('pack_enthusiast')) toCheck.push('pack_enthusiast');
+    if (this.gameStats.purchasedPacks.size >= 5 && !this.recentlyUnlocked.has('pack_library')) toCheck.push('pack_library');
+    if (this.gameStats.purchasedPacks.size >= 10 && !this.recentlyUnlocked.has('pack_completionist')) toCheck.push('pack_completionist');
+
+    for (const id of toCheck) {
+      const result = await this.unlockAchievement(id);
+      if (result) {
+        this.recentlyUnlocked.add(id);
+        setTimeout(() => this.recentlyUnlocked.delete(id), 60000);
       }
     }
   }
 
   async getCurrentStats() {
+    if (!this.canTrackAchievements()) {
+      return {
+        ...this.gameStats,
+        uniquePlayers: [],
+        purchasedPacks: [],
+        usedPacks: [],
+      };
+    }
     await this.loadStats();
     return {
       ...this.gameStats,
       uniquePlayers: Array.from(this.gameStats.uniquePlayers),
       purchasedPacks: Array.from(this.gameStats.purchasedPacks),
-      usedPacks: Array.from(this.gameStats.usedPacks)
+      usedPacks: Array.from(this.gameStats.usedPacks),
     };
   }
 
   async forceFullAchievementCheck() {
+    if (!this.canTrackAchievements()) return;
     this.lastCheckTime = 0;
     this.recentlyUnlocked.clear();
     this.isChecking = false;
@@ -795,12 +620,20 @@ class AchievementTracker {
       gamesInCurrentSession: 0,
       usedPacks: new Set(),
     };
-    
     this.lastCheckTime = 0;
     this.recentlyUnlocked.clear();
     this.isChecking = false;
-    
-    await this.saveStats();
+    if (this.canTrackAchievements()) {
+      await this.saveStats();
+    }
+  }
+
+  async markAllAchievementsAcknowledged() {
+    try {
+      await AsyncStorage.setItem(ACKED_ACHIEVEMENTS_KEY, JSON.stringify([]));
+    } catch {
+      // Optional helper
+    }
   }
 }
 

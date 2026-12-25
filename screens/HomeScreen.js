@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   View,
   Text,
@@ -7,48 +7,43 @@ import {
   FlatList,
   ImageBackground,
   StyleSheet,
-  ScrollView,
   Modal,
   Animated,
-  Dimensions,
   Platform,
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
   Alert,
   BackHandler,
   ToastAndroid,
-  TouchableNativeFeedback,
   Keyboard,
   ActivityIndicator,
   Easing,
-  Pressable,
-  Vibration,
   StatusBar,
+  useWindowDimensions,
+  ScrollView,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useGame } from '../Context/GameContext';
-import PopUpAlert from '../Context/PopUpAlert';
-import AchievementModal, { 
-  ACHIEVEMENTS_DATA, 
-  loadAchievements, 
-  saveAchievements, 
-  unlockAchievement,
-  getUnacknowledgedCount
-} from '../Context/AchievementModal';
-import { achievementTracker } from '../Context/AchievementTracker';
 import Icon from 'react-native-vector-icons/FontAwesome';
-import SettingsContent from '../Context/Settings';
-import { useSettings } from '../Context/Settings';
-import { Audio } from 'expo-av';
+import * as Haptics from 'expo-haptics';
 import { Asset } from 'expo-asset';
-import triviaPacks from '../Context/triviaPacks';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect } from '@react-navigation/native';
+import { signInAnonymously } from 'firebase/auth';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+import { useGame } from '../Context/GameContext';
+import PopUpAlert from '../Context/PopUpAlert';
+import AchievementModal, {
+  ACHIEVEMENTS_DATA,
+  loadAchievements,
+  getUnacknowledgedCount,
+} from '../Context/AchievementModal';
+import { achievementTracker } from '../Context/AchievementTracker';
+import SettingsContent, { useSettings } from '../Context/Settings';
+import triviaPacks from '../Context/triviaPacks';
 import StoreScreen from '../Context/StoreScreen';
 import { useFirebase } from '../Context/multiplayer/FirebaseContext';
-import { signInAnonymously } from 'firebase/auth';
 import { auth } from '../config/firebaseConfig';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LeaderboardRewards } from '../config/LeaderboardRewards';
 
 import { useTheme } from '../Context/Holiday/ThemeContext';
@@ -57,175 +52,107 @@ import { ChristmasDecorations } from '../Context/Holiday/ChristmasComponents';
 import { ValentinesDecorations } from '../Context/Holiday/ValentinesComponents';
 import { SummerDecorations } from '../Context/Holiday/SummerComponents';
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
-
-const getDeviceType = () => {
-  const aspectRatio = SCREEN_HEIGHT / SCREEN_WIDTH;
-  
-  if (Platform.OS === 'ios') {
-    if ((SCREEN_WIDTH >= 768 && SCREEN_HEIGHT >= 1024) || aspectRatio < 1.6) {
-      return 'tablet';
-    }
-  } else {
-    if (SCREEN_WIDTH >= 600 || aspectRatio < 1.6) {
-      return 'tablet';
-    }
-  }
-  
-  return 'phone';
-};
-
-const isTablet = () => getDeviceType() === 'tablet';
-
-const getScreenScale = () => {
-  if (isTablet()) {
-    return 'large';
-  } else if (SCREEN_HEIGHT < 600 || SCREEN_WIDTH < 350) {
-    return 'small';
-  } else if (SCREEN_HEIGHT < 700) {
-    return 'medium';
-  }
-  return 'normal';
-};
-
-const isAndroidExpoGo = () => {
-  return Platform.OS === 'android';
-};
-
-const responsiveFontAndroid = (phoneSize) => {
-  if (isAndroidExpoGo()) {
-    return Math.round(phoneSize * 0.65);
-  }
-  
-  const scale = getScreenScale();
-  switch (scale) {
-    case 'large': return Math.round(phoneSize * 1.3);
-    case 'small': return Math.round(phoneSize * 0.85);
-    case 'medium': return Math.round(phoneSize * 0.95);
-    default: return phoneSize;
-  }
-};
-
-const responsiveSpacingAndroid = (phoneSize) => {
-  if (isAndroidExpoGo()) {
-    return Math.round(phoneSize * 0.6);
-  }
-  
-  const scale = getScreenScale();
-  switch (scale) {
-    case 'large': return Math.round(phoneSize * 1.4);
-    case 'small': return Math.round(phoneSize * 0.8);
-    case 'medium': return Math.round(phoneSize * 0.9);
-    default: return phoneSize;
-  }
-};
-
-const responsiveSizeAndroid = (phoneSize) => {
-  if (isAndroidExpoGo()) {
-    return Math.round(phoneSize * 0.7);
-  }
-  
-  const scale = getScreenScale();
-  switch (scale) {
-    case 'large': return Math.round(phoneSize * 1.25);
-    case 'small': return Math.round(phoneSize * 0.8);
-    case 'medium': return Math.round(phoneSize * 0.9);
-    default: return phoneSize;
-  }
-};
-
-const responsiveFont = (phoneSize) => {
-  const scale = getScreenScale();
-  switch (scale) {
-    case 'large': return Math.round(phoneSize * 1.3);
-    case 'small': return Math.round(phoneSize * 0.85);
-    case 'medium': return Math.round(phoneSize * 0.95);
-    default: return phoneSize;
-  }
-};
-
-const responsiveSpacing = (phoneSize) => {
-  const scale = getScreenScale();
-  switch (scale) {
-    case 'large': return Math.round(phoneSize * 1.4);
-    case 'small': return Math.round(phoneSize * 0.8);
-    case 'medium': return Math.round(phoneSize * 0.9);
-    default: return phoneSize;
-  }
-};
-
-const responsiveSize = (phoneSize) => {
-  const scale = getScreenScale();
-  switch (scale) {
-    case 'large': return Math.round(phoneSize * 1.25);
-    case 'small': return Math.round(phoneSize * 0.8);
-    case 'medium': return Math.round(phoneSize * 0.9);
-    default: return phoneSize;
-  }
-};
-
-const getPlatformResponsiveFont = (phoneSize) => {
-  return Platform.OS === 'android' ? responsiveFontAndroid(phoneSize) : responsiveFont(phoneSize);
-};
-
-const getPlatformResponsiveSpacing = (phoneSize) => {
-  return Platform.OS === 'android' ? responsiveSpacingAndroid(phoneSize) : responsiveSpacing(phoneSize);
-};
-
-const getPlatformResponsiveSize = (phoneSize) => {
-  return Platform.OS === 'android' ? responsiveSizeAndroid(phoneSize) : responsiveSize(phoneSize);
-};
-
-const getHeaderIconSize = (baseSize) => {
-  if (Platform.OS === 'android') {
-    return Math.round(baseSize * 1.2);
-  }
-  return getPlatformResponsiveSize(baseSize);
-};
-
-const responsiveModalFont = (phoneSize) => {
-  const scale = getScreenScale();
-  switch (scale) {
-    case 'large': return Math.round(phoneSize * 1.2);
-    case 'small': return Math.round(phoneSize * 0.75);
-    case 'medium': return Math.round(phoneSize * 0.9);
-    default: return phoneSize;
-  }
-};
-
-const responsiveModalSpacing = (phoneSize) => {
-  const scale = getScreenScale();
-  switch (scale) {
-    case 'large': return Math.round(phoneSize * 1.3);
-    case 'small': return Math.round(phoneSize * 0.65);
-    case 'medium': return Math.round(phoneSize * 0.85);
-    default: return phoneSize;
-  }
-};
-
-const responsiveModalSize = (phoneSize) => {
-  const scale = getScreenScale();
-  switch (scale) {
-    case 'large': return Math.round(phoneSize * 1.2);
-    case 'small': return Math.round(phoneSize * 0.7);
-    case 'medium': return Math.round(phoneSize * 0.85);
-    default: return phoneSize;
-  }
-};
-
-const getEmptyStateHeight = () => {
-  const scale = getScreenScale();
-  const baseHeight = 120;
-  
-  switch (scale) {
-    case 'large': return Math.round(baseHeight * 1.0);
-    case 'small': return Math.min(Math.round(baseHeight * 0.5), SCREEN_HEIGHT * 0.15);
-    case 'medium': return Math.min(Math.round(baseHeight * 0.65), SCREEN_HEIGHT * 0.18);
-    default: return Math.min(Math.round(baseHeight * 0.75), SCREEN_HEIGHT * 0.2);
-  }
-};
+import { Audio as AudioModule } from '../config/AudioPlayer';
 
 const MAX_PLAYERS = 6;
+const LAST_PLAYERS_STORAGE_KEY = '@triviadare_last_players_v1';
+const MAX_SAVED_PLAYERS = 8;
+
+/* Lifted Neon Late-Night Arcade Palette */
+const ARCADE = {
+  bgDeep: '#12082E',
+  bgPlum: '#251259',
+  stageGlass: 'rgba(36, 18, 86, 0.80)',
+  slotBg: 'rgba(18, 8, 46, 0.82)',
+  gold: '#FBBF24',
+  magenta: '#F43F8E',
+  cyan: '#22D3EE',
+  mint: '#34D399',
+  violet: '#C084FC',
+  coral: '#FB7185',
+};
+
+const PODIUM_NEONS = [
+  { color: '#FBBF24', bg: 'rgba(251, 191, 36, 0.18)', text: '#14082E' },
+  { color: '#22D3EE', bg: 'rgba(34, 211, 238, 0.18)', text: '#082F49' },
+  { color: '#F472B6', bg: 'rgba(244, 114, 182, 0.18)', text: '#3B0724' },
+  { color: '#34D399', bg: 'rgba(52, 211, 153, 0.18)', text: '#052E16' },
+  { color: '#C084FC', bg: 'rgba(192, 132, 252, 0.18)', text: '#1E1B4B' },
+  { color: '#FB923C', bg: 'rgba(251, 146, 60, 0.18)', text: '#431407' },
+];
+
+const DARE_TEASERS = [
+  'Act out a famous movie scene in 10 seconds—no words!',
+  'Speak like a dramatic game-show host until your next turn.',
+  'Strike your best victory pose for a 5-second freeze.',
+  'Name 5 world capitals in 8 seconds or take the dare!',
+  'Hum a theme song until someone in the room guesses it.',
+  'Deliver a 10-second Oscar speech thanking everyone on stage.',
+];
+
+const PODIUM_TITLES = [
+  'First in the Hot Seat',
+  'Prime-Time Challenger',
+  'Wildcard Contender',
+  'Crowd Favorite',
+  'Dare Specialist',
+  'Anchor Seat • Closer',
+];
+
+const triggerHaptic = (type = 'light') => {
+  try {
+    if (type === 'success') {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    } else if (type === 'warning') {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+    } else if (type === 'medium') {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+    } else {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    }
+  } catch {
+    // Ignore on unsupported devices
+  }
+};
+
+const showToast = (message) => {
+  if (Platform.OS === 'android') {
+    try {
+      ToastAndroid.show(message, ToastAndroid.SHORT);
+    } catch (error) {
+      console.warn('Toast error:', error);
+    }
+  }
+};
+
+const chunk = (array, size) => {
+  const chunks = [];
+  for (let i = 0; i < array.length; i += size) {
+    chunks.push(array.slice(i, i + size));
+  }
+  return chunks;
+};
+
+const useResponsive = () => {
+  const { width, height } = useWindowDimensions();
+  const aspectRatio = height / Math.max(width, 1);
+  const tablet =
+    (Platform.OS === 'ios' && ((width >= 768 && height >= 1024) || aspectRatio < 1.6)) ||
+    (Platform.OS !== 'ios' && (width >= 600 || aspectRatio < 1.6));
+
+  const scaleFactor = tablet
+    ? 1.25
+    : height < 620 || width < 350
+      ? 0.86
+      : height < 720
+        ? 0.94
+        : 1;
+
+  const s = useCallback((value) => Math.round(value * scaleFactor), [scaleFactor]);
+  const f = useCallback((value) => Math.round(value * scaleFactor), [scaleFactor]);
+
+  return { width, height, tablet, s, f };
+};
 
 class PlayerListErrorBoundary extends React.Component {
   constructor(props) {
@@ -233,7 +160,7 @@ class PlayerListErrorBoundary extends React.Component {
     this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError() {
     return { hasError: true };
   }
 
@@ -245,489 +172,322 @@ class PlayerListErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <View style={{ padding: 20, alignItems: 'center' }}>
-          <Text style={{ color: '#FFD700', fontSize: 18, textAlign: 'center' }}>
+          <Text style={{ color: ARCADE.gold, fontSize: 16, textAlign: 'center' }}>
             Something went wrong with the player list. Please restart the app.
           </Text>
         </View>
       );
     }
-
     return this.props.children;
   }
 }
 
-const ImPlayingButton = ({ 
-  players, 
-  onAddPlayer, 
-  userProfile, 
-  isAuthenticated, 
-  maxPlayers = MAX_PLAYERS,
-  getEffectiveVolume 
-}) => {
-  const [currentPosition, setCurrentPosition] = useState(0);
-  const [isPressed, setIsPressed] = useState(false);
-  const mountedRef = useRef(true);
-  
-  const userNickname = userProfile?.profile?.nickname || userProfile?.username;
-  const isUserAlreadyPlaying = userNickname && players.includes(userNickname);
-  
-  const availableSlots = maxPlayers - players.length;
-  
-  const shouldShow = isAuthenticated && 
-                    !isUserAlreadyPlaying && 
-                    availableSlots > 0 && 
-                    !isPressed;
+const StageBulbRow = ({ primaryColor, secondaryColor = ARCADE.magenta, count = 12, s }) => {
+  const pulse = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    if (!shouldShow) return;
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, {
+          toValue: 1,
+          duration: 780,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }),
+        Animated.timing(pulse, {
+          toValue: 0,
+          duration: 780,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }),
+      ])
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [pulse]);
 
-    let newPosition = 0;
-    for (let i = 0; i < maxPlayers; i++) {
-      if (i >= players.length) {
-        newPosition = i;
-        break;
-      }
-    }
-    setCurrentPosition(newPosition);
-  }, [players.length, shouldShow, maxPlayers]);
-
-
-  const handlePress = async () => {
-    if (!userNickname || isPressed) return;
-    
-    setIsPressed(true);
-
-    onAddPlayer(userNickname);
-    
-
-    if (Platform.OS === 'android') {
-      try {
-        ToastAndroid.show(`${userNickname} joined the game!`, ToastAndroid.SHORT);
-      } catch (error) {
-        console.error('Error showing toast:', error);
-      }
-    }
-  };
-
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isUserAlreadyPlaying || availableSlots <= 0) {
-      setIsPressed(false);
-    } else {
-      setIsPressed(false);
-    }
-  }, [players.length, isUserAlreadyPlaying, availableSlots]);
-
-  if (!shouldShow) {
-    return null;
-  }
-
-  const itemHeight = Platform.OS === 'android' ? 40 : (isTablet() ? getPlatformResponsiveSize(64) : 44);
-  const itemSpacing = getPlatformResponsiveSpacing(4);
-  const topPosition = currentPosition * (itemHeight + (itemSpacing * 2)) + 15;
+  const evenOpacity = pulse.interpolate({ inputRange: [0, 1], outputRange: [0.35, 1] });
+  const oddOpacity = pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 0.35] });
+  const bulbs = useMemo(() => Array.from({ length: count }, (_, i) => i), [count]);
 
   return (
-    <View style={styles.imPlayingButtonContainer}>
-      <View 
+    <View style={[styles.bulbStrip, { paddingHorizontal: s(14), paddingVertical: s(6) }]}>
+      {bulbs.map((i) => {
+        const isEven = i % 2 === 0;
+        const bulbColor = isEven ? primaryColor : secondaryColor;
+        return (
+          <Animated.View
+            key={i}
+            style={{
+              width: s(6),
+              height: s(6),
+              borderRadius: s(3),
+              backgroundColor: bulbColor,
+              opacity: isEven ? evenOpacity : oddOpacity,
+              shadowColor: bulbColor,
+              shadowOffset: { width: 0, height: 0 },
+              shadowOpacity: 0.9,
+              shadowRadius: 4,
+            }}
+          />
+        );
+      })}
+    </View>
+  );
+};
+
+const PodiumSlot = ({
+  name,
+  index,
+  totalCount,
+  isSelected,
+  isReturning,
+  onSelect,
+  onRemove,
+  onMoveUp,
+  onMoveDown,
+  s,
+  f,
+}) => {
+  const appear = useRef(new Animated.Value(0)).current;
+  const neon = PODIUM_NEONS[index % PODIUM_NEONS.length];
+
+  useEffect(() => {
+    Animated.timing(appear, {
+      toValue: 1,
+      duration: 200,
+      useNativeDriver: true,
+    }).start();
+  }, [appear]);
+
+  const handleDelete = () => {
+    triggerHaptic('warning');
+    Animated.timing(appear, {
+      toValue: 0,
+      duration: 150,
+      useNativeDriver: true,
+    }).start(() => {
+      onRemove(name);
+      showToast('Player removed');
+    });
+  };
+
+  const subtitle = isSelected
+    ? 'Editing name above • Tap check to save'
+    : isReturning
+      ? `${PODIUM_TITLES[index % PODIUM_TITLES.length]} • Returning`
+      : PODIUM_TITLES[index % PODIUM_TITLES.length];
+
+  return (
+    <Animated.View style={{ opacity: appear, marginBottom: s(7) }}>
+      <TouchableOpacity
+        activeOpacity={0.82}
+        onPress={() => onSelect(name)}
         style={[
-          styles.imPlayingButtonSimple,
+          styles.podiumRow,
           {
-            top: topPosition
-          }
+            paddingVertical: s(9),
+            paddingHorizontal: s(11),
+            borderRadius: s(14),
+            borderColor: isSelected ? ARCADE.mint : `${neon.color}66`,
+            backgroundColor: isSelected ? 'rgba(52, 211, 153, 0.18)' : ARCADE.slotBg,
+            shadowColor: neon.color,
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0.25,
+            shadowRadius: 6,
+          },
         ]}
       >
-        <TouchableOpacity
-          onPress={handlePress}
-          activeOpacity={0.7}
-          style={styles.imPlayingTouchable}
+        <View
+          style={[
+            styles.slotNumberBox,
+            {
+              width: s(34),
+              height: s(34),
+              borderRadius: s(10),
+              backgroundColor: isSelected ? neon.color : neon.bg,
+              borderColor: neon.color,
+            },
+          ]}
         >
-          <View style={styles.imPlayingContent}>
-            <Icon name="hand-paper-o" size={getPlatformResponsiveSize(14)} color="#FFFFFF" />
-            <Text style={styles.imPlayingText}>I'm Playing!</Text>
-            <Text style={styles.imPlayingSubtext}>Slot {currentPosition + 1}</Text>
-          </View>
-        </TouchableOpacity>
-      </View>
-    </View>
-  );
-};
-
-const ProfileReminderText = ({ isAuthenticated }) => {
-  const { getStyle, getColor } = useTheme();
-  
-  if (isAuthenticated) {
-    return null;
-  }
-
-  return (
-    <View style={styles.profileReminderContainer}>
-      <Text style={[
-        styles.profileReminderText,
-        { color: getColor('rgba(255, 215, 0, 0.8)', 'rgba(255, 179, 71, 0.8)') }
-      ]}>
-        💡 Create a profile to track your XP and progress!
-      </Text>
-    </View>
-  );
-};
-
-const InfoIcon = ({ onPress }) => {
-  const scale = useRef(new Animated.Value(1)).current;
-  const { getColor } = useTheme();
-  
-  const handlePress = () => {
-    Animated.sequence([
-      Animated.timing(scale, {
-        toValue: 0.8,
-        duration: Platform.OS === 'android' ? 70 : 100,
-        useNativeDriver: true
-      }),
-      Animated.timing(scale, {
-        toValue: 1,
-        duration: Platform.OS === 'android' ? 70 : 100,
-        useNativeDriver: true
-      })
-    ]).start();
-    
-    if (Platform.OS === 'android') {
-      try {
-        ToastAndroid.showWithGravity('Info', ToastAndroid.SHORT, ToastAndroid.BOTTOM);
-      } catch (error) {
-        console.error('Error showing toast:', error);
-      }
-    }
-    
-    onPress();
-  };
-
-  if (Platform.OS === 'android') {
-    return (
-      <Animated.View style={{ transform: [{ scale }] }}>
-        <View style={{ borderRadius: getPlatformResponsiveSize(20), overflow: 'hidden' }}>
-          <TouchableNativeFeedback
-            onPress={handlePress}
-            background={TouchableNativeFeedback.Ripple('rgba(255,255,255,0.2)', true)}
+          <Text
+            style={{
+              fontSize: f(13),
+              fontWeight: '900',
+              color: isSelected ? neon.text : neon.color,
+            }}
           >
-            <View style={[styles.infoButton, { padding: getPlatformResponsiveSpacing(12) }]}>
-              <Icon name="info-circle" size={getPlatformResponsiveSize(25)} color="white" />
-            </View>
-          </TouchableNativeFeedback>
+            0{index + 1}
+          </Text>
         </View>
-      </Animated.View>
-    );
-  }
 
-  return (
-    <Animated.View style={{ transform: [{ scale }] }}>
-      <TouchableOpacity 
-        onPress={handlePress}
-        style={styles.infoButton}
-      >
-        <Icon name="info-circle" size={getPlatformResponsiveSize(25)} color="white" />
+        <View style={{ flex: 1, marginLeft: s(11) }}>
+          <Text numberOfLines={1} style={{ color: '#FFFFFF', fontSize: f(16), fontWeight: '700' }}>
+            {name}
+          </Text>
+          <Text
+            numberOfLines={1}
+            style={{
+              color: isSelected ? ARCADE.mint : 'rgba(255, 255, 255, 0.65)',
+              fontSize: f(10),
+              fontWeight: '600',
+              marginTop: s(1),
+            }}
+          >
+            {subtitle}
+          </Text>
+        </View>
+
+        {totalCount > 1 && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(4), marginRight: s(8) }}>
+            <TouchableOpacity
+              disabled={index === 0}
+              onPress={() => onMoveUp(index)}
+              hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
+              style={[
+                styles.reorderBtn,
+                { width: s(24), height: s(26), borderRadius: s(7), opacity: index === 0 ? 0.24 : 0.9 },
+              ]}
+            >
+              <Icon name="chevron-up" size={f(10)} color="#FFFFFF" />
+            </TouchableOpacity>
+            <TouchableOpacity
+              disabled={index === totalCount - 1}
+              onPress={() => onMoveDown(index)}
+              hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
+              style={[
+                styles.reorderBtn,
+                {
+                  width: s(24),
+                  height: s(26),
+                  borderRadius: s(7),
+                  opacity: index === totalCount - 1 ? 0.24 : 0.9,
+                },
+              ]}
+            >
+              <Icon name="chevron-down" size={f(10)} color="#FFFFFF" />
+            </TouchableOpacity>
+          </View>
+        )}
+
+        <TouchableOpacity
+          onPress={handleDelete}
+          hitSlop={{ top: 10, bottom: 10, left: 8, right: 10 }}
+          style={[styles.removeBtn, { width: s(28), height: s(28), borderRadius: s(14) }]}
+        >
+          <Icon name="times" size={f(12)} color="#FFFFFF" />
+        </TouchableOpacity>
       </TouchableOpacity>
     </Animated.View>
   );
 };
 
-const chunk = (array, size) => {
-  const chunks = [];
-  for (let i = 0; i < array.length; i += size) {
-    chunks.push(array.slice(i, i + Math.min(size, array.length - i)));
-  }
-  return chunks;
-};
-
-const AnimatedPlayer = ({ item, onRemove, onSelect, isSelected, style, index, getEffectiveVolume }) => {
-  const fadeAnim = useRef(new Animated.Value(1)).current;
-  const scaleAnim = useRef(new Animated.Value(1)).current;
-  const pulseAnim = useRef(new Animated.Value(1)).current;
-  const sparkleAnim = useRef(new Animated.Value(0)).current;
-  const { getStyle, getColor } = useTheme();
-
-  const playerSparkles = [
-    { x: 10, y: 10 },
-    { x: 90, y: 20 },
-    { x: 20, y: 80 },
-    { x: 85, y: 70 },
-  ];
-
-  useEffect(() => {
-    if (isSelected) {
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(pulseAnim, {
-            toValue: 1.05,
-            duration: 800,
-            useNativeDriver: true
-          }),
-          Animated.timing(pulseAnim, {
-            toValue: 1,
-            duration: 800,
-            useNativeDriver: true
-          })
-        ])
-      ).start();
-
-      Animated.loop(
-        Animated.timing(sparkleAnim, {
-          toValue: 1,
-          duration: 2000,
-          useNativeDriver: true,
-        })
-      ).start();
-      
-    } else {
-      pulseAnim.setValue(1);
-      sparkleAnim.setValue(0);
-    }
-  }, [isSelected, pulseAnim, sparkleAnim]);
-
-  const handleRemove = () => {
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 0,
-        duration: 300,
-        useNativeDriver: true,
-      }),
-      Animated.timing(scaleAnim, {
-        toValue: 0.8,
-        duration: 300,
-        useNativeDriver: true,
-      }),
-    ]).start(() => {
-      if (typeof onRemove === 'function' && typeof item === 'string') {
-        onRemove(item);
-      }
-    });
-
-    if (Platform.OS === 'android') {
-      try {
-        ToastAndroid.show('Player removed', ToastAndroid.SHORT);
-      } catch (error) {
-        console.error('Error showing toast:', error);
-      }
-    }
-  };
-
-  const handlePlayerSelect = useCallback(() => {
-    if (typeof onSelect === 'function' && typeof item === 'string') {
-      onSelect(item);
-    }
-  }, [onSelect, item]);
-
-  if (typeof item !== 'string') {
-    return null;
-  }
-
-  const playerNumber = index + 1;
-  
-  if (Platform.OS === 'android') {
-    return (
-      <View style={styles.playerItemContainer}>
-        <Animated.View 
-          style={[
-            getStyle(styles.playerItem, 'halloweenPlayerItem'),
-            isSelected && getStyle(styles.playerItemSelected, 'halloweenPlayerItemSelected'),
-            {
-              opacity: fadeAnim,
-              transform: [
-                { scale: scaleAnim },
-                { scale: pulseAnim }
-              ],
-              overflow: 'hidden',
-            }
-          ]}
-        >
-          {isSelected && (
-            <>
-              <Animated.View
-                style={[
-                  { position: 'absolute', left: 10, top: 10, opacity: sparkleAnim }
-                ]}
-              >
-                <Text style={{ fontSize: getPlatformResponsiveFont(12), color: getColor('#FFD700', '#FF6B00') }}>✨</Text>
-              </Animated.View>
-              <Animated.View
-                style={[
-                  { position: 'absolute', right: 10, top: 10, opacity: sparkleAnim }
-                ]}
-              >
-                <Text style={{ fontSize: getPlatformResponsiveFont(12), color: getColor('#FFD700', '#FF6B00') }}>✨</Text>
-              </Animated.View>
-            </>
-          )}
-          
-          <TouchableNativeFeedback
-            onPress={handlePlayerSelect}
-            background={TouchableNativeFeedback.Ripple('rgba(255,255,255,0.2)', false)}
-          >
-            <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, minHeight: getPlatformResponsiveSize(48) }}>
-              <View style={styles.playerNumberBadge}>
-                <Text style={styles.playerNumberText}>{playerNumber}</Text>
-              </View>
-              <Text style={[styles.playerName, style]}>
-                {item}
-              </Text>
-              {isSelected && (
-                <TouchableOpacity 
-                  onPress={handleRemove}
-                  style={[styles.removeButton, { marginLeft: getPlatformResponsiveSpacing(8) }]}
-                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                >
-                  <Icon name="times" size={getPlatformResponsiveSize(18)} color="#FFFFFF" />
-                </TouchableOpacity>
-              )}
-            </View>
-          </TouchableNativeFeedback>
-        </Animated.View>
-      </View>
-    );
-  }
-  
-  return (
-    <TouchableOpacity
-      onPress={handlePlayerSelect}
-      style={styles.playerItemContainer}
-    >
-      <Animated.View 
-        style={[
-          getStyle(styles.playerItem, 'halloweenPlayerItem'),
-          isSelected && getStyle(styles.playerItemSelected, 'halloweenPlayerItemSelected'),
-          {
-            opacity: fadeAnim,
-            transform: [
-              { scale: scaleAnim },
-              { scale: pulseAnim }
-            ],
-          }
-        ]}
-      >
-        {isSelected && playerSparkles.map((pos, idx) => (
-          <Animated.View
-            key={idx}
-            style={[
-              styles.gameShowSparkle,
-              {
-                left: `${pos.x}%`,
-                top: `${pos.y}%`,
-                opacity: sparkleAnim,
-              },
-            ]}
-          >
-            <Text style={[styles.gameShowSparkleText, { color: getColor('#FFD700', '#FF6B00') }]}>✨</Text>
-          </Animated.View>
-        ))}
-        
-        <View style={styles.playerNumberBadge}>
-          <Text style={styles.playerNumberText}>{playerNumber}</Text>
-        </View>
-        <Text style={[styles.playerName, style]}>
-          {item}
-        </Text>
-        {isSelected && (
-          <TouchableOpacity 
-            onPress={handleRemove}
-            style={styles.removeButton}
-          >
-            <Icon name="times" size={getPlatformResponsiveSize(18)} color="#FFFFFF" />
-          </TouchableOpacity>
-        )}
-      </Animated.View>
-    </TouchableOpacity>
-  );
-};
-
-const EnhancedLeaderboardItem = ({ item, index, currentUserId, activeFriendsCount }) => {
+const LeaderboardItem = ({ item, currentUserId, activeFriendsCount, primaryColor, s, f }) => {
   const isCurrentUser = item.userId === currentUserId;
   const isTopThree = item.rank <= 3;
   const rewardsActive = activeFriendsCount >= LeaderboardRewards.MINIMUM_FRIENDS_FOR_REWARDS;
-  const { getStyle, getColor } = useTheme();
-  
+
   let potentialXP = 0;
   if (rewardsActive) {
     switch (item.rank) {
-      case 1: potentialXP = LeaderboardRewards.XP_REWARDS.FIRST_PLACE; break;
-      case 2: potentialXP = LeaderboardRewards.XP_REWARDS.SECOND_PLACE; break;
-      case 3: potentialXP = LeaderboardRewards.XP_REWARDS.THIRD_PLACE; break;
-      default: potentialXP = LeaderboardRewards.XP_REWARDS.PARTICIPATION; break;
+      case 1:
+        potentialXP = LeaderboardRewards.XP_REWARDS.FIRST_PLACE;
+        break;
+      case 2:
+        potentialXP = LeaderboardRewards.XP_REWARDS.SECOND_PLACE;
+        break;
+      case 3:
+        potentialXP = LeaderboardRewards.XP_REWARDS.THIRD_PLACE;
+        break;
+      default:
+        potentialXP = LeaderboardRewards.XP_REWARDS.PARTICIPATION;
+        break;
     }
   }
 
-  const getRankDisplay = (rank) => {
-    switch (rank) {
-      case 1: return { icon: '🥇', color: getColor('#FFD700', '#FF6B00') };
-      case 2: return { icon: '🥈', color: '#C0C0C0' };
-      case 3: return { icon: '🥉', color: '#CD7F32' };
-      default: return { icon: `${rank}`, color: '#FFFFFF' };
-    }
-  };
-
-  const rankDisplay = getRankDisplay(item.rank);
+  const rankBadge =
+    item.rank === 1
+      ? { icon: '🥇', color: primaryColor }
+      : item.rank === 2
+        ? { icon: '🥈', color: '#E2E8F0' }
+        : item.rank === 3
+          ? { icon: '🥉', color: '#FDBA74' }
+          : { icon: `${item.rank}`, color: '#FFFFFF' };
 
   return (
-    <View style={[
-      getStyle(styles.compactLeaderboardItem, 'halloweenLeaderboardItem'),
-      isCurrentUser && styles.currentUserItem,
-      isTopThree && styles.topThreeItem
-    ]}>
-      <View style={styles.compactRankContainer}>
-        <Text style={[styles.compactRankText, { color: rankDisplay.color }]}>
-          {rankDisplay.icon}
+    <View
+      style={[
+        styles.leaderboardRow,
+        {
+          padding: s(10),
+          borderRadius: s(12),
+          marginBottom: s(6),
+          backgroundColor: isCurrentUser
+            ? 'rgba(244, 63, 142, 0.24)'
+            : isTopThree
+              ? 'rgba(251, 191, 36, 0.12)'
+              : ARCADE.slotBg,
+          borderColor: isCurrentUser ? ARCADE.magenta : 'rgba(255,255,255,0.1)',
+          borderWidth: 1,
+        },
+      ]}
+    >
+      <View style={{ width: s(28), alignItems: 'center' }}>
+        <Text style={{ fontSize: f(14), fontWeight: 'bold', color: rankBadge.color }}>
+          {rankBadge.icon}
         </Text>
       </View>
-      
-      <View style={styles.compactUserInfoContainer}>
-        <Text style={[
-          styles.compactUsernameText,
-          isCurrentUser && styles.currentUserText
-        ]} numberOfLines={1}>
+
+      <View style={{ flex: 1, marginLeft: s(8) }}>
+        <Text
+          numberOfLines={1}
+          style={{
+            fontSize: f(14),
+            fontWeight: '700',
+            color: isCurrentUser ? primaryColor : '#FFFFFF',
+          }}
+        >
           {item.displayName}
         </Text>
-        <View style={styles.compactLevelRow}>
-          <Text style={styles.compactLevelText}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: s(2), gap: s(8) }}>
+          <Text style={{ fontSize: f(11), color: 'rgba(255,255,255,0.75)' }}>
             {item.levelBadge} Lv{item.currentLevel}
           </Text>
           {rewardsActive && potentialXP > 0 && (
-            <Text style={styles.compactXpRewardText}>
-              +{potentialXP}XP {isTopThree ? '🏆' : '🎮'}
+            <Text style={{ fontSize: f(10), color: ARCADE.mint, fontWeight: '700' }}>
+              +{potentialXP} XP
             </Text>
           )}
         </View>
       </View>
-      
-      <View style={styles.compactStatsContainer}>
-        <View style={styles.compactStatColumn}>
-          <Text style={[styles.compactStatValue, { color: getColor('#FFD700', '#FF6B00') }]}>{item.weeklyGames || 0}</Text>
-          <Text style={styles.compactStatLabel}>Games</Text>
+
+      <View style={{ flexDirection: 'row', gap: s(12) }}>
+        <View style={{ alignItems: 'center', minWidth: s(42) }}>
+          <Text style={{ fontSize: f(13), fontWeight: 'bold', color: ARCADE.cyan }}>
+            {item.weeklyGames || 0}
+          </Text>
+          <Text style={{ fontSize: f(9), color: 'rgba(255,255,255,0.6)' }}>Games</Text>
         </View>
-        <View style={styles.compactStatColumn}>
-          <Text style={[styles.compactStatValue, { color: getColor('#FFD700', '#FF6B00') }]}>{(item.weeklyScore || 0).toLocaleString()}</Text>
-          <Text style={styles.compactStatLabel}>Score</Text>
+        <View style={{ alignItems: 'center', minWidth: s(48) }}>
+          <Text style={{ fontSize: f(13), fontWeight: 'bold', color: primaryColor }}>
+            {(item.weeklyScore || 0).toLocaleString()}
+          </Text>
+          <Text style={{ fontSize: f(9), color: 'rgba(255,255,255,0.6)' }}>Score</Text>
         </View>
       </View>
     </View>
   );
 };
 
-const LeaderboardsSection = () => {
+const LeaderboardsSection = ({ s, f, accentColor }) => {
   const firebase = useFirebase();
-  const { getStyle, getColor, colors } = useTheme();
 
   const [leaderboardData, setLeaderboardData] = useState([]);
   const [leaderboardLoading, setLeaderboardLoading] = useState(false);
   const [leaderboardError, setLeaderboardError] = useState(null);
   const [weeklyResetInfo, setWeeklyResetInfo] = useState(null);
-  
-
   const [rewardInfo, setRewardInfo] = useState(null);
   const [lastRewardCheck, setLastRewardCheck] = useState(null);
-
 
   const loadLeaderboardData = useCallback(async () => {
     if (!firebase.isAuthenticated) {
@@ -739,221 +499,203 @@ const LeaderboardsSection = () => {
     try {
       setLeaderboardLoading(true);
       setLeaderboardError(null);
-      
-      console.log('[HomeScreen] 📊 Loading friends leaderboard...');
 
       const leaderboard = await firebase.getFriendsLeaderboard({
         includeWeeklyStats: true,
         sortBy: 'weeklyScore',
         limit: 20,
-        includeCurrentUser: true
+        includeCurrentUser: true,
       });
 
-      console.log('[HomeScreen] ✅ Leaderboard loaded:', leaderboard.length, 'entries');
       setLeaderboardData(leaderboard);
 
       if (leaderboard.length > 0 && firebase.userProfile?.userId) {
         const currentRewardInfo = LeaderboardRewards.checkCurrentUserRewards(
-          leaderboard, 
+          leaderboard,
           firebase.userProfile.userId
         );
         setRewardInfo(currentRewardInfo);
-        
-        console.log('[HomeScreen] 🏆 Current user reward status:', currentRewardInfo);
-        
+
         const weekString = LeaderboardRewards.getCurrentWeekString();
-        if (lastRewardCheck !== weekString && currentRewardInfo.eligible && !currentRewardInfo.participationBonus) {
+        if (
+          lastRewardCheck !== weekString &&
+          currentRewardInfo.eligible &&
+          !currentRewardInfo.participationBonus
+        ) {
           LeaderboardRewards.showRewardNotification(currentRewardInfo);
           setLastRewardCheck(weekString);
         }
       }
-      
     } catch (error) {
-      console.error('[HomeScreen] ❌ Error loading leaderboard:', error);
+      console.error('[HomeScreen] Error loading leaderboard:', error);
       setLeaderboardError(error.message);
     } finally {
       setLeaderboardLoading(false);
     }
-  }, [firebase.isAuthenticated, firebase.getFriendsLeaderboard, firebase.userProfile, lastRewardCheck]);
+  }, [firebase, lastRewardCheck]);
 
-  const updateWeeklyResetInfo = () => {
+  const updateWeeklyResetInfo = useCallback(() => {
     if (firebase.getWeeklyResetInfo) {
-      const resetInfo = firebase.getWeeklyResetInfo();
-      setWeeklyResetInfo(resetInfo);
+      setWeeklyResetInfo(firebase.getWeeklyResetInfo());
     }
-  };
+  }, [firebase]);
 
   useEffect(() => {
     if (firebase.isAuthenticated && !firebase.friendsLoading) {
-      console.log('[HomeScreen] 🚀 Initializing leaderboard...');
-      
       loadLeaderboardData();
       updateWeeklyResetInfo();
 
       if (firebase.checkAndPerformWeeklyReset) {
-        firebase.checkAndPerformWeeklyReset()
+        firebase
+          .checkAndPerformWeeklyReset()
           .then(async (result) => {
-            if (result.success) {
-              console.log('[HomeScreen] ✅ Weekly reset check:', result.message || 'Completed');
-              
-              if (result.message !== 'No reset needed' && leaderboardData.length > 0) {
-                console.log('[HomeScreen] 🏆 Attempting to award weekly XP rewards...');
-                
-                const rewardResult = await LeaderboardRewards.awardWeeklyRewards(
-                  leaderboardData,
-                  firebase,
-                  firebase.userProfile?.userId
-                );
-                
-                if (rewardResult.success) {
-                  console.log('[HomeScreen] ✅ Weekly XP rewards awarded!', rewardResult);
-                  
-                  if (rewardResult.currentUserReward) {
-                    LeaderboardRewards.showRewardNotification({
-                      eligible: true,
-                      ...rewardResult.currentUserReward
-                    });
-                  }
-                } else {
-                  console.log('[HomeScreen] ⚠️ XP rewards not awarded:', rewardResult.reason);
-                }
-
-                setTimeout(loadLeaderboardData, 1000);
+            if (result.success && result.message !== 'No reset needed' && leaderboardData.length > 0) {
+              const rewardResult = await LeaderboardRewards.awardWeeklyRewards(
+                leaderboardData,
+                firebase,
+                firebase.userProfile?.userId
+              );
+              if (rewardResult.success && rewardResult.currentUserReward) {
+                LeaderboardRewards.showRewardNotification({
+                  eligible: true,
+                  ...rewardResult.currentUserReward,
+                });
               }
+              setTimeout(loadLeaderboardData, 1000);
             }
           })
-          .catch(error => {
-            console.error('[HomeScreen] ❌ Weekly reset error:', error);
-          });
+          .catch((error) => console.error('[HomeScreen] Weekly reset error:', error));
       }
     }
-  }, [firebase.isAuthenticated, firebase.friendsLoading, loadLeaderboardData]);
-
-  useEffect(() => {
-    if (!firebase.isAuthenticated) return;
-
-    const dataInterval = setInterval(() => {
-      loadLeaderboardData();
-    }, 3600000); 
-
-    const resetInterval = setInterval(() => {
-      updateWeeklyResetInfo();
-    }, 3600000); 
-
-    return () => {
-      clearInterval(dataInterval);
-      clearInterval(resetInterval);
-    };
-  }, [firebase.isAuthenticated, loadLeaderboardData]);
-
-  const handleRetry = () => {
-    loadLeaderboardData();
-    updateWeeklyResetInfo();
-  };
-
-
-  const renderLeaderboardItem = ({ item, index }) => {
-
-    const activeFriendsCount = leaderboardData.length;
-
-    return (
-      <EnhancedLeaderboardItem
-        item={item}
-        index={index}
-        currentUserId={firebase.userProfile?.userId}
-        activeFriendsCount={activeFriendsCount}
-      />
-    );
-  };
+  }, [firebase.isAuthenticated, firebase.friendsLoading, loadLeaderboardData, updateWeeklyResetInfo]);
 
   const activeFriendsCount = leaderboardData.length;
   const rewardsActive = activeFriendsCount >= LeaderboardRewards.MINIMUM_FRIENDS_FOR_REWARDS;
 
   return (
-    <View style={getStyle(styles.leaderboardsContainer, 'halloweenLeaderboardContainer')}>
-      <View style={styles.leaderboardCompactHeader}>
-        <Icon name="trophy" size={getPlatformResponsiveSize(20)} color={colors.primary} />
-        <Text style={[styles.leaderboardCompactTitle, { color: colors.primary }]}>Friends Leaderboard</Text>
-        <Icon name="trophy" size={getPlatformResponsiveSize(20)} color={colors.primary} />
-      </View>
-      
-      <View style={styles.compactStatusContainer}>
-        {weeklyResetInfo && (
-          <Text style={styles.compactStatusText}>
-            Resets Sunday • {weeklyResetInfo.resetText} • {
-              rewardsActive 
-                ? '🏆 Rewards Active!' 
-                : `Need ${LeaderboardRewards.MINIMUM_FRIENDS_FOR_REWARDS - activeFriendsCount} more friends`
-            }
+    <View style={{ flex: 1 }}>
+      <View style={[styles.sectionHeader, { marginBottom: s(10) }]}>
+        <View
+          style={[
+            styles.sectionPill,
+            {
+              backgroundColor: accentColor,
+              paddingHorizontal: s(18),
+              paddingVertical: s(6),
+              borderRadius: s(20),
+            },
+          ]}
+        >
+          <Icon name="trophy" size={f(14)} color={ARCADE.bgDeep} style={{ marginRight: s(6) }} />
+          <Text style={[styles.sectionPillText, { fontSize: f(14), color: ARCADE.bgDeep }]}>
+            FRIENDS LEADERBOARD
           </Text>
-        )}
+        </View>
       </View>
 
+      {weeklyResetInfo && (
+        <Text
+          style={{
+            fontSize: f(11),
+            color: ARCADE.mint,
+            textAlign: 'center',
+            marginBottom: s(8),
+            fontWeight: '600',
+          }}
+        >
+          Resets Sunday • {weeklyResetInfo.resetText} •{' '}
+          {rewardsActive
+            ? '🏆 Rewards Active!'
+            : `Need ${LeaderboardRewards.MINIMUM_FRIENDS_FOR_REWARDS - activeFriendsCount} more friends`}
+        </Text>
+      )}
+
       {rewardInfo && rewardInfo.eligible && rewardsActive && (
-        <View style={styles.compactRewardPreview}>
-          <Text style={styles.compactRewardText}>
-            {rewardInfo.participationBonus 
+        <View
+          style={{
+            backgroundColor: 'rgba(251, 191, 36, 0.14)',
+            borderRadius: s(8),
+            padding: s(6),
+            marginBottom: s(8),
+            borderWidth: 1,
+            borderColor: 'rgba(251, 191, 36, 0.4)',
+          }}
+        >
+          <Text style={{ color: accentColor, fontSize: f(11), textAlign: 'center', fontWeight: '600' }}>
+            {rewardInfo.participationBonus
               ? `+${rewardInfo.xpReward} XP for staying active! 🎮`
-              : `+${rewardInfo.xpReward} XP for ${rewardInfo.rank}${rewardInfo.rank === 1 ? 'st' : rewardInfo.rank === 2 ? 'nd' : 'rd'} place! 🏆`
-            }
+              : `+${rewardInfo.xpReward} XP for ${rewardInfo.rank}${
+                  rewardInfo.rank === 1 ? 'st' : rewardInfo.rank === 2 ? 'nd' : 'rd'
+                } place! 🏆`}
           </Text>
         </View>
       )}
 
-      <View style={styles.scrollableLeaderboardContent}>
+      <View style={{ flex: 1 }}>
         {!firebase.isAuthenticated ? (
-          <View style={styles.leaderboardPlaceholder}>
-            <Icon name="user-plus" size={getPlatformResponsiveSize(40)} color={colors.primary} />
-            <Text style={[styles.placeholderTitle, { color: colors.primary }]}>Sign In to Compete!</Text>
-            <Text style={styles.placeholderSubtext}>Create an account to see rankings! 🎮</Text>
+          <View style={styles.emptyStage}>
+            <Icon name="user-plus" size={f(36)} color={accentColor} />
+            <Text style={[styles.emptyTitle, { color: accentColor, fontSize: f(18), marginTop: s(10) }]}>
+              Sign In to Compete!
+            </Text>
+            <Text style={[styles.emptySubtitle, { fontSize: f(14), marginTop: s(4) }]}>
+              Create an account to unlock weekly rankings and XP rewards.
+            </Text>
           </View>
         ) : leaderboardLoading && leaderboardData.length === 0 ? (
-          <View style={styles.leaderboardPlaceholder}>
-            <ActivityIndicator size="large" color={colors.primary} />
-            <Text style={[styles.placeholderTitle, { color: colors.primary }]}>Loading Rankings...</Text>
+          <View style={styles.emptyStage}>
+            <ActivityIndicator size="large" color={accentColor} />
+            <Text style={[styles.emptyTitle, { color: accentColor, fontSize: f(16), marginTop: s(10) }]}>
+              Loading Rankings...
+            </Text>
           </View>
         ) : leaderboardError ? (
-          <View style={styles.leaderboardPlaceholder}>
-            <Icon name="exclamation-triangle" size={getPlatformResponsiveSize(40)} color="#FF6B6B" />
-            <Text style={styles.placeholderTitle}>Oops!</Text>
-            <Text style={styles.placeholderSubtext}>{leaderboardError}</Text>
-            <TouchableOpacity 
-              style={[styles.retryButton, { backgroundColor: colors.primary }]}
-              onPress={handleRetry}
+          <View style={styles.emptyStage}>
+            <Icon name="exclamation-triangle" size={f(36)} color={ARCADE.coral} />
+            <Text style={[styles.emptyTitle, { fontSize: f(18), marginTop: s(8), color: '#FFFFFF' }]}>
+              Couldn't Load Rankings
+            </Text>
+            <Text style={[styles.emptySubtitle, { fontSize: f(13), marginTop: s(4) }]}>
+              {leaderboardError}
+            </Text>
+            <TouchableOpacity
+              style={[
+                styles.primaryActionChip,
+                { backgroundColor: accentColor, marginTop: s(12), paddingHorizontal: s(16), paddingVertical: s(8) },
+              ]}
+              onPress={() => {
+                loadLeaderboardData();
+                updateWeeklyResetInfo();
+              }}
             >
-              <Text style={styles.retryButtonText}>Try Again</Text>
+              <Text style={{ color: ARCADE.bgDeep, fontWeight: '700', fontSize: f(13) }}>Try Again</Text>
             </TouchableOpacity>
           </View>
         ) : leaderboardData.length === 0 ? (
-          <View style={styles.leaderboardPlaceholder}>
-            <Icon name="users" size={getPlatformResponsiveSize(40)} color={colors.primary} />
-            <Text style={[styles.placeholderTitle, { color: colors.primary }]}>Add Friends!</Text>
-            <Text style={styles.placeholderSubtext}>Invite friends to compete! Tap friends button above! 👆</Text>
+          <View style={styles.emptyStage}>
+            <Icon name="users" size={f(36)} color={accentColor} />
+            <Text style={[styles.emptyTitle, { color: accentColor, fontSize: f(18), marginTop: s(10) }]}>
+              Add Friends to Compete!
+            </Text>
+            <Text style={[styles.emptySubtitle, { fontSize: f(14), marginTop: s(4) }]}>
+              Tap the add-friend icon in the top left to invite your crew.
+            </Text>
           </View>
         ) : (
           <FlatList
             data={leaderboardData}
-            renderItem={renderLeaderboardItem}
-            keyExtractor={item => item.userId}
-            style={styles.scrollableLeaderboardList}
-            showsVerticalScrollIndicator={true}
-            indicatorStyle="white"
-            contentContainerStyle={styles.scrollableListContent}
-            scrollEnabled={true}
-            nestedScrollEnabled={true}
-            bounces={Platform.OS === 'ios'}
-            overScrollMode={Platform.OS === 'android' ? 'always' : undefined}
-            getItemLayout={(data, index) => ({
-              length: getPlatformResponsiveSize(55) + getPlatformResponsiveSpacing(4),
-              offset: (getPlatformResponsiveSize(55) + getPlatformResponsiveSpacing(4)) * index,
-              index,
-            })}
-            initialNumToRender={6}
-            maxToRenderPerBatch={8}
-            windowSize={10}
-            updateCellsBatchingPeriod={50}
-            removeClippedSubviews={Platform.OS === 'android'}
-            disableVirtualization={false}
+            keyExtractor={(item) => item.userId}
+            renderItem={({ item }) => (
+              <LeaderboardItem
+                item={item}
+                currentUserId={firebase.userProfile?.userId}
+                activeFriendsCount={activeFriendsCount}
+                primaryColor={accentColor}
+                s={s}
+                f={f}
+              />
+            )}
+            showsVerticalScrollIndicator={false}
           />
         )}
       </View>
@@ -961,201 +703,224 @@ const LeaderboardsSection = () => {
   );
 };
 
-
 const HomeScreen = ({ navigation }) => {
-  // Get theme functions
-  const { 
-    isHalloweenMode, 
-    getStyle, 
-    getColor, 
-    getGradient, 
-    getText, 
+  const { width, height, tablet, s, f } = useResponsive();
+  const insets = useSafeAreaInsets();
+
+  const {
+    isHalloweenMode,
+    currentHoliday,
+    getStyle,
+    getColor,
+    getGradient,
+    getText,
     getIcon,
     colors,
-    ThemedStatusBar
+    ThemedStatusBar,
   } = useTheme();
+
+  const isSpecialHoliday = Boolean(isHalloweenMode || (currentHoliday && currentHoliday !== 'default'));
+  const accentColor = isSpecialHoliday ? colors.primary : ARCADE.gold;
+  const secondaryNeon = isSpecialHoliday ? colors.primary : ARCADE.magenta;
+  const backdropGradient = isSpecialHoliday
+    ? getGradient()
+    : ['rgba(18, 8, 46, 0.72)', 'rgba(37, 18, 89, 0.80)', 'rgba(18, 8, 46, 0.92)'];
+
+  const gameContext = useGame();
+  const players = gameContext?.players || [];
+  const setPlayers = gameContext?.setPlayers || (() => {});
+
+  const { isGloballyMuted, getEffectiveVolume, audioVolume } = useSettings();
+  const firebase = useFirebase();
 
   const [newPlayer, setNewPlayer] = useState('');
   const [selectedPlayer, setSelectedPlayer] = useState(null);
-  const [isDaresOnlyWarningVisible, setDaresOnlyWarningVisible] = useState(false);
-  
+  const [lastPlayers, setLastPlayers] = useState([]);
   const [currentMode, setCurrentMode] = useState('single');
-  const [isStoreModalVisible, setStoreModalVisible] = useState(false);
-  
-  const [achievements, setAchievements] = useState(ACHIEVEMENTS_DATA || []);
-  const [isAchievementsModalVisible, setAchievementsModalVisible] = useState(false);
-  const [achievementTrackerInitialized, setAchievementTrackerInitialized] = useState(false);
-  
-  const gameContext = useGame();
-  const players = gameContext?.players || [];
-  const isMounted = useRef(true);
-  const setPlayers = gameContext?.setPlayers || (() => {
-    console.warn('setPlayers not available');
-  });
-  
-  const [isTriviaModalVisible, setTriviaModalVisible] = useState(false);
-  const [isTriviaOnlyModalVisible, setTriviaOnlyModalVisible] = useState(false);
-  const [isDareModalVisible, setDareModalVisible] = useState(false);
-  const [isSettingsModalVisible, setSettingsModalVisible] = useState(false);
   const [isKeyboardVisible, setKeyboardVisible] = useState(false);
-  
-  const [isGameModeModalVisible, setGameModeModalVisible] = useState(false);
-  
-  const [backgroundMusic, setBackgroundMusic] = useState(null);
-  const [musicPlayed, setMusicPlayed] = useState(false);
-  const { isGloballyMuted, getEffectiveVolume, audioVolume } = useSettings();
-  const addButtonScale = useRef(new Animated.Value(1)).current;
-  const [isMultiplayerAlertVisible, setMultiplayerAlertVisible] = useState(false);
-  const [isPackScreenReady, setPackScreenReady] = useState(false);
-  const backgroundMusicRef = useRef(null);
-  const [isLoading, setIsLoading] = useState(Platform.OS === 'android');
-  const titleOpacity = useRef(new Animated.Value(0)).current;
-  const titleScale = useRef(new Animated.Value(0.8)).current;
-  const containerSlideIn = useRef(new Animated.Value(-300)).current;
-  const spotlightRotate = useRef(new Animated.Value(0)).current;
-  const containerGlow = useRef(new Animated.Value(0)).current;
-  const emptyStateY = useRef(new Animated.Value(0)).current;
-  const headerSparkleRotation = useRef(new Animated.Value(0)).current;
-  const headerSparkleOpacity = useRef(new Animated.Value(0)).current;
-  const headerGlowPulse = useRef(new Animated.Value(0)).current;
-  const headerLogoFloat = useRef(new Animated.Value(0)).current;
-  const headerStageLight1 = useRef(new Animated.Value(0)).current;
-  const headerStageLight2 = useRef(new Animated.Value(0)).current;
-  const modalSlideUp = useRef(new Animated.Value(SCREEN_HEIGHT)).current;
-  const modalOpacity = useRef(new Animated.Value(0)).current;
-  const modalSpotlight = useRef(new Animated.Value(0)).current;
-  const modalSparkles = useRef(new Animated.Value(0)).current;
-  const curtainLeft = useRef(new Animated.Value(-SCREEN_WIDTH/2)).current;
-  const curtainRight = useRef(new Animated.Value(SCREEN_WIDTH/2)).current;
-  const unacknowledgedAchievements = getUnacknowledgedCount(achievements || []);
-  const firebase = useFirebase();
 
-  const insets = useSafeAreaInsets();
+  const [isStoreModalVisible, setStoreModalVisible] = useState(false);
+  const [isAchievementsModalVisible, setAchievementsModalVisible] = useState(false);
+  const [isSettingsModalVisible, setSettingsModalVisible] = useState(false);
+  const [isGameModeModalVisible, setGameModeModalVisible] = useState(false);
+  const [isDaresOnlyWarningVisible, setDaresOnlyWarningVisible] = useState(false);
+  const [isHowToPlayVisible, setHowToPlayVisible] = useState(false);
+  const [isPackPreviewVisible, setPackPreviewVisible] = useState(false);
+  const [modeInfoModal, setModeInfoModal] = useState(null);
+
+  const [achievements, setAchievements] = useState(ACHIEVEMENTS_DATA || []);
+  const [achievementTrackerInitialized, setAchievementTrackerInitialized] = useState(false);
+  const [teaserIndex, setTeaserIndex] = useState(0);
+  const [isPackScreenReady, setPackScreenReady] = useState(false);
+  const [isLoading, setIsLoading] = useState(Platform.OS === 'android');
+
+  const inputRef = useRef(null);
+  const backgroundMusicRef = useRef(null);
+
+  const titleOpacity = useRef(new Animated.Value(0)).current;
+  const titleScale = useRef(new Animated.Value(0.92)).current;
+  const spotlightRotate = useRef(new Animated.Value(0)).current;
+  const addButtonScale = useRef(new Animated.Value(1)).current;
+
+  const modalSlideUp = useRef(new Animated.Value(height)).current;
+  const modalOpacity = useRef(new Animated.Value(0)).current;
+  const curtainLeft = useRef(new Animated.Value(-width / 2)).current;
+  const curtainRight = useRef(new Animated.Value(width / 2)).current;
+
+  const unacknowledgedAchievements = firebase.isAuthenticated
+    ? getUnacknowledgedCount(achievements || [])
+    : 0;
+
+  const userNickname = firebase.userProfile?.profile?.nickname || firebase.userProfile?.username;
+  const canQuickAddSelf =
+    firebase.isAuthenticated &&
+    Boolean(userNickname) &&
+    !players.includes(userNickname) &&
+    players.length < MAX_PLAYERS;
+
+  const availableLastPlayers = useMemo(() => {
+    return lastPlayers.filter(
+      (saved) =>
+        !players.some((active) => active.toLowerCase() === saved.toLowerCase()) &&
+        (!userNickname || saved.toLowerCase() !== userNickname.toLowerCase())
+    );
+  }, [lastPlayers, players, userNickname]);
+
+  const allTriviaPacks = useMemo(() => {
+    return Object.values(triviaPacks.TRIVIA_PACKS || {}).flat();
+  }, []);
+
+  const featuredPack = useMemo(() => {
+    if (!allTriviaPacks.length) {
+      return {
+        title: 'Party & Pop Culture',
+        description: 'A lively mix of crowd-pleasing trivia questions for the whole room.',
+        isPremium: false,
+      };
+    }
+    const picked = allTriviaPacks[Math.floor(teaserIndex / 2) % allTriviaPacks.length];
+    return {
+      title: picked?.title || picked?.name || 'Party & Pop Culture',
+      description:
+        picked?.description ||
+        'Test your trivia knowledge—miss a question and take on a physical dare for redemption!',
+      isPremium: Boolean(picked?.isPremium || picked?.premium || picked?.price),
+    };
+  }, [allTriviaPacks, teaserIndex]);
 
   useEffect(() => {
-    const silentFirebaseAuth = async () => {
-      try {
-        console.log('[HomeScreen] Starting silent Firebase authentication...');
-        
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        
-        if (auth.currentUser) {
-          console.log('[HomeScreen] ✅ Firebase already authenticated:', auth.currentUser.uid);
-          return;
-        }
-        
-        let authAttempts = 0;
-        const maxAttempts = 3;
-        
-        while (authAttempts < maxAttempts) {
-          try {
-            console.log(`[HomeScreen] Silent auth attempt ${authAttempts + 1}/${maxAttempts}`);
-            
-            const userCredential = await signInAnonymously(auth);
-            console.log('[HomeScreen] ✅ Silent Firebase auth successful:', userCredential.user.uid);
-            
-            try {
-              await AsyncStorage.setItem('silent_firebase_auth', 'true');
-              await AsyncStorage.setItem('silent_auth_timestamp', Date.now().toString());
-            } catch (storageError) {
-              console.log('[HomeScreen] AsyncStorage not available, skipping cache');
-            }
-            
-            break;
-            
-          } catch (authError) {
-            authAttempts++;
-            console.log(`[HomeScreen] Silent auth attempt ${authAttempts} failed:`, authError.message);
-            
-            if (authAttempts >= maxAttempts) {
-              console.log('[HomeScreen] ⚠️ Silent auth failed after all attempts - ConnectionScreen will handle fallback');
-              break;
-            }
-            
-            const delay = Math.pow(2, authAttempts) * 1000;
-            console.log(`[HomeScreen] Retrying silent auth in ${delay}ms...`);
-            await new Promise(resolve => setTimeout(resolve, delay));
+    AsyncStorage.getItem(LAST_PLAYERS_STORAGE_KEY)
+      .then((raw) => {
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            setLastPlayers(parsed.filter((item) => typeof item === 'string'));
           }
         }
-        
+      })
+      .catch((err) => console.warn('Failed to load last players:', err));
+  }, []);
+
+  const persistLastPlayers = useCallback(async (namesToSave) => {
+    try {
+      setLastPlayers((prev) => {
+        const merged = [];
+        [...namesToSave, ...prev].forEach((name) => {
+          const clean = (name || '').trim();
+          if (clean && !merged.some((m) => m.toLowerCase() === clean.toLowerCase())) {
+            merged.push(clean);
+          }
+        });
+        const sliced = merged.slice(0, MAX_SAVED_PLAYERS);
+        AsyncStorage.setItem(LAST_PLAYERS_STORAGE_KEY, JSON.stringify(sliced)).catch(() => {});
+        return sliced;
+      });
+    } catch (error) {
+      console.warn('Failed to save last players:', error);
+    }
+  }, []);
+
+  const handleClearHistory = () => {
+    triggerHaptic('warning');
+    setLastPlayers([]);
+    AsyncStorage.removeItem(LAST_PLAYERS_STORAGE_KEY).catch(() => {});
+    showToast('Recent players cleared');
+  };
+
+  useEffect(() => {
+    let active = true;
+    const silentFirebaseAuth = async () => {
+      try {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        if (!active || auth.currentUser) return;
+
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          try {
+            await signInAnonymously(auth);
+            await AsyncStorage.setItem('silent_firebase_auth', 'true').catch(() => {});
+            await AsyncStorage.setItem('silent_auth_timestamp', Date.now().toString()).catch(() => {});
+            break;
+          } catch {
+            if (attempt === 3) break;
+            await new Promise((resolve) => setTimeout(resolve, Math.pow(2, attempt) * 1000));
+          }
+        }
       } catch (error) {
         console.log('[HomeScreen] Silent auth setup error:', error.message);
       }
     };
 
     silentFirebaseAuth();
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
-    const initializeAchievementSystem = async () => {
+    const initAchievements = async () => {
       try {
-        console.log('🏆 Initializing Achievement System...');
-        
         await achievementTracker.loadStats();
         await achievementTracker.trackNewSession();
-        
-        console.log('📊 Session tracking initialized');
-        
-        const loadedAchievements = await loadAchievements();
-        setAchievements(loadedAchievements || ACHIEVEMENTS_DATA);
-        
-        setAchievementTrackerInitialized(true);
-        
-        console.log('🎯 Achievement system fully initialized');
-        
-        if (__DEV__) {
-          const stats = await achievementTracker.getCurrentStats();
-          console.log('📈 Current Achievement Stats:', stats);
-        }
-        
+        const loaded = await loadAchievements(firebase);
+        setAchievements(loaded || []);
       } catch (error) {
-        console.error('❌ Error initializing achievement system:', error);
-        setAchievements(ACHIEVEMENTS_DATA);
+        console.error('Error initializing achievements:', error);
+        setAchievements([]);
+      } finally {
         setAchievementTrackerInitialized(true);
       }
     };
-
-    initializeAchievementSystem();
-  }, []);
-
-  useEffect(() => {
-  if (Platform.OS === 'android') {
-    StatusBar.setBarStyle('light-content', true);
-    StatusBar.setBackgroundColor(getColor('#000000', '#1a0d00'), true);
-    StatusBar.setTranslucent(false);
-  }
-}, [isHalloweenMode]);
-
-useFocusEffect(
-  useCallback(() => {
-    if (Platform.OS === 'android') {
-      StatusBar.setBarStyle('light-content', true);
-      StatusBar.setBackgroundColor(getColor('#000000', '#1a0d00'), true);
-      StatusBar.setTranslucent(false);
-    }
-  }, [isHalloweenMode])
-);
+    initAchievements();
+  }, [firebase]);
 
   useFocusEffect(
     useCallback(() => {
-      const refreshAchievements = async () => {
-        try {
-          if (achievementTrackerInitialized) {
-            const refreshedAchievements = await loadAchievements();
-            setAchievements(refreshedAchievements || ACHIEVEMENTS_DATA);
-          }
-        } catch (error) {
-          console.error('Error refreshing achievements:', error);
-        }
-      };
-
-      refreshAchievements();
-    }, [achievementTrackerInitialized])
+      if (Platform.OS === 'android') {
+        StatusBar.setBarStyle('light-content', true);
+        StatusBar.setBackgroundColor(getColor(ARCADE.bgDeep, '#1a0d00'), true);
+        StatusBar.setTranslucent(false);
+      }
+      if (achievementTrackerInitialized) {
+        loadAchievements(firebase)
+          .then((loaded) => setAchievements(loaded || []))
+          .catch(() => {});
+      }
+    }, [achievementTrackerInitialized, getColor, firebase])
   );
 
   useFocusEffect(
     useCallback(() => {
+      if (Platform.OS !== 'android') return undefined;
+
       const onBackPress = () => {
+        if (isHowToPlayVisible) {
+          setHowToPlayVisible(false);
+          return true;
+        }
+        if (isPackPreviewVisible) {
+          setPackPreviewVisible(false);
+          return true;
+        }
         if (isSettingsModalVisible) {
           setSettingsModalVisible(false);
           return true;
@@ -1172,16 +937,8 @@ useFocusEffect(
           setGameModeModalVisible(false);
           return true;
         }
-        if (isTriviaModalVisible) {
-          setTriviaModalVisible(false);
-          return true;
-        }
-        if (isTriviaOnlyModalVisible) {
-          setTriviaOnlyModalVisible(false);
-          return true;
-        }
-        if (isDareModalVisible) {
-          setDareModalVisible(false);
+        if (modeInfoModal) {
+          setModeInfoModal(null);
           return true;
         }
         if (selectedPlayer) {
@@ -1189,271 +946,105 @@ useFocusEffect(
           setNewPlayer('');
           return true;
         }
-        
-        if (Platform.OS === 'android') {
-          Alert.alert(
-            'Exit App',
-            'Are you sure you want to exit the app?',
-            [
-              { text: 'Cancel', style: 'cancel' },
-              { 
-                text: 'Exit', 
-                onPress: () => BackHandler.exitApp(),
-                style: 'destructive'
-              }
-            ]
-          );
-          return true;
-        }
-        
-        return false;
+
+        Alert.alert('Exit App', 'Are you sure you want to exit the app?', [
+          { text: 'Cancel', style: 'cancel' },
+          { text: 'Exit', onPress: () => BackHandler.exitApp(), style: 'destructive' },
+        ]);
+        return true;
       };
 
-      if (Platform.OS === 'android') {
-        BackHandler.addEventListener('hardwareBackPress', onBackPress);
-      }
-
-      return () => {
-        if (Platform.OS === 'android') {
-          BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-        }
-      };
-    }, [isSettingsModalVisible, isAchievementsModalVisible, isStoreModalVisible, isGameModeModalVisible, isTriviaModalVisible, isTriviaOnlyModalVisible, isDareModalVisible, selectedPlayer])
+      const sub = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => sub.remove();
+    }, [
+      isHowToPlayVisible,
+      isPackPreviewVisible,
+      isSettingsModalVisible,
+      isAchievementsModalVisible,
+      isStoreModalVisible,
+      isGameModeModalVisible,
+      modeInfoModal,
+      selectedPlayer,
+    ])
   );
 
   useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener(
-      'keyboardDidShow',
-      () => {
-        setKeyboardVisible(true);
-      }
-    );
-    const keyboardDidHideListener = Keyboard.addListener(
-      'keyboardDidHide',
-      () => {
-        setKeyboardVisible(false);
-      }
-    );
-  
+    const showSub = Keyboard.addListener('keyboardDidShow', () => setKeyboardVisible(true));
+    const hideSub = Keyboard.addListener('keyboardDidHide', () => setKeyboardVisible(false));
     return () => {
-      keyboardDidShowListener.remove();
-      keyboardDidHideListener.remove();
+      showSub.remove();
+      hideSub.remove();
     };
   }, []);
 
   useEffect(() => {
-    isMounted.current = true;
-    return () => {
-      isMounted.current = false;
-    };
-  }, []);
+    Animated.parallel([
+      Animated.timing(titleOpacity, { toValue: 1, duration: 450, useNativeDriver: true }),
+      Animated.spring(titleScale, { toValue: 1, tension: 75, friction: 9, useNativeDriver: true }),
+    ]).start();
 
-  useEffect(() => {
-    Animated.loop(
+    const spotlightLoop = Animated.loop(
       Animated.timing(spotlightRotate, {
         toValue: 1,
-        duration: 20000,
+        duration: 24000,
         easing: Easing.linear,
-        useNativeDriver: true
-      })
-    ).start();
-    
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(containerGlow, {
-          toValue: 1,
-          duration: 1500,
-          useNativeDriver: false
-        }),
-        Animated.timing(containerGlow, {
-          toValue: 0,
-          duration: 1500,
-          useNativeDriver: false
-        })
-      ])
-    ).start();
-    
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(emptyStateY, {
-          toValue: -10,
-          duration: 1000,
-          useNativeDriver: true
-        }),
-        Animated.timing(emptyStateY, {
-          toValue: 0,
-          duration: 1000,
-          useNativeDriver: true
-        })
-      ])
-    ).start();
-
-    Animated.loop(
-      Animated.timing(headerSparkleRotation, {
-        toValue: 1,
-        duration: 10000,
         useNativeDriver: true,
       })
-    ).start();
-    
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(headerSparkleOpacity, {
-          toValue: 1,
-          duration: 800,
-          useNativeDriver: true,
-        }),
-        Animated.timing(headerSparkleOpacity, {
-          toValue: 0.3,
-          duration: 800,
-          useNativeDriver: true,
-        }),
-      ])
-    ).start();
-    
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(headerLogoFloat, {
-          toValue: 1,
-          duration: 4000,
-          useNativeDriver: true,
-        }),
-        Animated.timing(headerLogoFloat, {
-          toValue: 0,
-          duration: 4000,
-          useNativeDriver: true,
-        }),
-      ])
-    ).start();
-    
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(headerGlowPulse, {
-          toValue: 1,
-          duration: 3000,
-          useNativeDriver: false,
-        }),
-        Animated.timing(headerGlowPulse, {
-          toValue: 0,
-          duration: 3000,
-          useNativeDriver: false,
-        }),
-      ])
-    ).start();
-    
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(headerStageLight1, {
-          toValue: 0.8,
-          duration: 3000,
-          useNativeDriver: true,
-        }),
-        Animated.timing(headerStageLight1, {
-          toValue: 0.2,
-          duration: 3000,
-          useNativeDriver: true,
-        }),
-      ])
-    ).start();
-    
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(headerStageLight2, {
-          toValue: 0.6,
-          duration: 4000,
-          useNativeDriver: true,
-        }),
-        Animated.timing(headerStageLight2, {
-          toValue: 0.1,
-          duration: 4000,
-          useNativeDriver: true,
-        }),
-      ])
-    ).start();
-  }, []);
+    );
+    spotlightLoop.start();
 
-  const handleMultiplayerAccess = async () => {
-    if (Platform.OS === 'android') {
-      Keyboard.dismiss();
-    }
-    
-    await new Promise(resolve => setTimeout(resolve, 100));
-    
-    navigation.navigate('MultiplayerConnection');
-  };
-
-  const handleFriendsListAccess = () => {
-    if (Platform.OS === 'android') {
-      Keyboard.dismiss();
-    }
-    
-    navigation.navigate('FriendsScreen');
-  };
-
-  const handleStoreAccess = () => {
-    setStoreModalVisible(true);
-    
-    if (Platform.OS === 'android') {
-      Keyboard.dismiss();
-    }
-  };
+    return () => spotlightLoop.stop();
+  }, [titleOpacity, titleScale, spotlightRotate]);
 
   useEffect(() => {
+    let mounted = true;
+
     const preloadAssets = async () => {
       try {
+        const packImages = Object.values(triviaPacks.TRIVIA_PACKS || {})
+          .flat()
+          .map((pack) => pack.image)
+          .filter(Boolean);
+
         if (Platform.OS === 'android') {
-          setIsLoading(true);
-        }
-        
-        if (Platform.OS === 'android') {
-          const assetChunks = [
-            [Asset.loadAsync(require('../assets/gameshow.jpg'))],
-            ...chunk(Object.values(triviaPacks.TRIVIA_PACKS).flat().map(pack => 
-              Asset.loadAsync(pack.image)
-            ), 3)
-          ];
-          
-          for (const chunkPromises of assetChunks) {
-            await Promise.all(chunkPromises);
-            await new Promise(resolve => setTimeout(resolve, 10));
+          await Asset.loadAsync(require('../assets/gameshow.jpg'));
+          for (const group of chunk(packImages, 3)) {
+            await Promise.all(group.map((img) => Asset.loadAsync(img)));
           }
         } else {
           await Promise.all([
             Asset.loadAsync(require('../assets/gameshow.jpg')),
-            ...Object.values(triviaPacks.TRIVIA_PACKS).flat().map(pack => 
-              Asset.loadAsync(pack.image)
-            )
+            ...packImages.map((img) => Asset.loadAsync(img)),
           ]);
         }
 
-        const screenId = 'homeScreen';
-        const effectiveVolume = getEffectiveVolume ? getEffectiveVolume(screenId) : 0.6;
-        const { sound: newSound } = await Audio.Sound.createAsync(
-          require('../assets/Sounds/background.mp3'),
-          { 
-            shouldPlay: effectiveVolume > 0,
-            isLooping: false,
-            volume: effectiveVolume
-          }
-        );
-        
-        backgroundMusicRef.current = newSound;
-        setBackgroundMusic(newSound);
-        setPackScreenReady(true);
+        if (AudioModule?.Sound?.createAsync) {
+          const effectiveVolume = getEffectiveVolume ? getEffectiveVolume('homeScreen') : 0.6;
+          const { sound } = await AudioModule.Sound.createAsync(
+            require('../assets/Sounds/background.mp3'),
+            {
+              shouldPlay: effectiveVolume > 0,
+              isLooping: false,
+              volume: effectiveVolume,
+            }
+          );
 
-        if (effectiveVolume > 0) {
-          await newSound.playAsync();
-          setMusicPlayed(true);
+          if (!mounted) {
+            await sound.unloadAsync();
+            return;
+          }
+          backgroundMusicRef.current = sound;
         }
-        
-        setIsLoading(false);
+
+        if (mounted) {
+          setPackScreenReady(true);
+          setIsLoading(false);
+        }
       } catch (error) {
-        console.error('Error preloading assets:', error);
-        setIsLoading(false);
-        setPackScreenReady(true);
-        
-        if (Platform.OS === 'android') {
-          ToastAndroid.show('Some assets could not be loaded', ToastAndroid.SHORT);
+        console.warn('Asset/audio preload notice:', error?.message || error);
+        if (mounted) {
+          setPackScreenReady(true);
+          setIsLoading(false);
         }
       }
     };
@@ -1461,408 +1052,302 @@ useFocusEffect(
     preloadAssets();
 
     return () => {
-      const cleanup = async () => {
-        if (backgroundMusicRef.current) {
-          try {
-            await backgroundMusicRef.current.stopAsync();
-            await backgroundMusicRef.current.unloadAsync();
-          } catch (error) {
-            console.error('Error cleaning up music:', error);
-          }
-        }
-      };
-      cleanup();
-    };
-  }, []);
-
-  useEffect(() => {
-    const handleAudioChange = async () => {
-      if (backgroundMusicRef.current && getEffectiveVolume) {
-        try {
-          const screenId = 'homeScreen';
-          const effectiveVolume = getEffectiveVolume(screenId);
-          
-          if (effectiveVolume === 0) {
-            await backgroundMusicRef.current.pauseAsync();
-          } else {
-            await backgroundMusicRef.current.setVolumeAsync(effectiveVolume);
-            
-            const status = await backgroundMusicRef.current.getStatusAsync();
-            if (!status.isPlaying) {
-              await backgroundMusicRef.current.playAsync();
-            }
-          }
-        } catch (error) {
-          console.error('Error handling audio change:', error);
-        }
-      }
-    };
-
-    handleAudioChange();
-  }, [isGloballyMuted, audioVolume]);
-
-  useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
-      if (backgroundMusicRef.current && getEffectiveVolume) {
-        const screenId = 'homeScreen';
-        const effectiveVolume = getEffectiveVolume(screenId);
-        
-        if (effectiveVolume > 0) {
-          backgroundMusicRef.current.setVolumeAsync(effectiveVolume).then(() => {
-            return backgroundMusicRef.current.playAsync();
-          }).catch(error => {
-            console.error('Error playing music on focus:', error);
-          });
-        }
-      }
-    });
-
-    return unsubscribe;
-  }, [navigation]);
-
-  useEffect(() => {
-    const unsubscribe = navigation.addListener('blur', () => {
+      mounted = false;
       if (backgroundMusicRef.current) {
-        backgroundMusicRef.current.pauseAsync().catch(error => {
-          console.error('Error pausing music on blur:', error);
-        });
+        backgroundMusicRef.current.stopAsync().catch(() => {});
+        backgroundMusicRef.current.unloadAsync().catch(() => {});
       }
-    });
-
-    return unsubscribe;
-  }, [navigation]);
-
-  useEffect(() => {
-    Animated.parallel([
-      Animated.timing(titleOpacity, {
-        toValue: 1,
-        duration: Platform.OS === 'android' ? 600 : 800,
-        useNativeDriver: true
-      }),
-      Animated.timing(titleScale, {
-        toValue: 1,
-        duration: Platform.OS === 'android' ? 600 : 800,
-        useNativeDriver: true
-      }),
-      Animated.timing(containerSlideIn, {
-        toValue: 0,
-        duration: Platform.OS === 'android' ? 400 : 500,
-        useNativeDriver: true
-      })
-    ]).start();
+    };
   }, []);
 
-  const capitalizeFirstLetter = (string) => {
-    return string.charAt(0).toUpperCase() + string.slice(1);
-  };
-
-  const handleSelectPlayer = (player) => {
-    const wasSelected = selectedPlayer === player;
-    
-    if (wasSelected) {
-      setSelectedPlayer(null);
-      setNewPlayer('');
-    } else {
-      setSelectedPlayer(player);
-      setNewPlayer(player);
-    }
-    
-    if (Platform.OS === 'android') {
+  useEffect(() => {
+    const syncAudio = async () => {
+      if (!backgroundMusicRef.current || !getEffectiveVolume) return;
       try {
-        if (wasSelected) {
-          ToastAndroid.show('Selection cleared', ToastAndroid.SHORT);
+        const effectiveVolume = getEffectiveVolume('homeScreen');
+        if (effectiveVolume === 0) {
+          await backgroundMusicRef.current.pauseAsync();
         } else {
-          ToastAndroid.show(`${player} selected`, ToastAndroid.SHORT);
+          await backgroundMusicRef.current.setVolumeAsync(effectiveVolume);
+          const status = await backgroundMusicRef.current.getStatusAsync();
+          if (!status.isPlaying) {
+            await backgroundMusicRef.current.playAsync();
+          }
         }
       } catch (error) {
-        console.error('Error showing toast:', error);
+        console.warn('Audio sync warning:', error);
       }
-    }
-  };
+    };
+    syncAudio();
+  }, [isGloballyMuted, audioVolume, getEffectiveVolume]);
+
+  useEffect(() => {
+    const unsubFocus = navigation.addListener('focus', () => {
+      if (!backgroundMusicRef.current || !getEffectiveVolume) return;
+      const vol = getEffectiveVolume('homeScreen');
+      if (vol > 0) {
+        backgroundMusicRef.current
+          .setVolumeAsync(vol)
+          .then(() => backgroundMusicRef.current.playAsync())
+          .catch(() => {});
+      }
+    });
+
+    const unsubBlur = navigation.addListener('blur', () => {
+      backgroundMusicRef.current?.pauseAsync().catch(() => {});
+    });
+
+    return () => {
+      unsubFocus();
+      unsubBlur();
+    };
+  }, [navigation, getEffectiveVolume]);
+
+  const handleSelectPlayer = useCallback(
+    (player) => {
+      triggerHaptic('light');
+      if (selectedPlayer === player) {
+        setSelectedPlayer(null);
+        setNewPlayer('');
+        showToast('Selection cleared');
+      } else {
+        setSelectedPlayer(player);
+        setNewPlayer(player);
+        inputRef.current?.focus();
+        showToast(`${player} selected`);
+      }
+    },
+    [selectedPlayer]
+  );
 
   const handleAddOrUpdatePlayer = () => {
-    if (!newPlayer || typeof newPlayer !== 'string') {
-      return;
-    }
-    
-    const trimmedPlayer = newPlayer.trim().slice(0, 12);
-    
-    if (trimmedPlayer) {
-      const capitalizedPlayer = capitalizeFirstLetter(trimmedPlayer);
-      
-      if (selectedPlayer) {
-        setPlayers(prevPlayers => {
-          const updatedPlayers = prevPlayers.map(p => 
-            p === selectedPlayer ? capitalizedPlayer : p
-          );
-          return updatedPlayers;
-        });
-        setSelectedPlayer(null);
-        
-        if (Platform.OS === 'android') {
-          try {
-            ToastAndroid.show(`${capitalizedPlayer} updated`, ToastAndroid.SHORT);
-          } catch (error) {
-            console.error('Error showing toast:', error);
-          }
-        }
-      } else if (players.length < MAX_PLAYERS) {
-        setPlayers(prevPlayers => [...prevPlayers, capitalizedPlayer]);
-        
-        if (Platform.OS === 'android') {
-          try {
-            ToastAndroid.show(`${capitalizedPlayer} added`, ToastAndroid.SHORT);
-          } catch (error) {
-            console.error('Error showing toast:', error);
-          }
-        }
+    const trimmed = (newPlayer || '').trim().slice(0, 14);
+    if (!trimmed) return;
+
+    const formatted = trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+
+    if (selectedPlayer) {
+      triggerHaptic('success');
+      setPlayers((prev) => prev.map((p) => (p === selectedPlayer ? formatted : p)));
+      setSelectedPlayer(null);
+      persistLastPlayers([formatted]);
+      showToast(`${formatted} updated`);
+    } else if (players.length < MAX_PLAYERS) {
+      if (players.some((p) => p.toLowerCase() === formatted.toLowerCase())) {
+        triggerHaptic('warning');
+        showToast(`${formatted} is already in the game`);
+        return;
       }
-      
-      setNewPlayer('');
-      
-      if (Platform.OS === 'android') {
-        Keyboard.dismiss();
-      }
-      
-      Animated.sequence([
-        Animated.timing(addButtonScale, {
-          toValue: 0.9,
-          duration: Platform.OS === 'android' ? 70 : 100,
-          useNativeDriver: true
-        }),
-        Animated.timing(addButtonScale, {
-          toValue: 1,
-          duration: Platform.OS === 'android' ? 70 : 100,
-          useNativeDriver: true
-        })
-      ]).start();
+      triggerHaptic('medium');
+      setPlayers((prev) => [...prev, formatted]);
+      persistLastPlayers([formatted]);
+      showToast(`${formatted} added`);
     }
+
+    setNewPlayer('');
+    if (Platform.OS === 'android') {
+      Keyboard.dismiss();
+    }
+
+    Animated.sequence([
+      Animated.timing(addButtonScale, { toValue: 0.88, duration: 75, useNativeDriver: true }),
+      Animated.timing(addButtonScale, { toValue: 1, duration: 75, useNativeDriver: true }),
+    ]).start();
   };
 
-  const handleRemovePlayer = (player) => {
-    if (selectedPlayer === player) {
-      setSelectedPlayer(null);
-      setNewPlayer('');
+  const handleQuickAddName = (name) => {
+    if (players.length >= MAX_PLAYERS) {
+      triggerHaptic('warning');
+      showToast('Max 6 contestants reached');
+      return;
     }
-    
-    const updatedPlayers = players.filter(p => p !== player);
-    setPlayers(updatedPlayers);
+    if (players.some((p) => p.toLowerCase() === name.toLowerCase())) return;
+    triggerHaptic('medium');
+    setPlayers((prev) => [...prev, name]);
+    persistLastPlayers([name]);
+    showToast(`${name} joined!`);
+  };
+
+  const handleMovePlayer = useCallback(
+    (fromIndex, toIndex) => {
+      if (toIndex < 0 || toIndex >= players.length) return;
+      triggerHaptic('light');
+      setPlayers((prev) => {
+        const next = [...prev];
+        const [moved] = next.splice(fromIndex, 1);
+        next.splice(toIndex, 0, moved);
+        return next;
+      });
+    },
+    [players.length, setPlayers]
+  );
+
+  const handleShufflePlayers = () => {
+    if (players.length < 2) return;
+    triggerHaptic('medium');
+    setPlayers((prev) => {
+      const next = [...prev];
+      for (let i = next.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [next[i], next[j]] = [next[j], next[i]];
+      }
+      return next;
+    });
+    showToast('Podium order shuffled!');
+  };
+
+  const handleRemovePlayer = useCallback(
+    (player) => {
+      if (selectedPlayer === player) {
+        setSelectedPlayer(null);
+        setNewPlayer('');
+      }
+      setPlayers((prev) => prev.filter((p) => p !== player));
+    },
+    [selectedPlayer, setPlayers]
+  );
+
+  const handleClearRoster = () => {
+    triggerHaptic('warning');
+    setSelectedPlayer(null);
+    setNewPlayer('');
+    setPlayers([]);
+    showToast('Stage cleared');
   };
 
   const openGameModeModal = () => {
+    triggerHaptic('medium');
     setGameModeModalVisible(true);
-    
-    modalSlideUp.setValue(SCREEN_HEIGHT);
+    modalSlideUp.setValue(height);
     modalOpacity.setValue(0);
-    modalSpotlight.setValue(0);
-    modalSparkles.setValue(0);
-    curtainLeft.setValue(-SCREEN_WIDTH/2);
-    curtainRight.setValue(SCREEN_WIDTH/2);
-    
+    curtainLeft.setValue(-width / 2);
+    curtainRight.setValue(width / 2);
+
     Animated.sequence([
       Animated.parallel([
-        Animated.timing(modalOpacity, {
-          toValue: 1,
-          duration: 300,
-          useNativeDriver: true,
-        }),
-        Animated.timing(curtainLeft, {
-          toValue: -SCREEN_WIDTH,
-          duration: 800,
-          useNativeDriver: true,
-        }),
-        Animated.timing(curtainRight, {
-          toValue: SCREEN_WIDTH,
-          duration: 800,
-          useNativeDriver: true,
-        }),
+        Animated.timing(modalOpacity, { toValue: 1, duration: 220, useNativeDriver: true }),
+        Animated.timing(curtainLeft, { toValue: -width, duration: 550, useNativeDriver: true }),
+        Animated.timing(curtainRight, { toValue: width, duration: 550, useNativeDriver: true }),
       ]),
-      Animated.spring(modalSlideUp, {
-        toValue: 0,
-        tension: 50,
-        friction: 8,
-        useNativeDriver: true,
-      }),
-      Animated.parallel([
-        Animated.timing(modalSpotlight, {
-          toValue: 1,
-          duration: 500,
-          useNativeDriver: true,
-        }),
-        Animated.loop(
-          Animated.sequence([
-            Animated.timing(modalSparkles, {
-              toValue: 1,
-              duration: 1000,
-              useNativeDriver: true,
-            }),
-            Animated.timing(modalSparkles, {
-              toValue: 0,
-              duration: 1000,
-              useNativeDriver: true,
-            }),
-          ])
-        ),
-      ]),
+      Animated.spring(modalSlideUp, { toValue: 0, tension: 65, friction: 9, useNativeDriver: true }),
     ]).start();
   };
 
   const closeGameModeModal = () => {
+    triggerHaptic('light');
     Animated.parallel([
-      Animated.timing(modalSlideUp, {
-        toValue: SCREEN_HEIGHT,
-        duration: 400,
-        useNativeDriver: true,
-      }),
-      Animated.timing(modalOpacity, {
-        toValue: 0,
-        duration: 300,
-        useNativeDriver: true,
-      }),
-    ]).start(() => {
-      setGameModeModalVisible(false);
-    });
+      Animated.timing(modalSlideUp, { toValue: height, duration: 240, useNativeDriver: true }),
+      Animated.timing(modalOpacity, { toValue: 0, duration: 200, useNativeDriver: true }),
+    ]).start(() => setGameModeModalVisible(false));
   };
 
   const handleStartGame = () => {
     if (currentMode === 'multiplayer') {
+      triggerHaptic('medium');
+      Keyboard.dismiss();
       navigation.navigate('MultiplayerConnection');
-    } else {
-      if (players.length >= 1) {
-        openGameModeModal();
-      } else {
-        if (Platform.OS === 'android') {
-          ToastAndroid.show('Add at least 1 player to start', ToastAndroid.LONG);
-        }
-      }
+      return;
     }
+
+    if (players.length < 1) {
+      triggerHaptic('warning');
+      inputRef.current?.focus();
+      showToast('Add at least 1 contestant to start');
+      return;
+    }
+
+    Keyboard.dismiss();
+    openGameModeModal();
   };
 
   const handleGameModeSelection = async (gameMode, minPlayers = 1) => {
     if (players.length < minPlayers) {
+      triggerHaptic('warning');
       if (minPlayers === 2) {
         setDaresOnlyWarningVisible(true);
       } else {
-        if (Platform.OS === 'android') {
-          ToastAndroid.show(`Add at least ${minPlayers} player${minPlayers > 1 ? 's' : ''} to start`, ToastAndroid.LONG);
-        }
+        showToast(`Add at least ${minPlayers} player${minPlayers > 1 ? 's' : ''}`);
       }
       return;
     }
 
+    triggerHaptic('success');
+    persistLastPlayers(players);
     closeGameModeModal();
 
     try {
-      if (achievementTrackerInitialized) {
-        console.log(`🎮 Starting ${gameMode} game with ${players.length} players`);
-        
+      if (achievementTrackerInitialized && firebase.isAuthenticated) {
         await achievementTracker.trackGameStart(players, gameMode);
-        
-        const refreshedAchievements = await loadAchievements();
-        setAchievements(refreshedAchievements || ACHIEVEMENTS_DATA);
-        
-        console.log('🏆 Game start tracked successfully');
-      } else {
-        console.warn('⚠️ Achievement tracker not initialized yet, skipping tracking');
-      }
-      
-      if (isPackScreenReady) {
-        if (gameMode === 'DaresOnly') {
-          navigation.navigate('DarePackSelectionScreen', {
-            players,
-            navigationConfig: {
-              animationEnabled: false,
-              detachInactiveScreens: false
-            }
-          });
-        } else {
-          navigation.navigate('TriviaPackSelection', {
-            players,
-            gameMode,
-            navigationConfig: {
-              animationEnabled: false,
-              detachInactiveScreens: false
-            }
-          });
-        }
-      } else {
-        if (Platform.OS === 'android') {
-          Alert.alert(
-            'Loading Game Content',
-            'Please wait while we prepare the game assets. This will just take a moment.',
-            [{ text: 'OK' }]
-          );
-        } else {
-          Alert.alert('Loading...', 'Please wait while we prepare the game.');
-        }
+        const refreshed = await loadAchievements(firebase);
+        setAchievements(refreshed || []);
       }
     } catch (error) {
-      console.error('❌ Error tracking game start:', error);
-      if (isPackScreenReady) {
-        if (gameMode === 'DaresOnly') {
-          navigation.navigate('DarePackSelectionScreen', {
-            players,
-            navigationConfig: {
-              animationEnabled: false,
-              detachInactiveScreens: false
-            }
-          });
-        } else {
-          navigation.navigate('TriviaPackSelection', {
-            players,
-            gameMode,
-            navigationConfig: {
-              animationEnabled: false,
-              detachInactiveScreens: false
-            }
-          });
-        }
-      }
+      console.error('Error tracking game start:', error);
+    }
+
+    if (!isPackScreenReady) {
+      Alert.alert('Loading Game Content', 'Please wait a moment while game packs finish loading.');
+      return;
+    }
+
+    const navigationConfig = { animationEnabled: false, detachInactiveScreens: false };
+    if (gameMode === 'DaresOnly') {
+      navigation.navigate('DarePackSelectionScreen', { players, navigationConfig });
+    } else {
+      navigation.navigate('TriviaPackSelection', { players, gameMode, navigationConfig });
     }
   };
-  
 
   const spotlightInterpolation = spotlightRotate.interpolate({
     inputRange: [0, 1],
-    outputRange: ['0deg', '360deg']
-  });
-
-  const borderColorInterpolation = containerGlow.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['rgba(255, 215, 0, 0.5)', 'rgba(255, 215, 0, 1)']
-  });
-
-  const headerSparkleInterpolation = headerSparkleRotation.interpolate({
-    inputRange: [0, 1],
     outputRange: ['0deg', '360deg'],
   });
-  
-  const headerFloatInterpolation = headerLogoFloat.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, -5],
-  });
-  
-  const headerGlowColorInterpolation = headerGlowPulse.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['rgba(255, 215, 0, 0.3)', 'rgba(255, 215, 0, 0.8)'],
-  });
 
-  const sparklePositions = [
-    { x: 15, y: 20, delay: 0 },
-    { x: 85, y: 25, delay: 0.5 },
-    { x: 25, y: 70, delay: 1 },
-    { x: 75, y: 65, delay: 1.5 },
-    { x: 45, y: 15, delay: 2 },
-    { x: 55, y: 80, delay: 2.5 },
-  ];
+  const modeInfoCopy = useMemo(() => {
+    switch (modeInfoModal) {
+      case 'triviaDare':
+        return {
+          title: getText('TriviaDARE Mode', 'TriviaSCARE Mode'),
+          body: getText(
+            'Answer trivia questions correctly to score points, or miss and take on a physical dare challenge for redemption!',
+            'Answer trivia questions correctly, or face spooky scares! The perfect mix of brain power and Halloween thrills.'
+          ),
+        };
+      case 'triviaOnly':
+        return {
+          title: getText('TriviaONLY Mode', 'TriviaBOO Mode'),
+          body: getText(
+            'Pure trivia competition with speed bonuses and streak multipliers—no dares required.',
+            'Pure spooky trivia experience! Test your knowledge without any scares.'
+          ),
+        };
+      case 'daresOnly':
+        return {
+          title: getText('Dares Only Mode', 'Scares Only Mode'),
+          body: getText(
+            'Skip the trivia and jump straight into curated party dare challenges with your group.',
+            'Skip trivia and jump straight to spine-chilling scares!'
+          ),
+        };
+      default:
+        return null;
+    }
+  }, [modeInfoModal, getText]);
+
+  const stageStatusText =
+    players.length === 0
+      ? '1+ for Trivia • 2+ unlocks Dares Only'
+      : players.length === 1
+        ? 'Solo Hot Seat ready • Add 1 more for Dares Only'
+        : `${players.length} contestants on stage • All modes ready`;
 
   if (Platform.OS === 'android' && isLoading) {
     return (
       <View style={getStyle(styles.safeArea, 'halloweenContainer')}>
         <SafeAreaView style={{ flex: 1 }} edges={['top']}>
           <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color={colors.primary} />
-            <Text style={[styles.loadingText, { color: colors.text || '#FFFFFF' }]}>
+            <ActivityIndicator size="large" color={accentColor} />
+            <Text style={[styles.loadingText, { color: colors.text || '#FFFFFF', fontSize: f(17), marginTop: s(16) }]}>
               Loading game content...
             </Text>
           </View>
@@ -1871,2297 +1356,1571 @@ useFocusEffect(
     );
   }
 
-return (
-  <>
-    <ThemedStatusBar>
-      <StatusBar 
-        barStyle="light-content"
-        translucent={false}
-        hidden={false}
-      />
-    </ThemedStatusBar>
-    
-    <View style={getStyle(styles.safeArea, 'halloweenContainer')}>
-      <View style={styles.backgroundWrapper}>
-        <ImageBackground 
-          source={require('../assets/gameshow.jpg')} 
+  return (
+    <>
+      <ThemedStatusBar>
+        <StatusBar barStyle="light-content" translucent={false} hidden={false} />
+      </ThemedStatusBar>
+
+      <View style={getStyle(styles.safeArea, 'halloweenContainer')}>
+        <ImageBackground
+          source={require('../assets/gameshow.jpg')}
           style={styles.container}
           fadeDuration={0}
         >
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-          <LinearGradient
-            colors={getGradient()}
-            style={styles.fullScreenGradient}
-          >
-            <HalloweenDecorations />
-            
-            <Animated.View style={[
-              {
-                position: 'absolute',
-                width: SCREEN_WIDTH * 2,
-                height: SCREEN_HEIGHT * 2,
-                top: -SCREEN_HEIGHT / 2,
-                left: -SCREEN_WIDTH / 2,
-                transform: [{ rotate: spotlightInterpolation }],
-                zIndex: 1,
-              }
-            ]}>
-              <LinearGradient
-                colors={isHalloweenMode ? 
-                  ['rgba(255,255,255,0.0)', 'rgba(255,107,0,0.15)', 'rgba(255,255,255,0.0)'] :
-                  ['rgba(255,255,255,0.0)', 'rgba(255,215,0,0.15)', 'rgba(255,255,255,0.0)']
-                }
-                start={{x: 0, y: 0}}
-                end={{x: 1, y: 1}}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                }}
-              />
-            </Animated.View>
-            
-            <View style={[
-              styles.header, 
-              getStyle(null, 'halloweenHeader'),
-              { paddingTop: Platform.OS === 'android' ? insets.top + getPlatformResponsiveSpacing(6) : insets.top + getPlatformResponsiveSpacing(6) }
-            ]}>
-              <View style={styles.headerContent}>
-                <View style={styles.headerLeft}>
-                  {Platform.OS === 'android' ? (
-                    <View style={{borderRadius: getPlatformResponsiveSize(20), overflow: 'hidden'}}>
-                      <TouchableNativeFeedback
-                        onPress={handleFriendsListAccess}
-                        background={TouchableNativeFeedback.Ripple(`rgba(${isHalloweenMode ? '255,107,0' : '255,215,0'},0.2)`, true)}
-                      >
-                        <View style={styles.headerLeftButton}>
-                          <Icon name="user-plus" size={getHeaderIconSize(18)} color={colors.primary} />
-                        </View>
-                      </TouchableNativeFeedback>
-                    </View>
-                  ) : (
-                    <TouchableOpacity 
-                      style={styles.headerLeftButton} 
-                      onPress={handleFriendsListAccess}
-                    >
-                      <Icon name="user-plus" size={getHeaderIconSize(18)} color={colors.primary} />
-                    </TouchableOpacity>
-                  )}
+          <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+            <LinearGradient colors={backdropGradient} style={styles.fullScreenGradient}>
+              <HalloweenDecorations />
+              <ChristmasDecorations />
+              <ValentinesDecorations />
+              <SummerDecorations />
 
-                  {Platform.OS === 'android' ? (
-                    <View style={{borderRadius: getPlatformResponsiveSize(20), overflow: 'visible'}}>
-                      <TouchableNativeFeedback
-                        onPress={() => setAchievementsModalVisible(true)}
-                        background={TouchableNativeFeedback.Ripple(`rgba(${isHalloweenMode ? '255,107,0' : '255,215,0'},0.2)`, true)}
-                      >
-                        <View style={[styles.headerLeftButton, { position: 'relative', overflow: 'visible' }]}>
-                          <Icon name={getIcon("trophy", "star")} size={getHeaderIconSize(20)} color={colors.primary} />
-                          {unacknowledgedAchievements > 0 && (
-                            <View style={styles.achievementNotificationBadge}>
-                              <Text style={styles.achievementNotificationText}>
-                                {unacknowledgedAchievements > 99 ? '99+' : unacknowledgedAchievements}
-                              </Text>
-                            </View>
-                          )}
-                        </View>
-                      </TouchableNativeFeedback>
-                    </View>
-                  ) : (
-                    <TouchableOpacity 
-                      style={[styles.headerLeftButton, { position: 'relative', overflow: 'visible' }]} 
-                      onPress={() => setAchievementsModalVisible(true)}
+              <Animated.View
+                pointerEvents="none"
+                style={{
+                  position: 'absolute',
+                  width: width * 2,
+                  height: height * 2,
+                  top: -height / 2,
+                  left: -width / 2,
+                  transform: [{ rotate: spotlightInterpolation }],
+                  zIndex: 1,
+                }}
+              >
+                <LinearGradient
+                  colors={
+                    isHalloweenMode
+                      ? ['rgba(255,255,255,0.0)', 'rgba(255,107,0,0.12)', 'rgba(255,255,255,0.0)']
+                      : ['rgba(34,211,238,0.08)', 'rgba(244,63,142,0.14)', 'rgba(251,191,36,0.08)']
+                  }
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={{ width: '100%', height: '100%' }}
+                />
+              </Animated.View>
+
+              <View
+                style={[
+                  styles.header,
+                  getStyle(null, 'halloweenHeader'),
+                  {
+                    paddingTop: insets.top + s(6),
+                    paddingBottom: s(8),
+                    paddingHorizontal: s(14),
+                    borderBottomColor: accentColor,
+                  },
+                ]}
+              >
+                <View style={styles.headerRow}>
+                  <View style={[styles.headerGroup, { gap: s(9) }]}>
+                    <TouchableOpacity
+                      style={[
+                        styles.iconCircle,
+                        { width: s(38), height: s(38), borderRadius: s(19), borderColor: ARCADE.cyan },
+                      ]}
+                      onPress={() => {
+                        triggerHaptic('light');
+                        Keyboard.dismiss();
+                        navigation.navigate('FriendsScreen');
+                      }}
                     >
-                      <Icon name={getIcon("trophy", "star")} size={getHeaderIconSize(20)} color={colors.primary} />
+                      <Icon name="user-plus" size={f(16)} color={ARCADE.cyan} />
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={[
+                        styles.iconCircle,
+                        { width: s(38), height: s(38), borderRadius: s(19), borderColor: accentColor },
+                      ]}
+                      onPress={() => {
+                        triggerHaptic('light');
+                        setAchievementsModalVisible(true);
+                      }}
+                    >
+                      <Icon name={getIcon('trophy', 'star')} size={f(17)} color={accentColor} />
                       {unacknowledgedAchievements > 0 && (
-                        <View style={styles.achievementNotificationBadge}>
-                          <Text style={styles.achievementNotificationText}>
+                        <View style={styles.badge}>
+                          <Text style={styles.badgeText}>
                             {unacknowledgedAchievements > 99 ? '99+' : unacknowledgedAchievements}
                           </Text>
                         </View>
                       )}
                     </TouchableOpacity>
-                  )}
-                </View>
-                
-                <View style={styles.headerCenter}>
-                  <Animated.Text 
-                    style={[
-                      styles.titleCompact,
-                      getStyle(null, 'halloweenTitle'),
-                      {
-                        opacity: titleOpacity,
-                        transform: [{ scale: titleScale }],
-                      }
-                    ]}
-                  >
-                    {getText("TriviaDARE", "TriviaSCARE")}
-                  </Animated.Text>
-                  
-                  <View style={[styles.titleUnderlineCompact, { backgroundColor: colors.primary }]} />
-                </View>
-                
-                <View style={styles.headerRight}>
-                  {Platform.OS === 'android' ? (
-                    <View style={{borderRadius: getPlatformResponsiveSize(16), overflow: 'hidden'}}>
-                      <TouchableNativeFeedback
-                        onPress={handleStoreAccess}
-                        background={TouchableNativeFeedback.Ripple(`rgba(${isHalloweenMode ? '255,107,0' : '255,215,0'},0.2)`, true)}
-                      >
-                        <View style={[
-                          styles.headerRightButton, 
-                          styles.storeButton,
-                          { backgroundColor: colors.primary }
-                        ]}>
-                          <Icon name="shopping-cart" size={Platform.OS === 'android' ? getHeaderIconSize(16) : getHeaderIconSize(18)} color={getColor("#1A237E", "#000000")} />
-                        </View>
-                      </TouchableNativeFeedback>
-                    </View>
-                  ) : (
-                    <TouchableOpacity 
+                  </View>
+
+                  <View style={styles.headerCenter}>
+                    <Animated.Text
+                      numberOfLines={1}
                       style={[
-                        styles.headerRightButton, 
-                        styles.storeButton,
-                        { backgroundColor: colors.primary }
-                      ]} 
-                      onPress={handleStoreAccess}
+                        styles.brandTitle,
+                        getStyle(null, 'halloweenTitle'),
+                        {
+                          fontSize: f(25),
+                          fontWeight: '900',
+                          letterSpacing: 0.6,
+                          color: '#FFFFFF',
+                          textShadowColor: ARCADE.magenta,
+                          opacity: titleOpacity,
+                          transform: [{ scale: titleScale }],
+                        },
+                      ]}
                     >
-                      <Icon name="shopping-cart" size={Platform.OS === 'android' ? getHeaderIconSize(16) : getHeaderIconSize(18)} color={getColor("#1A237E", "#000000")} />
-                    </TouchableOpacity>
-                  )}
+                      {isHalloweenMode ? (
+                        getText('TriviaDARE', 'TriviaSCARE')
+                      ) : (
+                        <>
+                          Trivia<Text style={{ color: accentColor }}>DARE</Text>
+                        </>
+                      )}
+                    </Animated.Text>
+                  </View>
 
-                  {Platform.OS === 'android' ? (
-                    <View style={{borderRadius: getPlatformResponsiveSize(16), overflow: 'hidden'}}>
-                      <TouchableNativeFeedback
-                        onPress={() => setSettingsModalVisible(true)}
-                        background={TouchableNativeFeedback.Ripple(`rgba(${isHalloweenMode ? '255,107,0' : '255,215,0'},0.2)`, true)}
-                      >
-                        <View style={styles.headerRightButton}>
-                          <Icon name="cog" size={Platform.OS === 'android' ? getHeaderIconSize(18) : getHeaderIconSize(22)} color={colors.primary} />
-                        </View>
-                      </TouchableNativeFeedback>
-                    </View>
-                  ) : (
-                    <TouchableOpacity 
-                      style={styles.headerRightButton} 
-                      onPress={() => setSettingsModalVisible(true)}
+                  <View style={[styles.headerGroup, { gap: s(9) }]}>
+                    <TouchableOpacity
+                      style={[
+                        styles.iconCircle,
+                        {
+                          width: s(38),
+                          height: s(38),
+                          borderRadius: s(19),
+                          backgroundColor: accentColor,
+                          borderColor: '#FFFFFF',
+                        },
+                      ]}
+                      onPress={() => {
+                        triggerHaptic('light');
+                        Keyboard.dismiss();
+                        setStoreModalVisible(true);
+                      }}
                     >
-                      <Icon name="cog" size={Platform.OS === 'android' ? getHeaderIconSize(18) : getHeaderIconSize(22)} color={colors.primary} />
+                      <Icon name="shopping-cart" size={f(16)} color={ARCADE.bgDeep} />
                     </TouchableOpacity>
-                  )}
 
-                  <HalloweenDecorations />
-                  <ChristmasDecorations />
-                  <ValentinesDecorations />
-                  <SummerDecorations />  
+                    <TouchableOpacity
+                      style={[
+                        styles.iconCircle,
+                        { width: s(38), height: s(38), borderRadius: s(19), borderColor: secondaryNeon },
+                      ]}
+                      onPress={() => {
+                        triggerHaptic('light');
+                        setSettingsModalVisible(true);
+                      }}
+                    >
+                      <Icon name="cog" size={f(18)} color={secondaryNeon} />
+                    </TouchableOpacity>
+                  </View>
                 </View>
+
+                <StageBulbRow
+                  primaryColor={accentColor}
+                  secondaryColor={secondaryNeon}
+                  count={tablet ? 18 : 12}
+                  s={s}
+                />
               </View>
-            </View>
-            
-            <KeyboardAvoidingView 
-              behavior={Platform.OS === 'ios' ? 'padding' : null}
-              style={styles.keyboardAvoidingView}
-              keyboardVerticalOffset={Platform.OS === 'ios' ? 40 : 0}
-            >
-              <View style={styles.contentContainer}>
-                <Animated.View 
+
+              <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+                style={{ flex: 1, zIndex: 2 }}
+                keyboardVerticalOffset={Platform.OS === 'ios' ? 12 : 0}
+              >
+                <View
                   style={{
-                    transform: [{ translateX: containerSlideIn }],
                     flex: 1,
+                    paddingHorizontal: tablet ? s(38) : s(16),
+                    paddingTop: s(12),
+                    paddingBottom: s(8),
                   }}
                 >
-                  <View style={getStyle(styles.playerSection, 'halloweenPlayerSection')}>
+                  <View
+                    style={[
+                      getStyle(styles.stagePanel, 'halloweenPlayerSection'),
+                      {
+                        borderRadius: s(20),
+                        padding: s(15),
+                        borderColor: 'rgba(244, 63, 142, 0.45)',
+                      },
+                    ]}
+                  >
                     {currentMode === 'single' ? (
                       <>
-                        <View style={styles.sectionHeader}>
-                          <View style={getStyle(styles.sectionHeaderBadge, 'halloweenSectionHeaderBadge')}>
-                            <Text style={getStyle(styles.sectionHeaderText, 'halloweenSectionHeaderText')}>
-                              {getText("CONTESTANTS", "GHOULS & GOBLINS")}
+                        <View style={[styles.sectionHeader, { marginBottom: s(11) }]}>
+                          {players.length > 0 ? (
+                            <View style={styles.leftActionRow}>
+                              <TouchableOpacity
+                                onPress={handleClearRoster}
+                                style={[
+                                  styles.leftStageChip,
+                                  { paddingHorizontal: s(8), paddingVertical: s(4), borderRadius: s(12) },
+                                ]}
+                              >
+                                <Text style={{ color: ARCADE.coral, fontSize: f(11), fontWeight: '700' }}>
+                                  Clear
+                                </Text>
+                              </TouchableOpacity>
+
+                              {players.length > 1 && (
+                                <TouchableOpacity
+                                  onPress={handleShufflePlayers}
+                                  style={[
+                                    styles.shuffleChip,
+                                    { paddingHorizontal: s(7), paddingVertical: s(4), borderRadius: s(12) },
+                                  ]}
+                                >
+                                  <Icon name="random" size={f(11)} color={ARCADE.cyan} />
+                                </TouchableOpacity>
+                              )}
+                            </View>
+                          ) : (
+                            <TouchableOpacity
+                              onPress={() => {
+                                triggerHaptic('light');
+                                setHowToPlayVisible(true);
+                              }}
+                              style={[
+                                styles.leftStageChip,
+                                {
+                                  position: 'absolute',
+                                  left: 0,
+                                  paddingHorizontal: s(9),
+                                  paddingVertical: s(4),
+                                  borderRadius: s(12),
+                                  borderColor: 'rgba(34, 211, 238, 0.55)',
+                                  backgroundColor: 'rgba(34, 211, 238, 0.16)',
+                                },
+                              ]}
+                            >
+                              <Text style={{ color: ARCADE.cyan, fontSize: f(11), fontWeight: '700' }}>
+                                ? Rules
+                              </Text>
+                            </TouchableOpacity>
+                          )}
+
+                          <View
+                            style={[
+                              getStyle(styles.sectionPill, 'halloweenSectionHeaderBadge'),
+                              {
+                                backgroundColor: accentColor,
+                                paddingHorizontal: s(20),
+                                paddingVertical: s(6),
+                                borderRadius: s(20),
+                              },
+                            ]}
+                          >
+                            <Text
+                              style={[
+                                getStyle(styles.sectionPillText, 'halloweenSectionHeaderText'),
+                                { fontSize: f(14), color: ARCADE.bgDeep },
+                              ]}
+                            >
+                              {getText('CONTESTANTS', 'GHOULS & GOBLINS')}
                             </Text>
                           </View>
-                          <View style={styles.playerCountBadge}>
-                            <Text style={[styles.playerCount, { color: colors.primary }]}>
+
+                          <View
+                            style={[
+                              styles.countPill,
+                              {
+                                borderColor: ARCADE.cyan,
+                                paddingHorizontal: s(10),
+                                paddingVertical: s(4),
+                                borderRadius: s(14),
+                              },
+                            ]}
+                          >
+                            <Text style={{ color: ARCADE.cyan, fontWeight: '800', fontSize: f(13) }}>
                               {players.length}/{MAX_PLAYERS}
                             </Text>
                           </View>
                         </View>
-                        
-                        {Platform.OS === 'android' ? (
-                          <View style={{ flex: 1 }}>
-                            <View style={[styles.inputContainer, { marginBottom: getPlatformResponsiveSpacing(8) }]}>
-                              <TextInput
-                                style={[
-                                  styles.input,
-                                  getStyle(null, 'halloweenInput'),
-                                  { borderColor: colors.primary },
-                                  players.length >= MAX_PLAYERS && !selectedPlayer && styles.inputDisabled
-                                ]}
-                                placeholder="New Contestant"
-                                placeholderTextColor={colors.primary}
-                                value={newPlayer || ''}
-                                onChangeText={(text) => {
-                                  if (typeof text === 'string' && text.length <= 25) {
-                                    setNewPlayer(text);
-                                  }
-                                }}
-                                editable={Boolean(players.length < MAX_PLAYERS || Boolean(selectedPlayer))}
-                                returnKeyType="done"
-                                blurOnSubmit={true}
-                                onSubmitEditing={handleAddOrUpdatePlayer}
-                                maxLength={25}
+
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(8), marginBottom: s(9) }}>
+                          <TextInput
+                            ref={inputRef}
+                            style={[
+                              styles.nameInput,
+                              getStyle(null, 'halloweenInput'),
+                              {
+                                height: s(45),
+                                borderRadius: s(23),
+                                borderColor: selectedPlayer ? ARCADE.mint : 'rgba(251, 191, 36, 0.65)',
+                                paddingHorizontal: s(16),
+                                fontSize: f(15),
+                              },
+                              players.length >= MAX_PLAYERS && !selectedPlayer && { opacity: 0.5 },
+                            ]}
+                            placeholder={
+                              selectedPlayer
+                                ? `Rename ${selectedPlayer}...`
+                                : players.length >= MAX_PLAYERS
+                                  ? 'All 6 podiums filled'
+                                  : 'Add contestant name...'
+                            }
+                            placeholderTextColor="rgba(255, 255, 255, 0.55)"
+                            value={newPlayer}
+                            onChangeText={(text) => setNewPlayer(text.slice(0, 14))}
+                            editable={players.length < MAX_PLAYERS || Boolean(selectedPlayer)}
+                            returnKeyType="done"
+                            onSubmitEditing={handleAddOrUpdatePlayer}
+                            maxLength={14}
+                          />
+
+                          <Animated.View style={{ transform: [{ scale: addButtonScale }] }}>
+                            <TouchableOpacity
+                              onPress={handleAddOrUpdatePlayer}
+                              disabled={
+                                !newPlayer.trim() ||
+                                (players.length >= MAX_PLAYERS && !selectedPlayer)
+                              }
+                              style={[
+                                styles.addBtn,
+                                getStyle(null, 'halloweenAddButton'),
+                                {
+                                  width: s(45),
+                                  height: s(45),
+                                  borderRadius: s(23),
+                                  backgroundColor: selectedPlayer ? ARCADE.cyan : ARCADE.mint,
+                                },
+                                (!newPlayer.trim() ||
+                                  (players.length >= MAX_PLAYERS && !selectedPlayer)) && {
+                                  opacity: 0.45,
+                                },
+                              ]}
+                            >
+                              <Icon
+                                name={selectedPlayer ? 'check' : 'plus'}
+                                size={f(18)}
+                                color={ARCADE.bgDeep}
                               />
-                              <Animated.View style={{ transform: [{ scale: addButtonScale }] }}>
-                                <View style={{
-                                  borderRadius: getPlatformResponsiveSize(28), 
-                                  overflow: 'hidden',
-                                  width: getPlatformResponsiveSize(56),
-                                  height: getPlatformResponsiveSize(56),
+                            </TouchableOpacity>
+                          </Animated.View>
+                        </View>
+
+                        {(canQuickAddSelf || (availableLastPlayers.length > 0 && players.length < MAX_PLAYERS)) && (
+                          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: s(9), gap: s(6) }}>
+                            <ScrollView
+                              horizontal
+                              showsHorizontalScrollIndicator={false}
+                              style={{ flex: 1, maxHeight: s(34) }}
+                              contentContainerStyle={{ gap: s(7), alignItems: 'center' }}
+                            >
+                              {canQuickAddSelf && (
+                                <TouchableOpacity
+                                  activeOpacity={0.8}
+                                  onPress={() => handleQuickAddName(userNickname)}
+                                  style={[
+                                    styles.chip,
+                                    {
+                                      paddingHorizontal: s(11),
+                                      paddingVertical: s(5),
+                                      borderRadius: s(14),
+                                      backgroundColor: 'rgba(52, 211, 153, 0.22)',
+                                      borderColor: ARCADE.mint,
+                                    },
+                                  ]}
+                                >
+                                  <Icon name="hand-paper-o" size={f(11)} color={ARCADE.mint} />
+                                  <Text style={{ color: '#ECFDF5', fontSize: f(12), fontWeight: '700' }}>
+                                    + {userNickname}
+                                  </Text>
+                                </TouchableOpacity>
+                              )}
+
+                              {availableLastPlayers.map((savedName) => (
+                                <TouchableOpacity
+                                  key={savedName}
+                                  activeOpacity={0.8}
+                                  onPress={() => handleQuickAddName(savedName)}
+                                  style={[
+                                    styles.chip,
+                                    {
+                                      paddingHorizontal: s(11),
+                                      paddingVertical: s(5),
+                                      borderRadius: s(14),
+                                      backgroundColor: 'rgba(244, 63, 142, 0.2)',
+                                      borderColor: 'rgba(244, 63, 142, 0.58)',
+                                    },
+                                  ]}
+                                >
+                                  <Icon name="history" size={f(11)} color={ARCADE.magenta} />
+                                  <Text style={{ color: '#FFFFFF', fontSize: f(12), fontWeight: '600' }}>
+                                    + {savedName}
+                                  </Text>
+                                </TouchableOpacity>
+                              ))}
+                            </ScrollView>
+
+                            {availableLastPlayers.length > 0 && (
+                              <TouchableOpacity
+                                onPress={handleClearHistory}
+                                hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
+                              >
+                                <Icon name="trash-o" size={f(13)} color="rgba(255,255,255,0.5)" />
+                              </TouchableOpacity>
+                            )}
+                          </View>
+                        )}
+
+                        <View style={{ flex: 1 }}>
+                          {players.length > 0 ? (
+                            <PlayerListErrorBoundary>
+                              <FlatList
+                                data={players}
+                                keyExtractor={(item, index) => `player-${item}-${index}`}
+                                renderItem={({ item, index }) => (
+                                  <PodiumSlot
+                                    name={item}
+                                    index={index}
+                                    totalCount={players.length}
+                                    isSelected={selectedPlayer === item}
+                                    isReturning={lastPlayers.some(
+                                      (lp) => lp.toLowerCase() === item.toLowerCase()
+                                    )}
+                                    onSelect={handleSelectPlayer}
+                                    onRemove={handleRemovePlayer}
+                                    onMoveUp={(idx) => handleMovePlayer(idx, idx - 1)}
+                                    onMoveDown={(idx) => handleMovePlayer(idx, idx + 1)}
+                                    s={s}
+                                    f={f}
+                                  />
+                                )}
+                                showsVerticalScrollIndicator={false}
+                                contentContainerStyle={{ paddingBottom: s(4) }}
+                                extraData={selectedPlayer}
+                              />
+                            </PlayerListErrorBoundary>
+                          ) : (
+                            <View style={styles.emptyStage}>
+                              <View
+                                style={{
+                                  width: s(74),
+                                  height: s(74),
+                                  borderRadius: s(37),
+                                  backgroundColor: 'rgba(244, 63, 142, 0.18)',
+                                  borderWidth: 1.5,
+                                  borderColor: 'rgba(251, 191, 36, 0.55)',
                                   justifyContent: 'center',
                                   alignItems: 'center',
-                                }}>
-                                  <TouchableNativeFeedback
-                                    onPress={handleAddOrUpdatePlayer}
-                                    disabled={players.length >= MAX_PLAYERS && !selectedPlayer}
-                                    background={TouchableNativeFeedback.Ripple('rgba(255,255,255,0.3)', true)}
-                                  >
-                                    <View style={[
-                                      styles.addButton,
-                                      getStyle(null, 'halloweenAddButton'),
-                                      selectedPlayer && styles.updateButton,
-                                      players.length >= MAX_PLAYERS && !selectedPlayer && styles.addButtonDisabled
-                                    ]}>
-                                      <Icon name={selectedPlayer ? "check" : "plus"} size={getPlatformResponsiveSize(20)} color="white" />
-                                    </View>
-                                  </TouchableNativeFeedback>
-                                </View>
-                              </Animated.View>
-                            </View>
-
-                            <View style={styles.playerListContainer}>
-                              <ImPlayingButton
-                                players={players}
-                                onAddPlayer={(playerName) => {
-                                  if (players.length < MAX_PLAYERS) {
-                                    setPlayers(prevPlayers => [...prevPlayers, playerName]);
-                                  }
                                 }}
-                                userProfile={firebase.userProfile}
-                                isAuthenticated={firebase.isAuthenticated}
-                                maxPlayers={MAX_PLAYERS}
-                                getEffectiveVolume={getEffectiveVolume}
-                              />
-
-                              {players.length > 0 ? (
-                                <PlayerListErrorBoundary>
-                                  <FlatList
-                                    data={players}
-                                    keyExtractor={(item, index) => `player-${typeof item === 'string' ? item.replace(/[^a-zA-Z0-9]/g, '') : 'unknown'}-${index}`}
-                                    renderItem={({ item, index }) => {
-                                      if (typeof item !== 'string') {
-                                        return null;
-                                      }
-                                      return (
-                                        <AnimatedPlayer
-                                          item={item}
-                                          onRemove={handleRemovePlayer}
-                                          onSelect={handleSelectPlayer}
-                                          isSelected={selectedPlayer === item}
-                                          style={styles.playerName}
-                                          index={index}
-                                          getEffectiveVolume={getEffectiveVolume || (() => 0.5)}
-                                        />
-                                      );
-                                    }}
-                                    showsVerticalScrollIndicator={false}
-                                    style={styles.playerList}
-                                    contentContainerStyle={styles.playerListContent}
-                                    extraData={selectedPlayer}
-                                    removeClippedSubviews={false}
-                                    initialNumToRender={10}
-                                    onEndReachedThreshold={0.1}
-                                  />
-                                </PlayerListErrorBoundary>
-                              ) : (
-                                <View style={styles.emptyStateContainer}>
-                                  {!isKeyboardVisible && (
-                                    <Animated.View 
-                                      style={[
-                                        getStyle(styles.emptyContainer, 'halloweenEmptyContainer'),
-                                        {
-                                          transform: [{ translateY: emptyStateY }]
-                                        }
-                                      ]}
-                                    >
-                                      <Icon name={getIcon("trophy", "skull")} size={getPlatformResponsiveSize(50)} color={colors.primary} />
-                                      <Text style={[
-                                        getStyle(styles.emptyText, 'halloweenEmptyText'),
-                                        { color: colors.primary }
-                                      ]}>
-                                        {getText("Game On!", "Spooky Fun!")}
-                                      </Text>
-                                      <Text style={styles.emptySubtext}>
-                                        {getText("Add your first contestant", "Add your first ghoul")}
-                                      </Text>
-                                      <Text style={styles.emptySubtext}>
-                                        {getText("to start the show!", "to start the haunting!")}
-                                      </Text>
-                                      <Icon 
-                                        name="arrow-up" 
-                                        size={getPlatformResponsiveSize(25)} 
-                                        color={colors.primary}
-                                        style={{ marginTop: getPlatformResponsiveSpacing(15) }} 
-                                      />
-                                    </Animated.View>
-                                  )}
-                                </View>
-                              )}
-
-                              <ProfileReminderText isAuthenticated={firebase.isAuthenticated} />
-                            </View>
-                          </View>
-                        ) : (
-                          <View style={{ flex: 1 }}>
-                            <View style={styles.playerListContainer}>
-                              <ImPlayingButton
-                                players={players}
-                                onAddPlayer={(playerName) => {
-                                  if (players.length < MAX_PLAYERS) {
-                                    setPlayers(prevPlayers => [...prevPlayers, playerName]);
-                                  }
-                                }}
-                                userProfile={firebase.userProfile}
-                                isAuthenticated={firebase.isAuthenticated}
-                                maxPlayers={MAX_PLAYERS}
-                                getEffectiveVolume={getEffectiveVolume}
-                              />
-
-                              {players.length > 0 ? (
-                                <PlayerListErrorBoundary>
-                                  <FlatList
-                                    data={players}
-                                    keyExtractor={(item, index) => `player-${typeof item === 'string' ? item.replace(/[^a-zA-Z0-9]/g, '') : 'unknown'}-${index}`}
-                                    renderItem={({ item, index }) => {
-                                      if (typeof item !== 'string') {
-                                        return null;
-                                      }
-                                      return (
-                                        <AnimatedPlayer
-                                          item={item}
-                                          onRemove={handleRemovePlayer}
-                                          onSelect={handleSelectPlayer}
-                                          isSelected={selectedPlayer === item}
-                                          style={styles.playerName}
-                                          index={index}
-                                          getEffectiveVolume={getEffectiveVolume || (() => 0.5)}
-                                        />
-                                      );
-                                    }}
-                                    showsVerticalScrollIndicator={false}
-                                    style={styles.playerList}
-                                    contentContainerStyle={styles.playerListContent}
-                                    extraData={selectedPlayer}
-                                    removeClippedSubviews={false}
-                                    initialNumToRender={10}
-                                    onEndReachedThreshold={0.1}
-                                  />
-                                </PlayerListErrorBoundary>
-                              ) : (
-                                <View style={styles.emptyStateContainer}>
-                                  <Animated.View 
-                                    style={[
-                                      getStyle(styles.emptyContainer, 'halloweenEmptyContainer'),
-                                      {
-                                        transform: [{ translateY: emptyStateY }]
-                                      }
-                                    ]}
-                                  >
-                                    <Icon name={getIcon("trophy", "skull")} size={getPlatformResponsiveSize(50)} color={colors.primary} />
-                                    <Text style={[
-                                      getStyle(styles.emptyText, 'halloweenEmptyText'),
-                                      { color: colors.primary }
-                                    ]}>
-                                      {getText("Game On!", "Spooky Fun!")}
-                                    </Text>
-                                    <Text style={styles.emptySubtext}>
-                                      {getText("Add your first contestant", "Add your first ghoul")}
-                                    </Text>
-                                    <Text style={styles.emptySubtext}>
-                                      {getText("to start the show!", "to start the haunting!")}
-                                    </Text>
-                                    <Icon 
-                                      name="arrow-down" 
-                                      size={getPlatformResponsiveSize(25)} 
-                                      color={colors.primary}
-                                      style={{ marginTop: getPlatformResponsiveSpacing(15) }} 
-                                    />
-                                  </Animated.View>
-                                </View>
-                              )}
-
-                              <ProfileReminderText isAuthenticated={firebase.isAuthenticated} />
-                            </View>
-                            
-                            <View style={styles.inputContainer}>
-                              <TextInput
+                              >
+                                <Icon
+                                  name={getIcon('trophy', 'skull')}
+                                  size={f(36)}
+                                  color={accentColor}
+                                />
+                              </View>
+                              <Text
                                 style={[
-                                  styles.input,
-                                  getStyle(null, 'halloweenInput'),
-                                  { borderColor: colors.primary },
-                                  players.length >= MAX_PLAYERS && !selectedPlayer && styles.inputDisabled
+                                  styles.emptyTitle,
+                                  { color: accentColor, fontSize: f(20), marginTop: s(12) },
                                 ]}
-                                placeholder="New Contestant"
-                                placeholderTextColor={colors.primary}
-                                value={newPlayer || ''}
-                                onChangeText={(text) => {
-                                  if (typeof text === 'string' && text.length <= 25) {
-                                    setNewPlayer(text);
+                              >
+                                {getText('Step Into the Spotlight!', 'Spooky Fun!')}
+                              </Text>
+                              <Text
+                                style={[
+                                  styles.emptySubtitle,
+                                  { fontSize: f(14), marginTop: s(4), maxWidth: '82%' },
+                                ]}
+                              >
+                                {getText(
+                                  'Add 1 to 6 contestants above or tap a recent player chip to take a podium.',
+                                  'Add a ghoul above to start the haunting!'
+                                )}
+                              </Text>
+                            </View>
+                          )}
+                        </View>
+
+                        {!isKeyboardVisible && (
+                          <View style={{ marginTop: s(6), alignItems: 'center' }}>
+                            <Text style={{ color: ARCADE.cyan, fontSize: f(11), fontWeight: '700' }}>
+                              {stageStatusText}
+                            </Text>
+
+                            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: s(4), gap: s(8) }}>
+                              <TouchableOpacity
+                                activeOpacity={0.75}
+                                onPress={() => {
+                                  triggerHaptic('light');
+                                  if (teaserIndex % 2 === 0) {
+                                    setPackPreviewVisible(true);
+                                  } else {
+                                    setTeaserIndex((prev) => prev + 1);
                                   }
                                 }}
-                                editable={Boolean(players.length < MAX_PLAYERS || Boolean(selectedPlayer))}
-                                returnKeyType="default"
-                                blurOnSubmit={false}
-                                maxLength={25}
-                              />
-                              <Animated.View style={{ transform: [{ scale: addButtonScale }] }}>
-                                <TouchableOpacity 
-                                  style={[
-                                    styles.addButton,
-                                    getStyle(null, 'halloweenAddButton'),
-                                    selectedPlayer && styles.updateButton,
-                                    players.length >= MAX_PLAYERS && !selectedPlayer && styles.addButtonDisabled
-                                  ]} 
-                                  onPress={handleAddOrUpdatePlayer}
-                                  disabled={players.length >= MAX_PLAYERS && !selectedPlayer}
+                              >
+                                <Text
+                                  numberOfLines={1}
+                                  style={{
+                                    color: 'rgba(255,255,255,0.82)',
+                                    fontSize: f(11),
+                                    fontStyle: 'italic',
+                                    maxWidth: width * 0.68,
+                                    textDecorationLine: teaserIndex % 2 === 0 ? 'underline' : 'none',
+                                  }}
                                 >
-                                  <Icon name={selectedPlayer ? "check" : "plus"} size={getPlatformResponsiveSize(20)} color="white" />
-                                </TouchableOpacity>
-                              </Animated.View>
+                                  {teaserIndex % 2 === 0
+                                    ? `Pack Spotlight: ${featuredPack.title}`
+                                    : `Dare Teaser: "${DARE_TEASERS[teaserIndex % DARE_TEASERS.length]}"`}
+                                </Text>
+                              </TouchableOpacity>
+
+                              <TouchableOpacity
+                                onPress={() => {
+                                  triggerHaptic('light');
+                                  setTeaserIndex((prev) => prev + 1);
+                                }}
+                                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                              >
+                                <Icon name="refresh" size={f(11)} color={ARCADE.magenta} />
+                              </TouchableOpacity>
                             </View>
                           </View>
                         )}
                       </>
                     ) : (
-                      <View style={{ flex: 1 }}>
-                        <LeaderboardsSection />
-                      </View>
+                      <LeaderboardsSection s={s} f={f} accentColor={accentColor} />
                     )}
                   </View>
-                </Animated.View>
-              </View>
-            </KeyboardAvoidingView>
-
-            {!(Platform.OS === 'android' && isKeyboardVisible) && (
-              <View style={[
-                styles.startGameContainer,
-                { 
-                  paddingBottom: Platform.OS === 'android' 
-                    ? getPlatformResponsiveSpacing(20) 
-                    : getPlatformResponsiveSpacing(15),
-                  backgroundColor: getColor('rgba(0, 0, 51, 0.9)', 'rgba(75, 0, 130, 0.9)')
-                }
-              ]}>
-                {Platform.OS === 'android' ? (
-                  <View style={styles.startGameButtonWrapper}>
-                    <TouchableNativeFeedback
-                      onPress={handleStartGame}
-                      disabled={currentMode === 'single' && players.length < 1}
-                      background={TouchableNativeFeedback.Ripple('rgba(255,255,255,0.2)', false)}
-                    >
-                      <View style={[
-                        styles.startGameButton,
-                        getStyle(null, 'halloweenStartGameButton'),
-                        { backgroundColor: colors.primary },
-                        currentMode === 'single' && players.length < 1 && styles.startGameButtonDisabled
-                      ]}>
-                        <Icon 
-                          name={currentMode === 'single' ? "star" : "wifi"} 
-                          size={Platform.OS === 'ios' ? getPlatformResponsiveSize(24) : getPlatformResponsiveSize(32)}
-                          color={getColor("#1A237E", "#000000")}
-                          style={{marginRight: getPlatformResponsiveSpacing(8)}} 
-                        />
-                        <Text style={[
-                          styles.startGameButtonText,
-                          getStyle(null, 'halloweenStartGameButtonText'),
-                          { color: getColor("#1A237E", "#000000") }
-                        ]}>
-                          {currentMode === 'single' ? 
-                            getText('START GAME', 'START SPOOKY GAME') : 
-                            getText('Let The Show Begin', 'Begin the Haunting')
-                          }
-                        </Text>
-                        <View style={styles.startGameSparkle1}>
-                          <Text style={styles.startGameSparkleText}>
-                            {getText('✨', '👻')}
-                          </Text>
-                        </View>
-                        <View style={styles.startGameSparkle2}>
-                          <Text style={styles.startGameSparkleText}>
-                            {getText('✨', '🎃')}
-                          </Text>
-                        </View>
-                      </View>
-                    </TouchableNativeFeedback>
-                  </View>
-                ) : (
-                  <TouchableOpacity 
-                    style={[
-                      styles.startGameButton,
-                      getStyle(null, 'halloweenStartGameButton'),
-                      { backgroundColor: colors.primary },
-                      currentMode === 'single' && players.length < 1 && styles.startGameButtonDisabled
-                    ]} 
-                    onPress={handleStartGame}
-                    disabled={currentMode === 'single' && players.length < 1}
-                  >
-                    <Icon 
-                      name={currentMode === 'single' ? "play" : "star"} 
-                      size={Platform.OS === 'ios' ? getPlatformResponsiveSize(24) : getPlatformResponsiveSize(32)}
-                      color={getColor("#1A237E", "#000000")}
-                      style={{marginRight: getPlatformResponsiveSpacing(8)}} 
-                    />
-                    <Text style={[
-                      styles.startGameButtonText,
-                      getStyle(null, 'halloweenStartGameButtonText'),
-                      { color: getColor("#1A237E", "#000000") }
-                    ]}>
-                      {currentMode === 'single' ? 
-                        getText('START GAME', 'START SPOOKY GAME') : 
-                        getText('LET THE SHOW BEGIN', 'BEGIN THE HAUNTING')
-                      }
-                    </Text>
-                    <View style={styles.startGameSparkle1}>
-                      <Text style={styles.startGameSparkleText}>
-                        {getText('✨', '👻')}
-                      </Text>
-                    </View>
-                    <View style={styles.startGameSparkle2}>
-                      <Text style={styles.startGameSparkleText}>
-                        {getText('✨', '🎃')}
-                      </Text>
-                    </View>
-                  </TouchableOpacity>
-                )}
-              </View>
-            )}
-
-            <View style={[
-              styles.bottomNavigation,
-              getStyle(null, 'halloweenBottomNav'),
-              { 
-                paddingBottom: Platform.OS === 'ios' 
-                  ? Math.max(insets.bottom, 10) 
-                  : Math.max(insets.bottom + 15, 25)
-              }
-            ]}>
-              <TouchableOpacity 
-                style={[
-                  styles.bottomNavItem,
-                  currentMode === 'single' && getStyle(styles.bottomNavItemActive, 'halloweenBottomNavItemActive')
-                ]}
-                onPress={() => setCurrentMode('single')}
-              >
-                <Icon 
-                  name="mobile" 
-                  size={Platform.OS === 'android' ? getPlatformResponsiveSize(32) : getPlatformResponsiveSize(28)}
-                  color={currentMode === 'single' ? colors.primary : '#FFFFFF'} 
-                />
-                <Text style={[
-                  styles.bottomNavText,
-                  currentMode === 'single' && getStyle(styles.bottomNavTextActive, 'halloweenBottomNavTextActive')
-                ]}>
-                  Single Device
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity 
-                style={[
-                  styles.bottomNavItem,
-                  currentMode === 'multiplayer' && getStyle(styles.bottomNavItemActive, 'halloweenBottomNavItemActive')
-                ]}
-                onPress={() => setCurrentMode('multiplayer')}
-              >
-                <Icon 
-                  name="users" 
-                  size={Platform.OS === 'android' ? getPlatformResponsiveSize(32) : getPlatformResponsiveSize(28)}
-                  color={currentMode === 'multiplayer' ? colors.primary : '#FFFFFF'} 
-                />
-                <Text style={[
-                  styles.bottomNavText,
-                  currentMode === 'multiplayer' && getStyle(styles.bottomNavTextActive, 'halloweenBottomNavTextActive')
-                ]}>
-                  Multiplayer
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </LinearGradient>
-        </TouchableWithoutFeedback>
-
-        {/* Store Modal with Halloween theming */}
-        <Modal
-          transparent={true}
-          visible={isStoreModalVisible}
-          onRequestClose={() => setStoreModalVisible(false)}
-          animationType="fade"
-        >
-          <TouchableOpacity
-            style={{
-              flex: 1,
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: 'rgba(0, 0, 0, 0.7)'
-            }}
-            activeOpacity={1}
-            onPress={() => setStoreModalVisible(false)}
-          >
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={e => e.stopPropagation()}
-            >
-              <View style={[
-                styles.storeModalContainer,
-                getStyle(null, 'halloweenModalContainer')
-              ]}>
-                <View style={styles.storeModalHeader}>
-                  <Text style={[
-                    styles.storeModalTitle,
-                    getStyle(null, 'halloweenModalTitle'),
-                    { color: colors.primary }
-                  ]}>
-                    🛒 Store
-                  </Text>
-                  
-                  <TouchableOpacity
-                    onPress={() => setStoreModalVisible(false)}
-                    style={styles.storeModalCloseButton}
-                  >
-                    <Icon name="times" size={getPlatformResponsiveSize(20)} color={colors.primary} />
-                  </TouchableOpacity>
                 </View>
-                
-                <View style={{ flex: 1 }}>
-                  <StoreScreen navigation={navigation} isModal={true} />
-                </View>
-              </View>
-            </TouchableOpacity>
-          </TouchableOpacity>
-        </Modal>
+              </KeyboardAvoidingView>
 
-        {/* Settings Modal with Halloween theming */}
-        <Modal
-          transparent={true}
-          visible={isSettingsModalVisible}
-          onRequestClose={() => setSettingsModalVisible(false)}
-          animationType="fade"
-        >
-          <TouchableOpacity 
-            style={styles.modalOverlay}
-            activeOpacity={1}
-            onPress={() => setSettingsModalVisible(false)}
-          >
-            <TouchableOpacity 
-              activeOpacity={1} 
-              onPress={e => e.stopPropagation()}
-            >
-              <View style={[
-                styles.settingsModalContainer,
-                getStyle(null, 'halloweenModalContainer')
-              ]}>
-                <View style={styles.settingsModalHeader}>
-                  <Text style={[
-                    styles.settingsModalTitle,
-                    getStyle(null, 'halloweenModalTitle'),
-                    { color: colors.primary }
-                  ]}>
-                    Settings
-                  </Text>
-                  {Platform.OS === 'android' ? (
-                    <View style={styles.settingsModalCloseButtonWrapper}>
-                      <TouchableNativeFeedback
-                        onPress={() => setSettingsModalVisible(false)}
-                        background={TouchableNativeFeedback.Ripple('rgba(255,255,255,0.2)', true)}
-                      >
-                        <View style={styles.settingsModalCloseButton}>
-                          <Icon name="times" size={getPlatformResponsiveSize(24)} color={colors.primary} />
-                        </View>
-                      </TouchableNativeFeedback>
-                    </View>
-                  ) : (
-                    <TouchableOpacity 
-                      onPress={() => setSettingsModalVisible(false)}
-                      style={styles.settingsModalCloseButton}
-                    >
-                      <Icon name="times" size={getPlatformResponsiveSize(24)} color={colors.primary} />
-                    </TouchableOpacity>
-                  )}
-                </View>
-                <SettingsContent />
-              </View>
-            </TouchableOpacity>
-          </TouchableOpacity>
-        </Modal>
-
-        {/* Trivia Modal */}
-        <Modal
-          transparent={true}
-          visible={isTriviaModalVisible}
-          onRequestClose={() => setTriviaModalVisible(false)}
-        >
-          <TouchableOpacity 
-            style={styles.modalOverlay}
-            activeOpacity={1}
-            onPress={() => setTriviaModalVisible(false)}
-          >
-            <TouchableOpacity 
-              activeOpacity={1} 
-              onPress={e => e.stopPropagation()}
-            >
-              <View style={[
-                styles.modalContainer,
-                getStyle(null, 'halloweenModalContainer')
-              ]}>
-                <Text style={[
-                  styles.modalTitle,
-                  getStyle(null, 'halloweenModalTitle'),
-                  { color: colors.primary }
-                ]}>
-                  {getText("TriviaDare Mode", "TriviaScare Mode")}
-                </Text>
-                <Text style={styles.modalText}>
-                  {getText(
-                    "Answer trivia questions correctly, or face fun dares! The perfect mix of brain power and entertainment.",
-                    "Answer trivia questions correctly, or face spooky dares! The perfect mix of brain power and Halloween thrills."
-                  )}
-                </Text>
-                {Platform.OS === 'android' ? (
-                  <View style={styles.modalButtonWrapper}>
-                    <TouchableNativeFeedback
-                      onPress={() => setTriviaModalVisible(false)}
-                      background={TouchableNativeFeedback.Ripple('rgba(26,35,126,0.2)', false)}
-                    >
-                      <View style={[styles.modalButton, { backgroundColor: colors.primary }]}>
-                        <Text style={[
-                          styles.modalButtonText,
-                          { color: getColor('#1A237E', '#000000') }
-                        ]}>
-                          Got it!
-                        </Text>
-                      </View>
-                    </TouchableNativeFeedback>
-                  </View>
-                ) : (
-                  <TouchableOpacity 
-                    style={[styles.modalButton, { backgroundColor: colors.primary }]}
-                    onPress={() => setTriviaModalVisible(false)}
-                  >
-                    <Text style={[
-                      styles.modalButtonText,
-                      { color: getColor('#1A237E', '#000000') }
-                    ]}>
-                      Got it!
-                    </Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-            </TouchableOpacity>
-          </TouchableOpacity>
-        </Modal>
-
-        {/* Trivia Only Modal */}
-        <Modal
-          transparent={true}
-          visible={isTriviaOnlyModalVisible}
-          onRequestClose={() => setTriviaOnlyModalVisible(false)}
-        >
-          <TouchableOpacity 
-            style={styles.modalOverlay}
-            activeOpacity={1}
-            onPress={() => setTriviaOnlyModalVisible(false)}
-          >
-            <TouchableOpacity 
-              activeOpacity={1} 
-              onPress={e => e.stopPropagation()}
-            >
-              <View style={[
-                styles.modalContainer,
-                getStyle(null, 'halloweenModalContainer')
-              ]}>
-                <Text style={[
-                  styles.modalTitle,
-                  getStyle(null, 'halloweenModalTitle'),
-                  { color: colors.primary }
-                ]}>
-                  {getText("TriviaONLY Mode", "TriviaBOO Mode")}
-                </Text>
-                <Text style={styles.modalText}>
-                  {getText(
-                    "Pure trivia experience! Test your knowledge without any dares. Perfect for serious trivia enthusiasts.",
-                    "Pure spooky trivia experience! Test your Halloween knowledge without any dares. Perfect for ghoulish trivia enthusiasts."
-                  )}
-                </Text>
-                {Platform.OS === 'android' ? (
-                  <View style={styles.modalButtonWrapper}>
-                    <TouchableNativeFeedback
-                      onPress={() => setTriviaOnlyModalVisible(false)}
-                      background={TouchableNativeFeedback.Ripple('rgba(26,35,126,0.2)', false)}
-                    >
-                      <View style={[styles.modalButton, { backgroundColor: colors.primary }]}>
-                        <Text style={[
-                          styles.modalButtonText,
-                          { color: getColor('#1A237E', '#000000') }
-                        ]}>
-                          Got it!
-                        </Text>
-                      </View>
-                    </TouchableNativeFeedback>
-                  </View>
-                ) : (
-                  <TouchableOpacity 
-                    style={[styles.modalButton, { backgroundColor: colors.primary }]}
-                    onPress={() => setTriviaOnlyModalVisible(false)}
-                  >
-                    <Text style={[
-                      styles.modalButtonText,
-                      { color: getColor('#1A237E', '#000000') }
-                    ]}>
-                      Got it!
-                    </Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-            </TouchableOpacity>
-          </TouchableOpacity>
-        </Modal>
-
-        {/* Dare Modal */}
-        <Modal
-          transparent={true}
-          visible={isDareModalVisible}
-          onRequestClose={() => setDareModalVisible(false)}
-        >
-          <TouchableOpacity 
-            style={styles.modalOverlay}
-            activeOpacity={1}
-            onPress={() => setDareModalVisible(false)}
-          >
-            <TouchableOpacity 
-              activeOpacity={1} 
-              onPress={e => e.stopPropagation()}
-            >
-              <View style={[
-                styles.modalContainer,
-                getStyle(null, 'halloweenModalContainer')
-              ]}>
-                <Text style={[
-                  styles.modalTitle,
-                  getStyle(null, 'halloweenModalTitle'),
-                  { color: colors.primary }
-                ]}>
-                  {getText("Dares Only Mode", "Scares Only Mode")}
-                </Text>
-                <Text style={styles.modalText}>
-                  {getText(
-                    "Skip trivia and jump straight to performing dares!",
-                    "Skip trivia and jump straight to spine-chilling scares!"
-                  )}
-                </Text>
-                {Platform.OS === 'android' ? (
-                  <View style={styles.modalButtonWrapper}>
-                    <TouchableNativeFeedback
-                      onPress={() => setDareModalVisible(false)}
-                      background={TouchableNativeFeedback.Ripple('rgba(26,35,126,0.2)', false)}
-                    >
-                      <View style={[styles.modalButton, { backgroundColor: colors.primary }]}>
-                        <Text style={[
-                          styles.modalButtonText,
-                          { color: getColor('#1A237E', '#000000') }
-                        ]}>
-                          Got it!
-                        </Text>
-                      </View>
-                    </TouchableNativeFeedback>
-                  </View>
-                ) : (
-                  <TouchableOpacity 
-                    style={[styles.modalButton, { backgroundColor: colors.primary }]}
-                    onPress={() => setDareModalVisible(false)}
-                  >
-                    <Text style={[
-                      styles.modalButtonText,
-                      { color: getColor('#1A237E', '#000000') }
-                    ]}>
-                      Got it!
-                    </Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-            </TouchableOpacity>
-          </TouchableOpacity>
-        </Modal>
-
-        {/* Dares Only Warning Modal */}
-        <Modal
-          transparent={true}
-          visible={isDaresOnlyWarningVisible}
-          onRequestClose={() => setDaresOnlyWarningVisible(false)}
-          animationType="fade"
-        >
-          <TouchableOpacity 
-            style={styles.modalOverlay}
-            activeOpacity={1}
-            onPress={() => setDaresOnlyWarningVisible(false)}
-          >
-            <TouchableOpacity 
-              activeOpacity={1} 
-              onPress={e => e.stopPropagation()}
-            >
-              <View style={styles.daresOnlyWarningContainer}>
-                <Icon name="users" size={getPlatformResponsiveSize(38)} color="#FF6B6B" style={{ marginBottom: getPlatformResponsiveSpacing(10) }} />
-                <Text style={styles.daresOnlyWarningTitle}>More Players Needed!</Text>
-                <Text style={styles.daresOnlyWarningText}>
-                  {getText(
-                    "Dares Only mode requires at least 2 contestants to play.",
-                    "Scares Only mode requires at least 2 ghouls to play."
-                  )}
-                </Text>
-                {Platform.OS === 'android' ? (
-                  <View style={styles.daresOnlyWarningButtonWrapper}>
-                    <TouchableNativeFeedback
-                      onPress={() => setDaresOnlyWarningVisible(false)}
-                      background={TouchableNativeFeedback.Ripple('rgba(255,255,255,0.2)', false)}
-                    >
-                      <View style={styles.daresOnlyWarningButton}>
-                        <Text style={styles.daresOnlyWarningButtonText}>
-                          {getText("Add More Players", "Add More Ghouls")}
-                        </Text>
-                      </View>
-                    </TouchableNativeFeedback>
-                  </View>
-                ) : (
-                  <TouchableOpacity 
-                    style={styles.daresOnlyWarningButton}
-                    onPress={() => setDaresOnlyWarningVisible(false)}
-                  >
-                    <Text style={styles.daresOnlyWarningButtonText}>
-                      {getText("Add More Players", "Add More Ghouls")}
-                    </Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-            </TouchableOpacity>
-          </TouchableOpacity>
-        </Modal>
-
-        {/* PopUpAlert Component */}
-        <PopUpAlert 
-          title={getText("Welcome to TriviaDare!", "Welcome to TriviaScare!")}
-          message={getText(
-            "Thank you for downloading TriviaDare! This game is crafted with care by a solo developer dedicated to creating a fun and engaging trivia experience. All questions are being carefully verified to ensure accuracy. If you spot any issues, there's an easy way to report them in the game. Enjoy the challenge, and may the best trivia master win!",
-            "Welcome to the spooky season of TriviaScare! This haunted game is crafted with care by a solo developer dedicated to creating a frightfully fun trivia experience. All questions have been checked for accuracy by our ghostly editors. If you spot any issues, there's an easy way to report them in the game. Enjoy the spine-chilling challenge, and may the best ghoul win!"
-          )}
-          buttonText={getText("Let's Play!", "Let's Get Spooky!")}
-        />
-
-        {/* Achievement Modal */}
-        <AchievementModal
-          visible={isAchievementsModalVisible}
-          onClose={() => setAchievementsModalVisible(false)}
-          achievements={achievements || []}
-          onAchievementsUpdate={setAchievements}
-        />
-
-        {/* Game Mode Selection Modal with Halloween theming */}
-        <Modal
-          visible={isGameModeModalVisible}
-          transparent={true}
-          animationType="none"
-          onRequestClose={closeGameModeModal}
-        >
-          <Animated.View 
-            style={[
-              styles.gameShowModalOverlay,
-              { opacity: modalOpacity }
-            ]}
-          >
-            <Animated.View 
-              style={[
-                styles.curtainLeft,
-                { transform: [{ translateX: curtainLeft }] }
-              ]}
-            />
-            <Animated.View 
-              style={[
-                styles.curtainRight,
-                { transform: [{ translateX: curtainRight }] }
-              ]}
-            />
-            
-            <Animated.View 
-              style={[
-                styles.modalSpotlight,
-                { opacity: modalSpotlight }
-              ]}
-            />
-            
-            <Animated.View 
-              style={[
-                styles.gameShowModalContainer,
-                getStyle(null, 'halloweenModalContainer'),
-                { transform: [{ translateY: modalSlideUp }] }
-              ]}
-            >
-              <View style={styles.gameShowModalHeader}>
-                <Animated.View style={[styles.modalSparkle1, { opacity: modalSparkles }]}>
-                  <Text style={styles.modalSparkleText}>
-                    {getText("✨", "👻")}
-                  </Text>
-                </Animated.View>
-                <Animated.View style={[styles.modalSparkle2, { opacity: modalSparkles }]}>
-                  <Text style={styles.modalSparkleText}>
-                    {getText("⭐", "🎃")}
-                  </Text>
-                </Animated.View>
-                <Animated.View style={[styles.modalSparkle3, { opacity: modalSparkles }]}>
-                  <Text style={styles.modalSparkleText}>
-                    {getText("🎪", "🕷️")}
-                  </Text>
-                </Animated.View>
-                
-                <Text style={[
-                  styles.gameShowModalTitle,
-                  getStyle(null, 'halloweenModalTitle'),
-                  { color: colors.primary }
-                ]}>
-                  {getText("🎭 CHOOSE YOUR ADVENTURE! 🎭", "🎃 CHOOSE YOUR NIGHTMARE! 🎃")}
-                </Text>
-                <Text style={styles.gameShowModalSubtitle}>
-                  {getText(
-                    "Ladies and Gentlemen, select your game mode!",
-                    "Ghouls and Ghosts, select your haunting mode!"
-                  )}
-                </Text>
-                
-                <TouchableOpacity 
-                  style={styles.modalCloseButton}
-                  onPress={closeGameModeModal}
+              {!(Platform.OS === 'android' && isKeyboardVisible) && (
+                <View
+                  style={[
+                    styles.ctaBar,
+                    {
+                      paddingHorizontal: s(16),
+                      paddingVertical: s(10),
+                      borderTopColor: 'rgba(244, 63, 142, 0.45)',
+                      backgroundColor: 'rgba(18, 8, 46, 0.94)',
+                    },
+                  ]}
                 >
-                  <Icon name="times" size={responsiveModalSize(20)} color={colors.primary} />
+                  <TouchableOpacity
+                    activeOpacity={0.85}
+                    onPress={handleStartGame}
+                    style={{ width: '100%', maxWidth: tablet ? 420 : 340 }}
+                  >
+                    <LinearGradient
+                      colors={
+                        currentMode === 'single' && players.length < 1
+                          ? ['rgba(251, 191, 36, 0.3)', 'rgba(244, 63, 142, 0.3)']
+                          : isSpecialHoliday
+                            ? [colors.primary, colors.primary]
+                            : ['#FDE047', '#F59E0B']
+                      }
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 1 }}
+                      style={[
+                        styles.ctaButton,
+                        getStyle(null, 'halloweenStartGameButton'),
+                        {
+                          minHeight: s(52),
+                          borderRadius: s(26),
+                          borderColor:
+                            currentMode === 'single' && players.length < 1
+                              ? 'rgba(255, 255, 255, 0.45)'
+                              : '#FFFFFF',
+                        },
+                      ]}
+                    >
+                      <Icon
+                        name={currentMode === 'single' ? 'play' : 'wifi'}
+                        size={f(17)}
+                        color={
+                          currentMode === 'single' && players.length < 1
+                            ? '#FFFFFF'
+                            : ARCADE.bgDeep
+                        }
+                        style={{ marginRight: s(10) }}
+                      />
+                      <Text
+                        style={[
+                          styles.ctaButtonText,
+                          getStyle(null, 'halloweenStartGameButtonText'),
+                          {
+                            fontSize: f(16),
+                            color:
+                              currentMode === 'single' && players.length < 1
+                                ? '#FFFFFF'
+                                : ARCADE.bgDeep,
+                          },
+                        ]}
+                      >
+                        {currentMode === 'single'
+                          ? players.length < 1
+                            ? 'ADD A CONTESTANT'
+                            : getText('START GAME', 'START SPOOKY GAME')
+                          : getText('MULTIPLAYER ROOM', 'BEGIN THE HAUNTING')}
+                      </Text>
+                    </LinearGradient>
+                  </TouchableOpacity>
+                </View>
+              )}
+
+              <View
+                style={[
+                  styles.bottomNav,
+                  getStyle(null, 'halloweenBottomNav'),
+                  {
+                    borderTopColor: 'rgba(251, 191, 36, 0.38)',
+                    paddingTop: s(7),
+                    paddingBottom: Math.max(insets.bottom, s(9)),
+                    paddingHorizontal: s(16),
+                    gap: s(10),
+                  },
+                ]}
+              >
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={[
+                    styles.bottomNavTab,
+                    { borderRadius: s(14), paddingVertical: s(7) },
+                    currentMode === 'single' && {
+                      backgroundColor: 'rgba(251, 191, 36, 0.18)',
+                      borderColor: 'rgba(251, 191, 36, 0.55)',
+                      borderWidth: 1,
+                    },
+                  ]}
+                  onPress={() => {
+                    triggerHaptic('light');
+                    setCurrentMode('single');
+                  }}
+                >
+                  <Icon
+                    name="mobile"
+                    size={f(23)}
+                    color={currentMode === 'single' ? accentColor : '#FFFFFF'}
+                  />
+                  <Text
+                    style={{
+                      color: currentMode === 'single' ? accentColor : '#FFFFFF',
+                      fontSize: f(13),
+                      fontWeight: '700',
+                      marginTop: s(2),
+                    }}
+                  >
+                    Single Device
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={[
+                    styles.bottomNavTab,
+                    { borderRadius: s(14), paddingVertical: s(7) },
+                    currentMode === 'multiplayer' && {
+                      backgroundColor: 'rgba(34, 211, 238, 0.18)',
+                      borderColor: 'rgba(34, 211, 238, 0.55)',
+                      borderWidth: 1,
+                    },
+                  ]}
+                  onPress={() => {
+                    triggerHaptic('light');
+                    setCurrentMode('multiplayer');
+                  }}
+                >
+                  <Icon
+                    name="users"
+                    size={f(21)}
+                    color={currentMode === 'multiplayer' ? ARCADE.cyan : '#FFFFFF'}
+                  />
+                  <Text
+                    style={{
+                      color: currentMode === 'multiplayer' ? ARCADE.cyan : '#FFFFFF',
+                      fontSize: f(13),
+                      fontWeight: '700',
+                      marginTop: s(2),
+                    }}
+                  >
+                    Multiplayer
+                  </Text>
                 </TouchableOpacity>
               </View>
-              
-              <View style={styles.gameShowButtonsContainer}>
-                {Platform.OS === 'android' ? (
-                  <TouchableNativeFeedback
-                    onPress={() => handleGameModeSelection('TriviaDare')}
-                    background={TouchableNativeFeedback.Ripple('rgba(255,215,0,0.3)', false)}
-                  >
-                    <View style={[
-                      styles.gameShowButton,
-                      getStyle(null, 'halloweenGameShowButton')
-                    ]}>
-                      <View style={styles.gameShowButtonIcon}>
-                        <Icon name="question-circle" size={responsiveModalSize(36)} color={colors.primary} />
-                      </View>
-                      <Text style={[
-                        styles.gameShowButtonTitle,
-                        getStyle(null, 'halloweenGameShowButtonTitle'),
-                        { color: colors.primary }
-                      ]}>
-                        {getText("TriviaDare", "TriviaScare")}
-                      </Text>
-                      <Text style={styles.gameShowButtonDesc}>
-                        {getText(
-                          "Answer trivia or face fun dares!",
-                          "Answer trivia or face spooky scares!"
-                        )}
-                      </Text>
-                      <TouchableOpacity 
-                        style={styles.gameShowInfoButton}
-                        onPress={() => setTriviaModalVisible(true)}
-                      >
-                        <Icon name="info-circle" size={responsiveModalSize(16)} color={colors.primary} />
-                      </TouchableOpacity>
-                    </View>
-                  </TouchableNativeFeedback>
-                ) : (
-                  <TouchableOpacity 
+            </LinearGradient>
+          </TouchableWithoutFeedback>
+
+          <Modal
+            transparent
+            visible={isHowToPlayVisible}
+            onRequestClose={() => setHowToPlayVisible(false)}
+            animationType="fade"
+          >
+            <TouchableOpacity
+              style={styles.modalOverlay}
+              activeOpacity={1}
+              onPress={() => setHowToPlayVisible(false)}
+            >
+              <TouchableOpacity activeOpacity={1} onPress={(e) => e.stopPropagation()}>
+                <View
+                  style={[
+                    styles.infoDialog,
+                    getStyle(null, 'halloweenModalContainer'),
+                    {
+                      width: tablet ? Math.min(500, width * 0.65) : width * 0.88,
+                      borderRadius: s(22),
+                      padding: s(20),
+                      borderColor: accentColor,
+                    },
+                  ]}
+                >
+                  <Text
                     style={[
-                      styles.gameShowButton,
-                      getStyle(null, 'halloweenGameShowButton')
+                      styles.modalHeaderTitle,
+                      { color: accentColor, fontSize: f(21), textAlign: 'center', marginBottom: s(14) },
                     ]}
-                    onPress={() => handleGameModeSelection('TriviaDare')}
                   >
-                    <View style={styles.gameShowButtonIcon}>
-                      <Icon name="question-circle" size={responsiveModalSize(36)} color={colors.primary} />
-                    </View>
-                    <Text style={[
-                      styles.gameShowButtonTitle,
-                      getStyle(null, 'halloweenGameShowButtonTitle'),
-                      { color: colors.primary }
-                    ]}>
-                      {getText("TriviaDare", "TriviaScare")}
-                    </Text>
-                    <Text style={styles.gameShowButtonDesc}>
-                      {getText(
-                        "Answer trivia or face fun dares!",
-                        "Answer trivia or face spooky scares!"
-                      )}
-                    </Text>
-                    <TouchableOpacity 
-                      style={styles.gameShowInfoButton}
-                      onPress={() => setTriviaModalVisible(true)}
-                    >
-                      <Icon name="info-circle" size={responsiveModalSize(16)} color={colors.primary} />
-                    </TouchableOpacity>
-                  </TouchableOpacity>
-                )}
-                
-                {Platform.OS === 'android' ? (
-                  <TouchableNativeFeedback
-                    onPress={() => handleGameModeSelection('TriviaONLY')}
-                    background={TouchableNativeFeedback.Ripple('rgba(255,215,0,0.3)', false)}
-                  >
-                    <View style={[
-                      styles.gameShowButton,
-                      getStyle(null, 'halloweenGameShowButton')
-                    ]}>
-                      <View style={styles.gameShowButtonIcon}>
-                        <Icon name="lightbulb-o" size={responsiveModalSize(36)} color={colors.primary} />
+                    {getText('🎬 How TriviaDARE Works', '🎃 How TriviaSCARE Works')}
+                  </Text>
+
+                  <View style={{ gap: s(12), marginBottom: s(18) }}>
+                    <View style={styles.ruleStepRow}>
+                      <View style={[styles.ruleStepBadge, { backgroundColor: ARCADE.cyan }]}>
+                        <Text style={{ color: ARCADE.bgDeep, fontWeight: '900', fontSize: f(13) }}>1</Text>
                       </View>
-                      <Text style={[
-                        styles.gameShowButtonTitle,
-                        getStyle(null, 'halloweenGameShowButtonTitle'),
-                        { color: colors.primary }
-                      ]}>
-                        {getText("TriviaONLY", "TriviaBOO")}
-                      </Text>
-                      <Text style={styles.gameShowButtonDesc}>
-                        {getText(
-                          "Pure trivia without any dares!",
-                          "Pure spooky trivia without any scares!"
-                        )}
-                      </Text>
-                      <TouchableOpacity 
-                        style={styles.gameShowInfoButton}
-                        onPress={() => setTriviaOnlyModalVisible(true)}
-                      >
-                        <Icon name="info-circle" size={responsiveModalSize(16)} color={colors.primary} />
-                      </TouchableOpacity>
-                    </View>
-                  </TouchableNativeFeedback>
-                ) : (
-                  <TouchableOpacity 
-                    style={[
-                      styles.gameShowButton,
-                      getStyle(null, 'halloweenGameShowButton')
-                    ]}
-                    onPress={() => handleGameModeSelection('TriviaONLY')}
-                  >
-                    <View style={styles.gameShowButtonIcon}>
-                      <Icon name="lightbulb-o" size={responsiveModalSize(36)} color={colors.primary} />
-                    </View>
-                    <Text style={[
-                      styles.gameShowButtonTitle,
-                      getStyle(null, 'halloweenGameShowButtonTitle'),
-                      { color: colors.primary }
-                    ]}>
-                      {getText("TriviaONLY", "TriviaBOO")}
-                    </Text>
-                    <Text style={styles.gameShowButtonDesc}>
-                      {getText(
-                        "Pure trivia without any dares!",
-                        "Pure spooky trivia without any scares!"
-                      )}
-                    </Text>
-                    <TouchableOpacity 
-                      style={styles.gameShowInfoButton}
-                      onPress={() => setTriviaOnlyModalVisible(true)}
-                    >
-                      <Icon name="info-circle" size={responsiveModalSize(16)} color={colors.primary} />
-                    </TouchableOpacity>
-                  </TouchableOpacity>
-                )}
-                
-                {Platform.OS === 'android' ? (
-                  <TouchableNativeFeedback
-                    onPress={() => handleGameModeSelection('DaresOnly', 2)}
-                    background={TouchableNativeFeedback.Ripple('rgba(255,215,0,0.3)', false)}
-                  >
-                    <View style={[
-                      styles.gameShowButton,
-                      getStyle(null, 'halloweenGameShowButton'),
-                      players.length < 2 && styles.gameShowButtonDisabled
-                    ]}>
-                      <View style={styles.gameShowButtonIcon}>
-                        <Icon name="exclamation-circle" size={responsiveModalSize(36)} color={colors.primary} />
-                      </View>
-                      <Text style={[
-                        styles.gameShowButtonTitle,
-                        getStyle(null, 'halloweenGameShowButtonTitle'),
-                        { color: colors.primary }
-                      ]}>
-                        {getText("Dares Only", "Scares Only")}
-                      </Text>
-                      <Text style={styles.gameShowButtonDesc}>
-                        {getText(
-                          "Skip trivia, go straight to dares!",
-                          "Skip trivia, go straight to scares!"
-                        )}
-                      </Text>
-                      {players.length < 2 && (
-                        <Text style={styles.gameShowButtonWarning}>
-                          {getText("Needs 2+ players", "Needs 2+ ghouls")}
+                      <View style={{ flex: 1 }}>
+                        <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: f(15) }}>
+                          Beat the Clock on Trivia
                         </Text>
-                      )}
-                      <TouchableOpacity 
-                        style={styles.gameShowInfoButton}
-                        onPress={() => setDareModalVisible(true)}
-                      >
-                        <Icon name="info-circle" size={responsiveModalSize(16)} color={colors.primary} />
-                      </TouchableOpacity>
+                        <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: f(12), marginTop: 2 }}>
+                          Answer fast for speed bonuses and streak multipliers.
+                        </Text>
+                      </View>
                     </View>
-                  </TouchableNativeFeedback>
-                ) : (
-                  <TouchableOpacity 
+
+                    <View style={styles.ruleStepRow}>
+                      <View style={[styles.ruleStepBadge, { backgroundColor: ARCADE.magenta }]}>
+                        <Text style={{ color: '#FFFFFF', fontWeight: '900', fontSize: f(13) }}>2</Text>
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: f(15) }}>
+                          Miss a Question? Take the Dare!
+                        </Text>
+                        <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: f(12), marginTop: 2 }}>
+                          Wrong answers trigger a physical or social party challenge.
+                        </Text>
+                      </View>
+                    </View>
+
+                    <View style={styles.ruleStepRow}>
+                      <View style={[styles.ruleStepBadge, { backgroundColor: ARCADE.mint }]}>
+                        <Text style={{ color: ARCADE.bgDeep, fontWeight: '900', fontSize: f(13) }}>3</Text>
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: f(15) }}>
+                          Crowd Votes for Redemption
+                        </Text>
+                        <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: f(12), marginTop: 2 }}>
+                          Other contestants vote on your dare to award comeback points!
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+
+                  <TouchableOpacity
+                    style={[styles.dialogPrimaryBtn, { backgroundColor: accentColor, borderRadius: s(22), paddingVertical: s(11) }]}
+                    onPress={() => setHowToPlayVisible(false)}
+                  >
+                    <Text style={{ color: ARCADE.bgDeep, fontWeight: 'bold', fontSize: f(16) }}>
+                      Ready for Showtime!
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </TouchableOpacity>
+            </TouchableOpacity>
+          </Modal>
+
+          <Modal
+            transparent
+            visible={isPackPreviewVisible}
+            onRequestClose={() => setPackPreviewVisible(false)}
+            animationType="fade"
+          >
+            <TouchableOpacity
+              style={styles.modalOverlay}
+              activeOpacity={1}
+              onPress={() => setPackPreviewVisible(false)}
+            >
+              <TouchableOpacity activeOpacity={1} onPress={(e) => e.stopPropagation()}>
+                <View
+                  style={[
+                    styles.infoDialog,
+                    getStyle(null, 'halloweenModalContainer'),
+                    {
+                      width: tablet ? Math.min(480, width * 0.62) : width * 0.86,
+                      borderRadius: s(22),
+                      padding: s(20),
+                      borderColor: ARCADE.magenta,
+                      alignItems: 'center',
+                    },
+                  ]}
+                >
+                  <View
+                    style={{
+                      backgroundColor: 'rgba(244, 63, 142, 0.2)',
+                      borderColor: ARCADE.magenta,
+                      borderWidth: 1,
+                      paddingHorizontal: s(12),
+                      paddingVertical: s(4),
+                      borderRadius: s(12),
+                      marginBottom: s(10),
+                    }}
+                  >
+                    <Text style={{ color: ARCADE.gold, fontSize: f(11), fontWeight: '800' }}>
+                      {featuredPack.isPremium ? '⭐ PREMIUM PACK SPOTLIGHT' : '🎁 FREE PACK SPOTLIGHT'}
+                    </Text>
+                  </View>
+
+                  <Text style={{ color: '#FFFFFF', fontSize: f(21), fontWeight: 'bold', textAlign: 'center', marginBottom: s(8) }}>
+                    {featuredPack.title}
+                  </Text>
+
+                  <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: f(14), textAlign: 'center', lineHeight: f(20), marginBottom: s(18) }}>
+                    {featuredPack.description}
+                  </Text>
+
+                  <View style={{ flexDirection: 'row', gap: s(10), width: '100%' }}>
+                    <TouchableOpacity
+                      style={[
+                        styles.dialogPrimaryBtn,
+                        {
+                          flex: 1,
+                          backgroundColor: 'rgba(255,255,255,0.12)',
+                          borderColor: 'rgba(255,255,255,0.35)',
+                          borderRadius: s(20),
+                          paddingVertical: s(10),
+                        },
+                      ]}
+                      onPress={() => setPackPreviewVisible(false)}
+                    >
+                      <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: f(14) }}>Close</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={[
+                        styles.dialogPrimaryBtn,
+                        {
+                          flex: 1.4,
+                          backgroundColor: accentColor,
+                          borderRadius: s(20),
+                          paddingVertical: s(10),
+                        },
+                      ]}
+                      onPress={() => {
+                        setPackPreviewVisible(false);
+                        if (featuredPack.isPremium) {
+                          setStoreModalVisible(true);
+                        } else if (players.length > 0) {
+                          openGameModeModal();
+                        } else {
+                          inputRef.current?.focus();
+                          showToast('Add a contestant first to play this pack!');
+                        }
+                      }}
+                    >
+                      <Text style={{ color: ARCADE.bgDeep, fontWeight: 'bold', fontSize: f(14) }}>
+                        {featuredPack.isPremium ? 'View in Store' : 'Play Now'}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            </TouchableOpacity>
+          </Modal>
+
+          <Modal
+            transparent
+            visible={isStoreModalVisible}
+            onRequestClose={() => setStoreModalVisible(false)}
+            animationType="fade"
+          >
+            <TouchableOpacity
+              style={styles.modalOverlay}
+              activeOpacity={1}
+              onPress={() => setStoreModalVisible(false)}
+            >
+              <TouchableOpacity activeOpacity={1} onPress={(e) => e.stopPropagation()}>
+                <View
+                  style={[
+                    styles.storeModalContainer,
+                    getStyle(null, 'halloweenModalContainer'),
+                    {
+                      width: tablet ? Math.min(600, width * 0.85) : width * 0.94,
+                      height: tablet ? Math.min(700, height * 0.8) : height * 0.84,
+                      borderRadius: s(20),
+                      borderColor: accentColor,
+                    },
+                  ]}
+                >
+                  <View style={[styles.modalHeaderBar, { borderBottomColor: accentColor, padding: s(14) }]}>
+                    <Text style={[styles.modalHeaderTitle, { color: accentColor, fontSize: f(21) }]}>
+                      🛒 Store
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => setStoreModalVisible(false)}
+                      style={[styles.modalClosePill, { borderColor: accentColor }]}
+                    >
+                      <Icon name="times" size={f(16)} color={accentColor} />
+                    </TouchableOpacity>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <StoreScreen navigation={navigation} isModal={true} />
+                  </View>
+                </View>
+              </TouchableOpacity>
+            </TouchableOpacity>
+          </Modal>
+
+          <Modal
+            transparent
+            visible={isSettingsModalVisible}
+            onRequestClose={() => setSettingsModalVisible(false)}
+            animationType="fade"
+          >
+            <TouchableOpacity
+              style={styles.modalOverlay}
+              activeOpacity={1}
+              onPress={() => setSettingsModalVisible(false)}
+            >
+              <TouchableOpacity activeOpacity={1} onPress={(e) => e.stopPropagation()}>
+                <View
+                  style={[
+                    styles.settingsModalContainer,
+                    getStyle(null, 'halloweenModalContainer'),
+                    {
+                      width: tablet ? Math.min(500, width * 0.65) : width * 0.9,
+                      borderRadius: s(20),
+                      borderColor: accentColor,
+                    },
+                  ]}
+                >
+                  <View style={[styles.modalHeaderBar, { borderBottomColor: accentColor, padding: s(14) }]}>
+                    <Text style={[styles.modalHeaderTitle, { color: accentColor, fontSize: f(21) }]}>
+                      Settings
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => setSettingsModalVisible(false)}
+                      style={[styles.modalClosePill, { borderColor: accentColor }]}
+                    >
+                      <Icon name="times" size={f(16)} color={accentColor} />
+                    </TouchableOpacity>
+                  </View>
+                  <SettingsContent
+                    navigation={navigation}
+                    onOpenSignIn={() => {
+                      setSettingsModalVisible(false);
+                      navigation.navigate('FriendsScreen', { openAuth: 'signin' });
+                    }}
+                  />
+                </View>
+              </TouchableOpacity>
+            </TouchableOpacity>
+          </Modal>
+
+          <Modal
+            transparent
+            visible={Boolean(modeInfoCopy)}
+            onRequestClose={() => setModeInfoModal(null)}
+            animationType="fade"
+          >
+            <TouchableOpacity
+              style={styles.modalOverlay}
+              activeOpacity={1}
+              onPress={() => setModeInfoModal(null)}
+            >
+              <TouchableOpacity activeOpacity={1} onPress={(e) => e.stopPropagation()}>
+                {modeInfoCopy && (
+                  <View
                     style={[
-                      styles.gameShowButton,
+                      styles.infoDialog,
+                      getStyle(null, 'halloweenModalContainer'),
+                      {
+                        width: tablet ? Math.min(480, width * 0.6) : width * 0.85,
+                        borderRadius: s(20),
+                        padding: s(20),
+                        borderColor: accentColor,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.modalHeaderTitle,
+                        { color: accentColor, fontSize: f(21), textAlign: 'center', marginBottom: s(10) },
+                      ]}
+                    >
+                      {modeInfoCopy.title}
+                    </Text>
+                    <Text style={{ color: '#FFFFFF', fontSize: f(15), textAlign: 'center', lineHeight: f(21), marginBottom: s(18) }}>
+                      {modeInfoCopy.body}
+                    </Text>
+                    <TouchableOpacity
+                      style={[styles.dialogPrimaryBtn, { backgroundColor: accentColor, borderRadius: s(22), paddingVertical: s(11) }]}
+                      onPress={() => setModeInfoModal(null)}
+                    >
+                      <Text style={{ color: ARCADE.bgDeep, fontWeight: 'bold', fontSize: f(16) }}>
+                        Got it!
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                )}
+              </TouchableOpacity>
+            </TouchableOpacity>
+          </Modal>
+
+          <Modal
+            transparent
+            visible={isDaresOnlyWarningVisible}
+            onRequestClose={() => setDaresOnlyWarningVisible(false)}
+            animationType="fade"
+          >
+            <TouchableOpacity
+              style={styles.modalOverlay}
+              activeOpacity={1}
+              onPress={() => setDaresOnlyWarningVisible(false)}
+            >
+              <TouchableOpacity activeOpacity={1} onPress={(e) => e.stopPropagation()}>
+                <View
+                  style={[
+                    styles.infoDialog,
+                    {
+                      width: tablet ? Math.min(480, width * 0.6) : width * 0.85,
+                      borderRadius: s(20),
+                      padding: s(20),
+                      borderColor: ARCADE.magenta,
+                      alignItems: 'center',
+                    },
+                  ]}
+                >
+                  <Icon name="users" size={f(34)} color={ARCADE.magenta} style={{ marginBottom: s(8) }} />
+                  <Text style={{ fontSize: f(21), fontWeight: 'bold', color: ARCADE.magenta, marginBottom: s(8) }}>
+                    More Players Needed!
+                  </Text>
+                  <Text style={{ color: '#FFFFFF', fontSize: f(15), textAlign: 'center', lineHeight: f(21), marginBottom: s(18) }}>
+                    {getText(
+                      'Dares Only mode requires at least 2 contestants to play.',
+                      'Scares Only mode requires at least 2 ghouls to play.'
+                    )}
+                  </Text>
+                  <TouchableOpacity
+                    style={[styles.dialogPrimaryBtn, { backgroundColor: ARCADE.magenta, borderRadius: s(22), paddingVertical: s(11), width: '100%' }]}
+                    onPress={() => setDaresOnlyWarningVisible(false)}
+                  >
+                    <Text style={{ color: '#FFFFFF', fontWeight: 'bold', fontSize: f(16) }}>
+                      {getText('Add More Players', 'Add More Ghouls')}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </TouchableOpacity>
+            </TouchableOpacity>
+          </Modal>
+
+          <PopUpAlert
+            title={getText('Welcome to TriviaDare!', 'Welcome to TriviaScare!')}
+            message={getText(
+              "Thank you for downloading TriviaDare! This game is crafted with care by a solo developer dedicated to creating a fun and engaging trivia experience. All questions are being carefully verified to ensure accuracy. If you spot any issues, there's an easy way to report them in the game. Enjoy the challenge, and may the best trivia master win!",
+              'Welcome to the spooky season of TriviaScare! Enjoy the spine-chilling challenge, and may the best ghoul win!'
+            )}
+            buttonText={getText("Let's Play!", "Let's Get Spooky!")}
+          />
+
+          <AchievementModal
+            visible={isAchievementsModalVisible}
+            onClose={() => setAchievementsModalVisible(false)}
+            achievements={achievements || []}
+            onAchievementsUpdate={setAchievements}
+            firebaseContext={firebase}
+            onRequestSignIn={() => {
+              setAchievementsModalVisible(false);
+              navigation.navigate('FriendsScreen', { openAuth: 'signin' });
+            }}
+          />
+
+          <Modal
+            visible={isGameModeModalVisible}
+            transparent
+            animationType="none"
+            onRequestClose={closeGameModeModal}
+          >
+            <Animated.View style={[styles.gameShowModalOverlay, { opacity: modalOpacity }]}>
+              <Animated.View
+                style={[styles.curtainLeft, { width, height, transform: [{ translateX: curtainLeft }] }]}
+              />
+              <Animated.View
+                style={[styles.curtainRight, { width, height, transform: [{ translateX: curtainRight }] }]}
+              />
+
+              <Animated.View
+                style={[
+                  styles.gameShowModalContainer,
+                  getStyle(null, 'halloweenModalContainer'),
+                  {
+                    width: tablet ? Math.min(580, width * 0.85) : width * 0.92,
+                    borderRadius: s(22),
+                    padding: s(18),
+                    borderColor: accentColor,
+                    transform: [{ translateY: modalSlideUp }],
+                  },
+                ]}
+              >
+                <View style={{ alignItems: 'center', marginBottom: s(14), position: 'relative' }}>
+                  <Text
+                    style={[
+                      getStyle(null, 'halloweenModalTitle'),
+                      {
+                        fontSize: f(21),
+                        fontWeight: '900',
+                        letterSpacing: 0.6,
+                        color: '#FFFFFF',
+                        textAlign: 'center',
+                        paddingHorizontal: s(34),
+                      },
+                    ]}
+                  >
+                    {isHalloweenMode ? (
+                      getText('CHOOSE YOUR SHOW!', 'CHOOSE YOUR NIGHTMARE!')
+                    ) : (
+                      <>
+                        CHOOSE YOUR <Text style={{ color: accentColor }}>SHOW!</Text>
+                      </>
+                    )}
+                  </Text>
+                  <Text style={{ fontSize: f(13), color: 'rgba(255,255,255,0.85)', marginTop: s(4), fontStyle: 'italic' }}>
+                    {getText('Select your game mode to begin', 'Select your haunting mode')}
+                  </Text>
+
+                  <TouchableOpacity
+                    style={[styles.modalClosePill, { position: 'absolute', right: 0, top: -2, borderColor: accentColor }]}
+                    onPress={closeGameModeModal}
+                  >
+                    <Icon name="times" size={f(16)} color={accentColor} />
+                  </TouchableOpacity>
+                </View>
+
+                <View style={{ gap: s(10) }}>
+                  <TouchableOpacity
+                    activeOpacity={0.85}
+                    style={[
+                      styles.modeCard,
                       getStyle(null, 'halloweenGameShowButton'),
-                      players.length < 2 && styles.gameShowButtonDisabled
+                      { borderRadius: s(16), paddingVertical: s(13), paddingHorizontal: s(14), borderColor: accentColor },
+                    ]}
+                    onPress={() => handleGameModeSelection('TriviaDare')}
+                  >
+                    <View style={[styles.modeIconCircle, { borderColor: accentColor, backgroundColor: 'rgba(251, 191, 36, 0.16)' }]}>
+                      <Icon name="question-circle" size={f(25)} color={accentColor} />
+                    </View>
+                    <View style={{ flex: 1, marginLeft: s(12), marginRight: s(10) }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(7), flexWrap: 'wrap' }}>
+                        <Text style={{ fontSize: f(17), fontWeight: '800', color: accentColor }}>
+                          {getText('TriviaDARE', 'TriviaSCARE')}
+                        </Text>
+                        <View
+                          style={{
+                            backgroundColor: 'rgba(251, 191, 36, 0.22)',
+                            borderColor: accentColor,
+                            borderWidth: 1,
+                            paddingHorizontal: s(7),
+                            paddingVertical: s(2),
+                            borderRadius: s(8),
+                          }}
+                        >
+                          <Text style={{ color: accentColor, fontSize: f(9), fontWeight: '900', letterSpacing: 0.4 }}>
+                            RECOMMENDED
+                          </Text>
+                        </View>
+                      </View>
+                      <Text style={{ fontSize: f(12), color: '#FFFFFF', opacity: 0.9, marginTop: s(3) }}>
+                        {getText('Answer trivia or face fun dares!', 'Answer trivia or face spooky scares!')}
+                      </Text>
+                    </View>
+                    <TouchableOpacity
+                      onPress={() => setModeInfoModal('triviaDare')}
+                      hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                      style={styles.modeInfoBtn}
+                    >
+                      <Icon name="info-circle" size={f(19)} color={accentColor} />
+                    </TouchableOpacity>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    activeOpacity={0.85}
+                    style={[
+                      styles.modeCard,
+                      getStyle(null, 'halloweenGameShowButton'),
+                      { borderRadius: s(16), paddingVertical: s(13), paddingHorizontal: s(14), borderColor: ARCADE.cyan },
+                    ]}
+                    onPress={() => handleGameModeSelection('TriviaONLY')}
+                  >
+                    <View style={[styles.modeIconCircle, { borderColor: ARCADE.cyan, backgroundColor: 'rgba(34, 211, 238, 0.16)' }]}>
+                      <Icon name="lightbulb-o" size={f(25)} color={ARCADE.cyan} />
+                    </View>
+                    <View style={{ flex: 1, marginLeft: s(12), marginRight: s(10) }}>
+                      <Text style={{ fontSize: f(17), fontWeight: '800', color: ARCADE.cyan }}>
+                        {getText('TriviaONLY', 'TriviaBOO')}
+                      </Text>
+                      <Text style={{ fontSize: f(12), color: '#FFFFFF', opacity: 0.9, marginTop: s(3) }}>
+                        {getText('Pure trivia without any dares!', 'Pure spooky trivia without any scares!')}
+                      </Text>
+                    </View>
+                    <TouchableOpacity
+                      onPress={() => setModeInfoModal('triviaOnly')}
+                      hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                      style={styles.modeInfoBtn}
+                    >
+                      <Icon name="info-circle" size={f(19)} color={ARCADE.cyan} />
+                    </TouchableOpacity>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    activeOpacity={0.85}
+                    style={[
+                      styles.modeCard,
+                      getStyle(null, 'halloweenGameShowButton'),
+                      {
+                        borderRadius: s(16),
+                        paddingVertical: s(13),
+                        paddingHorizontal: s(14),
+                        borderColor: players.length < 2 ? 'rgba(244, 63, 142, 0.45)' : ARCADE.magenta,
+                      },
                     ]}
                     onPress={() => handleGameModeSelection('DaresOnly', 2)}
                   >
-                    <View style={styles.gameShowButtonIcon}>
-                      <Icon name="exclamation-circle" size={responsiveModalSize(36)} color={colors.primary} />
-                    </View>
-                    <Text style={[
-                      styles.gameShowButtonTitle,
-                      getStyle(null, 'halloweenGameShowButtonTitle'),
-                      { color: colors.primary }
-                    ]}>
-                      {getText("Dares Only", "Scares Only")}
-                    </Text>
-                    <Text style={styles.gameShowButtonDesc}>
-                      {getText(
-                        "Skip trivia, go straight to dares!",
-                        "Skip trivia, go straight to scares!"
-                      )}
-                    </Text>
-                    {players.length < 2 && (
-                      <Text style={styles.gameShowButtonWarning}>
-                        {getText("Needs 2+ players", "Needs 2+ ghouls")}
-                      </Text>
-                    )}
-                    <TouchableOpacity 
-                      style={styles.gameShowInfoButton}
-                      onPress={() => setDareModalVisible(true)}
+                    <View
+                      style={[
+                        styles.modeIconCircle,
+                        {
+                          borderColor: players.length < 2 ? 'rgba(244, 63, 142, 0.55)' : ARCADE.magenta,
+                          backgroundColor: 'rgba(244, 63, 142, 0.16)',
+                        },
+                      ]}
                     >
-                      <Icon name="info-circle" size={responsiveModalSize(16)} color={colors.primary} />
+                      <Icon name="fire" size={f(24)} color={ARCADE.magenta} />
+                    </View>
+                    <View style={{ flex: 1, marginLeft: s(12), marginRight: s(10) }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(7), flexWrap: 'wrap' }}>
+                        <Text style={{ fontSize: f(17), fontWeight: '800', color: ARCADE.magenta }}>
+                          {getText('Dares Only', 'Scares Only')}
+                        </Text>
+                        {players.length < 2 && (
+                          <View
+                            style={{
+                              backgroundColor: 'rgba(251, 113, 133, 0.2)',
+                              borderColor: ARCADE.coral,
+                              borderWidth: 1,
+                              paddingHorizontal: s(7),
+                              paddingVertical: s(2),
+                              borderRadius: s(8),
+                            }}
+                          >
+                            <Text style={{ color: ARCADE.coral, fontSize: f(9), fontWeight: '900', letterSpacing: 0.3 }}>
+                              2+ PLAYERS
+                            </Text>
+                          </View>
+                        )}
+                      </View>
+                      <Text style={{ fontSize: f(12), color: '#FFFFFF', opacity: 0.9, marginTop: s(3) }}>
+                        {getText('Skip trivia, go straight to dares!', 'Skip trivia, go straight to scares!')}
+                      </Text>
+                    </View>
+                    <TouchableOpacity
+                      onPress={() => setModeInfoModal('daresOnly')}
+                      hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                      style={styles.modeInfoBtn}
+                    >
+                      <Icon name="info-circle" size={f(19)} color={ARCADE.magenta} />
                     </TouchableOpacity>
                   </TouchableOpacity>
-                )}
-              </View>
+                </View>
+              </Animated.View>
             </Animated.View>
-          </Animated.View>
-        </Modal>
-      </ImageBackground>
+          </Modal>
+        </ImageBackground>
       </View>
-    </View>
-  </>
-);
+    </>
+  );
 };
 
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#000000',
-    paddingTop: 0,
-  },
-  backgroundWrapper: {
-    flex: 1,
-    backgroundColor: '#000033',
+    backgroundColor: ARCADE.bgDeep,
   },
   container: {
     flex: 1,
-    padding: 0,
-    backgroundColor: '#000033', 
+    backgroundColor: ARCADE.bgDeep,
   },
   fullScreenGradient: {
     flex: 1,
-    display: 'flex',
-    flexDirection: 'column',
     justifyContent: 'space-between',
-  },
-  header: {
-    paddingHorizontal: getPlatformResponsiveSpacing(15),
-    paddingBottom: getPlatformResponsiveSpacing(10),
-    backgroundColor: 'rgba(0,0,0,0.9)',
-    zIndex: 2,
-    borderBottomWidth: getPlatformResponsiveSize(2),
-    borderBottomColor: '#FFD700',
-    position: 'relative',
-    overflow: 'visible',
-  },
-  headerContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: getPlatformResponsiveSpacing(8),
-  },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: getPlatformResponsiveSpacing(12),
-    zIndex: 10,
-    overflow: 'visible',
-  },
-  headerRight: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: getPlatformResponsiveSpacing(12),
-    zIndex: 10,
-    overflow: 'visible',
-  },
-  headerCenter: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginHorizontal: getPlatformResponsiveSpacing(20),
-    pointerEvents: 'none',
-    zIndex: 1,
-  },
-  
-  title: {
-    fontSize: Platform.OS === 'android' ? 28 : getPlatformResponsiveFont(32),
-    fontWeight: 'bold',
-    color: '#FFD700',
-    textAlign: 'center',
-    ...Platform.select({
-      ios: {
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 2, height: 2 },
-        textShadowRadius: 4,
-      },
-      android: {
-        elevation: 3,
-      }
-    }),
-  },
-  titleCompact: {
-    fontSize: Platform.OS === 'android' ? 22 : getPlatformResponsiveFont(24),
-    fontWeight: 'bold',
-    color: '#FFD700',
-    textAlign: 'center',
-    textShadowColor: 'rgba(255,215,0,0.7)',
-    textShadowRadius: 8,
-    textShadowOffset: { width: 0, height: 0 },
-    ...Platform.select({
-      ios: {
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
-      },
-      android: {
-        elevation: 2,
-      }
-    }),
-  },
-  titleUnderline: {
-    width: getPlatformResponsiveSize(80),
-    height: getPlatformResponsiveSize(2),
-    backgroundColor: '#FFD700',
-    marginTop: getPlatformResponsiveSpacing(3),
-    opacity: 0.8,
-  },
-  titleUnderlineCompact: {
-    width: getPlatformResponsiveSize(60),
-    height: getPlatformResponsiveSize(1.5),
-    backgroundColor: '#FFD700',
-    marginTop: getPlatformResponsiveSpacing(2),
-    opacity: 0.8,
-  },
-  
-  keyboardAvoidingView: {
-    flex: 1,
-    zIndex: 2,
-  },
-  contentContainer: {
-    flex: 1,
-    padding: getPlatformResponsiveSpacing(15),
-    paddingTop: getPlatformResponsiveSpacing(8),
-    paddingHorizontal: isTablet() ? getPlatformResponsiveSpacing(40) : getPlatformResponsiveSpacing(15),
-  },
-  
-  gameShowSparkle: {
-    position: 'absolute',
-    width: getPlatformResponsiveSize(15),
-    height: getPlatformResponsiveSize(15),
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  gameShowSparkleText: {
-    fontSize: getPlatformResponsiveFont(12),
-  },
-  
-  playerSection: {
-    backgroundColor: 'rgba(26, 35, 126, 0.85)',
-    borderRadius: getPlatformResponsiveSize(15),
-    padding: getPlatformResponsiveSpacing(15),
-    margin: Platform.OS === 'android' ? getPlatformResponsiveSpacing(2) : getPlatformResponsiveSpacing(3),
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.5,
-    shadowRadius: 10,
-    elevation: 8,
-    flex: 1,
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: getPlatformResponsiveSpacing(15),
-    position: 'relative',
-  },
-  sectionHeaderBadge: {
-    backgroundColor: '#FFD700',
-    paddingHorizontal: getPlatformResponsiveSpacing(20),
-    paddingVertical: getPlatformResponsiveSpacing(8),
-    borderRadius: getPlatformResponsiveSize(20),
-    borderWidth: getPlatformResponsiveSize(2),
-    borderColor: 'white',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.3,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 5,
-      }
-    })
-  },
-  sectionHeaderText: {
-    color: '#1A237E',
-    fontWeight: 'bold',
-    fontSize: Platform.OS === 'android' ? 19 : getPlatformResponsiveFont(18),
-  },
-  playerCountBadge: {
-    position: 'absolute',
-    right: 0,
-    top: 0,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    paddingHorizontal: getPlatformResponsiveSpacing(10),
-    paddingVertical: getPlatformResponsiveSpacing(5),
-    borderRadius: getPlatformResponsiveSize(15),
-    borderWidth: 1,
-    borderColor: '#FFD700',
-  },
-  playerCount: {
-    color: '#FFD700',
-    fontSize: Platform.OS === 'android' ? 16 : getPlatformResponsiveFont(20),
-    fontWeight: 'bold',
-  },
-  playerListContainer: {
-    flex: 1,
-    marginTop: getPlatformResponsiveSpacing(8),
-    maxHeight: SCREEN_HEIGHT * (isTablet() ? 0.55 : 0.45),
-    position: 'relative',
-  },
-  playerList: {
-    width: '100%',
-    marginBottom: getPlatformResponsiveSpacing(10),
-    ...(Platform.OS === 'android' ? { 
-      maxHeight: SCREEN_HEIGHT * (isTablet() ? 0.5 : 0.4),
-    } : {})
-  },
-  playerListContent: {
-    paddingBottom: getPlatformResponsiveSpacing(15),
-    paddingRight: Platform.OS === 'android' ? 70 : getPlatformResponsiveSpacing(isTablet() ? 120 : 100),
-  },
-  playerItemContainer: {
-    width: '100%',
-    marginVertical: Platform.OS === 'android' ? 2 : getPlatformResponsiveSpacing(3),
-  },
-  playerItem: {
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    borderRadius: getPlatformResponsiveSize(10),
-    padding: Platform.OS === 'android' ? 6 : getPlatformResponsiveSpacing(10),
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderLeftWidth: getPlatformResponsiveSize(5),
-    borderLeftColor: '#FFD700',
-    minHeight: Platform.OS === 'android' ? 40 : (isTablet() ? getPlatformResponsiveSize(64) : 44),
-  },
-  playerItemSelected: {
-    backgroundColor: 'rgba(255, 165, 0, 0.3)',
-    borderLeftColor: '#FFFFFF',
-  },
-  playerNumberBadge: {
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    borderRadius: getPlatformResponsiveSize(15),
-    width: getPlatformResponsiveSize(30),
-    height: getPlatformResponsiveSize(30),
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: getPlatformResponsiveSpacing(10),
-  },
-  playerNumberText: {
-    color: '#FFFFFF',
-    fontSize: Platform.OS === 'android' ? 12 : getPlatformResponsiveFont(16),
-    fontWeight: 'bold',
-  },
-  playerName: {
-    color: '#FFFFFF',
-    fontSize: Platform.OS === 'android' ? 14 : getPlatformResponsiveFont(22),
-    fontWeight: 'bold',
-    flex: 1,
-    ...Platform.select({
-      ios: {
-        textShadowColor: 'rgba(0, 0, 0, 0.8)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 2,
-      },
-      android: {
-        backgroundColor: 'transparent',
-      }
-    }),
-  },
-  removeButton: {
-    width: isTablet() ? getPlatformResponsiveSize(44) : (Platform.OS === 'android' ? 40 : 30),
-    height: isTablet() ? getPlatformResponsiveSize(44) : (Platform.OS === 'android' ? 40 : 30),
-    backgroundColor: 'rgba(233, 30, 99, 0.7)',
-    borderRadius: isTablet() ? getPlatformResponsiveSize(22) : (Platform.OS === 'android' ? 20 : 15),
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: getPlatformResponsiveSpacing(10),
-    marginBottom: getPlatformResponsiveSpacing(Platform.OS === 'android' ? 15 : 10),
-  },
-  input: {
-    flex: 1,
-    height: Platform.OS === 'android' ? 42 : (isTablet() ? getPlatformResponsiveSize(64) : 50),
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    borderRadius: getPlatformResponsiveSize(25),
-    borderWidth: getPlatformResponsiveSize(2),
-    borderColor: '#FFD700',
-    color: '#FFFFFF',
-    paddingHorizontal: Platform.OS === 'android' ? 12 : getPlatformResponsiveSpacing(20),
-    fontSize: Platform.OS === 'android' ? 13 : getPlatformResponsiveFont(18),
-    marginRight: getPlatformResponsiveSpacing(10),
-  },
-  inputDisabled: {
-    opacity: 0.5,
-  },
-  addButton: {
-    width: Platform.OS === 'android' ? 42 : (isTablet() ? getPlatformResponsiveSize(64) : 50),
-    height: Platform.OS === 'android' ? 42 : (isTablet() ? getPlatformResponsiveSize(64) : 50),
-    backgroundColor: '#4CAF50',
-    borderRadius: Platform.OS === 'android' ? 21 : (isTablet() ? getPlatformResponsiveSize(32) : 25),
-    justifyContent: 'center',
-    alignItems: 'center',
-    ...(Platform.OS === 'android' ? {
-      elevation: 0,
-      borderWidth: 0,
-      shadowOpacity: 0,
-    } : {
-      borderWidth: getPlatformResponsiveSize(2),
-      borderColor: 'rgba(255, 255, 255, 0.3)',
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.3,
-      shadowRadius: 3,
-    })
-  },
-  updateButton: {
-    backgroundColor: '#2196F3',
-  },
-  addButtonDisabled: {
-    backgroundColor: '#767577',
-    opacity: 0.5,
-  },
-  imPlayingButtonContainer: {
-    position: 'absolute',
-    right: 0,
-    top: 0,
-    bottom: 0,
-    width: Platform.OS === 'android' ? 65 : getPlatformResponsiveSize(isTablet() ? 110 : 90),
-    zIndex: 10,
-    pointerEvents: 'box-none',
-    paddingRight: getPlatformResponsiveSpacing(10),
-    paddingTop: getPlatformResponsiveSpacing(50),
-  },
-  imPlayingButtonSimple: {
-    position: 'absolute',
-    backgroundColor: 'rgba(76, 175, 80, 0.9)',
-    borderRadius: Platform.OS === 'android' ? 8 : getPlatformResponsiveSize(isTablet() ? 15 : 12),
-    borderWidth: Platform.OS === 'android' ? 1 : (isTablet() ? 2 : 1.5),
-    borderColor: 'rgba(76, 175, 80, 0.8)',
-    width: '100%',
-    maxWidth: Platform.OS === 'android' ? 60 : getPlatformResponsiveSize(isTablet() ? 100 : 85),
-    minHeight: Platform.OS === 'android' ? 32 : getPlatformResponsiveSize(isTablet() ? 55 : 45),
-    ...Platform.select({
-      ios: {
-        shadowColor: '#4CAF50',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.4,
-        shadowRadius: 2,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
-    overflow: 'hidden',
-  },
-  imPlayingTouchable: {
-    paddingVertical: Platform.OS === 'android' ? 4 : getPlatformResponsiveSpacing(isTablet() ? 8 : 6),
-    paddingHorizontal: Platform.OS === 'android' ? 6 : getPlatformResponsiveSpacing(isTablet() ? 10 : 8),
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-    minHeight: Platform.OS === 'android' ? 32 : getPlatformResponsiveSize(isTablet() ? 55 : 45),
-  },
-  imPlayingContent: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  imPlayingText: {
-    color: '#FFFFFF',
-    fontSize: Platform.OS === 'android' ? 7 : getPlatformResponsiveFont(isTablet() ? 11 : 10),
-    fontWeight: 'bold',
-    textAlign: 'center',
-    marginTop: getPlatformResponsiveSpacing(2),
-    textShadowColor: 'rgba(0,0,0,0.8)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  imPlayingSubtext: {
-    color: '#E8F5E8',
-    fontSize: Platform.OS === 'android' ? 6 : getPlatformResponsiveFont(isTablet() ? 9 : 8),
-    textAlign: 'center',
-    marginTop: getPlatformResponsiveSpacing(1),
-    fontStyle: 'italic',
-  },
-  profileReminderContainer: {
-    marginTop: getPlatformResponsiveSpacing(10),
-    paddingHorizontal: getPlatformResponsiveSpacing(10),
-    alignItems: 'center',
-  },
-  profileReminderText: {
-    color: 'rgba(255, 215, 0, 0.8)',
-    fontSize: getPlatformResponsiveFont(13),
-    textAlign: 'center',
-    fontStyle: 'italic',
-    lineHeight: getPlatformResponsiveFont(18),
-  },
-  leaderboardsContainer: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
-    borderRadius: getPlatformResponsiveSize(15),
-    borderWidth: getPlatformResponsiveSize(2),
-    borderColor: 'rgba(255, 215, 0, 0.6)',
-    padding: getPlatformResponsiveSpacing(12),
-    shadowOpacity: 0,
-    elevation: 0,
-  },
-  leaderboardCompactHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: getPlatformResponsiveSpacing(8),
-    gap: getPlatformResponsiveSpacing(8),
-  },
-  leaderboardCompactTitle: {
-    fontSize: getPlatformResponsiveFont(18),
-    fontWeight: 'bold',
-    color: '#FFD700',
-    textAlign: 'center',
-    textShadowColor: 'rgba(0,0,0,0.8)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  compactStatusContainer: {
-    alignItems: 'center',
-    marginBottom: getPlatformResponsiveSpacing(8),
-  },
-  compactStatusText: {
-    fontSize: getPlatformResponsiveFont(9),
-    color: '#00FF00',
-    textAlign: 'center',
-    fontWeight: '500',
-  },
-  compactRewardPreview: {
-    backgroundColor: 'rgba(255, 215, 0, 0.1)',
-    borderRadius: getPlatformResponsiveSize(6),
-    padding: getPlatformResponsiveSpacing(6),
-    marginBottom: getPlatformResponsiveSpacing(8),
-    borderWidth: 1,
-    borderColor: 'rgba(255, 215, 0, 0.3)',
-  },
-  compactRewardText: {
-    color: '#FFD700',
-    fontSize: getPlatformResponsiveFont(10),
-    textAlign: 'center',
-    fontWeight: '600',
-  },
-  scrollableLeaderboardContent: {
-    flex: 1,
-    minHeight: 0,
-  },
-  scrollableLeaderboardList: {
-    flex: 1,
-  },
-  scrollableListContent: {
-    paddingBottom: 0,
-  },
-  compactLeaderboardItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: getPlatformResponsiveSpacing(10),
-    marginVertical: getPlatformResponsiveSpacing(2),
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    borderRadius: getPlatformResponsiveSize(8),
-    borderWidth: 0,
-    minHeight: getPlatformResponsiveSize(55),
-    shadowOpacity: 0,
-    elevation: 0,
-  },
-  compactRankContainer: {
-    width: getPlatformResponsiveSize(30),
-    alignItems: 'center',
-  },
-  compactRankText: {
-    fontSize: getPlatformResponsiveFont(14),
-    fontWeight: 'bold',
-  },
-  compactUserInfoContainer: {
-    flex: 1,
-    marginLeft: getPlatformResponsiveSpacing(10),
-  },
-  compactUsernameText: {
-    fontSize: getPlatformResponsiveFont(14),
-    fontWeight: '600',
-    color: '#FFFFFF',
-  },
-  compactLevelRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: getPlatformResponsiveSpacing(3),
-  },
-  compactLevelText: {
-    fontSize: getPlatformResponsiveFont(10),
-    color: '#FFFFFF',
-    opacity: 0.7,
-  },
-  compactXpRewardText: {
-    fontSize: getPlatformResponsiveFont(9),
-    color: '#00FF00',
-    fontWeight: 'bold',
-  },
-  compactStatsContainer: {
-    flexDirection: 'row',
-    gap: getPlatformResponsiveSpacing(12),
-  },
-  compactStatColumn: {
-    alignItems: 'center',
-    minWidth: getPlatformResponsiveSize(40),
-  },
-  compactStatValue: {
-    fontSize: getPlatformResponsiveFont(12),
-    fontWeight: 'bold',
-    color: '#FFD700',
-  },
-  compactStatLabel: {
-    fontSize: getPlatformResponsiveFont(8),
-    color: '#FFFFFF',
-    opacity: 0.6,
-    marginTop: getPlatformResponsiveSpacing(1),
-  },
-  leaderboardContent: {
-    flex: 1,
-  },
-  leaderboardPlaceholder: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: getPlatformResponsiveSpacing(20),
-  },
-  placeholderTitle: {
-    color: '#FFD700',
-    fontSize: getPlatformResponsiveFont(20),
-    fontWeight: 'bold',
-    marginTop: getPlatformResponsiveSpacing(10),
-    marginBottom: getPlatformResponsiveSpacing(8),
-    textAlign: 'center',
-  },
-  placeholderSubtext: {
-    color: '#CCCCCC',
-    fontSize: getPlatformResponsiveFont(14),
-    textAlign: 'center',
-    lineHeight: getPlatformResponsiveFont(18),
-  },
-  retryButton: {
-    backgroundColor: '#FFD700',
-    paddingVertical: getPlatformResponsiveSpacing(8),
-    paddingHorizontal: getPlatformResponsiveSpacing(16),
-    borderRadius: getPlatformResponsiveSize(8),
-    alignItems: 'center',
-    marginTop: getPlatformResponsiveSpacing(10),
-  },
-  retryButtonText: {
-    fontSize: getPlatformResponsiveFont(12),
-    fontWeight: '600',
-    color: '#1a1a2e',
-  },
-  currentUserItem: {
-    backgroundColor: 'rgba(255, 215, 0, 0.2)',
-    borderWidth: 0,
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 4,
-  },
-  topThreeItem: {
-    backgroundColor: 'rgba(255, 215, 0, 0.1)',
-    borderWidth: 0,
-  },
-  currentUserText: {
-    color: '#FFD700',
-  },
-  emptyStateContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    top: 0,
-    bottom: 0,
-    paddingHorizontal: getPlatformResponsiveSpacing(10),
-  },
-  emptyContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: getEmptyStateHeight(),
-    backgroundColor: 'rgba(0, 0, 0, 0.2)',
-    borderRadius: getPlatformResponsiveSize(15),
-    padding: getPlatformResponsiveSpacing(10),
-    width: '90%',
-    alignSelf: 'center',
-  },
-  emptyText: {
-    color: '#FFD700',
-    fontSize: getPlatformResponsiveFont(20),
-    fontWeight: 'bold',
-    marginTop: getPlatformResponsiveSpacing(6),
-    textAlign: 'center',
-    textShadowColor: 'rgba(0,0,0,0.8)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 3,
-  },
-  emptySubtext: {
-    color: '#FFFFFF',
-    fontSize: getPlatformResponsiveFont(16),
-    marginTop: getPlatformResponsiveSpacing(3),
-    textAlign: 'center',
-    textShadowColor: 'rgba(0,0,0,0.8)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  headerLeftButton: {
-    padding: getPlatformResponsiveSpacing(8),
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    borderRadius: getPlatformResponsiveSize(20),
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    minWidth: getPlatformResponsiveSize(40),
-    minHeight: getPlatformResponsiveSize(40),
-    justifyContent: 'center',
-    alignItems: 'center',
-    position: 'relative',
-    overflow: 'visible',
-  },
-  headerRightButton: {
-    padding: getPlatformResponsiveSpacing(8),
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    borderRadius: getPlatformResponsiveSize(16),
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    minWidth: getPlatformResponsiveSize(36),
-    minHeight: getPlatformResponsiveSize(36),
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  storeButton: {
-    backgroundColor: '#FFD700',
-    borderColor: '#FFFFFF',
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
-    shadowRadius: 10,
-    elevation: 8,
-  },
-  startGameContainer: {
-    backgroundColor: 'rgba(0, 0, 51, 0.9)',
-    padding: getPlatformResponsiveSpacing(15),
-    borderTopWidth: getPlatformResponsiveSize(2),
-    borderTopColor: '#FFD700',
-    zIndex: 3,
-    elevation: 10,
-    alignItems: 'center',
-  },
-  startGameButtonWrapper: {
-    borderRadius: getPlatformResponsiveSize(25),
-    overflow: 'hidden',
-    width: '100%',
-    maxWidth: isTablet() ? 400 : 300,
-  },
-  startGameButton: {
-    backgroundColor: '#FFD700',
-    borderRadius: getPlatformResponsiveSize(250),
-    paddingVertical: Platform.OS === 'android' ? 12 : (Platform.OS === 'ios' ? getPlatformResponsiveSpacing(12) : getPlatformResponsiveSpacing(16)),
-    paddingHorizontal: getPlatformResponsiveSpacing(24),
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: getPlatformResponsiveSize(3),
-    borderColor: '#FFFFFF',
-    minHeight: Platform.OS === 'android' ? 55 : (Platform.OS === 'ios' ? getPlatformResponsiveSize(55) : getPlatformResponsiveSize(70)),
-    position: 'relative',
-    width: '100%',
-    ...Platform.select({
-      ios: {
-        shadowColor: "#FFD700",
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.8,
-        shadowRadius: 15,
-      },
-      android: {
-        elevation: 12,
-      }
-    }),
-  },
-  startGameButtonDisabled: {
-    backgroundColor: '#999',
-    opacity: 0.6,
-  },
-  startGameButtonText: {
-    color: '#1A237E',
-    fontSize: Platform.OS === 'android' ? 14 : (Platform.OS === 'ios' ? getPlatformResponsiveFont(16) : getPlatformResponsiveFont(isTablet() ? 24 : 20)),
-    fontWeight: 'bold',
-    textAlign: 'center',
-    textShadowColor: 'rgba(255,255,255,0.5)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  startGameSparkle1: {
-    position: 'absolute',
-    top: getPlatformResponsiveSpacing(8),
-    left: getPlatformResponsiveSpacing(15),
-  },
-  startGameSparkle2: {
-    position: 'absolute',
-    bottom: getPlatformResponsiveSpacing(8),
-    right: getPlatformResponsiveSpacing(15),
-  },
-  startGameSparkleText: {
-    fontSize: getPlatformResponsiveFont(16),
-  },
-  bottomNavigation: {
-    flexDirection: 'row',
-    backgroundColor: 'rgba(26, 26, 46, 0.95)',
-    borderTopWidth: getPlatformResponsiveSize(2),
-    borderTopColor: '#FFD700',
-    paddingVertical: getPlatformResponsiveSpacing(15),
-    paddingHorizontal: getPlatformResponsiveSpacing(20),
-    zIndex: 10,
-    minHeight: getPlatformResponsiveSize(80),
-  },
-  bottomNavItem: {
-    flex: 1,
-    alignItems: 'center',
-    paddingVertical: getPlatformResponsiveSpacing(10),
-    paddingHorizontal: getPlatformResponsiveSpacing(8),
-    borderRadius: getPlatformResponsiveSize(15),
-    minHeight: getPlatformResponsiveSize(60),
-    justifyContent: 'center',
-  },
-  bottomNavItemActive: {
-    backgroundColor: 'rgba(255, 215, 0, 0.15)',
-  },
-  bottomNavText: {
-    color: '#FFFFFF',
-    fontSize: Platform.OS === 'android' ? getPlatformResponsiveFont(14) : getPlatformResponsiveFont(16),
-    fontWeight: 'bold',
-    marginTop: getPlatformResponsiveSpacing(6),
-    textAlign: 'center',
-  },
-  bottomNavTextActive: {
-    color: '#FFD700',
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.7)',
+    backgroundColor: 'rgba(18, 8, 46, 0.88)',
   },
   loadingText: {
-    color: '#FFFFFF',
-    fontSize: getPlatformResponsiveFont(18),
+    fontWeight: '600',
     textAlign: 'center',
-    marginTop: getPlatformResponsiveSpacing(20),
   },
-  infoButton: {
-    padding: getPlatformResponsiveSpacing(8),
-    minWidth: isTablet() ? getPlatformResponsiveSize(48) : (Platform.OS === 'android' ? 44 : 36),
-    minHeight: isTablet() ? getPlatformResponsiveSize(48) : (Platform.OS === 'android' ? 44 : 36),
-    justifyContent: 'center',
+  header: {
+    backgroundColor: 'rgba(18, 8, 46, 0.94)',
+    borderBottomWidth: 2,
+    zIndex: 5,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  headerGroup: {
+    flexDirection: 'row',
     alignItems: 'center',
   },
-  modalOverlay: {
+  headerCenter: {
     flex: 1,
-    justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.7)'
+    justifyContent: 'center',
+    paddingHorizontal: 8,
   },
-  storeModalContainer: {
-    width: isTablet() ? Math.min(600, SCREEN_WIDTH * 0.85) : SCREEN_WIDTH * 0.95,
-    height: isTablet() ? Math.min(700, SCREEN_HEIGHT * 0.8) : SCREEN_HEIGHT * 0.85,
-    backgroundColor: '#1A237E',
-    borderRadius: getPlatformResponsiveSize(20),
-    overflow: 'hidden',
-    borderWidth: getPlatformResponsiveSize(4),
-    borderColor: '#FFD700',
-    ...Platform.select({
-      ios: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 6,
-      },
-      android: {
-        elevation: 10,
-      }
-    })
+  brandTitle: {
+    textAlign: 'center',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 10,
   },
-  storeModalHeader: {
+  bulbStrip: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottomWidth: getPlatformResponsiveSize(2),
-    borderBottomColor: '#FFD700',
-    paddingHorizontal: getPlatformResponsiveSpacing(20),
-    paddingVertical: getPlatformResponsiveSpacing(15),
-    backgroundColor: 'rgba(0,0,0,0.3)',
+    justifyContent: 'space-between',
   },
-  storeModalTitle: {
-    fontSize: getPlatformResponsiveFont(24),
-    fontWeight: 'bold',
-    color: '#FFD700',
-    textShadowColor: 'rgba(0,0,0,0.5)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  storeModalCloseButton: {
-    padding: getPlatformResponsiveSpacing(8),
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    borderRadius: getPlatformResponsiveSize(16),
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    minWidth: getPlatformResponsiveSize(36),
-    minHeight: getPlatformResponsiveSize(36),
+  iconCircle: {
+    backgroundColor: 'rgba(37, 18, 89, 0.9)',
+    borderWidth: 1.5,
     justifyContent: 'center',
     alignItems: 'center',
+    position: 'relative',
   },
-  settingsModalContainer: {
-    width: isTablet() ? Math.min(500, SCREEN_WIDTH * 0.6) : (Platform.OS === 'android' ? 320 : 350),
-    backgroundColor: 'white',
-    borderRadius: getPlatformResponsiveSize(20),
-    padding: 0,
-    maxHeight: '100%',
-    minHeight: getPlatformResponsiveSize(300),
-    borderWidth: getPlatformResponsiveSize(4),
-    borderColor: '#FFD700',
-    ...Platform.select({
-      ios: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 6,
-      },
-      android: {
-        elevation: 10,
-      }
-    })
-  },
-  settingsModalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderBottomWidth: getPlatformResponsiveSize(2),
-    borderBottomColor: '#FFD700',
-    paddingHorizontal: getPlatformResponsiveSpacing(15),
-    paddingVertical: getPlatformResponsiveSpacing(12),
-    backgroundColor: 'rgba(26, 35, 126, 0.9)',
-    borderTopLeftRadius: getPlatformResponsiveSize(17),
-    borderTopRightRadius: getPlatformResponsiveSize(17),
-  },
-  settingsModalTitle: {
-    fontSize: getPlatformResponsiveFont(24),
-    fontWeight: 'bold',
-    color: '#FFD700',
-    textShadowColor: 'rgba(0,0,0,0.5)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  settingsModalCloseButtonWrapper: {
-    borderRadius: getPlatformResponsiveSize(20),
-    overflow: 'hidden'
-  },
-  settingsModalCloseButton: {
-    padding: getPlatformResponsiveSpacing(8),
-    minWidth: getPlatformResponsiveSize(40),
-    minHeight: getPlatformResponsiveSize(40),
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalContainer: {
-    backgroundColor: 'rgba(26, 35, 126, 0.95)',
-    borderRadius: getPlatformResponsiveSize(20),
-    padding: getPlatformResponsiveSpacing(20),
-    width: isTablet() ? Math.min(500, SCREEN_WIDTH * 0.6) : SCREEN_WIDTH * 0.85,
-    borderWidth: getPlatformResponsiveSize(3),
-    borderColor: '#FFD700',
-    ...Platform.select({
-      ios: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 6,
-      },
-      android: {
-        elevation: 10,
-      }
-    })
-  },
-  modalTitle: {
-    fontSize: getPlatformResponsiveFont(24),
-    fontWeight: 'bold',
-    color: '#FFD700',
-    marginBottom: getPlatformResponsiveSpacing(15),
-    textAlign: 'center',
-    textShadowColor: 'rgba(0,0,0,0.5)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  modalText: {
-    color: '#FFFFFF',
-    fontSize: getPlatformResponsiveFont(16),
-    marginBottom: getPlatformResponsiveSpacing(20),
-    textAlign: 'center',
-    lineHeight: getPlatformResponsiveFont(22)
-  },
-  modalButtonWrapper: {
-    borderRadius: getPlatformResponsiveSize(25),
-    overflow: 'hidden',
-    width: '100%'
-  },
-  modalButton: {
-    backgroundColor: '#FFD700',
-    borderRadius: getPlatformResponsiveSize(25),
-    padding: getPlatformResponsiveSpacing(12),
-    alignItems: 'center',
-    borderWidth: getPlatformResponsiveSize(2),
-    borderColor: '#FFFFFF'
-  },
-  modalButtonText: {
-    color: '#1A237E',
-    fontWeight: 'bold',
-    fontSize: getPlatformResponsiveFont(18)
-  },
-  daresOnlyWarningContainer: {
-    backgroundColor: 'rgba(26, 35, 126, 0.95)',
-    borderRadius: getPlatformResponsiveSize(20),
-    padding: getPlatformResponsiveSpacing(20),
-    width: isTablet() ? Math.min(500, SCREEN_WIDTH * 0.6) : SCREEN_WIDTH * 0.85,
-    borderWidth: getPlatformResponsiveSize(3),
-    borderColor: '#FF6B6B',
-    alignItems: 'center',
-    ...Platform.select({
-      ios: {
-        shadowColor: "#FF0000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 6,
-      },
-      android: {
-        elevation: 10,
-      }
-    })
-  },
-  daresOnlyWarningTitle: {
-    fontSize: getPlatformResponsiveFont(24),
-    fontWeight: 'bold',
-    color: '#FF6B6B',
-    marginBottom: getPlatformResponsiveSpacing(15),
-    textAlign: 'center',
-    textShadowColor: 'rgba(0,0,0,0.5)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  daresOnlyWarningText: {
-    color: '#FFFFFF',
-    fontSize: getPlatformResponsiveFont(16),
-    marginBottom: getPlatformResponsiveSpacing(20),
-    textAlign: 'center',
-    lineHeight: getPlatformResponsiveFont(22)
-  },
-  daresOnlyWarningButtonWrapper: {
-    borderRadius: getPlatformResponsiveSize(25),
-    overflow: 'hidden',
-    marginTop: getPlatformResponsiveSpacing(15),
-    width: '100%',
-  },
-  daresOnlyWarningButton: {
-    backgroundColor: '#FF6B6B',
-    borderRadius: getPlatformResponsiveSize(25),
-    padding: getPlatformResponsiveSpacing(12),
-    alignItems: 'center',
-    width: '100%',
-    borderWidth: getPlatformResponsiveSize(2),
-    borderColor: '#FFFFFF',
-    marginTop: getPlatformResponsiveSpacing(10)
-  },
-  daresOnlyWarningButtonText: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-    fontSize: getPlatformResponsiveFont(18)
-  },
-  achievementNotificationBadge: {
+  badge: {
     position: 'absolute',
-    top: getPlatformResponsiveSpacing(-6),
-    right: getPlatformResponsiveSpacing(-6),
-    backgroundColor: '#FF4444',
-    borderRadius: getPlatformResponsiveSize(12),
-    paddingHorizontal: getPlatformResponsiveSpacing(6),
-    paddingVertical: getPlatformResponsiveSpacing(2),
-    minWidth: getPlatformResponsiveSize(24),
-    minHeight: getPlatformResponsiveSize(20),
+    top: -5,
+    right: -5,
+    backgroundColor: ARCADE.magenta,
+    borderRadius: 10,
+    paddingHorizontal: 5,
+    paddingVertical: 1,
+    minWidth: 20,
+    alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: '#FFFFFF',
+  },
+  badgeText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: 'bold',
+  },
+  stagePanel: {
+    flex: 1,
+    backgroundColor: ARCADE.stageGlass,
+    borderWidth: 1.5,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'center',
+    position: 'relative',
+  },
+  leftActionRow: {
+    position: 'absolute',
+    left: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  leftStageChip: {
+    backgroundColor: 'rgba(251, 113, 133, 0.18)',
+    borderWidth: 1,
+    borderColor: 'rgba(251, 113, 133, 0.5)',
+  },
+  shuffleChip: {
+    backgroundColor: 'rgba(34, 211, 238, 0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(34, 211, 238, 0.5)',
+  },
+  sectionPill: {
+    flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 2,
     borderColor: '#FFFFFF',
-    zIndex: 10,
   },
-  achievementNotificationText: {
+  sectionPillText: {
+    fontWeight: '900',
+    letterSpacing: 0.6,
+  },
+  countPill: {
+    position: 'absolute',
+    right: 0,
+    backgroundColor: 'rgba(18, 8, 46, 0.78)',
+    borderWidth: 1,
+  },
+  nameInput: {
+    flex: 1,
+    backgroundColor: ARCADE.slotBg,
+    borderWidth: 1.5,
     color: '#FFFFFF',
-    fontSize: getPlatformResponsiveFont(11),
+    fontWeight: '600',
+  },
+  addBtn: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: '#FFFFFF',
+  },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    borderWidth: 1,
+  },
+  podiumRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+  },
+  slotNumberBox: {
+    borderWidth: 1.5,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  reorderBtn: {
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  removeBtn: {
+    backgroundColor: 'rgba(244, 63, 142, 0.88)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  leaderboardRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  emptyStage: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+  },
+  emptyTitle: {
     fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  emptySubtitle: {
+    color: 'rgba(255, 255, 255, 0.85)',
+    textAlign: 'center',
+    lineHeight: 19,
+  },
+  primaryActionChip: {
+    borderRadius: 10,
+  },
+  ctaBar: {
+    borderTopWidth: 1.5,
+    alignItems: 'center',
+    zIndex: 4,
+  },
+  ctaButton: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    paddingHorizontal: 20,
+    shadowColor: ARCADE.gold,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.45,
+    shadowRadius: 12,
+    elevation: 8,
+  },
+  ctaButtonText: {
+    fontWeight: '900',
+    letterSpacing: 0.6,
+    textAlign: 'center',
+  },
+  bottomNav: {
+    flexDirection: 'row',
+    backgroundColor: 'rgba(18, 8, 46, 0.98)',
+    borderTopWidth: 1.5,
+    zIndex: 5,
+  },
+  bottomNavTab: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(10, 4, 28, 0.82)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  storeModalContainer: {
+    backgroundColor: ARCADE.bgPlum,
+    borderWidth: 2.5,
+    overflow: 'hidden',
+  },
+  settingsModalContainer: {
+    backgroundColor: ARCADE.bgDeep,
+    borderWidth: 2.5,
+    overflow: 'hidden',
+  },
+  modalHeaderBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: ARCADE.bgDeep,
+    borderBottomWidth: 2,
+  },
+  modalHeaderTitle: {
+    fontWeight: 'bold',
+  },
+  modalClosePill: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  infoDialog: {
+    backgroundColor: 'rgba(37, 18, 89, 0.98)',
+    borderWidth: 2.5,
+  },
+  dialogPrimaryBtn: {
+    alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: '#FFFFFF',
+  },
+  ruleStepRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: ARCADE.slotBg,
+    padding: 10,
+    borderRadius: 12,
+  },
+  ruleStepBadge: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   gameShowModalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.95)',
+    backgroundColor: 'rgba(10, 4, 28, 0.94)',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -4169,179 +2928,44 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     top: 0,
-    width: SCREEN_WIDTH,
-    height: SCREEN_HEIGHT,
-    backgroundColor: '#8B0000',
+    backgroundColor: '#7F1D1D',
+    borderRightWidth: 4,
+    borderRightColor: ARCADE.gold,
     zIndex: 1,
-    borderRightWidth: 5,
-    borderRightColor: '#FFD700',
   },
   curtainRight: {
     position: 'absolute',
     right: 0,
     top: 0,
-    width: SCREEN_WIDTH,
-    height: SCREEN_HEIGHT,
-    backgroundColor: '#8B0000',
+    backgroundColor: '#7F1D1D',
+    borderLeftWidth: 4,
+    borderLeftColor: ARCADE.gold,
     zIndex: 1,
-    borderLeftWidth: 5,
-    borderLeftColor: '#FFD700',
-  },
-  modalSpotlight: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'transparent',
-    shadowColor: '#FFD700',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
-    shadowRadius: 50,
   },
   gameShowModalContainer: {
-    backgroundColor: 'rgba(26, 35, 126, 0.95)',
-    borderRadius: responsiveModalSize(25),
-    padding: responsiveModalSpacing(20),
-    width: isTablet() ? Math.min(600, SCREEN_WIDTH * 0.9) : SCREEN_WIDTH * 0.92,
-    maxHeight: SCREEN_HEIGHT * 0.85,
-    borderWidth: responsiveModalSize(4),
-    borderColor: '#FFD700',
+    backgroundColor: 'rgba(37, 18, 89, 0.98)',
+    borderWidth: 2.5,
     zIndex: 2,
-    ...Platform.select({
-      ios: {
-        shadowColor: "#FFD700",
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 1,
-        shadowRadius: 20,
-      },
-      android: {
-        elevation: 20,
-      }
-    }),
   },
-  gameShowModalHeader: {
+  modeCard: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: responsiveModalSpacing(15),
-    position: 'relative',
-  },
-  modalSparkle1: {
-    position: 'absolute',
-    top: -10,
-    left: 20,
-  },
-  modalSparkle2: {
-    position: 'absolute',
-    top: 5,
-    right: 30,
-  },
-  modalSparkle3: {
-    position: 'absolute',
-    top: -5,
-    left: '50%',
-    marginLeft: -10,
-  },
-  modalSparkleText: {
-    fontSize: responsiveModalFont(24),
-  },
-  gameShowModalTitle: {
-    fontSize: Platform.OS === 'android' ? 16 : responsiveModalFont(isTablet() ? 28 : 22),
-    fontWeight: 'bold',
-    color: '#FFD700',
-    textAlign: 'center',
-    marginBottom: responsiveModalSpacing(8),
-    textShadowColor: 'rgba(0,0,0,0.8)',
-    textShadowOffset: { width: 2, height: 2 },
-    textShadowRadius: 4,
-  },
-  gameShowModalSubtitle: {
-    fontSize: responsiveModalFont(isTablet() ? 16 : 12),
-    color: '#FFFFFF',
-    textAlign: 'center',
-    fontStyle: 'italic',
-    opacity: 0.9,
-  },
-  modalCloseButton: {
-    position: 'absolute',
-    top: -5,
-    right: 0,
-    padding: responsiveModalSpacing(10),
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    borderRadius: responsiveModalSize(20),
-    borderWidth: 1,
-    borderColor: '#FFD700',
-  },
-  gameShowButtonsContainer: {
-    gap: responsiveModalSpacing(12),
-    paddingBottom: responsiveModalSpacing(10),
-  },
-  gameShowButton: {
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-    borderRadius: responsiveModalSize(20),
-    padding: responsiveModalSpacing(15),
-    alignItems: 'center',
-    borderWidth: responsiveModalSize(3),
-    borderColor: '#FFD700',
-    position: 'relative',
-    minHeight: responsiveModalSize(100),
-    ...Platform.select({
-      ios: {
-        shadowColor: "#FFD700",
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.6,
-        shadowRadius: 10,
-      },
-      android: {
-        elevation: 8,
-      }
-    }),
-  },
-  gameShowButtonDisabled: {
-    opacity: 0.5,
-    borderColor: '#999',
-  },
-  gameShowButtonIcon: {
-    marginBottom: responsiveModalSpacing(8),
-    padding: responsiveModalSpacing(6),
-    backgroundColor: 'rgba(255, 215, 0, 0.1)',
-    borderRadius: responsiveModalSize(25),
+    backgroundColor: ARCADE.slotBg,
     borderWidth: 2,
-    borderColor: '#FFD700',
   },
-  gameShowButtonTitle: {
-    fontSize: responsiveModalFont(isTablet() ? 22 : 18),
-    fontWeight: 'bold',
-    color: '#FFD700',
-    textAlign: 'center',
-    marginBottom: responsiveModalSpacing(6),
-    textShadowColor: 'rgba(0,0,0,0.8)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 3,
+  modeIconCircle: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    borderWidth: 1.5,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  gameShowButtonDesc: {
-    fontSize: responsiveModalFont(isTablet() ? 14 : 11),
-    color: '#FFFFFF',
-    textAlign: 'center',
-    opacity: 0.9,
-    lineHeight: responsiveModalFont(16),
-    paddingHorizontal: responsiveModalSpacing(8),
-  },
-  gameShowButtonWarning: {
-    fontSize: responsiveModalFont(11),
-    color: '#FF6B6B',
-    textAlign: 'center',
-    marginTop: responsiveModalSpacing(4),
-    fontWeight: 'bold',
-  },
-  gameShowInfoButton: {
-    position: 'absolute',
-    top: responsiveModalSpacing(6),
-    right: responsiveModalSpacing(6),
-    padding: responsiveModalSpacing(4),
-    backgroundColor: 'rgba(0,0,0,0.6)',
-    borderRadius: responsiveModalSize(12),
-    borderWidth: 1,
-    borderColor: '#FFD700',
+  modeInfoBtn: {
+    paddingLeft: 6,
+    paddingRight: 2,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

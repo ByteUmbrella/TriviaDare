@@ -1,31 +1,28 @@
-import React, { useState, useEffect, useContext, useRef } from 'react';
-import { 
-  View, 
-  Text, 
-  TouchableOpacity, 
-  ScrollView, 
-  ImageBackground, 
-  StyleSheet, 
-  StatusBar, 
-  Dimensions, 
-  Animated, 
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  ImageBackground,
+  StyleSheet,
+  StatusBar,
+  Dimensions,
+  Animated,
   Image,
   Modal,
   Platform,
   BackHandler,
-  Easing
+  Easing,
 } from 'react-native';
-import { GameContext, useGame } from '../Context/GameContext';
-import * as Font from 'expo-font';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useGame } from '../Context/GameContext';
+import { useCustomDares } from '../Context/CustomDaresContext';
 import PlayerModal from '../Context/PlayerModal';
-import Icon from 'react-native-vector-icons/FontAwesome';
 import { Ionicons } from '@expo/vector-icons';
-import { useSettings } from '../Context/Settings';
 import { useFocusEffect } from '@react-navigation/native';
 import * as Animatable from 'react-native-animatable';
-
 import { achievementTracker } from '../Context/AchievementTracker';
-import { loadAchievements } from '../Context/AchievementModal';
 
 import spicy from '../Packs/DaresOnly/spicy.json';
 import adventureseekers from '../Packs/DaresOnly/adventure_seekers.json';
@@ -34,67 +31,65 @@ import couples from '../Packs/DaresOnly/couples.json';
 import familyfriendly from '../Packs/DaresOnly/family_friendly.json';
 import icebreakers from '../Packs/DaresOnly/icebreakers.json';
 import musicmania from '../Packs/DaresOnly/music_mania.json';
+import girlsnightout from '../Packs/DaresOnly/girls_night_out.json';
+import guysnightout from '../Packs/DaresOnly/guys_night_out.json';
 import officefun from '../Packs/DaresOnly/office_fun.json';
 import outinpublic from '../Packs/DaresOnly/out_in_public.json';
-import houseparty from '../Packs/DaresOnly/house_party.json'
+import houseparty from '../Packs/DaresOnly/house_party.json';
+
+const ARCADE = {
+  bgDeep: '#12082E',
+  bgSurface: '#1B0D42',
+  bgCard: '#231154',
+  bgElevated: '#2D176B',
+  scrim: 'rgba(18, 8, 46, 0.82)',
+  gold: '#FFD700',
+  cyan: '#00E5FF',
+  magenta: '#FF2E93',
+  mint: '#00F5A0',
+  amber: '#FF9E00',
+  textPrimary: '#FFFFFF',
+  textMuted: '#C4B5FD',
+};
+
+const MARQUEE_BULBS = [ARCADE.gold, ARCADE.cyan, ARCADE.magenta, ARCADE.mint];
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
-const getDeviceType = () => {
-  const aspectRatio = SCREEN_HEIGHT / SCREEN_WIDTH;
-  
-  if (Platform.OS === 'ios') {
-    if ((SCREEN_WIDTH >= 768 && SCREEN_HEIGHT >= 1024) || aspectRatio < 1.6) {
-      return 'tablet';
-    }
-  } else {
-    if (SCREEN_WIDTH >= 600 || aspectRatio < 1.6) {
-      return 'tablet';
-    }
-  }
-  
-  return 'phone';
-};
+const IS_TABLET =
+  Platform.OS === 'ios'
+    ? (SCREEN_WIDTH >= 768 && SCREEN_HEIGHT >= 1024) || SCREEN_HEIGHT / SCREEN_WIDTH < 1.6
+    : SCREEN_WIDTH >= 600 || SCREEN_HEIGHT / SCREEN_WIDTH < 1.6;
 
-const isTablet = () => getDeviceType() === 'tablet';
-
-const responsiveFont = (phoneSize) => {
-  if (isTablet()) {
-    return Math.round(phoneSize * 1.3);
-  }
-  return phoneSize;
-};
-
-const responsiveSpacing = (phoneSize) => {
-  if (isTablet()) {
-    return Math.round(phoneSize * 1.4);
-  }
-  return phoneSize;
-};
-
-const responsiveSize = (phoneSize) => {
-  if (isTablet()) {
-    return Math.round(phoneSize * 1.25);
-  }
-  return phoneSize;
-};
+const responsiveSize = (phoneSize) => (IS_TABLET ? Math.round(phoneSize * 1.2) : phoneSize);
 
 const scaleFontSize = (size) => {
-  if (isTablet()) {
-    const screenScaleFactor = Math.min(SCREEN_WIDTH / 375, SCREEN_HEIGHT / 812);
-    const tabletScale = Math.max(screenScaleFactor * 1.2, 1.3);
-    return Math.round(size * tabletScale);
-  } else {
-    const scaleFactor = Math.min(SCREEN_WIDTH / 375, SCREEN_HEIGHT / 812);
-    return Math.round(size * scaleFactor);
+  const scaleFactor = Math.min(SCREEN_WIDTH / 375, SCREEN_HEIGHT / 812);
+  if (IS_TABLET) {
+    return Math.round(size * Math.max(scaleFactor * 1.15, 1.25));
   }
+  return Math.round(size * scaleFactor);
+};
+
+const CARD_W = IS_TABLET ? responsiveSize(330) : Math.min(SCREEN_WIDTH * 0.76, 304);
+const CARD_H = Math.round(CARD_W * 1.44);
+
+const shuffleArray = (items) => {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 };
 
 const trackAchievementSafely = async (trackingFunction) => {
   try {
     await trackingFunction();
   } catch (error) {
-    console.error('Achievement tracking error:', error);
+    if (__DEV__) {
+      console.warn('Achievement tracking error:', error);
+    }
   }
 };
 
@@ -109,6 +104,8 @@ const packData = {
   officefun,
   outinpublic,
   houseparty,
+  girlsnightout,
+  guysnightout,
 };
 
 const packImages = {
@@ -120,614 +117,589 @@ const packImages = {
   officefun: require('../assets/DaresOnly/office.jpg'),
   adventureseekers: require('../assets/DaresOnly/adventure.jpg'),
   bar: require('../assets/DaresOnly/bar.jpg'),
+  guysnightout: require('../assets/DaresOnly/guysnightout.jpg'),
+  girlsnightout: require('../assets/DaresOnly/girlsnightout.jpg'),
   spicy: require('../assets/DaresOnly/spicy.jpg'),
   houseparty: require('../assets/DaresOnly/houseparty.jpg'),
 };
 
-const CasinoAlert = ({ visible, title, message, onCancel, onConfirm, cancelText = "Cancel", confirmText = "Confirm" }) => {
-  return (
-    <Modal
-      transparent={true}
-      visible={visible}
-      animationType="fade"
-      statusBarTranslucent={Platform.OS === 'android'}
-    >
-      <View style={styles.alertOverlay}>
-        <Animatable.View 
-          animation="fadeIn" 
-          duration={300} 
-          style={styles.alertContainer}
-        >
-          <Text style={styles.alertTitle}>{title}</Text>
-          <View style={styles.casinoSeparator}>
-            <View style={styles.separatorLine} />
-            <Ionicons name="diamond" size={responsiveSize(16)} color="#FFD700" />
-            <View style={styles.separatorLine} />
-          </View>
-          <Text style={styles.alertMessage}>{message}</Text>
-          
-          <View style={styles.alertButtonContainer}>
-            <TouchableOpacity
-              style={styles.alertCancelButton}
-              onPress={onCancel}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.alertCancelText}>{cancelText}</Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity
-              style={styles.alertConfirmButton}
-              onPress={onConfirm}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.alertConfirmText}>{confirmText}</Text>
-            </TouchableOpacity>
-          </View>
-        </Animatable.View>
-      </View>
-    </Modal>
-  );
-};
+const MarqueeStrip = ({ count = 14 }) => (
+  <View style={styles.marqueeStrip} pointerEvents="none">
+    {Array.from({ length: count }, (_, i) => {
+      const color = MARQUEE_BULBS[i % MARQUEE_BULBS.length];
+      return (
+        <View
+          key={`bulb-${i}`}
+          style={[styles.marqueeBulb, { backgroundColor: color, shadowColor: color }]}
+        />
+      );
+    })}
+  </View>
+);
+
+const ArcadeAlert = ({
+  visible,
+  title,
+  message,
+  onCancel,
+  onConfirm,
+  cancelText = 'Cancel',
+  confirmText = 'Confirm',
+}) => (
+  <Modal
+    transparent
+    visible={visible}
+    animationType="fade"
+    statusBarTranslucent={Platform.OS === 'android'}
+  >
+    <View style={styles.alertOverlay}>
+      <Animatable.View animation="fadeIn" duration={220} style={styles.alertContainer}>
+        <Text style={styles.alertTitle}>{title}</Text>
+        <MarqueeStrip count={9} />
+        <Text style={styles.alertMessage}>{message}</Text>
+
+        <View style={styles.alertButtonContainer}>
+          <TouchableOpacity
+            style={styles.alertCancelButton}
+            onPress={onCancel}
+            activeOpacity={0.75}
+          >
+            <Text style={styles.alertCancelText}>{cancelText}</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.alertConfirmButton}
+            onPress={onConfirm}
+            activeOpacity={0.75}
+          >
+            <Text style={styles.alertConfirmText}>{confirmText}</Text>
+          </TouchableOpacity>
+        </View>
+      </Animatable.View>
+    </View>
+  </Modal>
+);
 
 const DareOnlyScreen = ({ navigation, route }) => {
-  const { 
-    players, 
-    setPlayers, 
-    addPendingDare, 
-    pendingDares 
-  } = useGame();
-  
-  const packName = route.params?.packName.toLowerCase().replace(/\s/g, '');
-  const dareCount = route.params?.dareCount;
+  const insets = useSafeAreaInsets();
+  const { players = [], setPlayers, addPendingDare, pendingDares = [] } = useGame();
+  const { getCustomDares } = useCustomDares();
+
+  const rawPackName = route.params?.packName || 'Family Friendly';
+  const packKey = rawPackName.toLowerCase().replace(/\s+/g, '');
+  const dareCount = Number(route.params?.dareCount) || 5;
 
   const [dares, setDares] = useState([]);
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
-  const [completedDares, setCompletedDares] = useState(Array(players.length).fill(0));
+  const [completedDares, setCompletedDares] = useState(() => Array(players.length).fill(0));
   const [currentDareIndex, setCurrentDareIndex] = useState(0);
   const [currentDareCompleted, setCurrentDareCompleted] = useState(null);
   const [playerModalVisible, setPlayerModalVisible] = useState(false);
-  const [daresAsked, setDaresAsked] = useState(Array(players.length).fill(0));
+  const [daresAsked, setDaresAsked] = useState(() => Array(players.length).fill(0));
   const [showResults, setShowResults] = useState(false);
-  const [flipped, setFlipped] = useState(false);
   const [flippedOnce, setFlippedOnce] = useState(false);
-  const [revealAnimationStarted, setRevealAnimationStarted] = useState(false);
-  const [fontLoaded, setFontLoaded] = useState(false);
-  const [totalDaresPerGame, setTotalDaresPerGame] = useState(dareCount * players.length);
   const [isLoading, setIsLoading] = useState(true);
   const [isFirstRender, setIsFirstRender] = useState(true);
-  
+
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertConfig, setAlertConfig] = useState({
     title: '',
     message: '',
     onConfirm: () => {},
     confirmText: 'Yes',
-    cancelText: 'No'
+    cancelText: 'No',
   });
+
+  const isMountedRef = useRef(true);
+  const timersRef = useRef([]);
+  const gameStartTrackedRef = useRef(false);
 
   const cardPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   const cardOpacity = useRef(new Animated.Value(1)).current;
   const cardRotation = useRef(new Animated.Value(0)).current;
   const cardScale = useRef(new Animated.Value(1)).current;
   const cardShadowOpacity = useRef(new Animated.Value(0.5)).current;
-  const nextCardPosition = useRef(new Animated.ValueXY({ x: SCREEN_WIDTH, y: 30 })).current;
-  const nextCardOpacity = useRef(new Animated.Value(0)).current;
-  const nextCardRotation = useRef(new Animated.Value(15)).current;
-  const nextCardScale = useRef(new Animated.Value(0.9)).current;
   const cardFlipRotation = useRef(new Animated.Value(0)).current;
-  
+
   const revealAnim = useRef(new Animated.Value(0)).current;
-  const chipsFallAnim = useRef(new Animated.Value(0)).current;
+  const confettiFallAnim = useRef(new Animated.Value(0)).current;
   const buttonScaleAnim = useRef(new Animated.Value(1)).current;
   const spotlightAnim = useRef(new Animated.Value(0)).current;
-  const casinoLightsAnim = useRef(new Animated.Value(0)).current;
   const cardShineAnim = useRef(new Animated.Value(0)).current;
+  const flipPromptPulse = useRef(new Animated.Value(1)).current;
 
-  const isGameOver = daresAsked.every(dares => dares >= dareCount);
-  const { width, height } = Dimensions.get('window');
-  const isLandscape = width > height;
-  
+  const scheduleTimer = useCallback((fn, ms) => {
+    const id = setTimeout(() => {
+      timersRef.current = timersRef.current.filter((t) => t !== id);
+      if (isMountedRef.current) fn();
+    }, ms);
+    timersRef.current.push(id);
+    return id;
+  }, []);
+
   useEffect(() => {
-    const trackGameStart = async () => {
-      if (players && players.length > 0 && !isLoading) {
-        await trackAchievementSafely(async () => {
-          await achievementTracker.trackGameStart(
-            players.map(player => player.name || player),
-            'DaresONLY',
-            packName
-          );
-        });
-      }
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      timersRef.current.forEach(clearTimeout);
+      timersRef.current = [];
+      cardPosition.stopAnimation();
+      cardOpacity.stopAnimation();
+      cardRotation.stopAnimation();
+      cardScale.stopAnimation();
+      cardShadowOpacity.stopAnimation();
+      cardFlipRotation.stopAnimation();
+      revealAnim.stopAnimation();
+      confettiFallAnim.stopAnimation();
+      buttonScaleAnim.stopAnimation();
+      spotlightAnim.stopAnimation();
+      cardShineAnim.stopAnimation();
+      flipPromptPulse.stopAnimation();
     };
-    
-    trackGameStart();
-  }, [players, isLoading, packName]);
-  
-  useEffect(() => {
-    if (isFirstRender && !isLoading && !showResults) {
-      cardPosition.setValue({ x: -SCREEN_WIDTH, y: 100 });
-      cardOpacity.setValue(0);
-      cardRotation.setValue(-15);
-      cardScale.setValue(0.9);
-      
-      Animated.parallel([
-          Animated.timing(cardPosition, {
-              toValue: { x: 0, y: 0 },
-              duration: 600,
-              useNativeDriver: true,
-              easing: Easing.out(Easing.back(1.5))
-          }),
-          Animated.timing(cardOpacity, {
-              toValue: 1,
-              duration: 400,
-              useNativeDriver: true,
-          }),
-          Animated.timing(cardRotation, {
-              toValue: 0,
-              duration: 600,
-              useNativeDriver: true,
-              easing: Easing.out(Easing.back(1.2))
-          }),
-          Animated.timing(cardScale, {
-              toValue: 1,
-              duration: 600,
-              useNativeDriver: true,
-              easing: Easing.out(Easing.back(1.2))
-          }),
-          Animated.sequence([
-              Animated.delay(300),
-              Animated.spring(cardShadowOpacity, {
-                  toValue: 1,
-                  friction: 6,
-                  useNativeDriver: true
-              })
-          ])
-      ]).start(() => {
-          setIsFirstRender(false);
-      });
-    }
-  }, [isFirstRender, isLoading, showResults]);
-  
-  useEffect(() => {
-    if (!isLoading && !showResults) {
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(cardShineAnim, {
-            toValue: 1,
-            duration: 2000,
-            useNativeDriver: true,
-          }),
-          Animated.timing(cardShineAnim, {
-            toValue: 0,
-            duration: 2000,
-            useNativeDriver: true,
-          }),
-        ])
-      ).start();
-    }
-  }, [isLoading, showResults]);
+  }, [
+    buttonScaleAnim,
+    cardFlipRotation,
+    cardOpacity,
+    cardPosition,
+    cardRotation,
+    cardScale,
+    cardShadowOpacity,
+    cardShineAnim,
+    confettiFallAnim,
+    flipPromptPulse,
+    revealAnim,
+    spotlightAnim,
+  ]);
 
-  useFocusEffect(
-    React.useCallback(() => {
-      if (Platform.OS === 'android') {
-        const onBackPress = () => {
-          if (isGameOver) {
-            handleShowResults();
-            return true;
-          }
-          showCustomAlert({
-            title: "Cash Out",
-            message: "Are you sure you want to end this game and cash out?",
-            confirmText: "Cash Out",
-            cancelText: "Continue Playing",
-            onConfirm: () => navigation.goBack()
-          });
-          return true;
-        };
+  const isGameOver =
+    players.length > 0 && daresAsked.length > 0 && daresAsked.every((count) => count >= dareCount);
 
-        BackHandler.addEventListener('hardwareBackPress', onBackPress);
-        return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-      }
-    }, [isGameOver])
+  const neonConfetti = useMemo(
+    () =>
+      Array.from({ length: 22 }, (_, i) => ({
+        top: Math.random() * SCREEN_HEIGHT * 0.75,
+        left: Math.random() * (SCREEN_WIDTH - 24),
+        width: 8 + Math.random() * 8,
+        height: 14 + Math.random() * 12,
+        rotate: Math.random() * 360,
+        color: MARQUEE_BULBS[i % MARQUEE_BULBS.length],
+      })),
+    []
   );
 
-  const showCustomAlert = (config) => {
+  const showCustomAlert = useCallback((config) => {
     setAlertConfig({
       title: config.title || 'Alert',
       message: config.message || '',
       onConfirm: config.onConfirm || (() => {}),
       confirmText: config.confirmText || 'OK',
-      cancelText: config.cancelText || 'Cancel'
+      cancelText: config.cancelText || 'Cancel',
     });
     setAlertVisible(true);
-  };
-
-  useEffect(() => {
-    if (showResults) {
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(spotlightAnim, {
-            toValue: 1,
-            duration: 2000,
-            useNativeDriver: true,
-          }),
-          Animated.timing(spotlightAnim, {
-            toValue: 0.3,
-            duration: 2000,
-            useNativeDriver: true,
-          }),
-        ])
-      ).start();
-
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(casinoLightsAnim, {
-            toValue: 1,
-            duration: 1500,
-            useNativeDriver: true,
-          }),
-          Animated.timing(casinoLightsAnim, {
-            toValue: 0,
-            duration: 1500,
-            useNativeDriver: true,
-          }),
-        ])
-      ).start();
-
-      Animated.timing(chipsFallAnim, {
-        toValue: 1,
-        duration: 2000,
-        useNativeDriver: true,
-      }).start();
-    }
-  }, [showResults]);
-
-  useEffect(() => {
-    async function loadFont() {
-      setIsLoading(true);
-      try {
-        await Font.loadAsync({
-          'BicycleFancy': require('../assets/Fonts/BicycleFancy.ttf'),
-          'Poker': require('../assets/Fonts/Poker.ttf'),
-        });
-        setFontLoaded(true);
-      } catch (error) {
-        console.error('Error loading fonts:', error);
-        setFontLoaded(true);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    loadFont();
   }, []);
 
-  useEffect(() => {
-    const newTotalDares = dareCount * players.length;
-    setTotalDaresPerGame(newTotalDares);
-    setIsLoading(true);
-    
-    try {
-      const dareData = packData[packName] || [];
-      const selectedDares = dareData
-        .sort(() => 0.5 - Math.random())
-        .slice(0, newTotalDares);
-      setDares(selectedDares);
-    } catch (error) {
-      console.error('Error initializing game data:', error);
-      showCustomAlert({
-        title: 'Game Loading Error',
-        message: 'There was a problem with the cards. Please try again.',
-        confirmText: 'Return to Table',
-        onConfirm: () => navigation.goBack()
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  }, [packName]);
-
-  useEffect(() => {
-    if (isGameOver && !showResults) {
-      setShowResults(true);
-      startRevealAnimation();
-    }
-  }, [daresAsked, dareCount]);
-
-  useEffect(() => {
-    const maxDareIndex = totalDaresPerGame - 1;
-    if (currentDareIndex > maxDareIndex) {
-      setCurrentDareIndex(0);
-    }
-  }, [currentDareIndex, totalDaresPerGame]);
-
-  useEffect(() => {
-    setDaresAsked(prev => 
-      prev.map(count => Math.min(count, dareCount))
-    );
-    
-    setCompletedDares(prev => 
-      prev.map(count => Math.min(count, dareCount))
-    );
-  }, [dareCount, players.length]);
-
-  const getCurrentRound = () => {
-    return Math.min(...daresAsked);
-  };
-
-  const startRevealAnimation = () => {
-    setRevealAnimationStarted(true);
+  const startRevealAnimation = useCallback(() => {
     revealAnim.setValue(0);
-    
     Animated.spring(revealAnim, {
       toValue: 1,
       friction: 8,
       tension: 40,
       useNativeDriver: true,
     }).start();
-  };
+  }, [revealAnim]);
 
-  const handleShowResults = async () => {
-    await trackAchievementSafely(async () => {
-      await achievementTracker.trackGameComplete('DaresONLY');
-    });
+  const handleShowResults = useCallback(async () => {
+    await trackAchievementSafely(() => achievementTracker.trackGameComplete('DaresONLY'));
+    if (!isMountedRef.current) return;
 
     Animated.sequence([
       Animated.timing(buttonScaleAnim, {
-        toValue: 0.9,
-        duration: Platform.OS === 'android' ? 70 : 100,
+        toValue: 0.92,
+        duration: 90,
         useNativeDriver: true,
       }),
       Animated.parallel([
         Animated.timing(buttonScaleAnim, {
-          toValue: 1.1,
-          duration: Platform.OS === 'android' ? 150 : 200,
+          toValue: 1.08,
+          duration: 180,
           useNativeDriver: true,
         }),
         Animated.timing(revealAnim, {
           toValue: 2,
-          duration: Platform.OS === 'android' ? 400 : 500,
+          duration: 380,
           useNativeDriver: true,
         }),
       ]),
       Animated.timing(buttonScaleAnim, {
         toValue: 1,
-        duration: Platform.OS === 'android' ? 800 : 1000,
+        duration: 350,
         useNativeDriver: true,
       }),
-    ]).start(() => {
-      if (pendingDares.length > 0) {
-        navigation.navigate('PendingDares', {
-          players: players.map(player => player.name),
-          completedDares,
-          packName,
-          gameMode: 'DaresONLY',
-          fromResults: true,
-        });
-      } else {
-        navigation.navigate('EndGameScreen', {
-          players: players.map(player => player.name),
-          completedDares,
-          packName,
-          gameMode: 'DaresONLY',
-          fromResults: true,
-        });
-      }
+    ]).start(({ finished }) => {
+      if (!finished || !isMountedRef.current) return;
+      const targetRoute = pendingDares.length > 0 ? 'PendingDares' : 'EndGameScreen';
+      navigation.navigate(targetRoute, {
+        players: players.map((p) => p?.name || p),
+        completedDares,
+        packName: packKey,
+        gameMode: 'DaresONLY',
+        fromResults: true,
+      });
     });
-  };
+  }, [
+    buttonScaleAnim,
+    completedDares,
+    navigation,
+    packKey,
+    pendingDares.length,
+    players,
+    revealAnim,
+  ]);
+
+  useEffect(() => {
+    if (players.length > 0 && !isLoading && !gameStartTrackedRef.current) {
+      gameStartTrackedRef.current = true;
+      trackAchievementSafely(() =>
+        achievementTracker.trackGameStart(
+          players.map((player) => player?.name || player),
+          'DaresONLY',
+          packKey
+        )
+      );
+    }
+  }, [players, isLoading, packKey]);
+
+  useEffect(() => {
+    if (isFirstRender && !isLoading && !showResults) {
+      cardPosition.setValue({ x: -SCREEN_WIDTH, y: 80 });
+      cardOpacity.setValue(0);
+      cardRotation.setValue(-12);
+      cardScale.setValue(0.92);
+
+      Animated.parallel([
+        Animated.timing(cardPosition, {
+          toValue: { x: 0, y: 0 },
+          duration: 550,
+          useNativeDriver: true,
+          easing: Easing.out(Easing.back(1.4)),
+        }),
+        Animated.timing(cardOpacity, {
+          toValue: 1,
+          duration: 360,
+          useNativeDriver: true,
+        }),
+        Animated.timing(cardRotation, {
+          toValue: 0,
+          duration: 550,
+          useNativeDriver: true,
+          easing: Easing.out(Easing.back(1.2)),
+        }),
+        Animated.timing(cardScale, {
+          toValue: 1,
+          duration: 550,
+          useNativeDriver: true,
+          easing: Easing.out(Easing.back(1.2)),
+        }),
+        Animated.sequence([
+          Animated.delay(250),
+          Animated.spring(cardShadowOpacity, {
+            toValue: 1,
+            friction: 6,
+            useNativeDriver: true,
+          }),
+        ]),
+      ]).start(({ finished }) => {
+        if (finished && isMountedRef.current) {
+          setIsFirstRender(false);
+        }
+      });
+    }
+  }, [
+    isFirstRender,
+    isLoading,
+    showResults,
+    cardOpacity,
+    cardPosition,
+    cardRotation,
+    cardScale,
+    cardShadowOpacity,
+  ]);
+
+  useEffect(() => {
+    if (isLoading || showResults) return undefined;
+    const shineLoop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(cardShineAnim, { toValue: 1, duration: 2200, useNativeDriver: true }),
+        Animated.timing(cardShineAnim, { toValue: 0, duration: 2200, useNativeDriver: true }),
+      ])
+    );
+    shineLoop.start();
+    return () => shineLoop.stop();
+  }, [isLoading, showResults, cardShineAnim]);
+
+  useEffect(() => {
+    if (flippedOnce || isLoading || showResults) {
+      flipPromptPulse.setValue(1);
+      return undefined;
+    }
+    const pulse = Animated.loop(
+      Animated.sequence([
+        Animated.timing(flipPromptPulse, { toValue: 1.06, duration: 750, useNativeDriver: true }),
+        Animated.timing(flipPromptPulse, { toValue: 1, duration: 750, useNativeDriver: true }),
+      ])
+    );
+    pulse.start();
+    return () => pulse.stop();
+  }, [flippedOnce, isLoading, showResults, flipPromptPulse]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (Platform.OS !== 'android') return undefined;
+      const onBackPress = () => {
+        if (isGameOver) {
+          handleShowResults();
+          return true;
+        }
+        showCustomAlert({
+          title: 'Cash Out',
+          message: 'End this VIP dare run and head to the finale screen?',
+          confirmText: 'Cash Out',
+          cancelText: 'Keep Playing',
+          onConfirm: () => navigation.goBack(),
+        });
+        return true;
+      };
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => subscription?.remove?.();
+    }, [isGameOver, handleShowResults, showCustomAlert, navigation])
+  );
+
+  useEffect(() => {
+    if (!showResults) return undefined;
+    const spotlightLoop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(spotlightAnim, { toValue: 1, duration: 2000, useNativeDriver: true }),
+        Animated.timing(spotlightAnim, { toValue: 0.35, duration: 2000, useNativeDriver: true }),
+      ])
+    );
+    const confettiAnim = Animated.timing(confettiFallAnim, {
+      toValue: 1,
+      duration: 2400,
+      useNativeDriver: true,
+    });
+
+    spotlightLoop.start();
+    confettiAnim.start();
+
+    return () => {
+      spotlightLoop.stop();
+      confettiAnim.stop();
+    };
+  }, [showResults, spotlightAnim, confettiFallAnim]);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const totalNeeded = dareCount * Math.max(players.length, 1);
+      try {
+        const baseDares = Array.isArray(packData[packKey]) ? packData[packKey] : [];
+        const custom = await getCustomDares(rawPackName).catch(() => []);
+        const customTexts = Array.isArray(custom)
+          ? custom.map((item) => (typeof item === 'string' ? item : item?.text)).filter(Boolean)
+          : [];
+        const combinedPool = [...baseDares, ...customTexts];
+        const dealt = shuffleArray(combinedPool).slice(0, totalNeeded);
+        if (active && isMountedRef.current) {
+          setDares(dealt);
+        }
+      } catch {
+        if (active && isMountedRef.current) {
+          showCustomAlert({
+            title: 'Deck Load Error',
+            message: 'Could not deal this dare deck. Please try again.',
+            confirmText: 'Return',
+            onConfirm: () => navigation.goBack(),
+          });
+        }
+      } finally {
+        if (active && isMountedRef.current) {
+          setIsLoading(false);
+        }
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [packKey, rawPackName, dareCount, players.length, getCustomDares, navigation, showCustomAlert]);
+
+  useEffect(() => {
+    if (isGameOver && !showResults) {
+      setShowResults(true);
+      startRevealAnimation();
+    }
+  }, [isGameOver, showResults, startRevealAnimation]);
+
+  useEffect(() => {
+    setDaresAsked((prev) => {
+      const next = Array(players.length).fill(0);
+      for (let i = 0; i < players.length; i += 1) {
+        next[i] = Math.min(prev[i] || 0, dareCount);
+      }
+      return next;
+    });
+    setCompletedDares((prev) => {
+      const next = Array(players.length).fill(0);
+      for (let i = 0; i < players.length; i += 1) {
+        next[i] = Math.min(prev[i] || 0, dareCount);
+      }
+      return next;
+    });
+  }, [dareCount, players.length]);
+
+  const currentDare = dares.length > 0 ? dares[currentDareIndex] : 'No dares available';
+  const playerName = players[currentPlayerIndex]?.name || players[currentPlayerIndex] || 'Player';
+  const maxCompleted = useMemo(
+    () => (completedDares.length ? Math.max(...completedDares) : 0),
+    [completedDares]
+  );
 
   const handleDareCompletion = async (completed) => {
     setCurrentDareCompleted(completed);
-    
     if (completed === true) {
-      await trackAchievementSafely(async () => {
-        await achievementTracker.trackDareCompleted();
-      });
+      await trackAchievementSafely(() => achievementTracker.trackDareCompleted());
     }
-  };
-
-  const handleNeedMoreTime = () => {
-    addPendingDare(currentDare, players[currentPlayerIndex]);
-    handleNextPlayer(true);
   };
 
   const handleNextPlayer = () => {
-    if (currentDareCompleted !== null) {
-      const nextDareCount = daresAsked[currentPlayerIndex] + 1;
-      
-      if (nextDareCount <= dareCount) {
-        if (currentDareCompleted === true) {
-          setCompletedDares((prevDares) => {
-            const updatedDares = [...prevDares];
-            updatedDares[currentPlayerIndex] = Math.min(updatedDares[currentPlayerIndex] + 1, dareCount);
-            return updatedDares;
-          });
-        } else if (currentDareCompleted === 'needTime') {
-          addPendingDare(currentDare, players[currentPlayerIndex]);
-        }
-        
-        setDaresAsked((prevDares) => {
-          const updatedDares = [...prevDares];
-          updatedDares[currentPlayerIndex] = nextDareCount;
-          return updatedDares;
-        });
+    if (currentDareCompleted === null || players.length === 0) return;
+    const nextDareCount = (daresAsked[currentPlayerIndex] || 0) + 1;
+    if (nextDareCount > dareCount) return;
 
-        const nextPlayerIndex = (currentPlayerIndex + 1) % players.length;
-        setCurrentPlayerIndex(nextPlayerIndex);
-        
-        if (currentDareIndex < dares.length - 1) {
-          setCurrentDareIndex(prevIndex => prevIndex + 1);
-        }
-
-        setCurrentDareCompleted(null);
-        setFlippedOnce(false);
-        setFlipped(false);
-        cardFlipRotation.setValue(0);
-
-        Animated.parallel([
-            Animated.timing(cardPosition, {
-                toValue: { x: -SCREEN_WIDTH - 100, y: 100 },
-                duration: 400,
-                useNativeDriver: true,
-                easing: Easing.out(Easing.cubic)
-            }),
-            Animated.timing(cardOpacity, {
-                toValue: 0,
-                duration: 300,
-                useNativeDriver: true,
-            }),
-            Animated.timing(cardRotation, {
-                toValue: -20,
-                duration: 400, 
-                useNativeDriver: true,
-            }),
-            Animated.timing(cardShadowOpacity, {
-                toValue: 0,
-                duration: 200,
-                useNativeDriver: true,
-            })
-        ]).start(() => {
-            setTimeout(() => {
-                cardPosition.setValue({ x: SCREEN_WIDTH, y: 30 });
-                cardRotation.setValue(15);
-                cardScale.setValue(0.9);
-                
-                Animated.parallel([
-                    Animated.timing(cardPosition, {
-                        toValue: { x: 0, y: 0 },
-                        duration: 600,
-                        useNativeDriver: true,
-                        easing: Easing.out(Easing.back(1.5))
-                    }),
-                    Animated.timing(cardOpacity, {
-                        toValue: 1,
-                        duration: 400,
-                        useNativeDriver: true,
-                    }),
-                    Animated.timing(cardRotation, {
-                        toValue: 0,
-                        duration: 600,
-                        useNativeDriver: true,
-                        easing: Easing.out(Easing.back(1.2))
-                    }),
-                    Animated.timing(cardScale, {
-                        toValue: 1,
-                        duration: 600,
-                        useNativeDriver: true,
-                        easing: Easing.out(Easing.back(1.2))
-                    }),
-                    Animated.sequence([
-                        Animated.delay(300),
-                        Animated.spring(cardShadowOpacity, {
-                            toValue: 1,
-                            friction: 6,
-                            useNativeDriver: true
-                        })
-                    ])
-                ]).start();
-            }, 50);
-        });
-      }
+    if (currentDareCompleted === true) {
+      setCompletedDares((prev) => {
+        const updated = [...prev];
+        updated[currentPlayerIndex] = Math.min((updated[currentPlayerIndex] || 0) + 1, dareCount);
+        return updated;
+      });
+    } else if (currentDareCompleted === 'needTime') {
+      addPendingDare(currentDare, players[currentPlayerIndex]);
     }
+
+    setDaresAsked((prev) => {
+      const updated = [...prev];
+      updated[currentPlayerIndex] = nextDareCount;
+      return updated;
+    });
+
+    setCurrentPlayerIndex((prev) => (prev + 1) % players.length);
+    if (currentDareIndex < dares.length - 1) {
+      setCurrentDareIndex((prev) => prev + 1);
+    }
+
+    setCurrentDareCompleted(null);
+    setFlippedOnce(false);
+    cardFlipRotation.setValue(0);
+
+    Animated.parallel([
+      Animated.timing(cardPosition, {
+        toValue: { x: -SCREEN_WIDTH - 100, y: 90 },
+        duration: 360,
+        useNativeDriver: true,
+        easing: Easing.out(Easing.cubic),
+      }),
+      Animated.timing(cardOpacity, { toValue: 0, duration: 260, useNativeDriver: true }),
+      Animated.timing(cardRotation, { toValue: -18, duration: 360, useNativeDriver: true }),
+      Animated.timing(cardShadowOpacity, { toValue: 0, duration: 180, useNativeDriver: true }),
+    ]).start(({ finished }) => {
+      if (!finished || !isMountedRef.current) return;
+      scheduleTimer(() => {
+        cardPosition.setValue({ x: SCREEN_WIDTH, y: 24 });
+        cardRotation.setValue(14);
+        cardScale.setValue(0.92);
+        Animated.parallel([
+          Animated.timing(cardPosition, {
+            toValue: { x: 0, y: 0 },
+            duration: 520,
+            useNativeDriver: true,
+            easing: Easing.out(Easing.back(1.4)),
+          }),
+          Animated.timing(cardOpacity, { toValue: 1, duration: 340, useNativeDriver: true }),
+          Animated.timing(cardRotation, {
+            toValue: 0,
+            duration: 520,
+            useNativeDriver: true,
+            easing: Easing.out(Easing.back(1.2)),
+          }),
+          Animated.timing(cardScale, {
+            toValue: 1,
+            duration: 520,
+            useNativeDriver: true,
+            easing: Easing.out(Easing.back(1.2)),
+          }),
+          Animated.sequence([
+            Animated.delay(220),
+            Animated.spring(cardShadowOpacity, { toValue: 1, friction: 6, useNativeDriver: true }),
+          ]),
+        ]).start();
+      }, 60);
+    });
   };
 
-  const handleEndGame = async () => {
+  const handleEndGame = () => {
     showCustomAlert({
-      title: "Cash Out",
-      message: "Are you sure you want to cash out and end the game now?",
-      confirmText: "Cash Out",
-      cancelText: "Continue Playing",
+      title: 'Cash Out Early?',
+      message: 'Finish this dare run now and head to the finale screen with current tallies?',
+      confirmText: 'Cash Out',
+      cancelText: 'Keep Playing',
       onConfirm: async () => {
-        await trackAchievementSafely(async () => {
-          await achievementTracker.trackGameComplete('DaresONLY');
-        });
-        
-        setShowResults(true);
-        startRevealAnimation();
-      }
+        await trackAchievementSafely(() => achievementTracker.trackGameComplete('DaresONLY'));
+        if (isMountedRef.current) {
+          setShowResults(true);
+          startRevealAnimation();
+        }
+      },
     });
-  };
-
-  const trackVideoRecording = async () => {
-    await trackAchievementSafely(async () => {
-      await achievementTracker.trackVideoRecorded();
-    });
-  };
-
-  const handleManagePlayers = () => {
-    setPlayerModalVisible(true);
   };
 
   const handleAddPlayer = (newPlayer) => {
-    setPlayers((prevPlayers) => {
-      const updatedPlayers = [...prevPlayers, newPlayer];
-      const currentRound = getCurrentRound();
-      
-      setCompletedDares(prev => [...prev, 0]);
-      setDaresAsked(prev => [...prev, currentRound]);
-      
-      const newTotalDares = dareCount * updatedPlayers.length;
-      setTotalDaresPerGame(newTotalDares);
-      
-      try {
-        const dareData = packData[packName] || [];
-        const existingDares = new Set(dares);
-        const availableDares = dareData.filter(dare => !existingDares.has(dare));
-        const additionalDares = availableDares
-          .sort(() => 0.5 - Math.random())
-          .slice(0, dareCount);
-        
-        setDares(prev => [...prev, ...additionalDares]);
-      } catch (error) {
-        console.error('Error updating dares:', error);
-      }
-      
-      return updatedPlayers;
+    setPlayers((prev) => {
+      const updated = [...prev, newPlayer];
+      const round = Math.min(...daresAsked, 0);
+      setCompletedDares((c) => [...c, 0]);
+      setDaresAsked((a) => [...a, round]);
+      return updated;
     });
   };
 
   const handleRemovePlayer = (index) => {
     if (players.length <= 2) {
       showCustomAlert({
-        title: "Cannot Remove Player",
-        message: "At least two players are required at this table.",
-        confirmText: "OK",
-        onConfirm: () => {}
+        title: 'Minimum Players',
+        message: 'At least two players are required for Dares Only.',
+        confirmText: 'OK',
+        cancelText: 'Close',
+        onConfirm: () => {},
       });
       return;
     }
-
-    setPlayers(prev => {
-      const updatedPlayers = prev.filter((_, i) => i !== index);
-      
-      setCompletedDares(prev => prev.filter((_, i) => i !== index));
-      setDaresAsked(prev => prev.filter((_, i) => i !== index));
-      
-      const newTotalDares = dareCount * updatedPlayers.length;
-      setTotalDaresPerGame(newTotalDares);
-      
-      if (currentPlayerIndex >= updatedPlayers.length) {
-        setCurrentPlayerIndex(0);
-      } else if (currentPlayerIndex === index) {
-        setCurrentPlayerIndex(prev => prev > 0 ? prev - 1 : 0);
-      }
-      
-      setDares(prev => prev.slice(0, newTotalDares));
-      
-      return updatedPlayers;
+    setPlayers((prev) => {
+      const updated = prev.filter((_, i) => i !== index);
+      setCompletedDares((c) => c.filter((_, i) => i !== index));
+      setDaresAsked((a) => a.filter((_, i) => i !== index));
+      if (currentPlayerIndex >= updated.length) setCurrentPlayerIndex(0);
+      return updated;
     });
   };
 
   const flipCard = () => {
-    if (!flippedOnce) {
-      setFlippedOnce(true);
-      setFlipped(true);
-      
-      Animated.timing(cardFlipRotation, {
-        toValue: 1,
-        duration: 600,
-        useNativeDriver: true,
-        easing: Easing.out(Easing.back(1.5))
-      }).start();
-    }
+    if (flippedOnce) return;
+    setFlippedOnce(true);
+    Animated.timing(cardFlipRotation, {
+      toValue: 1,
+      duration: 540,
+      useNativeDriver: true,
+      easing: Easing.out(Easing.back(1.35)),
+    }).start();
   };
 
   const shinePosition = cardShineAnim.interpolate({
@@ -745,181 +717,140 @@ const DareOnlyScreen = ({ navigation, route }) => {
     outputRange: ['180deg', '360deg'],
   });
 
-  const chipScale = revealAnim.interpolate({
-    inputRange: [0, 1, 2],
-    outputRange: [0.3, 1, 1.2],
-  });
-
-  const chipRotate = revealAnim.interpolate({
-    inputRange: [0, 1, 2],
-    outputRange: ['0deg', '0deg', '360deg'],
-  });
-
   const cardAnimatedStyle = {
     transform: [
       { translateX: cardPosition.x },
       { translateY: cardPosition.y },
-      { rotate: cardRotation.interpolate({
+      {
+        rotate: cardRotation.interpolate({
           inputRange: [-20, 0, 20],
           outputRange: ['-20deg', '0deg', '20deg'],
-      })},
-      { scale: cardScale }
+        }),
+      },
+      { scale: cardScale },
     ],
     opacity: cardOpacity,
   };
 
-  const frontAnimatedStyle = {
-    transform: [{ rotateY: frontInterpolate }],
-    backfaceVisibility: 'hidden',
-  };
-
-  const backAnimatedStyle = {
-    transform: [{ rotateY: backInterpolate }],
-    backfaceVisibility: 'hidden',
-  };
-
-  if (isLoading || !fontLoaded) {
+  if (isLoading) {
     return (
-      <ImageBackground source={require('../assets/redfelt.jpg')} style={styles.container}>
-        <View style={styles.feltOverlay} />
+      <ImageBackground source={require('../assets/questionscreen.jpg')} style={styles.container}>
+        <View style={styles.scrim} />
         <StatusBar hidden />
         <View style={styles.loadingContainer}>
-          <Animatable.Text 
-            animation="pulse" 
-            iterationCount="infinite" 
-            style={styles.loadingText}
-          >
-            Dealing cards...
+          <Animatable.Text animation="pulse" iterationCount="infinite" style={styles.loadingText}>
+            Dealing foil deck...
           </Animatable.Text>
         </View>
       </ImageBackground>
     );
   }
 
-  const currentDare = dares.length > 0 ? dares[currentDareIndex] : "No dares available";
-  const playerName = players[currentPlayerIndex] || "";
-
-  const randomChips = Array.from({ length: 15 }, () => ({
-    top: Math.random() * height,
-    left: Math.random() * width,
-    size: responsiveSize(20) + Math.random() * responsiveSize(30),
-    rotate: Math.random() * 360,
-    delay: Math.random() * 1000,
-  }));
+  const activeDeckImage = packImages[packKey] || packImages.familyfriendly;
+  const isNextReady = currentDareCompleted !== null && !isGameOver;
+  const nextLabel = !flippedOnce
+    ? 'FLIP CARD'
+    : currentDareCompleted === null
+      ? 'PICK RESULT'
+      : 'NEXT PLAYER';
 
   return (
-    <ImageBackground 
-      source={require('../assets/redfelt.jpg')} 
+    <ImageBackground
+      source={require('../assets/questionscreen.jpg')}
       style={styles.container}
-      fadeDuration={Platform.OS === 'android' ? 300 : 0}
+      fadeDuration={Platform.OS === 'android' ? 250 : 0}
     >
-      <View style={styles.feltOverlay} />
+      <View style={styles.scrim} />
       <StatusBar hidden />
-      
+
       {showResults && (
-        <Animated.View 
+        <Animated.View
           style={[
-            styles.spotlight, 
+            styles.spotlight,
             {
               opacity: spotlightAnim,
-              transform: [{
-                scale: spotlightAnim.interpolate({
-                  inputRange: [0.3, 1],
-                  outputRange: [0.9, 1.1],
-                })
-              }]
-            }
-          ]} 
+              transform: [
+                {
+                  scale: spotlightAnim.interpolate({
+                    inputRange: [0.35, 1],
+                    outputRange: [0.92, 1.1],
+                  }),
+                },
+              ],
+            },
+          ]}
         />
       )}
-      
-      <Animated.View 
-          style={[
-              styles.casinoLights,
-              {
-                  opacity: casinoLightsAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [0, 0.2]
-                  })
-              }
-          ]}
-      />
-      
-      <View style={styles.dealerPosition}>
-          <Animatable.View
-              animation="pulse"
-              iterationCount="infinite"
-              duration={2000}
-              style={styles.dealerIndicator}
-          >
-              <Ionicons name="person" size={responsiveSize(20)} color="#FFD700" />
-          </Animatable.View>
-      </View>
-      
-      <ScrollView 
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+
+      <View
+        style={[
+          styles.screenBody,
+          {
+            paddingTop: Math.max(insets.top + 6, 18),
+            paddingBottom: Math.max(insets.bottom + 10, 18),
+          },
+        ]}
       >
+        <MarqueeStrip count={14} />
+
         {showResults ? (
           <View style={styles.resultsContainer}>
-            {randomChips.map((chip, index) => (
-              <Animated.Image
-                key={`chip-${index}`}
-                source={require('../assets/DaresOnly/GreenChip.png')}
+            {neonConfetti.map((piece, index) => (
+              <Animated.View
+                key={`confetti-${index}`}
+                pointerEvents="none"
                 style={{
                   position: 'absolute',
-                  width: chip.size,
-                  height: chip.size,
-                  top: chip.top,
-                  left: chip.left,
+                  width: piece.width,
+                  height: piece.height,
+                  borderRadius: 3,
+                  backgroundColor: piece.color,
+                  top: piece.top,
+                  left: piece.left,
                   transform: [
-                    { rotate: `${chip.rotate}deg` },
-                    { 
-                      translateY: chipsFallAnim.interpolate({
+                    { rotate: `${piece.rotate}deg` },
+                    {
+                      translateY: confettiFallAnim.interpolate({
                         inputRange: [0, 1],
-                        outputRange: [-50, 50],
-                      }) 
-                    }
+                        outputRange: [-40, 80],
+                      }),
+                    },
                   ],
-                  opacity: chipsFallAnim.interpolate({
-                    inputRange: [0, 0.7, 1],
-                    outputRange: [0, 0.7, 0],
+                  opacity: confettiFallAnim.interpolate({
+                    inputRange: [0, 0.75, 1],
+                    outputRange: [0.9, 0.85, 0],
                   }),
                 }}
               />
             ))}
-            
+
             <View style={styles.cardSpreadContainer}>
-              {[...Array(3)].map((_, index) => (
+              {[0, 1, 2].map((index) => (
                 <Image
                   key={`card-${index}`}
-                  source={packImages[packName]}
+                  source={activeDeckImage}
                   style={[
                     styles.spreadCard,
                     {
                       transform: [
-                        { rotate: `${(index-1) * 15}deg` },
-                        { translateX: (index-1) * 10 }
+                        { rotate: `${(index - 1) * 16}deg` },
+                        { translateX: (index - 1) * 14 },
                       ],
-                      zIndex: 3-index
-                    }
+                      zIndex: 3 - index,
+                    },
                   ]}
                 />
               ))}
             </View>
-            
+
             <Animated.View
               style={[
                 styles.resultsButtonContainer,
                 {
-                  transform: [
-                    { scale: buttonScaleAnim },
-                    { rotate: chipRotate },
-                  ],
+                  transform: [{ scale: buttonScaleAnim }],
                   opacity: revealAnim.interpolate({
-                    inputRange: [0, 0.5, 1],
-                    outputRange: [0, 0.5, 1],
+                    inputRange: [0, 0.4, 1],
+                    outputRange: [0, 0.6, 1],
                   }),
                 },
               ]}
@@ -927,198 +858,316 @@ const DareOnlyScreen = ({ navigation, route }) => {
               <TouchableOpacity
                 style={styles.resultsButton}
                 onPress={handleShowResults}
-                activeOpacity={Platform.OS === 'android' ? 0.7 : 0.8}
+                activeOpacity={0.85}
               >
-                <Image
-                  source={require('../assets/DaresOnly/GreenChip.png')}
-                  style={styles.resultsChipImage}
-                />
-                <View style={styles.resultsTextContainer}>
-                  <Text style={styles.resultsButtonText}>SHOW</Text>
-                  <Text style={styles.resultsButtonText}>RESULTS</Text>
-                </View>
+                <Ionicons name="trophy" size={26} color={ARCADE.bgDeep} />
+                <Text style={styles.resultsButtonText}>SHOW RESULTS</Text>
               </TouchableOpacity>
             </Animated.View>
           </View>
         ) : (
           <>
-            <View style={styles.header}>
-              <Text style={styles.title}>{playerName}</Text>
-              <View style={styles.titleDecoration}>
-                <View style={styles.titleLine} />
-                <Ionicons name="diamond" size={responsiveSize(24)} color="#FFD700" />
-                <View style={styles.titleLine} />
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={styles.scoreboardScroll}
+              contentContainerStyle={styles.scoreboardContent}
+            >
+              {players.map((player, idx) => {
+                const name = player?.name || player || `P${idx + 1}`;
+                const count = completedDares[idx] || 0;
+                const isActive = idx === currentPlayerIndex;
+                const isLeader = count > 0 && count === maxCompleted;
+
+                return (
+                  <View
+                    key={`p-chip-${idx}`}
+                    style={[
+                      styles.playerChip,
+                      isActive && styles.playerChipActive,
+                      isLeader && !isActive && styles.playerChipLeader,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.playerChipName,
+                        isActive && styles.playerChipNameActive,
+                      ]}
+                      numberOfLines={1}
+                    >
+                      {name}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.playerChipScore,
+                        isActive && styles.playerChipScoreActive,
+                      ]}
+                    >
+                      {isLeader ? '👑 ' : ''}
+                      {count}
+                    </Text>
+                  </View>
+                );
+              })}
+            </ScrollView>
+
+            <View style={styles.turnCard}>
+              <View style={styles.turnTopRow}>
+                <View style={styles.deckTag}>
+                  <Ionicons name="layers" size={12} color={ARCADE.cyan} />
+                  <Text style={styles.deckTagText} numberOfLines={1}>
+                    {rawPackName.toUpperCase()}
+                  </Text>
+                </View>
+
+                <View style={styles.roundTag}>
+                  <Text style={styles.roundTagText}>
+                    CARD {Math.min((daresAsked[currentPlayerIndex] || 0) + 1, dareCount)} /{' '}
+                    {dareCount}
+                  </Text>
+                </View>
+              </View>
+
+              <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>
+                {playerName}
+              </Text>
+
+              <View style={styles.turnSubRow}>
+                <Ionicons name="checkmark-circle" size={14} color={ARCADE.mint} />
+                <Text style={styles.turnSubText}>
+                  {completedDares[currentPlayerIndex] || 0} Dares Completed
+                </Text>
               </View>
             </View>
-            
-            <View style={styles.completedDaresBadge}>
-              <Image
-                source={require('../assets/DaresOnly/yellowpokerchip.png')}
-                style={styles.pokerChip}
-              />
-              <Text style={styles.completedDaresText}>
-                {completedDares[currentPlayerIndex]}
-              </Text>
-            </View>
-            
-            <View style={[styles.dareContainerWrapper, isLandscape ? styles.dareContainerLandscape : null]}>
-              <Animated.View 
+
+            <View style={styles.cardStage}>
+              <Animated.View
                 style={[
                   styles.cardShadow,
                   {
                     opacity: cardShadowOpacity,
                     transform: [
-                      { translateX: cardPosition.x.interpolate({
+                      {
+                        translateX: cardPosition.x.interpolate({
                           inputRange: [-SCREEN_WIDTH, 0, SCREEN_WIDTH],
                           outputRange: [-10, 0, 10],
-                          extrapolate: 'clamp'
-                      })},
-                      { translateY: cardPosition.y.interpolate({
+                          extrapolate: 'clamp',
+                        }),
+                      },
+                      {
+                        translateY: cardPosition.y.interpolate({
                           inputRange: [-100, 0, 100],
                           outputRange: [-5, 6, 15],
-                          extrapolate: 'clamp'
-                      })}
-                    ]
-                  }
-                ]} 
+                          extrapolate: 'clamp',
+                        }),
+                      },
+                    ],
+                  },
+                ]}
               />
-              
+
               <Animated.View style={[styles.dareContainer, cardAnimatedStyle]}>
-                <TouchableOpacity 
+                <TouchableOpacity
                   onPress={flipCard}
-                  activeOpacity={Platform.OS === 'android' ? 0.8 : 0.9}
+                  activeOpacity={0.92}
                   style={styles.cardTouchable}
                 >
-                  <Animated.View style={[styles.card, frontAnimatedStyle]}>
-                    <Image 
-                      source={packImages[packName]} 
+                  <Animated.View
+                    style={[
+                      styles.card,
+                      {
+                        transform: [{ rotateY: frontInterpolate }],
+                        backfaceVisibility: 'hidden',
+                      },
+                    ]}
+                  >
+                    <Image
+                      source={activeDeckImage}
                       style={styles.cardImage}
-                      fadeDuration={Platform.OS === 'android' ? 300 : 0}
+                      fadeDuration={Platform.OS === 'android' ? 250 : 0}
                     />
-                    
-                    <Animated.View 
-                      style={[
-                        styles.cardShine,
-                        {
-                          transform: [{ translateX: shinePosition }]
-                        }
-                      ]}
+                    <Animated.View
+                      style={[styles.cardShine, { transform: [{ translateX: shinePosition }] }]}
                     />
-                    
                     {!flippedOnce && (
-                      <View style={styles.cardHint}>
-                        <Text style={styles.cardHintText}>Tap to Flip</Text>
-                      </View>
+                      <Animated.View
+                        style={[
+                          styles.cardHint,
+                          { transform: [{ scale: flipPromptPulse }] },
+                        ]}
+                      >
+                        <Ionicons name="sync" size={14} color={ARCADE.bgDeep} />
+                        <Text style={styles.cardHintText}>TAP TO FLIP</Text>
+                      </Animated.View>
                     )}
                   </Animated.View>
-                  
-                  <Animated.View style={[styles.card, styles.cardBack, backAnimatedStyle]}>
+
+                  <Animated.View
+                    style={[
+                      styles.card,
+                      styles.cardBack,
+                      {
+                        transform: [{ rotateY: backInterpolate }],
+                        backfaceVisibility: 'hidden',
+                      },
+                    ]}
+                  >
                     <View style={styles.cardBackHeader}>
-                      <Ionicons name="diamond" size={responsiveSize(18)} color="#FFD700" />
-                      <Text style={styles.cardPackName}>{route.params?.packName}</Text>
-                      <Ionicons name="diamond" size={responsiveSize(18)} color="#FFD700" />
+                      <Ionicons name="sparkles" size={15} color={ARCADE.cyan} />
+                      <Text style={styles.cardPackName} numberOfLines={1}>
+                        {rawPackName}
+                      </Text>
+                      <Ionicons name="sparkles" size={15} color={ARCADE.cyan} />
                     </View>
-                    
+
                     <View style={styles.dareTextContainer}>
-                      <Text 
+                      <Text
                         style={styles.dareText}
-                        adjustsFontSizeToFit={true}
+                        adjustsFontSizeToFit
                         numberOfLines={8}
-                        minimumFontScale={0.5}
+                        minimumFontScale={0.55}
                       >
                         {currentDare}
                       </Text>
                     </View>
-                    
+
                     <View style={styles.dareButtonsContainer}>
                       <TouchableOpacity
                         style={[
                           styles.dareButton,
-                          currentDareCompleted === true ? styles.dareButtonComplete : null
+                          styles.dareButtonDoneIdle,
+                          currentDareCompleted === true && styles.dareButtonComplete,
                         ]}
                         onPress={() => handleDareCompletion(true)}
                         disabled={isGameOver}
-                        activeOpacity={0.7}
+                        activeOpacity={0.8}
                       >
-                        <Ionicons name="checkmark" size={responsiveSize(28)} color="white" />
+                        <Ionicons
+                          name="checkmark-circle"
+                          size={24}
+                          color={currentDareCompleted === true ? ARCADE.bgDeep : ARCADE.mint}
+                        />
+                        <Text
+                          style={[
+                            styles.dareOutcomeLabel,
+                            { color: currentDareCompleted === true ? ARCADE.bgDeep : ARCADE.mint },
+                          ]}
+                        >
+                          DONE
+                        </Text>
                       </TouchableOpacity>
 
                       <TouchableOpacity
                         style={[
                           styles.dareButton,
                           styles.moreTimeButton,
-                          currentDareCompleted === 'needTime' ? styles.moreTimeButtonActive : null
+                          currentDareCompleted === 'needTime' && styles.moreTimeButtonActive,
                         ]}
                         onPress={() => handleDareCompletion('needTime')}
                         disabled={isGameOver}
-                        activeOpacity={0.7}
+                        activeOpacity={0.8}
                       >
-                        <Ionicons name="time" size={responsiveSize(24)} color="white" style={styles.buttonIcon} />
-                        <Text style={styles.buttonText}>+ Time</Text>
+                        <Ionicons
+                          name="time"
+                          size={24}
+                          color={currentDareCompleted === 'needTime' ? ARCADE.bgDeep : ARCADE.amber}
+                        />
+                        <Text
+                          style={[
+                            styles.dareOutcomeLabel,
+                            {
+                              color:
+                                currentDareCompleted === 'needTime' ? ARCADE.bgDeep : ARCADE.amber,
+                            },
+                          ]}
+                        >
+                          +TIME
+                        </Text>
                       </TouchableOpacity>
 
                       <TouchableOpacity
                         style={[
                           styles.dareButton,
-                          currentDareCompleted === false ? styles.dareButtonIncomplete : null
+                          styles.dareButtonSkipIdle,
+                          currentDareCompleted === false && styles.dareButtonIncomplete,
                         ]}
                         onPress={() => handleDareCompletion(false)}
                         disabled={isGameOver}
-                        activeOpacity={0.7}
+                        activeOpacity={0.8}
                       >
-                        <Ionicons name="close" size={responsiveSize(28)} color="white" />
+                        <Ionicons
+                          name="close-circle"
+                          size={24}
+                          color={
+                            currentDareCompleted === false ? ARCADE.textPrimary : ARCADE.magenta
+                          }
+                        />
+                        <Text
+                          style={[
+                            styles.dareOutcomeLabel,
+                            {
+                              color:
+                                currentDareCompleted === false
+                                  ? ARCADE.textPrimary
+                                  : ARCADE.magenta,
+                            },
+                          ]}
+                        >
+                          SKIP
+                        </Text>
                       </TouchableOpacity>
                     </View>
                   </Animated.View>
                 </TouchableOpacity>
               </Animated.View>
             </View>
-            
-            <View style={styles.daresAskedContainer}>
-              <View style={styles.daresAskedBadge}>
-                <Text style={styles.daresAskedText}>
-                  {daresAsked[currentPlayerIndex] + 1} / {dareCount}
-                </Text>
-              </View>
-            </View>
-            
+
             <View style={styles.bottomButtons}>
-              <TouchableOpacity 
-                style={styles.endGameButton} 
+              <TouchableOpacity
+                style={styles.endGameButton}
                 onPress={handleEndGame}
-                activeOpacity={0.7}
+                activeOpacity={0.8}
               >
-                <Ionicons name="flag" size={responsiveSize(22)} color="#fff" />
-                <Text style={styles.buttonText}>Cash Out</Text>
+                <Ionicons name="flag" size={18} color={ARCADE.magenta} />
+                <Text style={styles.buttonText}>CASH OUT</Text>
               </TouchableOpacity>
-              
+
               <TouchableOpacity
                 style={[
                   styles.nextPlayerButtonBottom,
-                  currentDareCompleted === null || isGameOver ? styles.nextPlayerButtonDisabled : null
+                  !isNextReady && styles.nextPlayerButtonDisabled,
                 ]}
                 onPress={handleNextPlayer}
-                disabled={currentDareCompleted === null || isGameOver}
-                activeOpacity={0.7}
+                disabled={!isNextReady}
+                activeOpacity={0.85}
               >
-                <Text style={styles.buttonText}>Next Player</Text>
+                <Text
+                  style={[
+                    styles.nextButtonText,
+                    !isNextReady && styles.nextButtonTextDisabled,
+                  ]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                >
+                  {nextLabel}
+                </Text>
               </TouchableOpacity>
-              
-              <TouchableOpacity 
-                style={styles.managePlayersButton} 
-                onPress={handleManagePlayers} 
+
+              <TouchableOpacity
+                style={styles.managePlayersButton}
+                onPress={() => setPlayerModalVisible(true)}
                 disabled={isGameOver}
-                activeOpacity={0.7}
+                activeOpacity={0.8}
               >
-                <Ionicons name="people" size={responsiveSize(22)} color="#fff" />
-                <Text style={styles.buttonText}>Players</Text>
+                <Ionicons name="people" size={18} color={ARCADE.cyan} />
+                <Text style={styles.buttonText}>PLAYERS</Text>
               </TouchableOpacity>
             </View>
           </>
         )}
-      </ScrollView>
-      
-      <CasinoAlert
+      </View>
+
+      <ArcadeAlert
         visible={alertVisible}
         title={alertConfig.title}
         message={alertConfig.message}
@@ -1130,7 +1179,7 @@ const DareOnlyScreen = ({ navigation, route }) => {
         }}
         onCancel={() => setAlertVisible(false)}
       />
-      
+
       <PlayerModal
         isVisible={playerModalVisible}
         onClose={() => setPlayerModalVisible(false)}
@@ -1146,94 +1195,171 @@ const DareOnlyScreen = ({ navigation, route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: ARCADE.bgDeep,
   },
-  feltOverlay: {
+  scrim: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(28, 115, 51, 0.2)',
-    opacity: 0.8,
+    backgroundColor: ARCADE.scrim,
   },
-  casinoLights: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#FFD700',
+  screenBody: {
+    flex: 1,
+    paddingHorizontal: 14,
+    justifyContent: 'space-between',
   },
-  scrollContent: {
-    flexGrow: 1,
-    padding: responsiveSpacing(10),
-    paddingTop: Platform.OS === 'android' ? responsiveSpacing(40) : responsiveSpacing(50),
-    paddingBottom: responsiveSpacing(120),
-  },
-  header: {
-    width: '100%',
-    alignItems: 'center',
-    marginBottom: responsiveSpacing(30),
-    marginTop: responsiveSpacing(10)
-  },
-  title: {
-    fontSize: scaleFontSize(50),
-    fontWeight: 'bold',
-    color: '#FFD700',
-    textAlign: 'center',
-    fontFamily: 'Poker',
-    marginBottom: responsiveSpacing(5),
-    ...Platform.select({
-      ios: {
-        textShadowColor: 'rgba(0, 0, 0, 0.8)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 5,
-      },
-      android: {
-        textShadowColor: 'rgba(0, 0, 0, 0.8)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
-        elevation: 3,
-      }
-    }),
-  },
-  titleDecoration: {
+  marqueeStrip: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: '60%',
-    marginBottom: responsiveSpacing(20),
-    marginTop: responsiveSpacing(-10)
+    justifyContent: 'space-between',
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.45)',
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    width: '100%',
   },
-  titleLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: '#FFD700',
+  marqueeBulb: {
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.9,
+    shadowRadius: 4,
   },
-  dareContainerWrapper: {
-    width: isTablet() ? responsiveSize(400) : responsiveSize(350),
-    height: isTablet() ? responsiveSize(500) : responsiveSize(450),
-    alignSelf: 'center',
-    justifyContent: 'center',
+  scoreboardScroll: {
+    flexGrow: 0,
+    marginTop: 6,
+  },
+  scoreboardContent: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: responsiveSpacing(10),
+    gap: 8,
+    paddingHorizontal: 2,
+  },
+  playerChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.35)',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  playerChipActive: {
+    backgroundColor: ARCADE.bgElevated,
+    borderColor: ARCADE.gold,
+    borderWidth: 2,
+  },
+  playerChipLeader: {
+    borderColor: 'rgba(0, 245, 160, 0.65)',
+  },
+  playerChipName: {
+    color: ARCADE.textPrimary,
+    fontSize: 12.5,
+    fontWeight: '800',
+    maxWidth: 86,
+  },
+  playerChipNameActive: {
+    color: ARCADE.gold,
+  },
+  playerChipScore: {
+    color: ARCADE.cyan,
+    fontSize: 13,
+    fontWeight: '900',
+  },
+  playerChipScoreActive: {
+    color: ARCADE.mint,
+  },
+  turnCard: {
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 18,
+    borderWidth: 2,
+    borderColor: ARCADE.gold,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    marginTop: 6,
+    alignItems: 'center',
+    gap: 3,
+  },
+  turnTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    gap: 8,
+  },
+  deckTag: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(0, 229, 255, 0.45)',
+    paddingHorizontal: 9,
+    paddingVertical: 2,
+    flexShrink: 1,
+  },
+  deckTagText: {
+    color: ARCADE.cyan,
+    fontSize: 10.5,
+    fontWeight: '900',
+    letterSpacing: 0.6,
+  },
+  roundTag: {
+    backgroundColor: ARCADE.bgElevated,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 215, 0, 0.5)',
+    paddingHorizontal: 9,
+    paddingVertical: 2,
+  },
+  roundTagText: {
+    color: ARCADE.gold,
+    fontSize: 10.5,
+    fontWeight: '900',
+    letterSpacing: 0.6,
+  },
+  title: {
+    fontSize: scaleFontSize(28),
+    fontWeight: '900',
+    color: ARCADE.gold,
+    textAlign: 'center',
+    letterSpacing: 0.6,
+  },
+  turnSubRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  turnSubText: {
+    color: ARCADE.mint,
+    fontSize: 11.5,
+    fontWeight: '800',
+  },
+  cardStage: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 4,
   },
   cardShadow: {
     position: 'absolute',
-    width: isTablet() ? responsiveSize(360) : responsiveSize(310),
-    height: isTablet() ? responsiveSize(460) : responsiveSize(410),
-    borderRadius: responsiveSize(18),
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    top: responsiveSpacing(15),
-    left: responsiveSpacing(15),
+    width: CARD_W,
+    height: CARD_H,
+    borderRadius: 20,
+    backgroundColor: 'rgba(0, 229, 255, 0.16)',
+    transform: [{ translateX: 8 }, { translateY: 8 }],
     zIndex: 1,
   },
   dareContainer: {
-    backgroundColor: 'transparent',
-    borderRadius: responsiveSize(20),
-    padding: 0,
-    width: isTablet() ? responsiveSize(360) : responsiveSize(310),
-    height: isTablet() ? responsiveSize(470) : responsiveSize(420),
+    width: CARD_W,
+    height: CARD_H,
     justifyContent: 'center',
     alignItems: 'center',
-    alignSelf: 'center',
     zIndex: 2,
-  },
-  dareContainerLandscape: {
-    flex: 1,
-    marginTop: responsiveSpacing(5),
   },
   cardTouchable: {
     width: '100%',
@@ -1242,390 +1368,235 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     height: '100%',
-    backfaceVisibility: 'hidden',
-    borderRadius: responsiveSize(16),
-    borderWidth: responsiveSize(2),
-    borderColor: '#FFD700',
+    borderRadius: 20,
+    borderWidth: 2.5,
+    borderColor: ARCADE.gold,
     overflow: 'hidden',
-    backgroundColor: 'white',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#FFD700',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.5,
-        shadowRadius: 6,
-      },
-      android: {
-        elevation: 5,
-      }
-    }),
+    backgroundColor: ARCADE.bgDeep,
   },
   cardBack: {
     position: 'absolute',
     top: 0,
     left: 0,
-    backgroundColor: 'white',
-    borderRadius: responsiveSize(16),
+    backgroundColor: ARCADE.bgSurface,
   },
   cardShine: {
     position: 'absolute',
-    width: responsiveSize(40),
+    width: 44,
     height: '200%',
-    backgroundColor: 'rgba(255, 255, 255, 0.3)',
+    backgroundColor: 'rgba(255, 255, 255, 0.22)',
     transform: [{ rotate: '30deg' }],
   },
   cardImage: {
     width: '100%',
     height: '100%',
-    borderRadius: responsiveSize(16),
     resizeMode: 'cover',
-  },
-  cardCorner: {
-    position: 'absolute',
-    top: responsiveSpacing(8),
-    left: responsiveSpacing(8),
-    zIndex: 10,
-  },
-  cardCornerBottom: {
-    top: 'auto',
-    left: 'auto',
-    bottom: responsiveSpacing(8),
-    right: responsiveSpacing(8),
-    transform: [{ rotate: '180deg' }],
-  },
-  suitContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cardCornerText: {
-    color: '#000',
-    fontSize: responsiveFont(18),
-    fontWeight: 'bold',
   },
   cardHint: {
     position: 'absolute',
-    bottom: responsiveSpacing(20),
+    top: 16,
     alignSelf: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    borderRadius: responsiveSize(10),
-    paddingVertical: responsiveSpacing(8),
-    paddingHorizontal: responsiveSpacing(15),
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.5,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 3,
-      }
-    }),
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: ARCADE.cyan,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: ARCADE.bgDeep,
+    paddingVertical: 7,
+    paddingHorizontal: 14,
   },
   cardHintText: {
-    fontSize: responsiveFont(16),
-    fontWeight: 'bold',
-    color: '#FFD700',
+    fontSize: 12.5,
+    fontWeight: '900',
+    color: ARCADE.bgDeep,
+    letterSpacing: 0.8,
   },
   cardBackHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: responsiveSpacing(15),
-    paddingBottom: responsiveSpacing(10),
-    borderBottomWidth: 1,
-    borderBottomColor: '#FFD700',
+    gap: 8,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    backgroundColor: ARCADE.bgCard,
+    borderBottomWidth: 1.5,
+    borderBottomColor: 'rgba(255, 215, 0, 0.5)',
   },
   cardPackName: {
-    color: '#000',
-    fontWeight: 'bold',
-    fontSize: responsiveFont(18),
-    marginHorizontal: responsiveSpacing(8),
+    color: ARCADE.gold,
+    fontWeight: '900',
+    fontSize: 15,
+    letterSpacing: 0.5,
+    flexShrink: 1,
   },
   dareTextContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: responsiveSpacing(20),
-    paddingVertical: responsiveSpacing(20),
-    width: '100%',
+    paddingHorizontal: 18,
+    paddingVertical: 14,
   },
   dareText: {
-    color: '#333',
+    color: ARCADE.textPrimary,
     textAlign: 'center',
-    fontFamily: Platform.select({
-      ios: 'Montserrat-Bold',
-      android: 'Montserrat-Bold',
-    }),
-    fontSize: scaleFontSize(30),
-    lineHeight: Platform.OS === 'android' ? scaleFontSize(36) : scaleFontSize(38),
-    fontWeight: 'bold',
-    includeFontPadding: false,
-    textAlignVertical: 'top',
-  },
-  buttonText: {
-    color: 'white',
-    fontSize: scaleFontSize(14),
-    fontWeight: 'bold',
-    textAlign: 'center',
-    flexWrap: 'nowrap',
-    flexShrink: 1,
-    marginTop: responsiveSpacing(4),
-  },
-  nextPlayerButtonDisabled: {
-    backgroundColor: '#555',
-    opacity: 0.7,
-    ...Platform.select({
-      ios: {
-        shadowOpacity: 0.2,
-      },
-      android: {
-        elevation: 2,
-      }
-    }),
+    fontSize: scaleFontSize(24),
+    lineHeight: scaleFontSize(32),
+    fontWeight: '800',
   },
   dareButtonsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    width: '100%',
-    paddingHorizontal: responsiveSpacing(15),
-    paddingBottom: responsiveSpacing(20),
-    gap: responsiveSpacing(10),
+    paddingHorizontal: 14,
+    paddingBottom: 16,
+    gap: 8,
   },
   dareButton: {
-    backgroundColor: '#555',
-    padding: responsiveSpacing(10),
-    borderRadius: responsiveSize(50),
-    width: responsiveSize(80),
-    height: responsiveSize(80),
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.5,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 5,
-      }
-    }),
+    flex: 1,
+    height: 64,
+    borderRadius: 16,
+    backgroundColor: ARCADE.bgCard,
+    borderWidth: 1.5,
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: responsiveSize(2),
-    borderColor: '#fff',
+    gap: 3,
+  },
+  dareButtonDoneIdle: {
+    borderColor: ARCADE.mint,
+  },
+  dareButtonSkipIdle: {
+    borderColor: ARCADE.magenta,
   },
   moreTimeButton: {
-    backgroundColor: '#FF9800',
+    borderColor: ARCADE.amber,
   },
   moreTimeButtonActive: {
-    backgroundColor: '#F57C00',
-  },
-  buttonIcon: {
-    marginBottom: responsiveSpacing(5),
+    backgroundColor: ARCADE.amber,
+    borderColor: ARCADE.textPrimary,
   },
   dareButtonComplete: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: ARCADE.mint,
+    borderColor: ARCADE.textPrimary,
   },
   dareButtonIncomplete: {
-    backgroundColor: '#D32F2F',
+    backgroundColor: ARCADE.magenta,
+    borderColor: ARCADE.textPrimary,
+  },
+  dareOutcomeLabel: {
+    fontSize: 10.5,
+    fontWeight: '900',
+    letterSpacing: 0.6,
   },
   bottomButtons: {
     flexDirection: 'row',
-    position: 'absolute',
-    bottom: Platform.OS === 'android' ? responsiveSpacing(30) : responsiveSpacing(40),
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    paddingHorizontal: responsiveSpacing(20),
-    justifyContent: 'space-between',
-    zIndex: 100,
+    gap: 8,
+    width: '100%',
   },
   endGameButton: {
-    backgroundColor: '#D32F2F',
-    padding: responsiveSpacing(15),
-    borderRadius: responsiveSize(10),
-    width: '30%',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.5,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 5,
-      }
-    }),
-    flexDirection: 'column',
-    justifyContent: 'center',
+    flex: 1,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: ARCADE.magenta,
+    paddingVertical: 11,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    justifyContent: 'center',
+    gap: 3,
   },
   nextPlayerButtonBottom: {
-    backgroundColor: '#304FFE',
-    padding: responsiveSpacing(15),
-    borderRadius: responsiveSize(10),
-    width: '30%',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.5,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 5,
-      }
-    }),
-    flexDirection: 'column',
-    justifyContent: 'center',
+    flex: 1.35,
+    backgroundColor: ARCADE.gold,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: ARCADE.textPrimary,
+    paddingVertical: 13,
+    paddingHorizontal: 8,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    justifyContent: 'center',
+  },
+  nextPlayerButtonDisabled: {
+    backgroundColor: ARCADE.bgSurface,
+    borderColor: 'rgba(196, 181, 253, 0.45)',
+    borderWidth: 1.5,
+  },
+  nextButtonText: {
+    color: ARCADE.bgDeep,
+    fontSize: 13.5,
+    fontWeight: '900',
+    letterSpacing: 0.6,
+  },
+  nextButtonTextDisabled: {
+    color: ARCADE.textMuted,
   },
   managePlayersButton: {
-    backgroundColor: '#4CAF50',
-    padding: responsiveSpacing(15),
-    borderRadius: responsiveSize(10),
-    width: '30%',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.5,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 5,
-      }
-    }),
-    flexDirection: 'column',
+    flex: 1,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: ARCADE.cyan,
+    paddingVertical: 11,
+    alignItems: 'center',
     justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    gap: 3,
   },
-  daresAskedContainer: {
-    position: 'absolute',
-    top: Platform.OS === 'android' ? responsiveSpacing(48) : responsiveSpacing(55),
-    right: responsiveSpacing(15),
-    zIndex: 10,
-  },
-  daresAskedBadge: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    borderRadius: responsiveSize(15),
-    paddingVertical: responsiveSpacing(8),
-    paddingHorizontal: responsiveSpacing(12),
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.8,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 4,
-      }
-    }),
-  },
-  daresAskedText: {
-    color: '#FFD700',
-    fontSize: scaleFontSize(15),
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  completedDaresBadge: {
-    position: 'absolute',
-    top: responsiveSpacing(105),
-    alignSelf: 'center',
-    backgroundColor: 'transparent',
-    borderRadius: responsiveSize(20),
-    padding: responsiveSpacing(11),
-    marginTop: responsiveSpacing(15),
-    alignItems: 'center',
-    zIndex: 10,
-  },
-  completedDaresText: {
-    color: '#000',
-    fontSize: responsiveFont(24),
-    fontWeight: 'bold',
-    position: 'absolute',
-    top: '45%',
-    left: '55%',
-  },
-  pokerChip: {
-    width: responsiveSize(55),
-    height: responsiveSize(55),
-    resizeMode: 'contain',
-  },
-  dealerPosition: {
-    position: 'absolute',
-    right: responsiveSpacing(15),
-    top: SCREEN_HEIGHT / 2 - responsiveSpacing(100),
-    zIndex: 10,
-  },
-  dealerIndicator: {
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    width: responsiveSize(40),
-    height: responsiveSize(40),
-    borderRadius: responsiveSize(20),
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
+  buttonText: {
+    color: ARCADE.textPrimary,
+    fontSize: 10.5,
+    fontWeight: '900',
+    letterSpacing: 0.5,
   },
   resultsContainer: {
     flex: 1,
-    minHeight: Dimensions.get('window').height - responsiveSpacing(100),
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
   },
   resultsButtonContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
     zIndex: 10,
+    marginTop: 150,
   },
   resultsButton: {
-    width: isTablet() ? responsiveSize(250) : responsiveSize(200),
-    height: isTablet() ? responsiveSize(250) : responsiveSize(200),
-    justifyContent: 'center',
+    flexDirection: 'row',
     alignItems: 'center',
-  },
-  resultsChipImage: {
-    position: 'absolute',
-    width: '100%',
-    height: '100%',
-    resizeMode: 'contain',
-  },
-  resultsTextContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
+    gap: 10,
+    backgroundColor: ARCADE.gold,
+    borderRadius: 22,
+    borderWidth: 2,
+    borderColor: ARCADE.textPrimary,
+    paddingHorizontal: 28,
+    paddingVertical: 18,
   },
   resultsButtonText: {
-    color: '#FFFFFF',
-    fontSize: scaleFontSize(28),
-    fontWeight: 'bold',
-    textAlign: 'center',
-    fontFamily: 'Poker',
-    marginVertical: responsiveSpacing(-8),
-    ...Platform.select({
-      ios: {
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
-      },
-      android: {
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 2,
-      }
-    }),
+    color: ARCADE.bgDeep,
+    fontSize: 20,
+    fontWeight: '900',
+    letterSpacing: 0.8,
+  },
+  cardSpreadContainer: {
+    position: 'absolute',
+    top: '32%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 5,
+  },
+  spreadCard: {
+    position: 'absolute',
+    width: 118,
+    height: 164,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: ARCADE.cyan,
+  },
+  spotlight: {
+    position: 'absolute',
+    width: '150%',
+    height: '150%',
+    backgroundColor: 'rgba(0, 229, 255, 0.09)',
+    borderRadius: 600,
+    top: '50%',
+    left: '50%',
+    transform: [{ translateX: -300 }, { translateY: -300 }],
+    zIndex: 1,
   },
   loadingContainer: {
     flex: 1,
@@ -1633,191 +1604,74 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   loadingText: {
-    color: '#FFD700',
-    fontSize: scaleFontSize(26),
-    fontWeight: 'bold',
-    textAlign: 'center',
-    fontFamily: 'Poker',
-    ...Platform.select({
-      ios: {
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
-      },
-      android: {
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 2,
-      }
-    }),
-  },
-  cardSpreadContainer: {
-    position: 'absolute',
-    top: '50%',
-    zIndex: 5,
-    justifyContent: 'center',
-    alignItems: 'center',
-    alignSelf: 'center',
-    transform: [{ translateY: responsiveSpacing(-85) }],
-  },
-  spreadCard: {
-    position: 'absolute',
-    width: isTablet() ? responsiveSize(140) : responsiveSize(120),
-    height: isTablet() ? responsiveSize(190) : responsiveSize(170),
-    borderRadius: responsiveSize(10),
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.5,
-        shadowRadius: 5,
-      },
-      android: {
-        elevation: 5,
-      }
-    }),
-    borderWidth: responsiveSize(2),
-    borderColor: '#FFD700',
-  },
-  spotlight: {
-    position: 'absolute',
-    width: '150%',
-    height: '150%',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderRadius: responsiveSize(600),
-    top: '50%',
-    left: '50%',
-    transform: [
-      { translateX: responsiveSpacing(-300) },
-      { translateY: responsiveSpacing(-300) },
-    ],
-    zIndex: 1,
+    color: ARCADE.cyan,
+    fontSize: 20,
+    fontWeight: '900',
   },
   alertOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: 'rgba(10, 4, 28, 0.88)',
     justifyContent: 'center',
     alignItems: 'center',
+    padding: 20,
   },
   alertContainer: {
-    width: isTablet() ? Math.min(500, SCREEN_WIDTH * 0.6) : '80%',
-    maxWidth: isTablet() ? 500 : 330,
-    backgroundColor: 'rgba(139, 0, 0, 0.95)',
-    borderRadius: responsiveSize(15),
-    padding: responsiveSpacing(20),
+    width: '100%',
+    maxWidth: 360,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: ARCADE.gold,
+    padding: 20,
     alignItems: 'center',
-    borderWidth: responsiveSize(2),
-    borderColor: '#FFD700',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#FFD700',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.6,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 10,
-      }
-    }),
+    gap: 12,
   },
   alertTitle: {
-    fontSize: scaleFontSize(24),
-    fontWeight: 'bold',
-    color: '#FFD700',
-    marginBottom: responsiveSpacing(10),
+    fontSize: 22,
+    fontWeight: '900',
+    color: ARCADE.gold,
     textAlign: 'center',
-    fontFamily: 'Poker',
-    ...Platform.select({
-      ios: {
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
-      },
-      android: {
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 2,
-      }
-    }),
-  },
-  casinoSeparator: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '80%',
-    marginBottom: responsiveSpacing(15),
-  },
-  separatorLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: '#FFD700',
   },
   alertMessage: {
-    fontSize: scaleFontSize(18),
-    color: '#FFFFFF',
-    marginBottom: responsiveSpacing(20),
+    fontSize: 15,
+    color: ARCADE.textMuted,
     textAlign: 'center',
-    lineHeight: responsiveFont(24),
+    lineHeight: 22,
   },
   alertButtonContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    gap: 10,
     width: '100%',
-    marginTop: responsiveSpacing(10),
+    marginTop: 6,
   },
   alertCancelButton: {
-    padding: responsiveSpacing(12),
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    borderRadius: responsiveSize(10),
-    width: '48%',
+    flex: 1,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.45)',
+    paddingVertical: 12,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#999',
-    minHeight: responsiveSize(50),
-    justifyContent: 'center',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.3,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 3,
-      }
-    }),
   },
   alertConfirmButton: {
-    padding: responsiveSpacing(12),
-    backgroundColor: '#FF4500',
-    borderRadius: responsiveSize(10),
-    width: '48%',
+    flex: 1,
+    backgroundColor: ARCADE.magenta,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+    paddingVertical: 12,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    minHeight: responsiveSize(50),
-    justifyContent: 'center',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.3,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 5,
-      }
-    }),
   },
   alertCancelText: {
-    color: '#FFFFFF',
-    fontSize: scaleFontSize(16),
-    fontWeight: 'bold',
+    color: ARCADE.cyan,
+    fontSize: 14,
+    fontWeight: '800',
   },
   alertConfirmText: {
-    color: '#FFFFFF',
-    fontSize: scaleFontSize(16),
-    fontWeight: 'bold',
-  }
+    color: ARCADE.textPrimary,
+    fontSize: 14,
+    fontWeight: '900',
+  },
 });
 
 export default DareOnlyScreen;

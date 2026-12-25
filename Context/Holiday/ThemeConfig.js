@@ -1,6 +1,6 @@
 export const THEME_CONFIG = {
   // Set ONE theme to true to make it the default
-  HALLOWEEN: true,
+  HALLOWEEN: false,
   CHRISTMAS: false, 
   VALENTINES: false,
   SUMMER: false,

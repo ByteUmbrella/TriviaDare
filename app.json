@@ -79,7 +79,7 @@
       }
     },
     "owner": "playsigns",
-    "runtimeVersion": "1.0.61",
+    "runtimeVersion": "1.0.0",
     "updates": {
       "enabled": true,
       "url": "https://u.expo.dev/4560844b-ec55-4122-8d80-f779871717c3"

@@ -10,124 +10,258 @@ import {
   RefreshControl,
   Alert,
   Animated,
-  activeCategory,
   Platform,
   BackHandler,
-  Dimensions,
+  useWindowDimensions,
   TextInput,
   ScrollView,
-  Switch,
   Modal,
   TouchableWithoutFeedback,
   Image,
 } from 'react-native';
-import { 
-  TRIVIA_PACKS, 
-  checkPackAvailability, 
+import {
+  TRIVIA_PACKS,
+  checkPackAvailability,
   getPackStatistics,
   getFeaturedPacks,
-  setFeaturedPacksOverride,
-  clearFeaturedPacksOverride,
-  setBetaMode,
   isBetaMode,
   shouldShowPack,
-  isPackComingSoon
+  isPackComingSoon,
 } from '../Context/triviaPacks';
 import { Ionicons } from '@expo/vector-icons';
 import { Asset } from 'expo-asset';
 import { useFirebase } from '../Context/multiplayer/FirebaseContext';
 import { useFocusEffect } from '@react-navigation/native';
-import { Audio } from 'expo-av';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import { Audio } from '../config/AudioPlayer';
 import { useSettings } from '../Context/Settings';
-
 import { achievementTracker } from '../Context/AchievementTracker';
-
-import revenueCatManager, { 
-  PRODUCT_IDS, 
+import revenueCatManager, {
+  PRODUCT_IDS,
   PACK_TO_PRODUCT_MAP,
-  DARES_TO_PRODUCT_MAP
+  DARES_TO_PRODUCT_MAP,
 } from '../Context/RevenueCatManager';
 
+const ARCADE = {
+  bgDeep: '#12082E',
+  bgSurface: '#1B0D42',
+  bgCard: '#231154',
+  bgElevated: '#2D176B',
+  gold: '#FFD700',
+  cyan: '#00E5FF',
+  magenta: '#FF2E93',
+  mint: '#00F5A0',
+  amber: '#FF9E00',
+  textPrimary: '#FFFFFF',
+  textMuted: '#C4B5FD',
+};
+
+const MARQUEE_COLORS = [ARCADE.gold, ARCADE.cyan, ARCADE.magenta, ARCADE.mint];
+const MARQUEE_BULB_COUNT = 16;
+const PACKS_PER_PAGE = 14;
+
+const CATEGORY_FILTERS = [
+  { key: 'All', label: 'All' },
+  { key: 'TV', label: '📺 TV' },
+  { key: 'Movies', label: '🎬 Movies' },
+  { key: 'Anime', label: '🌸 Anime' },
+  { key: 'Games', label: '🎮 Games' },
+  { key: 'Books', label: '📖 Books' },
+  { key: 'Other', label: '📦 Other' },
+  { key: 'Coming Soon', label: '🔮 Soon' },
+];
+
+const resolveVisiblePacksAndComingSoon = async () => {
+  const basicPacks = [];
+  const premiumPacks = [];
+  const comingSoonSet = new Set();
+
+  for (const pack of TRIVIA_PACKS.Basic) {
+    if (await shouldShowPack(pack.id)) {
+      basicPacks.push(pack);
+    }
+  }
+
+  for (const pack of TRIVIA_PACKS.Premium) {
+    if (await shouldShowPack(pack.id)) {
+      premiumPacks.push(pack);
+      if (await isPackComingSoon(pack.id)) {
+        comingSoonSet.add(pack.id);
+      }
+    }
+  }
+
+  return {
+    visible: { Basic: basicPacks, Premium: premiumPacks },
+    comingSoonSet,
+  };
+};
+
+const evaluatePackEntry = async (pack, comingSoonSet) => {
+  try {
+    const result = await checkPackAvailability(pack);
+    const isUnlocked = await revenueCatManager.isPackPurchased(pack.id);
+    return {
+      id: pack.id,
+      result: {
+        ...result,
+        purchased: isUnlocked,
+        isComingSoon: comingSoonSet.has(pack.id),
+      },
+    };
+  } catch (error) {
+    return {
+      id: pack.id,
+      result: {
+        isAvailable: false,
+        stats: { total: 0 },
+        purchased: false,
+        isComingSoon: comingSoonSet.has(pack.id),
+        validationErrors: ['Failed to load pack'],
+      },
+    };
+  }
+};
+
+const MarqueeStrip = () => (
+  <View style={styles.marqueeStrip}>
+    {Array.from({ length: MARQUEE_BULB_COUNT }).map((_, index) => {
+      const color = MARQUEE_COLORS[index % MARQUEE_COLORS.length];
+      return (
+        <View
+          key={index}
+          style={[
+            styles.marqueeBulb,
+            {
+              backgroundColor: color,
+              shadowColor: color,
+            },
+          ]}
+        />
+      );
+    })}
+  </View>
+);
+
+const PurchaseDialog = ({ visible, product, onClose, onConfirm }) => {
+  if (!visible || !product) return null;
+
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      onRequestClose={onClose}
+    >
+      <View style={styles.dialogOverlay}>
+        <View style={styles.purchaseDialog}>
+          <View style={styles.dialogHeader}>
+            <Text style={styles.dialogTitle}>CONFIRM UNLOCK</Text>
+            <TouchableOpacity onPress={onClose} style={styles.dialogCloseButton}>
+              <Ionicons name="close" size={20} color={ARCADE.gold} />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.productPreview}>
+            <Image source={product.image} style={styles.previewImage} />
+            <View style={styles.previewInfo}>
+              <Text style={styles.previewName}>{product.name}</Text>
+              <View style={styles.previewPricePill}>
+                <Text style={styles.previewPrice}>{product.price}</Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.purchaseDetails}>
+            <Text style={styles.detailsTitle}>What you'll get:</Text>
+            <View style={styles.benefitsList}>
+              <View style={styles.benefit}>
+                <Ionicons name="checkmark-circle" size={18} color={ARCADE.mint} />
+                <Text style={styles.benefitText}>
+                  {product.id === 'everything_bundle'
+                    ? 'Permanent access to ALL current + future packs'
+                    : 'Permanent access to this pack'}
+                </Text>
+              </View>
+              <View style={styles.benefit}>
+                <Ionicons name="checkmark-circle" size={18} color={ARCADE.mint} />
+                <Text style={styles.benefitText}>No subscription required</Text>
+              </View>
+              <View style={styles.benefit}>
+                <Ionicons name="checkmark-circle" size={18} color={ARCADE.mint} />
+                <Text style={styles.benefitText}>Available on all your devices</Text>
+              </View>
+              {product.id === 'everything_bundle' && (
+                <View style={styles.benefit}>
+                  <Ionicons name="checkmark-circle" size={18} color={ARCADE.mint} />
+                  <Text style={styles.benefitText}>Future packs included forever</Text>
+                </View>
+              )}
+            </View>
+          </View>
+
+          <View style={styles.dialogActions}>
+            <TouchableOpacity style={styles.cancelDialogButton} onPress={onClose}>
+              <Text style={styles.cancelDialogText}>Cancel</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity style={styles.confirmButton} onPress={onConfirm}>
+              <Text style={styles.confirmButtonText}>Unlock {product.price}</Text>
+            </TouchableOpacity>
+          </View>
+
+          <Text style={styles.securityNote}>
+            Secure payment processed by {Platform.OS === 'ios' ? 'Apple' : 'Google Play'}
+          </Text>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
 const TriviaPackSelectionScreen = ({ navigation, route }) => {
-  const { width: screenWidth } = Dimensions.get('window');
-  const itemWidth = (screenWidth - 56) / 2;
-  
+  const { width: screenWidth } = useWindowDimensions();
+  const cardWidth = (screenWidth - 48) / 2;
+  const featuredCardWidth = screenWidth * 0.44;
+
   const { getEffectiveVolume, isAudioEnabled, audioVolume, isGloballyMuted } = useSettings();
   const screenId = 'triviaPackSelection';
-  
+
   const { players, gameMode } = route.params || {};
-  
-  const [selectedPack, setSelectedPack] = useState(null);
+  const isMultiplayerFlow = Boolean(route.params?.fromMultiplayer);
+
   const [activeTab, setActiveTab] = useState('Basic');
-  
-  const [sortBy, setSortBy] = useState('alphabetical');
-  const [expandedCategories, setExpandedCategories] = useState({
-    'Featured': true,
-    'TV': true,
-    'Movies': false,
-    'Anime': false,
-    'Games': false,
-    'Books': false,
-    'Other': false,
-    'Coming Soon': true
-  });
+  const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  
+
   const [packStats, setPackStats] = useState({});
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [validationErrors, setValidationErrors] = useState({});
-  const [imageCache, setImageCache] = useState({});
   const [loadingImages, setLoadingImages] = useState(true);
-  
-  const [backgroundMusic, setBackgroundMusic] = useState(null);
+
   const backgroundMusicRef = useRef(null);
-  
-  const [isSearchVisible, setIsSearchVisible] = useState(false);
-  const [viewMode, setViewMode] = useState('grid');
+
   const [packDetailVisible, setPackDetailVisible] = useState(false);
   const [selectedDetailPack, setSelectedDetailPack] = useState(null);
-  
   const [featuredSectionCollapsed, setFeaturedSectionCollapsed] = useState(false);
-  const [lastScrollPosition, setLastScrollPosition] = useState(0);
-  const [autoCollapseEnabled, setAutoCollapseEnabled] = useState(true);
-  const collapsedFeaturedHeight = 60;
-  const expandedFeaturedHeight = 140;
-  const featuredHeightValue = useRef(new Animated.Value(expandedFeaturedHeight)).current;
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
-  const searchAnimation = useRef(new Animated.Value(0)).current;
-  const packImages = useRef({});
-  const searchInputRef = useRef(null);
-  const flatListRef = useRef(null);
-  
-  const [premiumCategory, setPremiumCategory] = useState('All');
+  const longPressTimer = useRef(null);
+  const toastTimerRef = useRef(null);
+
   const [currentPage, setCurrentPage] = useState(1);
-  const PACKS_PER_PAGE = 12;
-  
-  const [visiblePacks, setVisiblePacks] = useState({
-    Basic: [],
-    Premium: []
-  });
-  
-  const [comingSoonPacks, setComingSoonPacks] = useState(new Set());
-  
+  const [visiblePacks, setVisiblePacks] = useState({ Basic: [], Premium: [] });
+  const [comingSoonPacks, setComingSoonPacks] = useState(() => new Set());
+
   const firebase = useFirebase();
-  const isDevMode = firebase?.isDevMode || false;
-  
-  const isMultiplayerFlow = route.params?.fromMultiplayer || false;
-  
+  const isDevMode = Boolean(firebase?.isDevMode);
+  const isSimulatorDev = Platform.OS === 'ios' && __DEV__;
+
   const [devModePacksVisible, setDevModePacksVisible] = useState(false);
-  const [showDevMode, setShowDevMode] = useState(false);
   const [betaMode, setBetaModeState] = useState(false);
   const [featuredPackIds, setFeaturedPackIds] = useState([]);
-  
   const [showQuestionCounts, setShowQuestionCounts] = useState(false);
-  const longPressTimer = useRef(null);
 
-  const [purchasingPacks, setPurchasingPacks] = useState(new Set());
+  const [purchasingPacks, setPurchasingPacks] = useState(() => new Set());
   const [showPurchaseDialog, setShowPurchaseDialog] = useState(false);
   const [pendingProduct, setPendingProduct] = useState(null);
 
@@ -135,120 +269,31 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
     isActive: false,
     hasSubscription: false,
     expiryDate: null,
-    daysRemaining: 0
+    daysRemaining: 0,
   });
   const [isLoadingSubscription, setIsLoadingSubscription] = useState(false);
 
   const [toastMessage, setToastMessage] = useState('');
   const [showToast, setShowToast] = useState(false);
-  
   const [showValueComparison, setShowValueComparison] = useState(false);
-  const [userInteractionCount, setUserInteractionCount] = useState(0);
+  const [, setUserInteractionCount] = useState(0);
 
   const showToastMessage = useCallback((message, duration = 3000) => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
     setToastMessage(message);
     setShowToast(true);
-    setTimeout(() => {
+    toastTimerRef.current = setTimeout(() => {
       setShowToast(false);
+      toastTimerRef.current = null;
     }, duration);
   }, []);
 
-  const packsByCategory = useMemo(() => {
-    const categories = {
-      'TV': [],
-      'Movies': [],
-      'Anime': [],
-      'Games': [],
-      'Books': [],
-      'Other': [],
-      'Coming Soon': []
-    };
-    
-    (visiblePacks.Premium || []).forEach(pack => {
-      if (pack.enabled === false) {
-        categories['Coming Soon'].push(pack);
-      } else {
-        const category = pack.category || 'Other';
-        if (categories[category]) {
-          categories[category].push(pack);
-        } else {
-          categories['Other'].push(pack);
-        }
-      }
-    });
-    
-    return categories;
-  }, [visiblePacks.Premium]);
-
-  const toggleCategory = (categoryName) => {
-    setExpandedCategories(prev => ({
-      ...prev,
-      [categoryName]: !prev[categoryName]
-    }));
-  };
-
   useEffect(() => {
-    const initializeRevenueCat = async () => {
-      try {
-        await revenueCatManager.initialize();
-      } catch (error) {
-      }
-    };
-    
-    if (Platform.OS === 'ios' && __DEV__) {
-      setShowDevMode(true);
-    }
-    
-    initializeRevenueCat();
-  }, []);
-
-  useEffect(() => {
-    loadPackStats();
-    Animated.timing(fadeAnim, {
-      toValue: 1,
-      duration: Platform.OS === 'android' ? 200 : 300,
-      useNativeDriver: true
-    }).start();
-  }, []);
-
-  useEffect(() => {
-    let isMounted = true;
-    
-    const loadBackgroundMusic = async () => {
-      try {
-        if (!isAudioEnabled || !isAudioEnabled(screenId)) {
-          return;
-        }
-        
-        const effectiveVolume = getEffectiveVolume ? getEffectiveVolume(screenId) : 0.6;
-        
-        if (effectiveVolume === 0) {
-          return;
-        }
-        
-        const sound = new Audio.Sound();
-        await sound.loadAsync(require('../assets/Sounds/TriviaPackSelectionScreenBackground.mp3'));
-        
-        await sound.setVolumeAsync(effectiveVolume);
-        await sound.setIsLoopingAsync(true);
-        
-        if (isMounted) {
-          backgroundMusicRef.current = sound;
-          setBackgroundMusic(sound);
-          await sound.playAsync();
-        }
-      } catch (error) {
-      }
-    };
-    
-    loadBackgroundMusic();
-    
     return () => {
-      isMounted = false;
-      if (backgroundMusicRef.current) {
-        backgroundMusicRef.current.stopAsync().catch(() => {});
-        backgroundMusicRef.current.unloadAsync().catch(() => {});
-        backgroundMusicRef.current = null;
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current);
       }
       if (longPressTimer.current) {
         clearTimeout(longPressTimer.current);
@@ -256,400 +301,305 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
     };
   }, []);
 
-  useEffect(() => {
-    const handleAudioChange = async () => {
-      if (backgroundMusicRef.current && getEffectiveVolume) {
-        try {
-          const volume = getEffectiveVolume(screenId);
-          
-          if (volume === 0) {
-            await backgroundMusicRef.current.pauseAsync();
-          } else {
-            await backgroundMusicRef.current.setVolumeAsync(volume);
-            const status = await backgroundMusicRef.current.getStatusAsync();
-            if (status.isLoaded && !status.isPlaying) {
-              await backgroundMusicRef.current.playAsync();
-            }
-          }
-        } catch (error) {
-        }
-      }
-    };
-    
-    handleAudioChange();
-  }, [isGloballyMuted, audioVolume, getEffectiveVolume]);
-
-  useEffect(() => {
-    const preloadPackImages = async () => {
-      setLoadingImages(true);
-      try {
-        const batchSize = Platform.OS === 'android' ? 4 : 10;
-        
-        const basicPacks = [];
-        const premiumPacks = [];
-        const comingSoonSet = new Set();
-        
-        for (const pack of TRIVIA_PACKS.Basic) {
-          const shouldShow = await shouldShowPack(pack.id);
-          if (shouldShow) {
-            basicPacks.push(pack);
-          }
-        }
-        
-        for (const pack of TRIVIA_PACKS.Premium) {
-          const shouldShow = await shouldShowPack(pack.id);
-          if (shouldShow) {
-            premiumPacks.push(pack);
-            
-            const isComingSoon = await isPackComingSoon(pack.id);
-            if (isComingSoon) {
-              comingSoonSet.add(pack.id);
-            }
-          }
-        }
-        
-        setVisiblePacks({
-          Basic: basicPacks,
-          Premium: premiumPacks
-        });
-        setComingSoonPacks(comingSoonSet);
-        
-        const allVisiblePacks = [...basicPacks, ...premiumPacks];
-        let cacheResults = {};
-        
-        for (let i = 0; i < allVisiblePacks.length; i += batchSize) {
-          const batchPacks = allVisiblePacks.slice(i, i + batchSize);
-          const batchPromises = batchPacks.map(async pack => {
-            try {
-              const imagePromise = Asset.loadAsync(pack.image);
-              
-              if (Platform.OS === 'android') {
-                const timeoutPromise = new Promise((_, reject) => 
-                  setTimeout(() => reject(new Error('Image load timeout')), 5000)
-                );
-                
-                await Promise.race([imagePromise, timeoutPromise]);
-              } else {
-                await imagePromise;
-              }
-              
-              return { [pack.id]: true };
-            } catch (error) {
-              return { [pack.id]: false };
-            }
-          });
-
-          const batchResults = await Promise.all(batchPromises);
-          cacheResults = { ...cacheResults, ...Object.assign({}, ...batchResults) };
-        }
-        
-        setImageCache(cacheResults);
-      } catch (error) {
-      } finally {
-        setLoadingImages(false);
-      }
+  const categoryCounts = useMemo(() => {
+    const counts = {
+      All: visiblePacks.Premium.length,
+      TV: 0,
+      Movies: 0,
+      Anime: 0,
+      Games: 0,
+      Books: 0,
+      Other: 0,
+      'Coming Soon': 0,
     };
 
-    preloadPackImages();
-  }, []);
-
-  useEffect(() => {
-    const initializeBetaAndFeatured = async () => {
-      try {
-        const isBetaEnabled = await isBetaMode();
-        setBetaModeState(isBetaEnabled);
-        
-        const featured = await getFeaturedPacks();
-        setFeaturedPackIds(featured);
-      } catch (error) {
+    for (const pack of visiblePacks.Premium) {
+      if (comingSoonPacks.has(pack.id) || pack.enabled === false) {
+        counts['Coming Soon'] += 1;
+      } else if (counts[pack.category] !== undefined) {
+        counts[pack.category] += 1;
+      } else {
+        counts.Other += 1;
       }
-    };
-    
-    initializeBetaAndFeatured();
-  }, []);
-
-  useFocusEffect(
-    useCallback(() => {
-      if (Platform.OS === 'android') {
-        const onBackPress = () => {
-          if (packDetailVisible) {
-            setPackDetailVisible(false);
-            return true;
-          }
-          if (showPurchaseDialog) {
-            setShowPurchaseDialog(false);
-            return true;
-          }
-          
-          if (backgroundMusicRef.current) {
-            backgroundMusicRef.current.stopAsync().catch(() => {});
-            backgroundMusicRef.current.unloadAsync().catch(() => {});
-            backgroundMusicRef.current = null;
-          }
-          
-          handleBackPress();
-          return true;
-        };
-
-        BackHandler.addEventListener('hardwareBackPress', onBackPress);
-        
-        return () => {
-          BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-        };
-      }
-    }, [isMultiplayerFlow, packDetailVisible, showPurchaseDialog])
-  );
-
-  useEffect(() => {
-    setCurrentPage(1);
-    setSearchQuery('');
-    if (featuredSectionCollapsed) {
-      toggleFeaturedSection();
     }
-  }, [activeTab]);
 
-  const loadPackStats = async () => {
+    return counts;
+  }, [comingSoonPacks, visiblePacks.Premium]);
+
+  const loadPackStats = useCallback(async () => {
     setLoading(true);
     const stats = {};
-    const errors = {};
-    
+
     try {
-      const isProductionBuild = !__DEV__;
-      const isBetaEnabled = await isBetaMode();
+      const [isBetaEnabled, featured] = await Promise.all([
+        isBetaMode(),
+        getFeaturedPacks(),
+      ]);
       setBetaModeState(isBetaEnabled);
-      
-      const featured = await getFeaturedPacks();
       setFeaturedPackIds(featured);
-      
+
       if (!revenueCatManager.isInitialized) {
         await revenueCatManager.initialize();
       }
 
-      const bundlePurchased = await revenueCatManager.isPurchased(PRODUCT_IDS.EVERYTHING_BUNDLE);
-      
-      const subStatus = await revenueCatManager.getSubscriptionStatus();
-      setSubscriptionStatus(subStatus);
-      
-      const allBasicPacks = TRIVIA_PACKS.Basic;
-      const allPremiumPacks = TRIVIA_PACKS.Premium;
-      
-      const visibleBasicPacks = [];
-      const visiblePremiumPacks = [];
-      const comingSoonSet = new Set();
-      
-      for (const pack of allBasicPacks) {
-        const shouldShow = await shouldShowPack(pack.id);
-        if (shouldShow) {
-          visibleBasicPacks.push(pack);
-        }
-      }
-      
-      for (const pack of allPremiumPacks) {
-        const shouldShow = await shouldShowPack(pack.id);
-        if (shouldShow) {
-          visiblePremiumPacks.push(pack);
-          
-          const isComingSoon = await isPackComingSoon(pack.id);
-          if (isComingSoon) {
-            comingSoonSet.add(pack.id);
-          }
-        }
-      }
-      
-      setVisiblePacks({
-        Basic: visibleBasicPacks,
-        Premium: visiblePremiumPacks
-      });
-      setComingSoonPacks(comingSoonSet);
-      
-      const allVisiblePacks = [...visibleBasicPacks, ...visiblePremiumPacks];
-      
-      if (Platform.OS === 'android') {
-        const batchSize = 5;
-        
-        for (let i = 0; i < allVisiblePacks.length; i += batchSize) {
-          const batchPacks = allVisiblePacks.slice(i, i + batchSize);
-          const batchPromises = batchPacks.map(async pack => {
-            try {
-              const result = await checkPackAvailability(pack);
-              const isUnlocked = await revenueCatManager.isPackPurchased(pack.id);
-              
-              result.purchased = isUnlocked;
-              result.isComingSoon = comingSoonSet.has(pack.id);
-              
-              return {
-                id: pack.id,
-                result,
-                errors: result.validationErrors.length > 0 ? result.validationErrors : null
-              };
-            } catch (error) {
-              return {
-                id: pack.id,
-                result: { 
-                  isAvailable: false, 
-                  stats: { total: 0 },
-                  purchased: false,
-                  isComingSoon: comingSoonSet.has(pack.id)
-                },
-                errors: ['Failed to load pack']
-              };
-            }
-          });
-          
-          const batchResults = await Promise.all(batchPromises);
-          batchResults.forEach(({ id, result, errors: packErrors }) => {
-            stats[id] = result;
-            if (packErrors) {
-              errors[id] = packErrors;
-            }
-          });
-        }
-      } else {
-        const packPromises = allVisiblePacks.map(async pack => {
-          try {
-            const result = await checkPackAvailability(pack);
-            const isUnlocked = await revenueCatManager.isPackPurchased(pack.id);
-            
-            result.purchased = isUnlocked;
-            result.isComingSoon = comingSoonSet.has(pack.id);
-            
-            return {
-              id: pack.id,
-              result,
-              errors: result.validationErrors.length > 0 ? result.validationErrors : null
-            };
-          } catch (error) {
-            return {
-              id: pack.id,
-              result: { 
-                isAvailable: false, 
-                stats: { total: 0 },
-                purchased: false,
-                isComingSoon: comingSoonSet.has(pack.id)
-              },
-              errors: ['Failed to load pack']
-            };
-          }
-        });
+      const [bundlePurchased, subStatus, resolved] = await Promise.all([
+        revenueCatManager.isPurchased(PRODUCT_IDS.EVERYTHING_BUNDLE),
+        revenueCatManager.getSubscriptionStatus(),
+        resolveVisiblePacksAndComingSoon(),
+      ]);
 
-        const results = await Promise.all(packPromises);
-        
-        results.forEach(({ id, result, errors: packErrors }) => {
+      setSubscriptionStatus(subStatus);
+      setVisiblePacks(resolved.visible);
+      setComingSoonPacks(resolved.comingSoonSet);
+
+      const allVisiblePacks = [...resolved.visible.Basic, ...resolved.visible.Premium];
+      const batchSize = Platform.OS === 'android' ? 5 : allVisiblePacks.length || 1;
+
+      for (let i = 0; i < allVisiblePacks.length; i += batchSize) {
+        const batch = allVisiblePacks.slice(i, i + batchSize);
+        const batchResults = await Promise.all(
+          batch.map((pack) => evaluatePackEntry(pack, resolved.comingSoonSet))
+        );
+        for (const { id, result } of batchResults) {
           stats[id] = result;
-          if (packErrors) {
-            errors[id] = packErrors;
-          }
-        });
+        }
       }
-      
+
       stats[PRODUCT_IDS.EVERYTHING_BUNDLE] = {
         purchased: bundlePurchased,
         isAvailable: true,
-        stats: { total: 0 }
+        stats: { total: 0 },
       };
-      
     } catch (error) {
       Alert.alert('Error', 'Failed to load pack statistics. Please try again.');
     } finally {
       setPackStats(stats);
-      setValidationErrors(errors);
       setLoading(false);
-    }
-  };
-
-  const onRefresh = useCallback(async () => {
-    setRefreshing(true);
-    
-    try {
-      const isBetaEnabled = await isBetaMode();
-      setBetaModeState(isBetaEnabled);
-      
-      const featured = await getFeaturedPacks();
-      setFeaturedPackIds(featured);
-      
-      await loadPackStats();
-    } catch (error) {
-    } finally {
-      setRefreshing(false);
     }
   }, []);
 
-  const handlePurchase = async (pack) => {
-    
-    let productId = null;
-    if (PACK_TO_PRODUCT_MAP[pack.id]) {
-      productId = PACK_TO_PRODUCT_MAP[pack.id];
-    } else if (DARES_TO_PRODUCT_MAP[pack.id]) {
-      productId = DARES_TO_PRODUCT_MAP[pack.id];
+  useEffect(() => {
+    revenueCatManager.initialize().catch(() => {});
+    loadPackStats();
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: Platform.OS === 'android' ? 200 : 300,
+      useNativeDriver: true,
+    }).start();
+  }, [fadeAnim, loadPackStats]);
+
+  // Background audio lifecycle
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadBackgroundMusic = async () => {
+      try {
+        if (!isAudioEnabled?.(screenId)) return;
+        const effectiveVolume = getEffectiveVolume ? getEffectiveVolume(screenId) : 0.6;
+        if (effectiveVolume === 0) return;
+
+        const sound = new Audio.Sound();
+        await sound.loadAsync(require('../assets/Sounds/TriviaPackSelectionScreenBackground.mp3'));
+        await sound.setVolumeAsync(effectiveVolume);
+        await sound.setIsLoopingAsync(true);
+
+        if (isMounted) {
+          backgroundMusicRef.current = sound;
+          await sound.playAsync();
+        } else {
+          await sound.unloadAsync();
+        }
+      } catch (error) {
+        // Ignore audio load errors in restricted environments
+      }
+    };
+
+    loadBackgroundMusic();
+
+    return () => {
+      isMounted = false;
+      const currentSound = backgroundMusicRef.current;
+      backgroundMusicRef.current = null;
+      if (currentSound) {
+        currentSound.stopAsync().catch(() => {});
+        currentSound.unloadAsync().catch(() => {});
+      }
+    };
+  }, [getEffectiveVolume, isAudioEnabled, screenId]);
+
+  useEffect(() => {
+    const handleAudioChange = async () => {
+      const sound = backgroundMusicRef.current;
+      if (!sound || !getEffectiveVolume) return;
+      try {
+        const volume = getEffectiveVolume(screenId);
+        if (volume === 0) {
+          await sound.pauseAsync();
+        } else {
+          await sound.setVolumeAsync(volume);
+          const status = await sound.getStatusAsync();
+          if (status.isLoaded && !status.isPlaying) {
+            await sound.playAsync();
+          }
+        }
+      } catch (error) {
+        // Ignore audio state errors
+      }
+    };
+
+    handleAudioChange();
+  }, [isGloballyMuted, audioVolume, getEffectiveVolume, screenId]);
+
+  // Preload pack cover assets once on mount
+  useEffect(() => {
+    let isMounted = true;
+
+    const preloadPackImages = async () => {
+      setLoadingImages(true);
+      try {
+        const { visible } = await resolveVisiblePacksAndComingSoon();
+        const allVisiblePacks = [...visible.Basic, ...visible.Premium];
+        const batchSize = Platform.OS === 'android' ? 4 : 10;
+
+        for (let i = 0; i < allVisiblePacks.length; i += batchSize) {
+          if (!isMounted) return;
+          const batchPacks = allVisiblePacks.slice(i, i + batchSize);
+          await Promise.all(
+            batchPacks.map(async (pack) => {
+              try {
+                const loadPromise = Asset.loadAsync(pack.image);
+                if (Platform.OS === 'android') {
+                  await Promise.race([
+                    loadPromise,
+                    new Promise((_, reject) =>
+                      setTimeout(() => reject(new Error('Image load timeout')), 5000)
+                    ),
+                  ]);
+                } else {
+                  await loadPromise;
+                }
+              } catch (error) {
+                // Non-fatal asset preload miss
+              }
+            })
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoadingImages(false);
+        }
+      }
+    };
+
+    preloadPackImages();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const handleBackPress = useCallback(() => {
+    if (isMultiplayerFlow) {
+      navigation.goBack();
+    } else {
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'Home' }],
+      });
     }
-    
+  }, [isMultiplayerFlow, navigation]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (Platform.OS !== 'android') return undefined;
+
+      const onBackPress = () => {
+        if (packDetailVisible) {
+          setPackDetailVisible(false);
+          return true;
+        }
+        if (showPurchaseDialog) {
+          setShowPurchaseDialog(false);
+          return true;
+        }
+        handleBackPress();
+        return true;
+      };
+
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => subscription.remove();
+    }, [handleBackPress, packDetailVisible, showPurchaseDialog])
+  );
+
+  useEffect(() => {
+    setCurrentPage(1);
+    setSelectedCategory('All');
+  }, [activeTab]);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      await loadPackStats();
+    } finally {
+      setRefreshing(false);
+    }
+  }, [loadPackStats]);
+
+  const isPurchasing = useCallback((packId) => purchasingPacks.has(packId), [purchasingPacks]);
+
+  const handlePurchase = useCallback((pack) => {
+    const productId = PACK_TO_PRODUCT_MAP[pack.id] || DARES_TO_PRODUCT_MAP[pack.id];
     if (!productId) {
       Alert.alert('Error', 'Could not find product information for this pack.');
       return;
     }
-    
+
     setPendingProduct({
       ...pack,
       productId,
       price: pack.defaultPrice || '$3.99',
-      storeTitle: pack.name
+      storeTitle: pack.name,
     });
     setShowPurchaseDialog(true);
-  };
+  }, []);
 
-  const confirmPurchase = async () => {
+  const confirmPurchase = useCallback(async () => {
     if (!pendingProduct) return;
-    
+
+    const product = pendingProduct;
+    setPendingProduct(null);
     setShowPurchaseDialog(false);
-    
-    setPurchasingPacks(prev => new Set(prev).add(pendingProduct.id));
-    showToastMessage(`Starting purchase for ${pendingProduct.name}...`);
-    
+    setPurchasingPacks((prev) => new Set(prev).add(product.id));
+    showToastMessage(`Starting purchase for ${product.name}...`);
+
     try {
-      await revenueCatManager.purchaseProductWithCallback(pendingProduct.productId, async (result) => {
-        
-        setPurchasingPacks(prev => {
-          const newSet = new Set(prev);
-          newSet.delete(pendingProduct.id);
-          return newSet;
+      await revenueCatManager.purchaseProductWithCallback(product.productId, async (result) => {
+        setPurchasingPacks((prev) => {
+          const next = new Set(prev);
+          next.delete(product.id);
+          return next;
         });
 
         if (result.success) {
           showToastMessage('Purchase successful!');
-          
-          try {
-            await achievementTracker.trackPackPurchase(pendingProduct.id);
-          } catch (achievementError) {
-          }
-          
+          achievementTracker.trackPackPurchase(product.id).catch(() => {});
           setTimeout(() => {
             loadPackStats();
           }, 1000);
-          
         } else if (!result.cancelled) {
           showToastMessage(`Purchase failed: ${result.error}`);
         }
       });
-
     } catch (error) {
-      
-      setPurchasingPacks(prev => {
-        const newSet = new Set(prev);
-        newSet.delete(pendingProduct.id);
-        return newSet;
+      setPurchasingPacks((prev) => {
+        const next = new Set(prev);
+        next.delete(product.id);
+        return next;
       });
-      
       showToastMessage('Failed to start purchase. Please try again.');
-    } finally {
-      setPendingProduct(null);
     }
-  };
+  }, [loadPackStats, pendingProduct, showToastMessage]);
 
-  const isPurchasing = (packId) => {
-    return purchasingPacks.has(packId);
-  };
-
-  const handleSubscriptionPurchaseFromDialog = async () => {
+  const handleSubscriptionPurchaseFromDialog = useCallback(async () => {
     try {
       setIsLoadingSubscription(true);
       setShowPurchaseDialog(false);
@@ -659,7 +609,6 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
         PRODUCT_IDS.SUBSCRIPTION_MONTHLY,
         (result) => {
           setIsLoadingSubscription(false);
-          
           if (result.success) {
             loadPackStats();
             showToastMessage('Subscription activated successfully!');
@@ -672,15 +621,13 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
       if (!success) {
         setIsLoadingSubscription(false);
       }
-
     } catch (error) {
       setIsLoadingSubscription(false);
       showToastMessage('Subscription failed. Please try again.');
     }
-  };
+  }, [loadPackStats, showToastMessage]);
 
-  const handleEverythingBundlePurchase = () => {
-    
+  const handleEverythingBundlePurchase = useCallback(() => {
     setPendingProduct({
       id: 'everything_bundle',
       name: 'Everything Bundle',
@@ -688,759 +635,535 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
       price: '$49.99',
       storeTitle: 'Everything Bundle',
       description: 'All Premium Packs + Future Updates',
-      image: require('../assets/bundle-background.jpg')
+      image: require('../assets/bundle-background.jpg'),
     });
     setShowPurchaseDialog(true);
-  };
+  }, []);
 
-  const handleSelectPack = async (pack) => {
-    setSelectedPack(pack);
-    
-    const isComingSoon = comingSoonPacks.has(pack.id) || pack.enabled === false;
-    if (isComingSoon) {
-      Alert.alert(
-        "Coming Soon",
-        `${pack.name} will be available soon! Stay tuned for updates.\n\nTip: Get the Everything Bundle ($49.99) for instant access when it's released, or subscribe ($4.99/month) for unlimited access!`,
-        [
-          { text: "Maybe Later", style: "cancel" },
-          { 
-            text: "Everything Bundle", 
-            style: "default",
-            onPress: () => handleEverythingBundlePurchase()
-          },
-          { 
-            text: "Subscribe", 
-            style: "default",
-            onPress: () => handleSubscriptionPurchaseFromDialog()
-          }
-        ]
-      );
-      return;
-    }
-    
-    const isPremium = TRIVIA_PACKS.Premium.some(p => p.id === pack.id);
-    const isUnlocked = await revenueCatManager.isPackPurchased(pack.id);
-    
-    const isSimulator = Platform.OS === 'ios' && __DEV__;
-    const shouldShowValueProp = isPremium && !isUnlocked && !betaMode && (!isDevMode || isSimulator);
-    
-    if (shouldShowValueProp) {
-      Alert.alert(
-        `Unlock ${pack.name}`,
-        `Choose how you'd like to access this premium content:
+  const navigateToLobbyWithPack = useCallback(
+    (pack) => {
+      const cameFromLobby = Boolean(route.params?.__fromLobby);
+      if (cameFromLobby) {
+        navigation.navigate('LobbyScreen', {
+          selectedPack: pack.id,
+          packName: pack.displayName || pack.name,
+          fromPackSelection: true,
+          _timestamp: Date.now(),
+        });
+      } else {
+        navigation.navigate('LobbyScreen', {
+          selectedPack: pack.name,
+          packName: pack.displayName || pack.name,
+          backgroundMusic: backgroundMusicRef.current,
+        });
+      }
+    },
+    [navigation, route.params?.__fromLobby]
+  );
 
-This Pack Only: $3.99 (yours forever)
-Everything Bundle: $49.99 (all current + future packs forever)  
-Monthly Access: $4.99/month (all packs while subscribed)`,
-        [
-          { text: "Not Now", style: "cancel" },
-          { 
-            text: "Buy Pack ($3.99)", 
-            style: "default",
-            onPress: () => {
-              if (isSimulator) {
-                Alert.alert("Development Mode", "IAP not available in simulator. This would normally start the purchase flow.");
-              } else {
-                handlePurchase(pack);
-              }
-            }
-          },
-          { 
-            text: "Everything Bundle", 
-            style: "default",
-            onPress: () => {
-              if (isSimulator) {
-                Alert.alert("Development Mode", "IAP not available in simulator. This would normally start the Everything Bundle purchase.");
-              } else {
-                handleEverythingBundlePurchase();
-              }
-            }
-          },
-          { 
-            text: "Subscribe", 
-            style: "default",
-            onPress: () => {
-              if (isSimulator) {
-                Alert.alert("Development Mode", "IAP not available in simulator. This would normally start the subscription purchase.");
-              } else {
-                handleSubscriptionPurchaseFromDialog();
-              }
-            }
-          }
-        ]
-      );
-      return;
-    }
-    
-    if (!isDevMode && validationErrors[pack.id]?.length > 0) {
-      Alert.alert(
-        "Pack Validation Errors",
-        `This pack has some issues:\n\n${validationErrors[pack.id].join('\n')}`,
-        [{ text: "OK" }]
-      );
-      return;
-    }
-   
-    try {
-      const stats = await getPackStatistics(pack.id);
-      if (!isDevMode && stats.total === 0) {
+  const handleSelectPack = useCallback(
+    async (pack) => {
+      const isComingSoon = comingSoonPacks.has(pack.id) || pack.enabled === false;
+      if (isComingSoon) {
         Alert.alert(
-          "Pack Not Available",
-          "This pack doesn't have any questions yet.",
-          [{ text: "OK" }]
+          'Coming Soon',
+          `${pack.name} will be available soon! Stay tuned for updates.\n\nTip: Get the Everything Bundle ($49.99) for instant access when it's released, or subscribe ($4.99/month) for unlimited access!`,
+          [
+            { text: 'Maybe Later', style: 'cancel' },
+            { text: 'Everything Bundle', onPress: handleEverythingBundlePurchase },
+            { text: 'Subscribe', onPress: handleSubscriptionPurchaseFromDialog },
+          ]
         );
         return;
       }
-   
-      const animationDuration = Platform.OS === 'android' ? 150 : 200;
-      
-      Animated.timing(fadeAnim, {
-        toValue: 0,
-        duration: animationDuration,
-        useNativeDriver: true
-      }).start(() => {
-        if (isMultiplayerFlow) {
-          const cameFromLobby = route.params?.__fromLobby;
-          
-          if (firebase && firebase.currentRoom) {
-            
-            firebase.updateGameState({
-              gameData: {
-                ...firebase.gameState?.gameData,
-                packName: pack.name,
-                packId: pack.id,
-                packDisplayName: pack.displayName || pack.name
-              }
-            }).then(() => {
-              
-              setTimeout(() => {
-                if (cameFromLobby) {
-                  
-                  navigation.navigate('LobbyScreen', {
-                    selectedPack: pack.id,
-                    packName: pack.displayName || pack.name,
-                    fromPackSelection: true,
-                    _timestamp: Date.now()
-                  });
+
+      const isPremium = TRIVIA_PACKS.Premium.some((p) => p.id === pack.id);
+      const isUnlocked = await revenueCatManager.isPackPurchased(pack.id);
+      const shouldShowValueProp =
+        isPremium && !isUnlocked && !betaMode && (!isDevMode || isSimulatorDev);
+
+      if (shouldShowValueProp) {
+        Alert.alert(
+          `Unlock ${pack.name}`,
+          `Choose how you'd like to access this premium content:\n\nThis Pack Only: $3.99 (yours forever)\nEverything Bundle: $49.99 (all current + future packs forever)\nMonthly Access: $4.99/month (all packs while subscribed)`,
+          [
+            { text: 'Not Now', style: 'cancel' },
+            {
+              text: 'Buy Pack ($3.99)',
+              onPress: () => {
+                if (isSimulatorDev) {
+                  Alert.alert('Development Mode', 'IAP not available in simulator.');
                 } else {
-                  navigation.navigate('LobbyScreen', {
-                    selectedPack: pack.name,
-                    packName: pack.displayName || pack.name,
-                    backgroundMusic: backgroundMusicRef.current
-                  });
+                  handlePurchase(pack);
                 }
-              }, 300);
-            }).catch(error => {
-              Alert.alert('Error', 'Failed to update game with selected pack. Please try again.');
-              
-              if (cameFromLobby) {
-                navigation.navigate('LobbyScreen', {
-                  selectedPack: pack.id,
-                  packName: pack.displayName || pack.name,
-                  fromPackSelection: true,
-                  _timestamp: Date.now()
-                });
-              }
-            });
-          } else {
-            if (cameFromLobby) {
-              navigation.navigate('LobbyScreen', {
-                selectedPack: pack.id,
-                packName: pack.displayName || pack.name,
-                fromPackSelection: true,
-                _timestamp: Date.now()
-              });
-            } else {
-              navigation.navigate('LobbyScreen', {
-                selectedPack: pack.name,
-                packName: pack.displayName || pack.name
-              });
-            }
-          }
-        } else {
-          const navigationConfig = Platform.OS === 'android' 
-            ? { animationEnabled: true }
-            : { animationEnabled: false, detachInactiveScreens: false };
-            
-          navigation.navigate('GameConfirmation', {
-            selectedPack: pack.name,
-            players,
-            gameMode,
-            packId: pack.id,
-            navigationConfig,
-            backgroundMusic: backgroundMusicRef.current
-          });
-        }
-      });
-    } catch (error) {
-      Alert.alert('Error', 'Failed to load pack. Please try again.');
-    }
-  };
-
-  const handleBackPress = () => {
-    
-    if (isMultiplayerFlow) {
-      if (route.params?.__fromLobby) {
-        navigation.goBack();
-      } else {
-        navigation.goBack();
+              },
+            },
+            {
+              text: 'Everything Bundle',
+              onPress: () => {
+                if (isSimulatorDev) {
+                  Alert.alert('Development Mode', 'IAP not available in simulator.');
+                } else {
+                  handleEverythingBundlePurchase();
+                }
+              },
+            },
+            {
+              text: 'Subscribe',
+              onPress: () => {
+                if (isSimulatorDev) {
+                  Alert.alert('Development Mode', 'IAP not available in simulator.');
+                } else {
+                  handleSubscriptionPurchaseFromDialog();
+                }
+              },
+            },
+          ]
+        );
+        return;
       }
-    } else {
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'Home' }],
-      });
-    }
-  };
 
-  const toggleSearch = () => {
-    if (isSearchVisible) {
-      Animated.timing(searchAnimation, {
-        toValue: 0,
-        duration: 200,
-        useNativeDriver: false
-      }).start(() => {
-        setIsSearchVisible(false);
-        setSearchQuery('');
-      });
-    } else {
-      setIsSearchVisible(true);
-      Animated.timing(searchAnimation, {
-        toValue: 1,
-        duration: 200,
-        useNativeDriver: false
-      }).start(() => {
-        searchInputRef.current?.focus();
-      });
-    }
-  };
+      const packErrors = packStats[pack.id]?.validationErrors;
+      if (!isDevMode && packErrors?.length > 0) {
+        Alert.alert('Pack Validation Errors', `This pack has some issues:\n\n${packErrors.join('\n')}`, [
+          { text: 'OK' },
+        ]);
+        return;
+      }
 
-  const searchInputWidth = searchAnimation.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0%', '85%']
-  });
+      try {
+        const stats = await getPackStatistics(pack.id);
+        if (!isDevMode && stats.total === 0) {
+          Alert.alert('Pack Not Available', "This pack doesn't have any questions yet.", [
+            { text: 'OK' },
+          ]);
+          return;
+        }
 
-  const toggleFeaturedSection = () => {
-    setFeaturedSectionCollapsed(prev => !prev);
-    
-    Animated.timing(featuredHeightValue, {
-      toValue: featuredSectionCollapsed ? expandedFeaturedHeight : collapsedFeaturedHeight,
-      duration: 250,
-      useNativeDriver: false
-    }).start();
-  };
+        Animated.timing(fadeAnim, {
+          toValue: 0,
+          duration: Platform.OS === 'android' ? 150 : 200,
+          useNativeDriver: true,
+        }).start(() => {
+          if (isMultiplayerFlow) {
+            if (firebase?.currentRoom) {
+              firebase
+                .updateGameState({
+                  gameData: {
+                    ...firebase.gameState?.gameData,
+                    packName: pack.name,
+                    packId: pack.id,
+                    packDisplayName: pack.displayName || pack.name,
+                  },
+                })
+                .then(() => {
+                  setTimeout(() => navigateToLobbyWithPack(pack), 300);
+                })
+                .catch(() => {
+                  Alert.alert('Error', 'Failed to update game with selected pack. Please try again.');
+                  navigateToLobbyWithPack(pack);
+                });
+            } else {
+              navigateToLobbyWithPack(pack);
+            }
+          } else {
+            const navigationConfig =
+              Platform.OS === 'android'
+                ? { animationEnabled: true }
+                : { animationEnabled: false, detachInactiveScreens: false };
 
-  const handleScroll = (event) => {
-    if (!autoCollapseEnabled || activeTab !== 'Premium') return;
-    
-    const currentOffset = event.nativeEvent.contentOffset.y;
-    const direction = currentOffset > lastScrollPosition ? 'down' : 'up';
-    
-    if (direction === 'down' && currentOffset > 100 && !featuredSectionCollapsed) {
-      setFeaturedSectionCollapsed(true);
-      Animated.timing(featuredHeightValue, {
-        toValue: collapsedFeaturedHeight,
-        duration: 250,
-        useNativeDriver: false
-      }).start();
-    } else if (direction === 'up' && currentOffset < 20 && featuredSectionCollapsed) {
-      setFeaturedSectionCollapsed(false);
-      Animated.timing(featuredHeightValue, {
-        toValue: expandedFeaturedHeight,
-        duration: 250,
-        useNativeDriver: false
-      }).start();
-    }
-    
-    setLastScrollPosition(currentOffset);
-  };
+            navigation.navigate('GameConfirmation', {
+              selectedPack: pack.name,
+              players,
+              gameMode,
+              packId: pack.id,
+              navigationConfig,
+              backgroundMusic: backgroundMusicRef.current,
+            });
+          }
+        });
+      } catch (error) {
+        Alert.alert('Error', 'Failed to load pack. Please try again.');
+      }
+    },
+    [
+      betaMode,
+      comingSoonPacks,
+      fadeAnim,
+      firebase,
+      gameMode,
+      handleEverythingBundlePurchase,
+      handlePurchase,
+      handleSubscriptionPurchaseFromDialog,
+      isDevMode,
+      isMultiplayerFlow,
+      isSimulatorDev,
+      navigateToLobbyWithPack,
+      navigation,
+      packStats,
+      players,
+    ]
+  );
 
-  const toggleViewMode = () => {
-    setViewMode(prev => prev === 'grid' ? 'list' : 'grid');
-  };
-
-  const handleLongPressStart = () => {
+  const handleLongPressStart = useCallback(() => {
     longPressTimer.current = setTimeout(() => {
-      setShowQuestionCounts(prev => !prev);
+      setShowQuestionCounts((prev) => !prev);
       if (Platform.OS === 'ios') {
         const Haptics = require('expo-haptics');
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       }
     }, 5000);
-  };
+  }, []);
 
-  const handleLongPressEnd = () => {
+  const handleLongPressEnd = useCallback(() => {
     if (longPressTimer.current) {
       clearTimeout(longPressTimer.current);
       longPressTimer.current = null;
     }
-  };
+  }, []);
 
-  const showPackDetail = async (pack) => {
-    const isUnlocked = await revenueCatManager.isPackPurchased(pack.id);
-    const isComingSoon = comingSoonPacks.has(pack.id) || pack.enabled === false;
-    
-    const isPremium = TRIVIA_PACKS.Premium.some(p => p.id === pack.id);
-    if (isPremium && !isUnlocked) {
-      setUserInteractionCount(prev => {
-        const newCount = prev + 1;
-        if (newCount === 3 && !subscriptionStatus.isActive && !packStats[PRODUCT_IDS.EVERYTHING_BUNDLE]?.purchased) {
-          setTimeout(() => setShowValueComparison(true), 1000);
-        }
-        return newCount;
-      });
-    }
-    
-    if (backgroundMusicRef.current) {
-      backgroundMusicRef.current.getStatusAsync().then(status => {
-        const wasPlaying = status.isLoaded && status.isPlaying;
-        setSelectedDetailPack({ ...pack, isUnlocked, isComingSoon });
-        setPackDetailVisible(true);
-        
-        if (wasPlaying) {
-          setTimeout(() => {
-            if (backgroundMusicRef.current) {
-              backgroundMusicRef.current.playAsync().catch(() => {});
-            }
-          }, 100);
-        }
-      }).catch(() => {
-        setSelectedDetailPack({ ...pack, isUnlocked, isComingSoon });
-        setPackDetailVisible(true);
-      });
-    } else {
+  const showPackDetail = useCallback(
+    async (pack) => {
+      const isUnlocked = await revenueCatManager.isPackPurchased(pack.id);
+      const isComingSoon = comingSoonPacks.has(pack.id) || pack.enabled === false;
+      const isPremium = TRIVIA_PACKS.Premium.some((p) => p.id === pack.id);
+
+      if (isPremium && !isUnlocked) {
+        setUserInteractionCount((prev) => {
+          const next = prev + 1;
+          if (
+            next === 3 &&
+            !subscriptionStatus.isActive &&
+            !packStats[PRODUCT_IDS.EVERYTHING_BUNDLE]?.purchased
+          ) {
+            setTimeout(() => setShowValueComparison(true), 1000);
+          }
+          return next;
+        });
+      }
+
       setSelectedDetailPack({ ...pack, isUnlocked, isComingSoon });
       setPackDetailVisible(true);
-    }
-  };
+    },
+    [comingSoonPacks, packStats, subscriptionStatus.isActive]
+  );
 
-  const closePackDetail = () => {
+  const closePackDetail = useCallback(() => {
     setPackDetailVisible(false);
-    
-    if (backgroundMusicRef.current) {
-      setTimeout(() => {
-        if (backgroundMusicRef.current) {
-          backgroundMusicRef.current.playAsync().catch(() => {});
-        }
-      }, 100);
-    }
-  };
+  }, []);
 
-  const handleTabChange = useCallback((tab) => {
-    const duration = Platform.OS === 'android' ? 100 : 150;
-    
-    if (tab === 'Premium' && !subscriptionStatus.isActive && !packStats[PRODUCT_IDS.EVERYTHING_BUNDLE]?.purchased) {
-      setUserInteractionCount(prev => {
-        const newCount = prev + 1;
-        if (newCount === 2) {
-          setTimeout(() => {
-            showSmartHint('third_premium_tap');
-          }, 2000);
-        }
-        return newCount;
-      });
-    }
-    
-    Animated.timing(fadeAnim, {
-      toValue: 0,
-      duration: duration,
-      useNativeDriver: true
-    }).start(() => {
-      setActiveTab(tab);
+  const handleTabChange = useCallback(
+    (tab) => {
+      const duration = Platform.OS === 'android' ? 100 : 150;
+
+      if (
+        tab === 'Premium' &&
+        !subscriptionStatus.isActive &&
+        !packStats[PRODUCT_IDS.EVERYTHING_BUNDLE]?.purchased
+      ) {
+        setUserInteractionCount((prev) => {
+          const next = prev + 1;
+          if (next === 2) {
+            setTimeout(() => {
+              showToastMessage(
+                'Loving the premium content? Get all packs with our Everything Bundle ($49.99) or try our monthly subscription ($4.99)!',
+                4000
+              );
+            }, 2000);
+          }
+          return next;
+        });
+      }
+
       Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: duration,
-        useNativeDriver: true
-      }).start();
-    });
-  }, [subscriptionStatus.isActive, packStats]);
-
-  const getDailyFeaturedPacks = useMemo(() => {
-    const today = new Date();
-    const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
-    
-    const availablePacks = visiblePacks.Premium.filter(pack => 
-      !comingSoonPacks.has(pack.id) && pack.enabled !== false
-    );
-    
-    if (availablePacks.length === 0) return [];
-    
-    const shuffledPacks = [...availablePacks].sort((a, b) => {
-      const aHash = (dayOfYear + a.id.charCodeAt(0)) % 1000;
-      const bHash = (dayOfYear + b.id.charCodeAt(0)) % 1000;
-      return aHash - bHash;
-    });
-    
-    return shuffledPacks.slice(0, 4);
-  }, [visiblePacks.Premium, comingSoonPacks]);
+        toValue: 0,
+        duration,
+        useNativeDriver: true,
+      }).start(() => {
+        setActiveTab(tab);
+        Animated.timing(fadeAnim, {
+          toValue: 1,
+          duration,
+          useNativeDriver: true,
+        }).start();
+      });
+    },
+    [fadeAnim, packStats, showToastMessage, subscriptionStatus.isActive]
+  );
 
   const actualFeaturedPacks = useMemo(() => {
-    if (!featuredPackIds || !featuredPackIds.length) {
-      return getDailyFeaturedPacks;
+    const availablePacks = visiblePacks.Premium.filter(
+      (pack) => !comingSoonPacks.has(pack.id) && pack.enabled !== false
+    );
+
+    if (featuredPackIds?.length) {
+      return featuredPackIds
+        .map((id) => availablePacks.find((pack) => pack.id === id))
+        .filter(Boolean);
     }
-    
-    return featuredPackIds
-      .map(id => visiblePacks.Premium.find(pack => pack.id === id))
-      .filter(pack => pack && !comingSoonPacks.has(pack.id) && pack.enabled !== false);
-  }, [featuredPackIds, visiblePacks.Premium, comingSoonPacks, getDailyFeaturedPacks]);
+
+    if (availablePacks.length === 0) return [];
+
+    const now = new Date();
+    const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    return [...availablePacks]
+      .sort(
+        (a, b) =>
+          ((dayOfYear + a.id.charCodeAt(0)) % 1000) - ((dayOfYear + b.id.charCodeAt(0)) % 1000)
+      )
+      .slice(0, 4);
+  }, [comingSoonPacks, featuredPackIds, visiblePacks.Premium]);
 
   const filteredPacks = useMemo(() => {
     let packs = visiblePacks[activeTab] || [];
-    
+
+    if (activeTab === 'Premium' && selectedCategory !== 'All') {
+      packs = packs.filter((pack) => {
+        const isSoon = comingSoonPacks.has(pack.id) || pack.enabled === false;
+        if (selectedCategory === 'Coming Soon') return isSoon;
+        if (isSoon) return false;
+        const normalizedCategory = CATEGORY_FILTERS.some(
+          (c) => c.key === pack.category && c.key !== 'All' && c.key !== 'Coming Soon'
+        )
+          ? pack.category
+          : 'Other';
+        return normalizedCategory === selectedCategory;
+      });
+    }
+
     if (searchQuery.trim() !== '') {
-      packs = packs.filter(pack => 
-        pack.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (pack.tags && pack.tags.some(tag => 
-          tag.toLowerCase().includes(searchQuery.toLowerCase())
-        ))
+      const q = searchQuery.toLowerCase();
+      packs = packs.filter(
+        (pack) =>
+          pack.name.toLowerCase().includes(q) ||
+          pack.tags?.some((tag) => tag.toLowerCase().includes(q))
       );
     }
-    
-    if (sortBy === 'alphabetical') {
-      packs = [...packs].sort((a, b) => {
-        const aPurchased = packStats[a.id]?.purchased || false;
-        const bPurchased = packStats[b.id]?.purchased || false;
-        if (aPurchased && !bPurchased) return -1;
-        if (!aPurchased && bPurchased) return 1;
-        
-        return a.name.localeCompare(b.name);
-      });
-    } else if (sortBy === 'questions') {
-      packs = [...packs].sort((a, b) => {
-        const aPurchased = packStats[a.id]?.purchased || false;
-        const bPurchased = packStats[b.id]?.purchased || false;
-        if (aPurchased && !bPurchased) return -1;
-        if (!aPurchased && bPurchased) return 1;
-        
-        const aCount = packStats[a.id]?.stats?.total || 0;
-        const bCount = packStats[b.id]?.stats?.total || 0;
-        return bCount - aCount;
-      });
-    } else if (sortBy === 'newest') {
-      packs = [...packs].sort((a, b) => {
-        const aPurchased = packStats[a.id]?.purchased || false;
-        const bPurchased = packStats[b.id]?.purchased || false;
-        if (aPurchased && !bPurchased) return -1;
-        if (!aPurchased && bPurchased) return 1;
-        
-        const aDate = a.dateAdded ? new Date(a.dateAdded) : new Date(0);
-        const bDate = b.dateAdded ? new Date(b.dateAdded) : new Date(0);
-        return bDate - aDate;
-      });
-    } else if (sortBy === 'featured') {
-      packs = [...packs].sort((a, b) => {
-        const aPurchased = packStats[a.id]?.purchased || false;
-        const bPurchased = packStats[b.id]?.purchased || false;
-        if (aPurchased && !bPurchased) return -1;
-        if (!aPurchased && bPurchased) return 1;
-        
-        const aFeatured = featuredPackIds.includes(a.id) && !comingSoonPacks.has(a.id);
-        const bFeatured = featuredPackIds.includes(b.id) && !comingSoonPacks.has(b.id);
-        if (aFeatured && !bFeatured) return -1;
-        if (!aFeatured && bFeatured) return 1;
-        
-        return a.name.localeCompare(b.name);
-      });
-    } else if (sortBy === 'purchased') {
-      packs = [...packs].sort((a, b) => {
-        const aPurchased = packStats[a.id]?.purchased || false;
-        const bPurchased = packStats[b.id]?.purchased || false;
-        if (aPurchased && !bPurchased) return -1;
-        if (!aPurchased && bPurchased) return 1;
-        return a.name.localeCompare(b.name);
-      });
-    }
-    
-    return packs;
-  }, [visiblePacks, activeTab, searchQuery, sortBy, packStats, featuredPackIds, comingSoonPacks]);
 
-  const paginatedPacks = useMemo(() => {
-    const endIndex = currentPage * PACKS_PER_PAGE;
-    return filteredPacks.slice(0, endIndex);
-  }, [filteredPacks, currentPage]);
+    return [...packs].sort((a, b) => {
+      const aPurchased = Boolean(packStats[a.id]?.purchased);
+      const bPurchased = Boolean(packStats[b.id]?.purchased);
+      if (aPurchased && !bPurchased) return -1;
+      if (!aPurchased && bPurchased) return 1;
 
-  const showSmartHint = useCallback((context) => {
-    const hints = {
-      'third_premium_tap': "Loving the premium content? Get all packs with our Everything Bundle ($49.99) or try our monthly subscription ($4.99)!",
-      'after_basic_completion': "Ready for more challenge? Premium packs offer deeper topics and tougher questions!",
-      'weekend_special': "Weekend Discovery: Try our monthly subscription to explore all premium content!"
-    };
-    
-    if (hints[context]) {
-      showToastMessage(hints[context], 4000);
-    }
-  }, [showToastMessage]);
+      const aSoon = comingSoonPacks.has(a.id) || a.enabled === false;
+      const bSoon = comingSoonPacks.has(b.id) || b.enabled === false;
+      if (!aSoon && bSoon) return -1;
+      if (aSoon && !bSoon) return 1;
+
+      return a.name.localeCompare(b.name);
+    });
+  }, [activeTab, comingSoonPacks, packStats, searchQuery, selectedCategory, visiblePacks]);
+
+  const paginatedPacks = useMemo(
+    () => filteredPacks.slice(0, currentPage * PACKS_PER_PAGE),
+    [currentPage, filteredPacks]
+  );
+
+  const isEverythingBundlePurchased = Boolean(
+    packStats[PRODUCT_IDS.EVERYTHING_BUNDLE]?.purchased || packStats.everything_bundle?.purchased
+  );
+  const hasFullAccess = subscriptionStatus.isActive || isEverythingBundlePurchased;
 
   const renderValueComparison = useCallback(() => {
-    const hasAnyPurchase = subscriptionStatus.isActive || 
-                          packStats[PRODUCT_IDS.EVERYTHING_BUNDLE]?.purchased ||
-                          Object.values(packStats).some(stat => stat.purchased);
-    
+    const hasAnyPurchase =
+      hasFullAccess || Object.values(packStats).some((stat) => stat.purchased);
+
     if (hasAnyPurchase) return null;
-    
+
     return (
       <View style={styles.valueComparisonCard}>
-        <Text style={styles.valueComparisonTitle}>Choose Your Adventure</Text>
-        
+        <Text style={styles.valueComparisonTitle}>CHOOSE YOUR SHOW PASS</Text>
+
         <View style={styles.valueOption}>
           <View style={styles.valueOptionHeader}>
             <Text style={styles.valueOptionTitle}>Individual Packs</Text>
             <Text style={styles.valueOptionPrice}>$3.99 each</Text>
           </View>
-          <Text style={styles.valueOptionDesc}>• Own forever{'\n'}• Perfect for trying specific topics</Text>
+          <Text style={styles.valueOptionDesc}>
+            • Own forever{'\n'}• Perfect for picking favorite themes
+          </Text>
         </View>
-        
+
         <View style={[styles.valueOption, styles.valueOptionPopular]}>
           <View style={styles.valueOptionHeader}>
             <Text style={styles.valueOptionTitle}>Everything Bundle</Text>
             <Text style={styles.valueOptionPrice}>$49.99 once</Text>
           </View>
-          <Text style={styles.valueOptionDesc}>• All current + future packs forever{'\n'}• Best value for trivia lovers{'\n'}• No monthly fees</Text>
+          <Text style={styles.valueOptionDesc}>
+            • All current + future packs forever{'\n'}• Best value for trivia nights{'\n'}• No monthly fees
+          </Text>
           <View style={styles.popularBadge}>
-            <Text style={styles.popularBadgeText}>MOST POPULAR</Text>
+            <Text style={styles.popularBadgeText}>BEST VALUE</Text>
           </View>
         </View>
-        
+
         <View style={styles.valueOption}>
           <View style={styles.valueOptionHeader}>
-            <Text style={styles.valueOptionTitle}>Monthly Subscription</Text>
+            <Text style={styles.valueOptionTitle}>Monthly All-Access</Text>
             <Text style={styles.valueOptionPrice}>$4.99/month</Text>
           </View>
-          <Text style={styles.valueOptionDesc}>• All packs while subscribed{'\n'}• Great for trying everything{'\n'}• Cancel anytime</Text>
+          <Text style={styles.valueOptionDesc}>
+            • All packs while subscribed{'\n'}• Great for party weekends{'\n'}• Cancel anytime
+          </Text>
         </View>
-        
-        <TouchableOpacity 
+
+        <TouchableOpacity
           style={styles.valueComparisonClose}
           onPress={() => setShowValueComparison(false)}
         >
-          <Ionicons name="close" size={20} color="#666" />
+          <Ionicons name="close" size={20} color={ARCADE.textMuted} />
         </TouchableOpacity>
       </View>
     );
-  }, [subscriptionStatus.isActive, packStats]);
+  }, [hasFullAccess, packStats]);
 
-  const renderCompactPackCard = useCallback((pack) => {
-    const packStat = packStats[pack.id];
-    const isPurchased = packStat?.purchased || false;
-    const isCurrentlyPurchasing = isPurchasing(pack.id);
-    const isComingSoon = comingSoonPacks.has(pack.id) || pack.enabled === false;
-    const totalQuestions = packStat?.stats?.total || 0;
-    
-    return (
-      <TouchableOpacity 
-        key={pack.id}
-        style={[
-          styles.compactPackCard,
-          isPurchased && styles.compactPackCardPurchased,
-          isComingSoon && styles.compactPackCardComingSoon
-        ]}
-        onPress={() => !isCurrentlyPurchasing && showPackDetail(pack)}
-        disabled={isCurrentlyPurchasing}
-      >
-        <ImageBackground 
-          source={pack.image} 
-          style={styles.compactPackImage}
-          imageStyle={{ borderTopLeftRadius: 12, borderTopRightRadius: 12, resizeMode: 'cover' }}
-        >
-          <View style={styles.compactPackOverlay} />
-          
-          {isCurrentlyPurchasing && (
-            <View style={styles.compactPackPurchasing}>
-              <ActivityIndicator size="small" color="#FFD700" />
-            </View>
-          )}
-          
-          {isPurchased && !isComingSoon && (
-            <View style={styles.compactPackPurchasedBadge}>
-              <Ionicons name="checkmark" size={12} color="white" />
-            </View>
-          )}
-          
-          {isComingSoon && (
-            <View style={styles.compactPackComingSoonBadge}>
-              <Text style={styles.compactPackComingSoonText}>SOON</Text>
-            </View>
-          )}
-          
-          {!isPurchased && !isComingSoon && !betaMode && !isDevMode && (
-            <View style={styles.compactPackPriceTag}>
-              <Text style={styles.compactPackPriceText}>{pack.defaultPrice || '$3.99'}</Text>
-            </View>
-          )}
-        </ImageBackground>
-        
-        <View style={styles.compactPackInfo}>
-          <Text style={styles.compactPackName} numberOfLines={1}>{pack.name}</Text>
-          {totalQuestions > 0 && showQuestionCounts && !isComingSoon && (
-            <Text style={styles.compactPackQuestions}>{totalQuestions} Q</Text>
-          )}
-        </View>
-      </TouchableOpacity>
-    );
-  }, [packStats, isPurchasing, comingSoonPacks, showQuestionCounts, betaMode, isDevMode]);
+  const renderCompactFeaturedPack = useCallback(
+    (pack) => {
+      const packStat = packStats[pack.id];
+      const totalQuestions = packStat?.stats?.total || 0;
+      const isPurchased = Boolean(packStat?.purchased);
 
-  const renderCategorySection = useCallback((categoryName, packs, icon) => (
-    <View key={categoryName} style={styles.categorySection}>
-      <TouchableOpacity 
-        style={[
-          styles.categoryHeader,
-          categoryName === 'Coming Soon' && styles.comingSoonCategoryHeader
-        ]}
-        onPress={() => toggleCategory(categoryName)}
-      >
-        <View style={styles.categoryHeaderLeft}>
-          <Text style={styles.categoryIcon}>{icon}</Text>
-          <Text style={[
-            styles.categoryName,
-            categoryName === 'Coming Soon' && styles.comingSoonCategoryName
-          ]}>
-            {categoryName}
-          </Text>
-          <View style={[
-            styles.categoryCount,
-            categoryName === 'Coming Soon' && styles.comingSoonCategoryCount
-          ]}>
-            <Text style={[
-              styles.categoryCountText,
-              categoryName === 'Coming Soon' && styles.comingSoonCategoryCountText
-            ]}>
-              {packs.length}
-            </Text>
-          </View>
-        </View>
-        <Text style={[
-          styles.expandIcon,
-          { transform: [{ rotate: expandedCategories[categoryName] ? '90deg' : '0deg' }] },
-          categoryName === 'Coming Soon' && styles.comingSoonExpandIcon
-        ]}>
-          ▶
-        </Text>
-      </TouchableOpacity>
-      
-      {expandedCategories[categoryName] && (
-        <View style={styles.categoryContent}>
-          {packs.map(pack => renderCompactPackCard(pack))}
-        </View>
-      )}
-    </View>
-  ), [expandedCategories, renderCompactPackCard]);
-
-  const renderCompactFeaturedPack = useCallback((pack) => {
-    const packStat = packStats[pack.id];
-    const totalQuestions = packStat?.stats?.total || 0;
-    const isFeatured = featuredPackIds.includes(pack.id) && !comingSoonPacks.has(pack.id);
-    const isPurchased = packStat?.purchased || false;
-    const isComingSoon = comingSoonPacks.has(pack.id);
-    const isPremium = TRIVIA_PACKS.Premium.some(p => p.id === pack.id);
-    
-    return (
-      <TouchableOpacity 
-        key={pack.id}
-        style={[
-          styles.compactFeaturedPack,
-          { width: (Dimensions.get('window').width / 2) - 28 },
-          isFeatured && styles.compactFeaturedPackHighlighted,
-          isPurchased && isPremium && { borderColor: '#00C853', borderWidth: 1.5 },
-          isComingSoon && { borderColor: '#FF9800', borderWidth: 1.5 }
-        ]}
-        onPress={() => showPackDetail(pack)}
-        onLongPress={() => setSelectedPack(pack)}
-      >
-        <ImageBackground 
-          source={pack.image} 
-          style={styles.compactFeaturedPackImage}
-          imageStyle={{ borderRadius: 12, resizeMode: 'cover' }}
-        >
-          <View style={styles.compactFeaturedPackOverlay} />
-          
-          {isPurchased && isPremium && (
-            <View style={styles.compactFeaturedPackPurchased}>
-              <Ionicons name="checkmark" size={14} color="white" />
-            </View>
-          )}
-          
-          {isFeatured && (
-            <View style={styles.compactFeaturedStar}>
-              <Ionicons name="star" size={16} color="black" />
-            </View>
-          )}
-          
-          {isComingSoon && (
-            <View style={styles.compactComingSoonBadge}>
-              <Text style={styles.compactComingSoonText}>SOON</Text>
-            </View>
-          )}
-          
-          <View style={styles.compactFeaturedTextContainer}>
-            <Text 
-              style={styles.compactFeaturedPackName}
-              numberOfLines={1}
-              ellipsizeMode="tail"
-            >
-              {pack.name}
-            </Text>
-            {totalQuestions > 0 && showQuestionCounts && !isComingSoon && (
-              <Text style={styles.compactFeaturedPackQuestions}>
-                {totalQuestions} Q
-              </Text>
-            )}
-          </View>
-        </ImageBackground>
-      </TouchableOpacity>
-    );
-  }, [packStats, featuredPackIds, showQuestionCounts, comingSoonPacks]);
-
-  const renderPackItem = useCallback(({ item }) => {
-    const packStat = packStats[item.id];
-    const isDisabled = (devModePacksVisible && isDevMode) ? 
-      false : 
-      !packStat?.isAvailable || !item.enabled;
-    
-    const hasErrors = validationErrors[item.id]?.length > 0;
-    const totalQuestions = packStat?.stats?.total || 0;
-    const isPremium = activeTab === 'Premium';
-    const isFeatured = featuredPackIds.includes(item.id) && !comingSoonPacks.has(item.id) && item.enabled !== false;
-    const isPurchased = packStat?.purchased || false;
-    const isCurrentlyPurchasing = isPurchasing(item.id);
-    
-    const isComingSoon = comingSoonPacks.has(item.id) || item.enabled === false;
-    
-    const showPrice = isDevMode || (isPremium && !isPurchased && !betaMode && !isComingSoon);
-   
-    if (viewMode === 'grid') {
       return (
-        <TouchableOpacity 
+        <TouchableOpacity
+          key={pack.id}
+          style={[
+            styles.compactFeaturedPack,
+            { width: featuredCardWidth },
+            isPurchased && styles.compactFeaturedPackOwned,
+          ]}
+          onPress={() => showPackDetail(pack)}
+          activeOpacity={0.85}
+        >
+          <ImageBackground
+            source={pack.image}
+            style={styles.compactFeaturedPackImage}
+            imageStyle={{ borderRadius: 12, resizeMode: 'cover' }}
+          >
+            <View style={styles.compactFeaturedPackOverlay} />
+
+            <View style={styles.compactFeaturedStar}>
+              <Ionicons name="star" size={12} color={ARCADE.bgDeep} />
+            </View>
+
+            {isPurchased ? (
+              <View style={styles.compactFeaturedPackPurchased}>
+                <Ionicons name="checkmark" size={12} color={ARCADE.bgDeep} />
+              </View>
+            ) : !betaMode && !isDevMode ? (
+              <View style={styles.compactFeaturedPricePill}>
+                <Text style={styles.compactFeaturedPriceText}>{pack.defaultPrice || '$3.99'}</Text>
+              </View>
+            ) : null}
+
+            <View style={styles.compactFeaturedTextContainer}>
+              <Text style={styles.compactFeaturedPackName} numberOfLines={1} ellipsizeMode="tail">
+                {pack.name}
+              </Text>
+              {totalQuestions > 0 && showQuestionCounts && (
+                <Text style={styles.compactFeaturedPackQuestions}>{totalQuestions} Q</Text>
+              )}
+            </View>
+          </ImageBackground>
+        </TouchableOpacity>
+      );
+    },
+    [betaMode, featuredCardWidth, isDevMode, packStats, showPackDetail, showQuestionCounts]
+  );
+
+  const renderPackItem = useCallback(
+    ({ item }) => {
+      const packStat = packStats[item.id];
+      const isDisabled =
+        devModePacksVisible && isDevMode ? false : !packStat?.isAvailable || !item.enabled;
+      const errors = packStat?.validationErrors;
+      const hasErrors = Boolean(errors?.length);
+      const totalQuestions = packStat?.stats?.total || 0;
+      const isPremium = activeTab === 'Premium';
+      const isFeatured =
+        featuredPackIds.includes(item.id) && !comingSoonPacks.has(item.id) && item.enabled !== false;
+      const isPurchased = Boolean(packStat?.purchased);
+      const isCurrentlyPurchasing = isPurchasing(item.id);
+      const isComingSoon = comingSoonPacks.has(item.id) || item.enabled === false;
+      const showPrice = isDevMode || (isPremium && !isPurchased && !betaMode && !isComingSoon);
+
+      return (
+        <TouchableOpacity
           style={[
             styles.packItem,
-            { width: itemWidth },
+            { width: cardWidth },
             isDisabled && styles.disabledPack,
             hasErrors && !isDevMode && styles.errorPack,
             isFeatured && styles.featuredPackItem,
             isPurchased && isPremium && styles.purchasedPackItem,
-            isComingSoon && styles.comingSoonPackItem
+            isComingSoon && styles.comingSoonPackItem,
           ]}
           onPress={() => !isDisabled && showPackDetail(item)}
-          onLongPress={() => setSelectedPack(item)}
           disabled={isDisabled || isCurrentlyPurchasing}
-          activeOpacity={0.7}
+          activeOpacity={0.82}
         >
-          <ImageBackground 
-            source={item.image} 
+          <ImageBackground
+            source={item.image}
             style={styles.imageBackground}
             fadeDuration={Platform.OS === 'android' ? 300 : 0}
-            imageStyle={{ borderRadius: 12, resizeMode: 'cover' }}
+            imageStyle={{ borderRadius: 13, resizeMode: 'cover' }}
           >
             <View style={styles.overlay} />
             <View style={styles.textGradient} />
-            
+
+            {/* Top-left signal: Category or Featured star */}
+            {item.category ? (
+              <View style={styles.categoryBadge}>
+                {isFeatured && (
+                  <Ionicons
+                    name="star"
+                    size={10}
+                    color={ARCADE.gold}
+                    style={{ marginRight: 3 }}
+                  />
+                )}
+                <Text style={styles.categoryBadgeText}>{item.category}</Text>
+              </View>
+            ) : isFeatured ? (
+              <View style={styles.featuredStarIndicator}>
+                <Ionicons name="star" size={13} color={ARCADE.gold} />
+              </View>
+            ) : null}
+
+            {/* Top-right single state badge: Owned / Coming Soon / Price / Error */}
+            {hasErrors && !isDevMode ? (
+              <View style={styles.errorIndicator}>
+                <Ionicons name="warning" size={18} color={ARCADE.magenta} />
+              </View>
+            ) : isPurchased && isPremium ? (
+              <View style={styles.purchasedCheckmark}>
+                <Ionicons name="checkmark" size={13} color={ARCADE.bgDeep} />
+              </View>
+            ) : isComingSoon || (isDisabled && !isDevMode) ? (
+              <View style={styles.comingSoonBadge}>
+                <Text style={styles.comingSoonText}>SOON</Text>
+              </View>
+            ) : isPremium && showPrice ? (
+              <View style={styles.priceTagContainer}>
+                <Text style={styles.priceTagText}>{item.defaultPrice || '$3.99'}</Text>
+              </View>
+            ) : null}
+
+            {isCurrentlyPurchasing && (
+              <View style={styles.purchasingOverlay}>
+                <ActivityIndicator size="large" color={ARCADE.gold} />
+                <Text style={styles.purchasingText}>Unlocking...</Text>
+              </View>
+            )}
+
             <View style={styles.packTextContainer}>
-              <Text 
+              <Text
                 style={styles.packText}
-                adjustsFontSizeToFit={true}
-                minimumFontScale={0.6}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
                 numberOfLines={2}
                 ellipsizeMode="tail"
-                allowFontScaling={true}
+                allowFontScaling
                 {...(Platform.OS === 'android' && {
                   textBreakStrategy: 'balanced',
                   includeFontPadding: false,
@@ -1448,316 +1171,195 @@ Monthly Access: $4.99/month (all packs while subscribed)`,
               >
                 {item.name}
               </Text>
+              {packStat?.isAvailable && showQuestionCounts && !isComingSoon && (
+                <Text style={styles.questionCountText}>{`${totalQuestions} Q`}</Text>
+              )}
             </View>
-
-            {isPurchased && isPremium && (
-              <View style={styles.purchasedCheckmark}>
-                <Ionicons name="checkmark" size={16} color="white" />
-              </View>
-            )}
-
-            {isCurrentlyPurchasing && (
-              <View style={styles.purchasingOverlay}>
-                <ActivityIndicator size="large" color="#FFD700" />
-                <Text style={styles.purchasingText}>Purchasing...</Text>
-              </View>
-            )}
-            
-            {packStat && packStat.isAvailable && showQuestionCounts && !isComingSoon && (
-              <View style={styles.packStatsContainer}>
-                <Text style={styles.questionCountText}>
-                  {`${totalQuestions} Questions`}
-                </Text>
-              </View>
-            )}
-   
-            {hasErrors && !isDevMode && (
-              <View style={styles.errorIndicator}>
-                <Ionicons name="warning" size={24} color="#ff4500" />
-              </View>
-            )}
-   
-            {isDisabled && !hasErrors && !isDevMode && !isComingSoon && (
-              <View style={styles.comingSoonBadge}>
-                <Text style={styles.comingSoonText}>Coming Soon</Text>
-              </View>
-            )}
-            
-            {isComingSoon && (
-              <View style={styles.comingSoonBadge}>
-                <Text style={styles.comingSoonText}>Coming Soon</Text>
-              </View>
-            )}
-            
-            {isPremium && showPrice && (
-              <View style={styles.priceTagContainer}>
-                <Text style={styles.priceTagText}>{item.defaultPrice || '$3.99'}</Text>
-                <Text style={styles.priceTagSubtext}>forever</Text>
-              </View>
-            )}
-            
-            {isPremium && !isPurchased && !betaMode && !isDevMode && !isCurrentlyPurchasing && !isComingSoon && (
-              <View style={styles.lockOverlay}>
-                <Ionicons name="lock-closed" size={40} color="#FFD700" />
-              </View>
-            )}
-            
-            {isFeatured && (
-              <View style={styles.featuredStarIndicator}>
-                <Ionicons name="star" size={16} color="#FFD700" />
-              </View>
-            )}
-            
-            {item.category && (
-              <View style={styles.categoryBadge}>
-                <Text style={styles.categoryBadgeText}>{item.category}</Text>
-              </View>
-            )}
-            
           </ImageBackground>
         </TouchableOpacity>
       );
-    } else {
-      return (
-        <TouchableOpacity 
-          style={[
-            styles.packItemList,
-            isDisabled && styles.disabledPack,
-            hasErrors && !isDevMode && styles.errorPackList,
-            isFeatured && styles.featuredPackItemList,
-            isPurchased && isPremium && styles.purchasedPackItemList,
-            isComingSoon && styles.comingSoonPackItemList
-          ]}
-          onPress={() => !isDisabled && showPackDetail(item)}
-          onLongPress={() => setSelectedPack(item)}
-          disabled={isDisabled || isCurrentlyPurchasing}
-          activeOpacity={0.7}
-        >
-          <ImageBackground 
-            source={item.image} 
-            style={styles.listThumbnail}
-            imageStyle={{ borderRadius: 8 }}
-          >
-            <View style={styles.thumbnailOverlay} />
-            
-            {isPremium && !isPurchased && !betaMode && !isDevMode && !isCurrentlyPurchasing && !isComingSoon && (
-              <View style={styles.thumbnailLockOverlay}>
-                <Ionicons name="lock-closed" size={24} color="#FFD700" />
-              </View>
-            )}
+    },
+    [
+      activeTab,
+      betaMode,
+      cardWidth,
+      comingSoonPacks,
+      devModePacksVisible,
+      featuredPackIds,
+      isDevMode,
+      isPurchasing,
+      packStats,
+      showPackDetail,
+      showQuestionCounts,
+    ]
+  );
 
-            {isCurrentlyPurchasing && (
-              <View style={styles.thumbnailPurchasingOverlay}>
-                <ActivityIndicator size="small" color="#FFD700" />
-              </View>
-            )}
-            
-            {isFeatured && (
-              <View style={styles.featuredIndicatorList}>
-                <Ionicons name="star" size={16} color="black" />
-              </View>
-            )}
-            
-            {isPurchased && isPremium && (
-              <View style={styles.purchasedIndicatorList}>
-                <Text style={styles.purchasedIndicatorText}>OWNED</Text>
-              </View>
-            )}
-            
-            {isComingSoon && (
-              <View style={styles.comingSoonIndicatorList}>
-                <Text style={styles.comingSoonIndicatorText}>SOON</Text>
-              </View>
-            )}
-          </ImageBackground>
-          
-          <View style={styles.packInfoList}>
-            <Text 
-              style={styles.packNameList}
-              numberOfLines={1}
-              ellipsizeMode="tail"
-            >
-              {item.name}
-            </Text>
-            
-            <View style={styles.packMetaList}>
-              {item.category && (
-                <View style={styles.categoryBadgeList}>
-                  <Text style={styles.categoryBadgeTextList}>{item.category}</Text>
-                </View>
-              )}
-              
-              {packStat && packStat.isAvailable && showQuestionCounts && !isComingSoon && (
-                <Text style={styles.questionCountTextList}>
-                  {`${totalQuestions} Q`}
-                </Text>
-              )}
-            </View>
-          </View>
-          
-          <View style={styles.listIndicators}>
-            {isPremium && showPrice && !isComingSoon && (
-              <View style={styles.priceTagList}>
-                <Text style={styles.priceTagTextList}>{item.defaultPrice || '$3.99'}</Text>
-                <Text style={styles.priceTagSubtextList}>forever</Text>
-              </View>
-            )}
-            
-            {item.isNew && (
-              <View style={styles.newIndicatorList}>
-                <Text style={styles.newIndicatorTextList}>NEW</Text>
-              </View>
-            )}
-          </View>
-        </TouchableOpacity>
-      );
-    }
-  }, [packStats, validationErrors, devModePacksVisible, isDevMode, itemWidth, activeTab, betaMode, featuredPackIds, viewMode, showQuestionCounts, isPurchasing, comingSoonPacks]);
-
-  const renderPremiumListHeader = useCallback(() => {
+  const renderListHeader = useCallback(() => {
     if (activeTab !== 'Premium') return null;
-    
+
     return (
-      <View style={styles.premiumControls}>
-        <View style={styles.searchContainer}>
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Search packs..."
-            placeholderTextColor="#9CA3AF"
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-          />
-        </View>
+      <View style={styles.premiumHeaderBlock}>
+        {!hasFullAccess && (
+          <View style={styles.compactUpsellBar}>
+            <TouchableOpacity
+              style={[styles.compactUpsellPill, styles.compactBundlePill]}
+              onPress={handleEverythingBundlePurchase}
+              activeOpacity={0.85}
+            >
+              <Ionicons name="sparkles" size={14} color={ARCADE.bgDeep} />
+              <Text style={styles.compactBundlePillText}>All Packs • $49.99</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.compactUpsellPill, styles.compactVipPill]}
+              onPress={handleSubscriptionPurchaseFromDialog}
+              disabled={isLoadingSubscription}
+              activeOpacity={0.85}
+            >
+              <Ionicons name="flash" size={14} color={ARCADE.cyan} />
+              <Text style={styles.compactVipPillText}>VIP • $4.99/mo</Text>
+            </TouchableOpacity>
+          </View>
+        )}
 
         {showValueComparison && renderValueComparison()}
 
-        <Animated.View style={[styles.featuredSection, { height: featuredHeightValue }]}>
-          <TouchableOpacity 
-            style={styles.featuredHeader}
-            onPress={toggleFeaturedSection}
-            activeOpacity={0.8}
-          >
-            <Text style={styles.featuredTitle}>Featured Packs</Text>
-            <Ionicons 
-              name={featuredSectionCollapsed ? "chevron-down" : "chevron-up"} 
-              size={20} 
-              color="#FFD700" 
-            />
-          </TouchableOpacity>
-          
-          {!featuredSectionCollapsed && (
-            <ScrollView 
-              horizontal 
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.featuredScrollContent}
+        {searchQuery.trim() === '' && actualFeaturedPacks.length > 0 && (
+          <View style={styles.featuredSection}>
+            <TouchableOpacity
+              style={styles.featuredHeader}
+              onPress={() => setFeaturedSectionCollapsed((prev) => !prev)}
+              activeOpacity={0.8}
             >
-              {actualFeaturedPacks.map(pack => renderCompactFeaturedPack(pack))}
-            </ScrollView>
-          )}
-        </Animated.View>
+              <View style={styles.featuredTitleRow}>
+                <Ionicons name="sparkles" size={15} color={ARCADE.gold} style={{ marginRight: 6 }} />
+                <Text style={styles.featuredTitle}>FEATURED SPOTLIGHT</Text>
+              </View>
+              <Ionicons
+                name={featuredSectionCollapsed ? 'chevron-down' : 'chevron-up'}
+                size={18}
+                color={ARCADE.gold}
+              />
+            </TouchableOpacity>
 
-        {[
-          { name: 'TV', icon: '📺' },
-          { name: 'Movies', icon: '🎬' },
-          { name: 'Anime', icon: '🌸' },
-          { name: 'Games', icon: '🎮' },
-          { name: 'Books', icon: '📖' },
-          { name: 'Other', icon: '📦' },
-          { name: 'Coming Soon', icon: '🔮' }
-        ].map(({ name, icon }) => {
-          const packs = packsByCategory[name] || [];
-          if (packs.length === 0) return null;
-          
-          return renderCategorySection(name, packs, icon);
-        })}
+            {!featuredSectionCollapsed && (
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.featuredScrollContent}
+              >
+                {actualFeaturedPacks.map(renderCompactFeaturedPack)}
+              </ScrollView>
+            )}
+          </View>
+        )}
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.categoryChipRow}
+        >
+          {CATEGORY_FILTERS.map(({ key, label }) => {
+            const count = categoryCounts[key] || 0;
+            if (key !== 'All' && count === 0) return null;
+            const isActive = selectedCategory === key;
+            return (
+              <TouchableOpacity
+                key={key}
+                style={[styles.categoryChip, isActive && styles.categoryChipActive]}
+                onPress={() => {
+                  setSelectedCategory(key);
+                  setCurrentPage(1);
+                }}
+                activeOpacity={0.8}
+              >
+                <Text style={[styles.categoryChipText, isActive && styles.categoryChipTextActive]}>
+                  {label}
+                </Text>
+                <View style={[styles.categoryChipCount, isActive && styles.categoryChipCountActive]}>
+                  <Text
+                    style={[
+                      styles.categoryChipCountText,
+                      isActive && styles.categoryChipCountTextActive,
+                    ]}
+                  >
+                    {count}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
       </View>
     );
   }, [
-    activeTab, 
-    featuredSectionCollapsed, 
-    featuredHeightValue, 
+    activeTab,
     actualFeaturedPacks,
+    categoryCounts,
+    featuredSectionCollapsed,
+    handleEverythingBundlePurchase,
+    handleSubscriptionPurchaseFromDialog,
+    hasFullAccess,
+    isLoadingSubscription,
+    renderCompactFeaturedPack,
+    renderValueComparison,
     searchQuery,
-    packsByCategory,
-    expandedCategories
+    selectedCategory,
+    showValueComparison,
   ]);
 
-  const renderListHeader = useCallback(() => {
-    if (activeTab === 'Premium') {
-      return renderPremiumListHeader();
-    }
-    return null;
-  }, [activeTab, renderPremiumListHeader]);
-
   const renderListFooter = useCallback(() => {
-    const isEverythingBundlePurchased = packStats[PRODUCT_IDS.EVERYTHING_BUNDLE]?.purchased || 
-                                       packStats['everything_bundle']?.purchased || 
-                                       false;
     const isBundlePurchasing = isPurchasing('everything_bundle');
-    
-    if (activeTab !== 'Premium') {
-      return paginatedPacks.length < filteredPacks.length ? (
+
+    if (paginatedPacks.length < filteredPacks.length) {
+      return (
         <View style={styles.loadMoreContainer}>
-          <ActivityIndicator color="#00ff00" size="small" />
+          <ActivityIndicator color={ARCADE.cyan} size="small" />
           <Text style={styles.loadMoreText}>Loading more packs...</Text>
         </View>
-      ) : (filteredPacks.length === 0 ? (
-        <View style={styles.noResultsContainer}>
-          <Ionicons name="search-outline" size={40} color="#FFD700" />
-          <Text style={styles.noResultsText}>No packs found</Text>
-          <Text style={styles.noResultsSubText}>Try a different search</Text>
-        </View>
-      ) : (
-        <View style={styles.endOfListContainer}>
-          <Text style={styles.endOfListText}>You've seen all available packs</Text>
-        </View>
-      ));
+      );
     }
 
-    if (searchQuery.trim() !== '') {
-      return paginatedPacks.length < filteredPacks.length ? (
-        <View style={styles.loadMoreContainer}>
-          <ActivityIndicator color="#00ff00" size="small" />
-          <Text style={styles.loadMoreText}>Loading more packs...</Text>
+    if (activeTab !== 'Premium') {
+      if (filteredPacks.length === 0) return null;
+      return (
+        <View style={styles.endOfListContainer}>
+          <Text style={styles.endOfListText}>All free stage packs loaded</Text>
         </View>
-      ) : (filteredPacks.length === 0 ? (
-        <View style={styles.noResultsContainer}>
-          <Ionicons name="search-outline" size={40} color="#FFD700" />
-          <Text style={styles.noResultsText}>No packs found</Text>
-          <Text style={styles.noResultsSubText}>Try a different search</Text>
-        </View>
-      ) : null);
+      );
     }
-    
+
     return (
       <View style={styles.everythingBundleContainer}>
         {!subscriptionStatus.isActive && !isEverythingBundlePurchased && (
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.subscriptionButtonLarge}
             onPress={handleSubscriptionPurchaseFromDialog}
             disabled={isLoadingSubscription}
-            activeOpacity={0.8}
+            activeOpacity={0.85}
           >
             <View style={styles.subscriptionBackground}>
               {isLoadingSubscription && (
                 <View style={styles.subscriptionPurchasingOverlay}>
-                  <ActivityIndicator size="large" color="#FFD700" />
+                  <ActivityIndicator size="large" color={ARCADE.gold} />
                   <Text style={styles.subscriptionPurchasingText}>Starting Subscription...</Text>
                 </View>
               )}
-              
+
               <View style={styles.subscriptionContent}>
                 <View style={styles.subscriptionTitleContainer}>
-                  <Text style={styles.subscriptionTitle}>MONTHLY SUBSCRIPTION</Text>
-                  <Text style={styles.subscriptionSubtitle}>All Premium Packs • Cancel Anytime</Text>
-                  <Text style={styles.subscriptionValueProp}>
-                    Perfect for exploring all content
+                  <View style={styles.vipPill}>
+                    <Text style={styles.vipPillText}>ALL-ACCESS PASS</Text>
+                  </View>
+                  <Text style={styles.subscriptionTitle}>MONTHLY VIP</Text>
+                  <Text style={styles.subscriptionSubtitle}>
+                    All Premium Packs • Cancel Anytime
                   </Text>
                 </View>
-                
+
                 <View style={styles.subscriptionPriceContainer}>
                   <Text style={styles.subscriptionPrice}>$4.99</Text>
-                  <Text style={styles.subscriptionSavings}>per month</Text>
+                  <Text style={styles.subscriptionSavings}>/ month</Text>
                 </View>
               </View>
             </View>
@@ -1765,337 +1367,269 @@ Monthly Access: $4.99/month (all packs while subscribed)`,
         )}
 
         {!isEverythingBundlePurchased ? (
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.everythingBundleButton}
             onPress={handleEverythingBundlePurchase}
             disabled={isBundlePurchasing}
-            activeOpacity={0.8}
+            activeOpacity={0.85}
           >
-            <ImageBackground 
+            <ImageBackground
               source={require('../assets/bundle-background.jpg')}
               style={styles.bundleBackground}
-              imageStyle={{ borderRadius: 15 }}
+              imageStyle={{ borderRadius: 16 }}
             >
               <View style={styles.bundleOverlay} />
-              
+
               {isBundlePurchasing && (
                 <View style={styles.bundlePurchasingOverlay}>
-                  <ActivityIndicator size="large" color="#FFD700" />
-                  <Text style={styles.bundlePurchasingText}>Purchasing Bundle...</Text>
+                  <ActivityIndicator size="large" color={ARCADE.gold} />
+                  <Text style={styles.bundlePurchasingText}>Unlocking Bundle...</Text>
                 </View>
               )}
-              
+
               <View style={styles.bundleContent}>
                 <View style={styles.bundleTitleContainer}>
+                  <View style={styles.bestValuePill}>
+                    <Text style={styles.bestValuePillText}>BEST VALUE • LIFETIME</Text>
+                  </View>
                   <Text style={styles.bundleTitle}>EVERYTHING BUNDLE</Text>
-                  <Text style={styles.bundleSubtitle}>All Packs Forever • Best Value</Text>
-                  <Text style={styles.bundleValueProp}>
-                    vs $3.99 each pack or $4.99/month subscription
+                  <Text style={styles.bundleSubtitle}>
+                    Every Current & Future Pack Forever
                   </Text>
                 </View>
-                
+
                 <View style={styles.bundlePriceContainer}>
                   <Text style={styles.bundlePrice}>$49.99</Text>
-                  <Text style={styles.bundleSavings}>One-time!</Text>
+                  <Text style={styles.bundleSavings}>ONE-TIME</Text>
                 </View>
               </View>
             </ImageBackground>
           </TouchableOpacity>
         ) : (
           <View style={styles.everythingBundlePurchasedBar}>
-            <Text style={styles.bundlePurchasedBarText}>Everything Bundle Was Purchased</Text>
+            <Ionicons name="trophy" size={20} color={ARCADE.bgDeep} style={{ marginRight: 8 }} />
+            <Text style={styles.bundlePurchasedBarText}>EVERYTHING BUNDLE UNLOCKED</Text>
           </View>
         )}
       </View>
     );
-  }, [activeTab, paginatedPacks, filteredPacks, searchQuery, packStats, isPurchasing]);
+  }, [
+    activeTab,
+    filteredPacks.length,
+    handleEverythingBundlePurchase,
+    handleSubscriptionPurchaseFromDialog,
+    isEverythingBundlePurchased,
+    isLoadingSubscription,
+    isPurchasing,
+    paginatedPacks.length,
+    subscriptionStatus.isActive,
+  ]);
 
-  const PurchaseDialog = () => {
-    if (!showPurchaseDialog || !pendingProduct) return null;
-    
-    return (
-      <Modal
-        visible={showPurchaseDialog}
-        transparent={true}
-        animationType="fade"
-      >
-        <View style={styles.dialogOverlay}>
-          <View style={styles.purchaseDialog}>
-            <View style={styles.dialogHeader}>
-              <Text style={styles.dialogTitle}>Confirm Purchase</Text>
-              <TouchableOpacity onPress={() => setShowPurchaseDialog(false)}>
-                <Ionicons name="close" size={24} color="#666" />
-              </TouchableOpacity>
-            </View>
-            
-            <View style={styles.productPreview}>
-              <Image source={pendingProduct.image} style={styles.previewImage} />
-              <View style={styles.previewInfo}>
-                <Text style={styles.previewName}>{pendingProduct.name}</Text>
-                <Text style={styles.previewPrice}>{pendingProduct.price}</Text>
-              </View>
-            </View>
-            
-            <View style={styles.purchaseDetails}>
-              <Text style={styles.detailsTitle}>What you'll get:</Text>
-              <View style={styles.benefitsList}>
-                <View style={styles.benefit}>
-                  <Ionicons name="checkmark-circle" size={16} color="#00C853" />
-                  <Text style={styles.benefitText}>
-                    {pendingProduct.id === 'everything_bundle' 
-                      ? 'Permanent access to ALL current + future packs'
-                      : 'Permanent access to this pack'
-                    }
-                  </Text>
-                </View>
-                <View style={styles.benefit}>
-                  <Ionicons name="checkmark-circle" size={16} color="#00C853" />
-                  <Text style={styles.benefitText}>No subscription required</Text>
-                </View>
-                <View style={styles.benefit}>
-                  <Ionicons name="checkmark-circle" size={16} color="#00C853" />
-                  <Text style={styles.benefitText}>Available on all your devices</Text>
-                </View>
-                {pendingProduct.id === 'everything_bundle' && (
-                  <View style={styles.benefit}>
-                    <Ionicons name="checkmark-circle" size={16} color="#00C853" />
-                    <Text style={styles.benefitText}>Future packs included forever</Text>
-                  </View>
-                )}
-              </View>
-            </View>
-            
-            <View style={styles.dialogActions}>
-              <TouchableOpacity 
-                style={styles.cancelDialogButton}
-                onPress={() => setShowPurchaseDialog(false)}
-              >
-                <Text style={styles.cancelDialogText}>Cancel</Text>
-              </TouchableOpacity>
-              
-              <TouchableOpacity 
-                style={styles.confirmButton}
-                onPress={confirmPurchase}
-              >
-                <Text style={styles.confirmButtonText}>Purchase {pendingProduct.price}</Text>
-              </TouchableOpacity>
-            </View>
-            
-            <Text style={styles.securityNote}>
-              Secure payment processed by {Platform.OS === 'ios' ? 'Apple' : 'Google Play'}
-            </Text>
-          </View>
-        </View>
-      </Modal>
-    );
-  };
+  const refreshControl = (
+    <RefreshControl
+      refreshing={refreshing}
+      onRefresh={onRefresh}
+      tintColor={ARCADE.cyan}
+      colors={[ARCADE.cyan]}
+      progressBackgroundColor={Platform.OS === 'android' ? ARCADE.bgSurface : undefined}
+    />
+  );
 
-  const getHeaderTitle = () => {
-    if (gameMode === 'TriviaONLY') {
-      return 'Trivia Packs';
-    } else if (gameMode === 'TriviaDare') {
-      return 'Trivia Packs';
-    }
-    return 'Trivia Packs';
-  };
-   
   return (
-    <ImageBackground 
-      source={require('../assets/gameshow.jpg')} 
+    <ImageBackground
+      source={require('../assets/gameshow.jpg')}
       style={styles.container}
       fadeDuration={Platform.OS === 'android' ? 300 : 0}
     >
+      <View style={styles.stageBackdrop} pointerEvents="none" />
+
       {loading || loadingImages ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator 
-            size="large" 
-            color="#00ff00"
-            style={Platform.OS === 'android' ? { transform: [{ scale: 1.2 }] } : undefined} 
+          <ActivityIndicator
+            size="large"
+            color={ARCADE.cyan}
+            style={Platform.OS === 'android' ? { transform: [{ scale: 1.2 }] } : undefined}
           />
           <Text style={styles.loadingText}>
-            {loadingImages ? "Loading Images..." : "Loading Trivia Packs..."}
+            {loadingImages ? 'Loading Stage Decks...' : 'Tuning Trivia Packs...'}
           </Text>
         </View>
       ) : (
         <Animated.View style={[styles.content, { opacity: fadeAnim }]}>
           <View style={styles.header}>
-            <TouchableOpacity 
+            <TouchableOpacity
               style={styles.backButton}
               onPress={handleBackPress}
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             >
-              <Ionicons name="arrow-back" size={28} color="#FFD700" />
+              <Ionicons name="arrow-back" size={24} color={ARCADE.gold} />
             </TouchableOpacity>
-            
-            {!isSearchVisible ? (
-              <View style={styles.headerTitleContainer}>
-                <TouchableOpacity 
-                  onPressIn={handleLongPressStart}
-                  onPressOut={handleLongPressEnd}
-                  onTouchCancel={handleLongPressEnd}
-                  activeOpacity={1}
-                >
-                  <Text 
-                    style={styles.headerTitle}
-                    numberOfLines={1}
-                    adjustsFontSizeToFit={true}
-                    minimumFontScale={0.8}
-                  >
-                    {getHeaderTitle()}
-                  </Text>
-                  {betaMode && (
-                    <Text style={styles.betaBadgeText}>BETA MODE</Text>
-                  )}
-                  {gameMode && (
-                    <Text style={styles.gameModeSubtitle}>
-                      {gameMode === 'TriviaONLY' ? 'Knowledge Only' : ''}
-                    </Text>
-                  )}
-                </TouchableOpacity>
-              </View>
-            ) : null}
-            
+
+            <View style={styles.headerTitleContainer}>
+              <TouchableOpacity
+                onPressIn={handleLongPressStart}
+                onPressOut={handleLongPressEnd}
+                onTouchCancel={handleLongPressEnd}
+                activeOpacity={1}
+              >
+                <View style={styles.twoToneTitleRow}>
+                  <Text style={styles.headerTitleGold}>TRIVIA </Text>
+                  <Text style={styles.headerTitleCyan}>PACKS</Text>
+                </View>
+                {betaMode && <Text style={styles.betaBadgeText}>BETA MODE</Text>}
+                {gameMode === 'TriviaONLY' && (
+                  <Text style={styles.gameModeSubtitle}>KNOWLEDGE ONLY</Text>
+                )}
+              </TouchableOpacity>
+            </View>
+
             <View style={styles.headerActions}>
               {subscriptionStatus.isActive && (
                 <View style={styles.subscribedLabel}>
-                  <Ionicons name="checkmark-circle" size={16} color="#00C853" style={{ marginRight: 4 }} />
-                  <Text style={styles.subscribedLabelText}>Subscribed</Text>
+                  <Ionicons
+                    name="checkmark-circle"
+                    size={14}
+                    color={ARCADE.mint}
+                    style={{ marginRight: 4 }}
+                  />
+                  <Text style={styles.subscribedLabelText}>VIP</Text>
                 </View>
               )}
             </View>
           </View>
-          
-          {isDevMode && showDevMode && (
+
+          <MarqueeStrip />
+
+          {isDevMode && isSimulatorDev && (
             <View style={styles.devModeContainer}>
               <Text style={styles.devModeContainerText}>
-                Development Mode Active {Platform.OS === 'ios' && __DEV__ ? '(Simulator - IAP Disabled)' : ''}
+                Dev Mode (Simulator - IAP Disabled)
               </Text>
-              <TouchableOpacity 
+              <TouchableOpacity
                 style={styles.devModeButton}
-                onPress={() => setDevModePacksVisible(!devModePacksVisible)}
+                onPress={() => setDevModePacksVisible((prev) => !prev)}
               >
                 <Text style={styles.devModeButtonText}>
-                  {devModePacksVisible ? 'Hide Dev Packs' : 'Show Dev Packs'}
+                  {devModePacksVisible ? 'Hide Dev' : 'Show Dev'}
                 </Text>
               </TouchableOpacity>
-              
-              {Platform.OS === 'ios' && __DEV__ && (
-                <TouchableOpacity 
-                  style={[styles.devModeButton, { marginLeft: 10 }]}
-                  onPress={() => setShowValueComparison(true)}
-                >
-                  <Text style={styles.devModeButtonText}>Test Value Card</Text>
-                </TouchableOpacity>
-              )}
+
+              <TouchableOpacity
+                style={[styles.devModeButton, { marginLeft: 8 }]}
+                onPress={() => setShowValueComparison(true)}
+              >
+                <Text style={styles.devModeButtonText}>Value Card</Text>
+              </TouchableOpacity>
             </View>
           )}
-          
+
           <View style={styles.tabContainerWrapper}>
             <View style={styles.tabContainer}>
-              <TouchableOpacity 
-                style={[
-                  styles.tabButton,
-                  activeTab === 'Basic' ? styles.activeTabButton : {}
-                ]}
+              <TouchableOpacity
+                style={[styles.tabButton, activeTab === 'Basic' && styles.activeBasicTabButton]}
                 onPress={() => handleTabChange('Basic')}
+                activeOpacity={0.85}
               >
-                <Text style={[
-                  styles.tabText,
-                  activeTab === 'Basic' ? styles.activeTabText : {}
-                ]}>Basic Packs</Text>
-                {activeTab === 'Basic' && <View style={styles.tabIndicator} />}
+                <Text
+                  style={[styles.tabText, activeTab === 'Basic' && styles.activeBasicTabText]}
+                >
+                  Basic Packs
+                </Text>
+                {activeTab === 'Basic' && <View style={styles.basicTabIndicator} />}
               </TouchableOpacity>
-              
-              <TouchableOpacity 
+
+              <TouchableOpacity
                 style={[
                   styles.tabButton,
-                  activeTab === 'Premium' ? styles.activeTabButton : {}
+                  activeTab === 'Premium' && styles.activePremiumTabButton,
                 ]}
                 onPress={() => handleTabChange('Premium')}
+                activeOpacity={0.85}
               >
-                <Text style={[
-                  styles.tabText,
-                  activeTab === 'Premium' ? styles.activeTabText : {}
-                ]}>Premium Packs</Text>
-                {activeTab === 'Premium' && <View style={styles.tabIndicator} />}
-                
+                <Text
+                  style={[
+                    styles.tabText,
+                    activeTab === 'Premium' && styles.activePremiumTabText,
+                  ]}
+                >
+                  Premium Packs
+                </Text>
+                {activeTab === 'Premium' && <View style={styles.premiumTabIndicator} />}
+
                 <View style={styles.newBadge}>
-                  <Text style={styles.newBadgeText}>MORE</Text>
+                  <Text style={styles.newBadgeText}>
+                    {visiblePacks.Premium.length > 0 ? `${visiblePacks.Premium.length}` : 'MORE'}
+                  </Text>
                 </View>
               </TouchableOpacity>
             </View>
           </View>
 
-          {activeTab === 'Basic' || searchQuery.trim() !== '' ? (
-            <FlatList
-              ref={flatListRef}
-              data={paginatedPacks}
-              keyExtractor={(item) => `${activeTab}-${item.id}`}
-              renderItem={renderPackItem}
-              numColumns={viewMode === 'grid' ? 2 : 1}
-              key={viewMode === 'grid' ? 'grid' : 'list'}
-              refreshControl={
-                <RefreshControl
-                  refreshing={refreshing}
-                  onRefresh={onRefresh}
-                  tintColor="#00ff00"
-                  colors={["#00ff00"]}
-                  progressBackgroundColor={Platform.OS === 'android' ? '#222222' : undefined}
-                />
+          <View style={styles.searchContainer}>
+            <Ionicons name="search" size={17} color={ARCADE.cyan} style={{ marginRight: 9 }} />
+            <TextInput
+              style={styles.searchInput}
+              placeholder={
+                activeTab === 'Basic' ? 'Search basic packs...' : 'Search premium packs...'
               }
-              initialNumToRender={Platform.OS === 'android' ? 4 : 6}
-              maxToRenderPerBatch={Platform.OS === 'android' ? 2 : 4}
-              windowSize={Platform.OS === 'android' ? 5 : 7}
-              removeClippedSubviews={true}
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={styles.listContent}
-              onEndReached={() => {
-                if (paginatedPacks.length < filteredPacks.length) {
-                  setCurrentPage(prev => prev + 1);
-                }
+              placeholderTextColor={ARCADE.textMuted}
+              value={searchQuery}
+              onChangeText={(text) => {
+                setSearchQuery(text);
+                setCurrentPage(1);
               }}
-              onEndReachedThreshold={0.5}
-              ListHeaderComponent={renderListHeader}
-              onScroll={handleScroll}
-              scrollEventThrottle={16}
-              ListFooterComponent={renderListFooter}
-              ListEmptyComponent={() => (
-                <View style={styles.noResultsContainer}>
-                  <Ionicons name="search-outline" size={40} color="#FFD700" />
-                  <Text style={styles.noResultsText}>No packs found</Text>
-                  <Text style={styles.noResultsSubText}>Try a different search or category</Text>
-                </View>
-              )}
             />
-          ) : (
-            <ScrollView 
-              style={styles.scrollContainer}
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: Platform.OS === 'android' ? 40 : 20 }}
-              refreshControl={
-                <RefreshControl
-                  refreshing={refreshing}
-                  onRefresh={onRefresh}
-                  tintColor="#00ff00"
-                  colors={["#00ff00"]}
-                  progressBackgroundColor={Platform.OS === 'android' ? '#222222' : undefined}
-                />
+            {searchQuery.length > 0 && (
+              <TouchableOpacity
+                onPress={() => {
+                  setSearchQuery('');
+                  setCurrentPage(1);
+                }}
+              >
+                <Ionicons name="close-circle" size={18} color={ARCADE.textMuted} />
+              </TouchableOpacity>
+            )}
+          </View>
+
+          <FlatList
+            data={paginatedPacks}
+            keyExtractor={(item) => `${activeTab}-${item.id}`}
+            renderItem={renderPackItem}
+            numColumns={2}
+            columnWrapperStyle={styles.gridRow}
+            refreshControl={refreshControl}
+            initialNumToRender={Platform.OS === 'android' ? 6 : 8}
+            maxToRenderPerBatch={Platform.OS === 'android' ? 4 : 6}
+            windowSize={Platform.OS === 'android' ? 5 : 7}
+            removeClippedSubviews
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.listContent}
+            onEndReached={() => {
+              if (paginatedPacks.length < filteredPacks.length) {
+                setCurrentPage((prev) => prev + 1);
               }
-            >
-              {renderPremiumListHeader()}
-              {renderListFooter()}
-            </ScrollView>
-          )}
-          
+            }}
+            onEndReachedThreshold={0.5}
+            ListHeaderComponent={renderListHeader}
+            ListFooterComponent={renderListFooter}
+            ListEmptyComponent={
+              <View style={styles.noResultsContainer}>
+                <Ionicons name="search-outline" size={40} color={ARCADE.gold} />
+                <Text style={styles.noResultsText}>No packs found</Text>
+                <Text style={styles.noResultsSubText}>Try a different search or category</Text>
+              </View>
+            }
+          />
+
           <Modal
-            transparent={true}
+            transparent
             visible={packDetailVisible}
             onRequestClose={closePackDetail}
-            animationType="none"
-            hardwareAccelerated={true}
+            animationType="fade"
+            hardwareAccelerated
             presentationStyle="overFullScreen"
           >
-            <TouchableOpacity 
+            <TouchableOpacity
               style={styles.modalBackground}
               activeOpacity={1}
               onPress={closePackDetail}
@@ -2105,96 +1639,73 @@ Monthly Access: $4.99/month (all packs while subscribed)`,
                   {selectedDetailPack && (
                     <>
                       <View style={styles.packDetailHeader}>
-                        <Text style={styles.packDetailTitle}>
-                          {selectedDetailPack.name}
-                        </Text>
-                        <TouchableOpacity onPress={closePackDetail}>
-                          <Ionicons name="close" size={24} color="#FFD700" />
+                        <Text style={styles.packDetailTitle}>{selectedDetailPack.name}</Text>
+                        <TouchableOpacity
+                          onPress={closePackDetail}
+                          style={styles.dialogCloseButton}
+                        >
+                          <Ionicons name="close" size={20} color={ARCADE.gold} />
                         </TouchableOpacity>
                       </View>
-                      
-                      {selectedDetailPack.isUnlocked && (
-                        <View style={{
-                          position: 'absolute',
-                          top: 15,
-                          right: 15,
-                          backgroundColor: '#00C853',
-                          paddingHorizontal: 8,
-                          paddingVertical: 4,
-                          borderRadius: 8,
-                          zIndex: 10,
-                        }}>
-                          <Text style={{
-                            color: 'white',
-                            fontSize: 12,
-                            fontWeight: 'bold',
-                          }}>PURCHASED</Text>
-                        </View>
-                      )}
-                      
-                      {selectedDetailPack.isComingSoon && (
-                        <View style={{
-                          position: 'absolute',
-                          top: 15,
-                          right: 15,
-                          backgroundColor: '#FF9800',
-                          paddingHorizontal: 8,
-                          paddingVertical: 4,
-                          borderRadius: 8,
-                          zIndex: 10,
-                        }}>
-                          <Text style={{
-                            color: 'white',
-                            fontSize: 12,
-                            fontWeight: 'bold',
-                          }}>COMING SOON</Text>
-                        </View>
-                      )}
-                      
-                      <ImageBackground 
+
+                      <ImageBackground
                         source={selectedDetailPack.image}
                         style={styles.packDetailImage}
-                        imageStyle={{ borderRadius: 10 }}
+                        imageStyle={{ borderRadius: 12 }}
                       >
                         <View style={styles.packDetailOverlay} />
-                        
-                        {selectedDetailPack.category && (
-                          <View style={styles.packDetailCategory}>
-                            <Text style={styles.packDetailCategoryText}>
-                              {selectedDetailPack.category}
-                            </Text>
+
+                        <View style={styles.detailBadgeRow}>
+                          <View style={styles.detailBadgeLeftGroup}>
+                            {selectedDetailPack.category && (
+                              <View style={styles.packDetailCategory}>
+                                <Text style={styles.packDetailCategoryText}>
+                                  {selectedDetailPack.category}
+                                </Text>
+                              </View>
+                            )}
+
+                            {featuredPackIds.includes(selectedDetailPack.id) &&
+                              !selectedDetailPack.isComingSoon && (
+                                <View style={styles.packDetailFeatured}>
+                                  <Ionicons name="star" size={13} color={ARCADE.bgDeep} />
+                                </View>
+                              )}
                           </View>
-                        )}
-                        
-                        {TRIVIA_PACKS.Premium.some(p => p.id === selectedDetailPack.id) && 
-                         !selectedDetailPack.isUnlocked && 
-                         !selectedDetailPack.isComingSoon &&
-                         !betaMode && 
-                         !isDevMode && (
-                          <View style={styles.packDetailPrice}>
-                            <Text style={styles.packDetailPriceText}>
-                              {selectedDetailPack.defaultPrice || '$3.99'}
-                            </Text>
-                          </View>
-                        )}
-                        
-                        {featuredPackIds.includes(selectedDetailPack.id) && !selectedDetailPack.isComingSoon && (
-                          <View style={styles.packDetailFeatured}>
-                            <Ionicons name="star" size={18} color="black" />
-                          </View>
-                        )}
+
+                          {selectedDetailPack.isUnlocked ? (
+                            <View style={styles.detailPurchasedBadge}>
+                              <Text style={styles.detailOwnedBadgeText}>OWNED</Text>
+                            </View>
+                          ) : selectedDetailPack.isComingSoon ? (
+                            <View style={styles.detailComingSoonBadge}>
+                              <Text style={styles.detailStatusBadgeText}>COMING SOON</Text>
+                            </View>
+                          ) : TRIVIA_PACKS.Premium.some(
+                              (p) => p.id === selectedDetailPack.id
+                            ) &&
+                            !betaMode &&
+                            !isDevMode ? (
+                            <View style={styles.packDetailPrice}>
+                              <Text style={styles.packDetailPriceText}>
+                                {selectedDetailPack.defaultPrice || '$3.99'}
+                              </Text>
+                            </View>
+                          ) : null}
+                        </View>
                       </ImageBackground>
-                      
+
                       <View style={styles.packDetailInfo}>
                         <Text style={styles.packDetailDescription}>
-                          {selectedDetailPack.description || 
-                            `Test your knowledge with this exciting ${selectedDetailPack.category || 'trivia'} pack! Challenge your friends or play solo.`
-                          }
+                          {selectedDetailPack.description ||
+                            `Test your knowledge with this exciting ${
+                              selectedDetailPack.category || 'trivia'
+                            } pack! Challenge your friends or play solo.`}
                         </Text>
                       </View>
-                      
+
                       {selectedDetailPack.isComingSoon ? (
-                        <TouchableOpacity 
+                        <TouchableOpacity
                           style={styles.comingSoonButton}
                           onPress={() => {
                             closePackDetail();
@@ -2202,13 +1713,13 @@ Monthly Access: $4.99/month (all packs while subscribed)`,
                           }}
                         >
                           <Text style={styles.comingSoonButtonText}>Get Everything Bundle</Text>
-                          <Ionicons name="gift" size={24} color="white" />
+                          <Ionicons name="gift" size={22} color={ARCADE.bgDeep} />
                         </TouchableOpacity>
-                      ) : TRIVIA_PACKS.Premium.some(p => p.id === selectedDetailPack.id) && 
-                       !selectedDetailPack.isUnlocked && 
-                       !betaMode && 
-                       !isDevMode ? (
-                        <TouchableOpacity 
+                      ) : TRIVIA_PACKS.Premium.some((p) => p.id === selectedDetailPack.id) &&
+                        !selectedDetailPack.isUnlocked &&
+                        !betaMode &&
+                        !isDevMode ? (
+                        <TouchableOpacity
                           style={styles.purchasePackButton}
                           onPress={() => {
                             closePackDetail();
@@ -2218,40 +1729,30 @@ Monthly Access: $4.99/month (all packs while subscribed)`,
                         >
                           {isPurchasing(selectedDetailPack.id) ? (
                             <>
-                              <ActivityIndicator size="small" color="white" />
+                              <ActivityIndicator size="small" color={ARCADE.bgDeep} />
                               <Text style={styles.purchasePackButtonText}>Purchasing...</Text>
                             </>
                           ) : (
                             <>
-                              <Text style={styles.purchasePackButtonText}>Purchase</Text>
-                              <Ionicons name="pricetag" size={24} color="white" />
+                              <Text style={styles.purchasePackButtonText}>
+                                Unlock Pack ({selectedDetailPack.defaultPrice || '$3.99'})
+                              </Text>
+                              <Ionicons name="sparkles" size={20} color={ARCADE.bgDeep} />
                             </>
                           )}
                         </TouchableOpacity>
                       ) : (
-                        <TouchableOpacity 
-                          style={[
-                            styles.playPackButton,
-                            selectedDetailPack.isUnlocked && {
-                              borderColor: '#00C853',
-                              borderWidth: 2,
-                            }
-                          ]}
+                        <TouchableOpacity
+                          style={styles.playPackButton}
                           onPress={() => {
-                            if (backgroundMusicRef.current) {
-                              backgroundMusicRef.current.playAsync().catch(() => {});
-                            }
-                            
-                            setTimeout(() => {
-                              closePackDetail();
-                              handleSelectPack(selectedDetailPack);
-                            }, 50);
+                            closePackDetail();
+                            handleSelectPack(selectedDetailPack);
                           }}
                         >
                           <Text style={styles.playPackButtonText}>
-                            {selectedDetailPack.isUnlocked ? "Start Game" : "Play Free Pack"}
+                            {selectedDetailPack.isUnlocked ? 'START SHOW' : 'PLAY FREE PACK'}
                           </Text>
-                          <Ionicons name="play" size={24} color="black" />
+                          <Ionicons name="play" size={22} color={ARCADE.bgDeep} />
                         </TouchableOpacity>
                       )}
                     </>
@@ -2261,7 +1762,15 @@ Monthly Access: $4.99/month (all packs while subscribed)`,
             </TouchableOpacity>
           </Modal>
 
-          <PurchaseDialog />
+          <PurchaseDialog
+            visible={showPurchaseDialog}
+            product={pendingProduct}
+            onClose={() => {
+              setPendingProduct(null);
+              setShowPurchaseDialog(false);
+            }}
+            onConfirm={confirmPurchase}
+          />
 
           {showToast && (
             <Animated.View style={styles.toastContainer}>
@@ -2277,10 +1786,14 @@ Monthly Access: $4.99/month (all packs while subscribed)`,
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 20,
-    backgroundColor: 'rgba(0,0,0,0.7)', // Darker background for better contrast
+    paddingHorizontal: 16,
+    backgroundColor: ARCADE.bgDeep,
     paddingTop: Platform.OS === 'android' ? 30 : 50,
-    paddingBottom: Platform.OS === 'android' ? 40 : 20,
+    paddingBottom: Platform.OS === 'android' ? 28 : 16,
+  },
+  stageBackdrop: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(18, 8, 46, 0.85)',
   },
   loadingContainer: {
     flex: 1,
@@ -2288,9 +1801,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   loadingText: {
-    color: '#fff',
-    fontSize: 18,
-    marginTop: 10,
+    color: ARCADE.cyan,
+    fontSize: 17,
+    fontWeight: '700',
+    marginTop: 12,
+    letterSpacing: 0.5,
     textAlign: 'center',
   },
   content: {
@@ -2300,54 +1815,67 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 15,
+    marginBottom: 10,
     position: 'relative',
-    height: 50,
+    height: 48,
   },
   backButton: {
     position: 'absolute',
     left: 0,
     zIndex: 10,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    borderRadius: 20,
-    padding: 8,
-    borderWidth: 2,
-    borderColor: '#FFD700',
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 14,
+    padding: 9,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+    shadowColor: ARCADE.gold,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.45,
+    shadowRadius: 6,
+    elevation: 4,
   },
   headerTitleContainer: {
     flex: 1,
     alignItems: 'center',
-    paddingHorizontal: 60,
+    paddingHorizontal: 56,
   },
-  headerTitle: {
-    fontSize: Platform.OS === 'android' ? 20 : 22,
-    color: '#FFD700',
-    fontWeight: 'bold',
-    textShadowColor: 'rgba(0, 0, 0, 0.75)',
-    textShadowOffset: { width: 2, height: 2 },
-    textShadowRadius: 5,
-    letterSpacing: 1,
-    textAlign: 'center',
+  twoToneTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerTitleGold: {
+    fontSize: Platform.OS === 'android' ? 21 : 23,
+    color: ARCADE.gold,
+    fontWeight: '900',
+    letterSpacing: 1.4,
+    textShadowColor: 'rgba(255, 215, 0, 0.45)',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 8,
+  },
+  headerTitleCyan: {
+    fontSize: Platform.OS === 'android' ? 21 : 23,
+    color: ARCADE.cyan,
+    fontWeight: '900',
+    letterSpacing: 1.4,
+    textShadowColor: 'rgba(0, 229, 255, 0.55)',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 8,
   },
   betaBadgeText: {
-    color: '#00C853',
-    fontSize: 14,
+    color: ARCADE.mint,
+    fontSize: 11,
     textAlign: 'center',
-    fontWeight: 'bold',
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 1,
+    fontWeight: '800',
+    letterSpacing: 1,
   },
   gameModeSubtitle: {
-    color: '#FFD700',
-    fontSize: 12,
+    color: ARCADE.magenta,
+    fontSize: 11,
     textAlign: 'center',
-    fontWeight: '600',
-    opacity: 0.8,
+    fontWeight: '800',
+    letterSpacing: 1.2,
     marginTop: 2,
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 1,
   },
   headerActions: {
     flexDirection: 'row',
@@ -2356,243 +1884,212 @@ const styles = StyleSheet.create({
     zIndex: 10,
     alignItems: 'center',
   },
-  // NEW: Subscribed label styles
   subscribedLabel: {
-    backgroundColor: 'rgba(0, 200, 83, 0.2)',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
+    backgroundColor: 'rgba(0, 245, 160, 0.16)',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 12,
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#00C853',
-    minWidth: 85,
-    maxHeight: 28,
-    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: ARCADE.mint,
   },
   subscribedLabelText: {
-    color: '#00C853',
-    fontWeight: 'bold',
+    color: ARCADE.mint,
+    fontWeight: '900',
     fontSize: 11,
+    letterSpacing: 0.8,
   },
-  headerIconButton: {
-    padding: 8,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    borderRadius: 20,
+  marqueeStrip: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    marginBottom: 10,
+    backgroundColor: 'rgba(27, 13, 66, 0.85)',
+    borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#FFD700',
-    marginLeft: 10,
+    borderColor: 'rgba(255, 215, 0, 0.28)',
   },
-  headerIconButtonActive: {
-    backgroundColor: 'rgba(0, 180, 0, 0.6)',
+  marqueeBulb: {
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.9,
+    shadowRadius: 4,
+    elevation: 3,
   },
   tabContainerWrapper: {
-    marginBottom: 15,
-    marginTop: 5,
+    marginBottom: 10,
   },
   tabContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    borderRadius: 20,
-    padding: 3,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
-    marginHorizontal: 20,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 16,
+    padding: 4,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.35)',
   },
   tabButton: {
     flex: 1,
     alignItems: 'center',
     paddingVertical: Platform.OS === 'android' ? 8 : 10,
     position: 'relative',
-    borderRadius: 17,
+    borderRadius: 12,
   },
-  activeTabButton: {
-    backgroundColor: 'rgba(0, 255, 0, 0.2)',
+  activeBasicTabButton: {
+    backgroundColor: 'rgba(0, 229, 255, 0.18)',
+    borderWidth: 1,
+    borderColor: ARCADE.cyan,
+  },
+  activePremiumTabButton: {
+    backgroundColor: 'rgba(255, 46, 147, 0.22)',
+    borderWidth: 1,
+    borderColor: ARCADE.magenta,
   },
   tabText: {
-    fontSize: Platform.OS === 'android' ? 16 : 18,
-    color: 'white',
-    fontWeight: 'bold',
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 3,
+    fontSize: Platform.OS === 'android' ? 14.5 : 15.5,
+    color: ARCADE.textMuted,
+    fontWeight: '800',
+    letterSpacing: 0.4,
   },
-  activeTabText: {
-    color: '#00ff00',
-    textShadowColor: 'rgba(0, 0, 0, 0.7)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 5,
+  activeBasicTabText: {
+    color: ARCADE.cyan,
   },
-  tabIndicator: {
+  activePremiumTabText: {
+    color: ARCADE.gold,
+  },
+  basicTabIndicator: {
     position: 'absolute',
-    bottom: -3,
-    width: '50%',
-    height: 3,
-    backgroundColor: '#00ff00',
-    borderRadius: 1.5,
+    bottom: 2,
+    width: '34%',
+    height: 2.5,
+    backgroundColor: ARCADE.cyan,
+    borderRadius: 2,
+  },
+  premiumTabIndicator: {
+    position: 'absolute',
+    bottom: 2,
+    width: '34%',
+    height: 2.5,
+    backgroundColor: ARCADE.magenta,
+    borderRadius: 2,
   },
   newBadge: {
     position: 'absolute',
-    top: -8,
+    top: -7,
     right: 8,
-    backgroundColor: '#FF4500',
-    borderRadius: 6,
-    paddingHorizontal: 4,
-    paddingVertical: 1,
+    backgroundColor: ARCADE.magenta,
+    borderRadius: 8,
+    paddingHorizontal: 6,
+    paddingVertical: 1.5,
+    borderWidth: 1,
+    borderColor: ARCADE.gold,
   },
   newBadgeText: {
-    color: 'white',
+    color: ARCADE.textPrimary,
     fontSize: 9,
-    fontWeight: 'bold',
-  },
-  scrollContainer: {
-    flex: 1,
-  },
-  
-  // NEW: Premium controls and organization styles
-  premiumControls: {
-    marginBottom: 15,
-    paddingBottom: Platform.OS === 'android' ? 20 : 10,
+    fontWeight: '900',
+    letterSpacing: 0.5,
   },
   searchContainer: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    borderRadius: 25,
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-    marginBottom: 15,
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 14,
+    paddingHorizontal: 13,
+    paddingVertical: Platform.OS === 'android' ? 7 : 10,
+    marginBottom: 12,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.42)',
   },
   searchInput: {
-    color: 'white',
-    fontSize: 16,
+    flex: 1,
+    color: ARCADE.textPrimary,
+    fontSize: 15,
+    fontWeight: '600',
   },
-  categoryScrollContent: {
-    paddingVertical: 5,
-    paddingHorizontal: 5,
+  premiumHeaderBlock: {
+    marginBottom: 8,
   },
-  categoryChip: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    paddingHorizontal: 15,
-    paddingVertical: 8,
-    borderRadius: 20,
-    marginRight: 10,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.4)',
+  compactUpsellBar: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 12,
+  },
+  compactUpsellPill: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 9,
+    paddingHorizontal: 10,
+    borderRadius: 12,
   },
-  categoryChipActive: {
-    backgroundColor: 'rgba(0, 180, 0, 0.7)',
-    borderColor: 'white',
+  compactBundlePill: {
+    backgroundColor: ARCADE.gold,
   },
-  categoryChipText: {
-    color: 'white',
-    fontWeight: 'bold',
-    fontSize: 14,
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+  compactBundlePillText: {
+    color: ARCADE.bgDeep,
+    fontSize: 12.5,
+    fontWeight: '900',
+    letterSpacing: 0.3,
   },
-  categoryChipTextActive: {
-    color: 'white',
+  compactVipPill: {
+    backgroundColor: ARCADE.bgElevated,
+    borderWidth: 1.5,
+    borderColor: ARCADE.cyan,
   },
-  
-  sortContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 10,
-    marginBottom: 10,
-    paddingHorizontal: 5,
+  compactVipPillText: {
+    color: ARCADE.cyan,
+    fontSize: 12.5,
+    fontWeight: '900',
+    letterSpacing: 0.3,
   },
-  sortLabel: {
-    color: 'white',
-    fontSize: 14,
-    marginRight: 10,
-    fontWeight: 'bold',
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  sortButtonsContainer: {
-    flexDirection: 'row',
-    paddingRight: 10,
-  },
-  sortButton: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 15,
-    marginRight: 8,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.4)',
-  },
-  sortButtonActive: {
-    backgroundColor: 'rgba(0, 186, 0, 0.8)',
-    borderColor: 'white',
-  },
-  sortButtonText: {
-    color: 'white',
-    fontSize: 13,
-    fontWeight: 'bold',
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 1,
-  },
-  sortButtonTextActive: {
-    color: 'white',
-  },
-  
   featuredSection: {
-    marginBottom: 15,
-    overflow: 'hidden',
+    marginBottom: 12,
+    backgroundColor: 'rgba(27, 13, 66, 0.78)',
+    borderRadius: 15,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 215, 0, 0.38)',
   },
   featuredHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 5,
-    paddingVertical: 8,
+    paddingHorizontal: 2,
+    paddingVertical: 6,
+  },
+  featuredTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   featuredTitle: {
-    color: '#FFD700',
-    fontSize: 18,
-    fontWeight: 'bold',
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 5,
+    color: ARCADE.gold,
+    fontSize: 13.5,
+    fontWeight: '900',
+    letterSpacing: 1.1,
   },
   featuredScrollContent: {
-    paddingLeft: 5,
-    paddingRight: 5,
-    paddingBottom: 10,
+    paddingTop: 4,
+    paddingBottom: 6,
   },
-  
   compactFeaturedPack: {
-    width: '45%',
-    height: 95,
-    marginRight: 11,
-    marginBottom: 5,
+    height: 92,
+    marginRight: 10,
     borderRadius: 12,
     overflow: 'hidden',
-    borderWidth: 2,
-    borderColor: 'rgba(255, 215, 0, 0.6)',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#FFD700',
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.4,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 4,
-      }
-    }),
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
   },
-  compactFeaturedPackHighlighted: {
-    borderColor: '#FFD700',
-    borderWidth: 3,
+  compactFeaturedPackOwned: {
+    borderColor: ARCADE.mint,
   },
   compactFeaturedPackImage: {
     width: '100%',
@@ -2601,456 +2098,154 @@ const styles = StyleSheet.create({
   },
   compactFeaturedPackOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+    backgroundColor: 'rgba(18, 8, 46, 0.22)',
   },
   compactFeaturedStar: {
     position: 'absolute',
-    top: 8,
-    left: 8,
-    backgroundColor: 'rgba(255, 215, 0, 0.9)',
-    borderRadius: 12,
+    top: 7,
+    left: 7,
+    backgroundColor: ARCADE.gold,
+    borderRadius: 10,
     padding: 3,
   },
-  compactComingSoonBadge: {
+  compactFeaturedPricePill: {
     position: 'absolute',
-    top: 8,
-    right: 8,
-    backgroundColor: 'rgba(255, 152, 0, 0.9)',
-    borderRadius: 8,
+    top: 7,
+    right: 7,
+    backgroundColor: ARCADE.gold,
+    borderRadius: 7,
     paddingHorizontal: 6,
     paddingVertical: 2,
   },
-  compactComingSoonText: {
-    color: 'white',
+  compactFeaturedPriceText: {
+    color: ARCADE.bgDeep,
     fontSize: 10,
-    fontWeight: 'bold',
+    fontWeight: '900',
   },
   compactFeaturedTextContainer: {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    padding: 2,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    backgroundColor: 'rgba(18, 8, 46, 0.9)',
   },
   compactFeaturedPackName: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
-    marginBottom: 1,
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+    color: ARCADE.textPrimary,
+    fontSize: 13.5,
+    fontWeight: '800',
   },
   compactFeaturedPackQuestions: {
-    color: '#00ff00',
-    fontSize: 12,
-    fontWeight: 'bold',
+    color: ARCADE.mint,
+    fontSize: 10.5,
+    fontWeight: '800',
   },
   compactFeaturedPackPurchased: {
     position: 'absolute',
-    top: 8,
-    right: 8,
-    backgroundColor: 'rgba(0,200,83,0.9)',
+    top: 7,
+    right: 7,
+    backgroundColor: ARCADE.mint,
     borderRadius: 10,
-    width: 20, 
-    height: 20,
+    width: 19,
+    height: 19,
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 3,
   },
-
-  // NEW: Category section styles
-  categorySection: {
-    marginBottom: 20,
+  categoryChipRow: {
+    paddingBottom: 8,
+    gap: 8,
   },
-  categoryHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    padding: 15,
-    borderRadius: 15,
-    marginBottom: 10,
-    borderWidth: 1,
-    borderColor: '#FFD700',
-  },
-  // NEW: Special styling for Coming Soon category
-  comingSoonCategoryHeader: {
-    backgroundColor: 'rgba(255, 152, 0, 0.2)',
-    borderColor: '#FF9800',
-  },
-  comingSoonCategoryName: {
-    color: '#FF9800',
-  },
-  comingSoonCategoryCount: {
-    backgroundColor: '#FF9800',
-  },
-  comingSoonCategoryCountText: {
-    color: 'white',
-  },
-  comingSoonExpandIcon: {
-    color: '#FF9800',
-  },
-  categoryHeaderLeft: {
+  categoryChip: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: ARCADE.bgSurface,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: 999,
+    borderWidth: 1.5,
+    borderColor: 'rgba(196, 181, 253, 0.35)',
+    gap: 6,
   },
-  categoryIcon: {
-    fontSize: 20,
-    marginRight: 12,
+  categoryChipActive: {
+    backgroundColor: 'rgba(0, 229, 255, 0.2)',
+    borderColor: ARCADE.cyan,
   },
-  categoryName: {
-    color: '#FFD700',
-    fontSize: 18,
-    fontWeight: 'bold',
+  categoryChipText: {
+    color: ARCADE.textMuted,
+    fontSize: 13,
+    fontWeight: '800',
   },
-  categoryCount: {
-    backgroundColor: '#FFD700',
-    borderRadius: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    marginLeft: 8,
+  categoryChipTextActive: {
+    color: ARCADE.textPrimary,
   },
-  categoryCountText: {
-    color: 'black',
-    fontSize: 12,
-    fontWeight: 'bold',
-  },
-  expandIcon: {
-    color: '#FFD700',
-    fontSize: 18,
-  },
-  categoryContent: {
-    paddingLeft: 8,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-  },
-
-  // NEW: Compact pack card styles
-  compactPackCard: {
-    width: (Dimensions.get('window').width - 70) / 2,
-    marginBottom: 10,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.4)',
-    overflow: 'hidden',
-  },
-  compactPackCardPurchased: {
-    borderColor: '#00C853',
-    borderWidth: 2,
-  },
-  compactPackCardComingSoon: {
-    borderColor: '#FF9800',
-    borderWidth: 2,
-  },
-  compactPackImage: {
-    width: '100%',
-    height: 80,
-    position: 'relative',
-  },
-  compactPackOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
-  },
-  compactPackPurchasing: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 5,
-  },
-  compactPackPurchasedBadge: {
-    position: 'absolute',
-    top: 5,
-    right: 5,
-    backgroundColor: '#00C853',
-    borderRadius: 8,
-    width: 16,
-    height: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 3,
-  },
-  compactPackComingSoonBadge: {
-    position: 'absolute',
-    top: 5,
-    right: 5,
-    backgroundColor: '#FF9800',
-    borderRadius: 6,
-    paddingHorizontal: 4,
-    paddingVertical: 2,
-    zIndex: 3,
-  },
-  compactPackComingSoonText: {
-    color: 'white',
-    fontSize: 8,
-    fontWeight: 'bold',
-  },
-  compactPackPriceTag: {
-    position: 'absolute',
-    top: 5,
-    right: 5,
-    backgroundColor: '#FFD700',
-    borderRadius: 6,
-    paddingHorizontal: 4,
-    paddingVertical: 2,
-    zIndex: 2,
-  },
-  compactPackPriceText: {
-    color: 'black',
-    fontSize: 10,
-    fontWeight: 'bold',
-  },
-  compactPackInfo: {
-    padding: 8,
-  },
-  compactPackName: {
-    color: 'white',
-    fontSize: 12,
-    fontWeight: 'bold',
-    marginBottom: 2,
-  },
-  compactPackQuestions: {
-    color: '#00ff00',
-    fontSize: 10,
-    fontWeight: 'bold',
-  },
-
-  // Load more section
-  loadMoreContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingVertical: 20,
-  },
-  loadMoreText: {
-    color: '#00ff00',
-    marginLeft: 10,
-    fontSize: 16,
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  
-  // Empty results state
-  noResultsContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-    marginTop: 40,
-  },
-  noResultsText: {
-    color: '#FFD700',
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginTop: 10,
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 3,
-  },
-  noResultsSubText: {
-    color: 'white',
-    fontSize: 16,
-    marginTop: 5,
-    textAlign: 'center',
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  
-  // End of list
-  endOfListContainer: {
-    padding: 20,
-    alignItems: 'center',
-  },
-  endOfListText: {
-    color: 'rgba(255, 255, 255, 0.7)',
-    fontSize: 14,
-    fontStyle: 'italic',
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  
-  // Purchased pack styles for grid view
-  purchasedPackItem: {
-    borderColor: '#00C853',
-    borderWidth: 2,
-    shadowColor: '#00C853',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.5,
-    shadowRadius: 5,
-    elevation: 6,
-  },
-
-  // Purchased pack styles for list view
-  purchasedPackItemList: {
-    borderLeftColor: '#00C853',
-    borderLeftWidth: 3,
-  },
-
-  // Coming soon pack styles
-  comingSoonPackItem: {
-    borderColor: '#FF9800',
-    borderWidth: 2,
-    shadowColor: '#FF9800',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.5,
-    shadowRadius: 5,
-    elevation: 6,
-  },
-
-  comingSoonPackItemList: {
-    borderLeftColor: '#FF9800',
-    borderLeftWidth: 3,
-  },
-
-  // Checkmark badge for grid view purchased packs
-  purchasedCheckmark: {
-    position: 'absolute',
-    top: 8,
-    right: 8,
-    backgroundColor: 'rgba(0,200,83,0.9)',
-    borderRadius: 12,
-    width: 24, 
-    height: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 3,
-  },
-
-  // "OWNED" badge for list view purchased packs
-  purchasedIndicatorList: {
-    position: 'absolute',
-    top: 10,
-    right: 10,
-    backgroundColor: '#00C853',
+  categoryChipCount: {
+    backgroundColor: ARCADE.bgElevated,
+    borderRadius: 999,
     paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderRadius: 4,
-    zIndex: 2,
+    paddingVertical: 1,
   },
-  purchasedIndicatorText: {
-    color: 'white',
-    fontSize: 10,
-    fontWeight: 'bold',
+  categoryChipCountActive: {
+    backgroundColor: ARCADE.cyan,
   },
-
-  // Coming soon indicators
-  comingSoonIndicatorList: {
-    position: 'absolute',
-    top: 10,
-    right: 10,
-    backgroundColor: '#FF9800',
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderRadius: 4,
-    zIndex: 2,
+  categoryChipCountText: {
+    color: ARCADE.textMuted,
+    fontSize: 11,
+    fontWeight: '900',
   },
-  comingSoonIndicatorText: {
-    color: 'white',
-    fontSize: 10,
-    fontWeight: 'bold',
+  categoryChipCountTextActive: {
+    color: ARCADE.bgDeep,
   },
-
-  // Purchasing overlay styles
-  purchasingOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 5,
+  gridRow: {
+    justifyContent: 'space-between',
+    marginBottom: 12,
   },
-  purchasingText: {
-    color: '#FFD700',
-    fontSize: 16,
-    fontWeight: 'bold',
-    marginTop: 10,
-    textAlign: 'center',
-  },
-  thumbnailPurchasingOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 5,
-    borderRadius: 8,
-  },
-  bundlePurchasingOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 5,
-    borderRadius: 15,
-  },
-  bundlePurchasingText: {
-    color: '#FFD700',
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginTop: 15,
-    textAlign: 'center',
-  },
-
-  // Toast and status styles
-  toastContainer: {
-    position: 'absolute',
-    top: 100,
-    left: 20,
-    right: 20,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-    paddingHorizontal: 15,
-    paddingVertical: 10,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    zIndex: 10000,
-  },
-  toastText: {
-    color: '#FFD700',
-    fontSize: 16,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  
-  // Grid view styles
   listContent: {
     paddingBottom: Platform.OS === 'android' ? 40 : 20,
   },
   packItem: {
-    flex: 0.5,
-    margin: 8,
-    borderRadius: 12,
+    borderRadius: 14,
     overflow: 'hidden',
-    borderWidth: 2,
-    borderColor: 'rgba(255, 255, 255, 0.9)',
-    height: 160,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.5)',
+    height: 158,
+    backgroundColor: ARCADE.bgCard,
     ...Platform.select({
       ios: {
-        shadowColor: '#fff',
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.9,
-        shadowRadius: 10,
+        shadowColor: ARCADE.cyan,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.3,
+        shadowRadius: 7,
       },
       android: {
-        elevation: 8,
-      }
+        elevation: 5,
+      },
     }),
   },
   disabledPack: {
-    opacity: 0.6,
+    opacity: 0.72,
   },
   errorPack: {
-    borderColor: '#ff4500',
-    borderWidth: 3,
+    borderColor: ARCADE.magenta,
+    borderWidth: 2,
   },
   featuredPackItem: {
-    borderColor: '#FFD700',
-    borderWidth: 3,
+    borderColor: ARCADE.gold,
+    borderWidth: 2,
+  },
+  purchasedPackItem: {
+    borderColor: ARCADE.mint,
+    borderWidth: 2,
+    shadowColor: ARCADE.mint,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.5,
+    shadowRadius: 8,
+    elevation: 6,
+  },
+  comingSoonPackItem: {
+    borderColor: ARCADE.amber,
+    borderWidth: 1.5,
   },
   imageBackground: {
     flex: 1,
@@ -3059,558 +2254,453 @@ const styles = StyleSheet.create({
   },
   overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.3)',
+    backgroundColor: 'rgba(18, 8, 46, 0.16)',
   },
   textGradient: {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    height: 70,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    height: 58,
+    backgroundColor: 'rgba(18, 8, 46, 0.9)',
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255, 255, 255, 0.12)',
   },
   packTextContainer: {
     position: 'absolute',
-    bottom: 15,
+    bottom: 7,
     left: 0,
     right: 0,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 8,
-    minHeight: 55,
-    flex: 1,
+    minHeight: 44,
   },
   packText: {
-    color: 'white',
-    fontSize: Platform.OS === 'android' ? 15 : 17,
-    fontWeight: 'bold',
+    color: ARCADE.textPrimary,
+    fontSize: Platform.OS === 'android' ? 14 : 15.5,
+    fontWeight: '900',
     textAlign: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
     width: '100%',
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
+    letterSpacing: 0.25,
+    textShadowColor: 'rgba(0, 0, 0, 0.85)',
+    textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 3,
-    flexWrap: 'wrap',
-    maxHeight: 55,
     includeFontPadding: false,
   },
-  packStatsContainer: {
-    position: 'absolute',
-    bottom: 5,
-    alignSelf: 'center',
-  },
   questionCountText: {
-    color: '#00ff00',
-    fontSize: 14,
-    fontWeight: 'bold',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    textShadowColor: '#000',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+    color: ARCADE.mint,
+    fontSize: 10.5,
+    fontWeight: '800',
+    marginTop: 2,
+  },
+  purchasedCheckmark: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    backgroundColor: ARCADE.mint,
+    borderRadius: 11,
+    width: 22,
+    height: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 3,
   },
   comingSoonBadge: {
     position: 'absolute',
-    bottom: 5,
-    alignSelf: 'center',
-    backgroundColor: 'rgba(255, 69, 0, 0.8)',
-    paddingHorizontal: 8,
+    top: 8,
+    right: 8,
+    backgroundColor: ARCADE.amber,
+    paddingHorizontal: 7,
     paddingVertical: 3,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: 'white',
+    borderRadius: 7,
+    zIndex: 3,
   },
   comingSoonText: {
-    color: 'white',
-    fontSize: 12,
-    fontWeight: 'bold',
-    textShadowColor: '#000',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+    color: ARCADE.bgDeep,
+    fontSize: 9.5,
+    fontWeight: '900',
+    letterSpacing: 0.4,
   },
   errorIndicator: {
     position: 'absolute',
-    top: 5,
-    right: 5,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    padding: 5,
-    borderRadius: 15,
+    top: 8,
+    right: 8,
+    backgroundColor: ARCADE.bgDeep,
+    padding: 4,
+    borderRadius: 12,
+    zIndex: 3,
   },
   categoryBadge: {
     position: 'absolute',
-    top: 5,
-    left: 5,
-    backgroundColor: 'rgba(0, 0, 155, 0.8)',
-    paddingHorizontal: 8,
+    top: 8,
+    left: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(18, 8, 46, 0.86)',
+    paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'white',
+    borderColor: 'rgba(0, 229, 255, 0.7)',
+    zIndex: 2,
   },
   categoryBadgeText: {
-    color: 'white',
-    fontSize: 11,
-    fontWeight: 'bold',
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 1,
+    color: ARCADE.cyan,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.3,
   },
   featuredStarIndicator: {
     position: 'absolute',
-    top: 5,
-    left: 5,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    borderRadius: 12,
-    padding: 3,
+    top: 8,
+    left: 8,
+    backgroundColor: ARCADE.bgDeep,
+    borderRadius: 11,
+    padding: 4,
     borderWidth: 1,
-    borderColor: '#FFD700',
+    borderColor: ARCADE.gold,
     zIndex: 2,
   },
   priceTagContainer: {
     position: 'absolute',
-    top: 5,
-    right: 5,
-    backgroundColor: '#FFD700',
+    top: 8,
+    right: 8,
+    backgroundColor: ARCADE.gold,
     paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'white',
-    zIndex: 1,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.25,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 3,
-      }
-    }),
+    paddingVertical: 3,
+    borderRadius: 8,
+    zIndex: 3,
   },
   priceTagText: {
-    color: '#000',
-    fontWeight: 'bold',
-    fontSize: 14,
-  },
-  priceTagSubtext: {
-    color: '#000',
-    fontSize: 9,
-    opacity: 0.7,
-    textAlign: 'center',
-  },
-  lockOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 3,
-  },
-  
-  // List view styles
-  packItemList: {
-    flexDirection: 'row',
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    borderRadius: 12,
-    margin: 8,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.6)',
-    alignItems: 'center',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#fff',
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.5,
-        shadowRadius: 5,
-      },
-      android: {
-        elevation: 4,
-      }
-    }),
-  },
-  errorPackList: {
-    borderColor: '#ff4500',
-    borderWidth: 2,
-  },
-  featuredPackItemList: {
-    borderColor: '#FFD700',
-    borderWidth: 2,
-  },
-  listThumbnail: {
-    width: 70,
-    height: 70,
-    borderRadius: 8,
-    marginRight: 12,
-  },
-  thumbnailOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.3)',
-    borderRadius: 8,
-  },
-  thumbnailLockOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 3,
-    borderRadius: 8,
-  },
-  featuredIndicatorList: {
-    position: 'absolute',
-    top: 5,
-    left: 5,
-    backgroundColor: 'rgba(255, 215, 0, 0.9)',
-    borderRadius: 12,
-    padding: 3,
-  },
-  packInfoList: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  packNameList: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 4,
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
-  },
-  packMetaList: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-  },
-  categoryBadgeList: {
-    backgroundColor: 'rgba(0, 0, 155, 0.8)',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 6,
-    marginRight: 8,
-    borderWidth: 1,
-    borderColor: 'white',
-  },
-  categoryBadgeTextList: {
-    color: 'white',
-    fontSize: 10,
-    fontWeight: 'bold',
-  },
-  questionCountTextList: {
-    color: '#00ff00',
+    color: ARCADE.bgDeep,
+    fontWeight: '900',
     fontSize: 12,
-    fontWeight: 'bold',
   },
-  listIndicators: {
-    flexDirection: 'column',
-    alignItems: 'center',
+  purchasingOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(18, 8, 46, 0.84)',
     justifyContent: 'center',
-    marginLeft: 10,
+    alignItems: 'center',
+    zIndex: 5,
   },
-  priceTagList: {
-    backgroundColor: '#FFD700',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 12,
-    marginBottom: 6,
-    borderWidth: 1,
-    borderColor: 'white',
-  },
-  priceTagTextList: {
-    color: '#000',
-    fontWeight: 'bold',
-    fontSize: 14,
-  },
-  priceTagSubtextList: {
-    color: '#000',
-    fontSize: 8,
-    opacity: 0.7,
+  purchasingText: {
+    color: ARCADE.gold,
+    fontSize: 13.5,
+    fontWeight: '800',
+    marginTop: 8,
     textAlign: 'center',
   },
-  newIndicatorList: {
-    backgroundColor: '#ff4500',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: 'white',
+  loadMoreContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 18,
   },
-  newIndicatorTextList: {
-    color: 'white',
-    fontSize: 10,
-    fontWeight: 'bold',
+  loadMoreText: {
+    color: ARCADE.cyan,
+    marginLeft: 10,
+    fontSize: 14.5,
+    fontWeight: '700',
   },
-  
-  // Dev mode specific styles
+  noResultsContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+    marginTop: 32,
+  },
+  noResultsText: {
+    color: ARCADE.gold,
+    fontSize: 19,
+    fontWeight: '900',
+    marginTop: 10,
+  },
+  noResultsSubText: {
+    color: ARCADE.textMuted,
+    fontSize: 14.5,
+    marginTop: 4,
+    textAlign: 'center',
+  },
+  endOfListContainer: {
+    padding: 16,
+    alignItems: 'center',
+  },
+  endOfListText: {
+    color: ARCADE.textMuted,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  toastContainer: {
+    position: 'absolute',
+    top: 104,
+    left: 16,
+    right: 16,
+    backgroundColor: ARCADE.bgElevated,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.45,
+    shadowRadius: 10,
+    elevation: 10,
+    zIndex: 10000,
+  },
+  toastText: {
+    color: ARCADE.gold,
+    fontSize: 14,
+    fontWeight: '800',
+    textAlign: 'center',
+    lineHeight: 19,
+  },
   devModeContainer: {
-    backgroundColor: 'rgba(255, 153, 0, 0.2)',
-    padding: 10,
-    borderRadius: 10,
+    backgroundColor: 'rgba(255, 158, 0, 0.16)',
+    padding: 9,
+    borderRadius: 12,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#FF9800',
+    borderColor: ARCADE.amber,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   devModeContainerText: {
-    color: '#FF9800',
-    fontWeight: 'bold',
+    color: ARCADE.amber,
+    fontSize: 11.5,
+    fontWeight: '800',
     flex: 1,
   },
   devModeButton: {
-    backgroundColor: 'rgba(0, 0, 0, 0.3)',
-    paddingHorizontal: 10,
+    backgroundColor: ARCADE.bgSurface,
+    paddingHorizontal: 9,
     paddingVertical: 5,
-    borderRadius: 5,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: ARCADE.amber,
   },
   devModeButtonText: {
-    color: '#FFFFFF'
+    color: ARCADE.textPrimary,
+    fontSize: 11,
+    fontWeight: '700',
   },
-
-  // Pack detail modal styles
   modalBackground: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    backgroundColor: 'rgba(10, 4, 28, 0.85)',
     justifyContent: 'center',
     alignItems: 'center',
   },
   packDetailContainer: {
-    backgroundColor: 'rgba(26, 35, 126, 0.95)',
-    width: '85%',
+    backgroundColor: ARCADE.bgSurface,
+    width: '88%',
     maxWidth: 400,
-    borderRadius: 15,
+    borderRadius: 20,
     padding: 20,
     borderWidth: 2,
-    borderColor: '#FFD700',
+    borderColor: ARCADE.gold,
     ...Platform.select({
       ios: {
-        shadowColor: '#000',
+        shadowColor: ARCADE.gold,
         shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.5,
-        shadowRadius: 8,
+        shadowOpacity: 0.35,
+        shadowRadius: 14,
       },
       android: {
         elevation: 12,
-      }
+      },
     }),
   },
   packDetailHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 15,
+    marginBottom: 14,
   },
   packDetailTitle: {
-    color: '#FFD700',
-    fontSize: 22,
-    fontWeight: 'bold',
+    color: ARCADE.gold,
+    fontSize: 21,
+    fontWeight: '900',
     flex: 1,
     paddingRight: 10,
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 3,
+    letterSpacing: 0.4,
+  },
+  detailBadgeRow: {
+    position: 'absolute',
+    top: 10,
+    left: 10,
+    right: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  detailBadgeLeftGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  detailPurchasedBadge: {
+    backgroundColor: ARCADE.mint,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: 8,
+  },
+  detailOwnedBadgeText: {
+    color: ARCADE.bgDeep,
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 0.5,
+  },
+  detailComingSoonBadge: {
+    backgroundColor: ARCADE.amber,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: 8,
+  },
+  detailStatusBadgeText: {
+    color: ARCADE.bgDeep,
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 0.5,
   },
   packDetailImage: {
-    height: 150,
+    height: 155,
     width: '100%',
     marginBottom: 15,
-    borderRadius: 10,
+    borderRadius: 12,
     overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'rgba(0, 229, 255, 0.4)',
   },
   packDetailOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+    backgroundColor: 'rgba(18, 8, 46, 0.25)',
   },
   packDetailCategory: {
-    position: 'absolute',
-    top: 10,
-    left: 10,
-    backgroundColor: 'rgba(0, 0, 155, 0.8)',
+    backgroundColor: 'rgba(18, 8, 46, 0.88)',
     paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 10,
+    paddingVertical: 4,
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'white',
+    borderColor: ARCADE.cyan,
   },
   packDetailCategoryText: {
-    color: 'white',
-    fontSize: 12,
-    fontWeight: 'bold',
+    color: ARCADE.cyan,
+    fontSize: 11.5,
+    fontWeight: '800',
   },
   packDetailPrice: {
-    position: 'absolute',
-    top: 10,
-    right: 10,
-    backgroundColor: '#FFD700',
+    backgroundColor: ARCADE.gold,
     paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: 'white',
+    paddingVertical: 4,
+    borderRadius: 8,
   },
   packDetailPriceText: {
-    color: '#1A237E',
-    fontSize: 16,
-    fontWeight: 'bold',
+    color: ARCADE.bgDeep,
+    fontSize: 14,
+    fontWeight: '900',
   },
   packDetailFeatured: {
-    position: 'absolute',
-    top: 10,
-    left: 10,
-    backgroundColor: 'rgba(255, 215, 0, 0.9)',
-    padding: 4,
+    backgroundColor: ARCADE.gold,
+    padding: 5,
     borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'white',
-    marginLeft: 120,
   },
   packDetailInfo: {
-    marginBottom: 20,
+    marginBottom: 18,
   },
   packDetailDescription: {
-    color: 'white',
-    fontSize: 16,
-    marginBottom: 15,
+    color: ARCADE.textPrimary,
+    fontSize: 15,
     lineHeight: 22,
   },
-  
   playPackButton: {
     flexDirection: 'row',
-    backgroundColor: '#00ff00',
-    borderRadius: 30,
-    paddingVertical: 12,
+    backgroundColor: ARCADE.mint,
+    borderRadius: 16,
+    paddingVertical: 14,
     paddingHorizontal: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
-    ...Platform.select({
-      ios: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 5,
-      },
-      android: {
-        elevation: 5,
-      }
-    }),
   },
   playPackButtonText: {
-    color: 'black',
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginRight: 10,
+    color: ARCADE.bgDeep,
+    fontSize: 17,
+    fontWeight: '900',
+    letterSpacing: 0.8,
+    marginRight: 8,
   },
   purchasePackButton: {
     flexDirection: 'row',
-    backgroundColor: '#1A237E',
-    borderRadius: 30,
-    paddingVertical: 12,
+    backgroundColor: ARCADE.gold,
+    borderRadius: 16,
+    paddingVertical: 14,
     paddingHorizontal: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: '#FFD700',
-    ...Platform.select({
-      ios: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 5,
-      },
-      android: {
-        elevation: 5,
-      }
-    }),
   },
   purchasePackButtonText: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginRight: 10,
+    color: ARCADE.bgDeep,
+    fontSize: 17,
+    fontWeight: '900',
+    marginRight: 8,
   },
-  
   comingSoonButton: {
     flexDirection: 'row',
-    backgroundColor: '#FF9800',
-    borderRadius: 30,
-    paddingVertical: 12,
+    backgroundColor: ARCADE.amber,
+    borderRadius: 16,
+    paddingVertical: 14,
     paddingHorizontal: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: 'white',
-    ...Platform.select({
-      ios: {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 5,
-      },
-      android: {
-        elevation: 5,
-      }
-    }),
   },
   comingSoonButtonText: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginRight: 10,
+    color: ARCADE.bgDeep,
+    fontSize: 17,
+    fontWeight: '900',
+    marginRight: 8,
   },
-
-  // Everything Bundle styles
   everythingBundleContainer: {
-    paddingHorizontal: 8,
     marginBottom: Platform.OS === 'android' ? 30 : 20,
-    marginTop: 15,
+    marginTop: 8,
   },
-  
-  // NEW: Large subscription button styles
   subscriptionButtonLarge: {
     width: '100%',
-    height: 120,
-    borderRadius: 15,
+    height: 112,
+    borderRadius: 16,
     overflow: 'hidden',
-    borderWidth: 3,
-    borderColor: '#8A2BE2',
-    marginBottom: 15,
+    borderWidth: 2,
+    borderColor: ARCADE.cyan,
+    marginBottom: 14,
     ...Platform.select({
       ios: {
-        shadowColor: '#8A2BE2',
+        shadowColor: ARCADE.cyan,
         shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.6,
-        shadowRadius: 10,
+        shadowOpacity: 0.4,
+        shadowRadius: 8,
       },
       android: {
-        elevation: 8,
-      }
+        elevation: 6,
+      },
     }),
   },
   subscriptionBackground: {
     width: '100%',
     height: '100%',
     justifyContent: 'center',
-    backgroundColor: '#8A2BE2', // Solid purple background
-    borderRadius: 15,
+    backgroundColor: ARCADE.bgElevated,
   },
   subscriptionPurchasingOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: 'rgba(18, 8, 46, 0.85)',
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 5,
-    borderRadius: 15,
   },
   subscriptionPurchasingText: {
-    color: '#FFD700',
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginTop: 15,
+    color: ARCADE.gold,
+    fontSize: 16,
+    fontWeight: '800',
+    marginTop: 12,
     textAlign: 'center',
   },
   subscriptionContent: {
@@ -3621,68 +2711,73 @@ const styles = StyleSheet.create({
   },
   subscriptionTitleContainer: {
     flex: 1,
+    paddingRight: 10,
+  },
+  vipPill: {
+    alignSelf: 'flex-start',
+    backgroundColor: 'rgba(0, 229, 255, 0.18)',
+    borderColor: ARCADE.cyan,
+    borderWidth: 1,
+    borderRadius: 6,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    marginBottom: 4,
+  },
+  vipPillText: {
+    color: ARCADE.cyan,
+    fontSize: 9.5,
+    fontWeight: '900',
+    letterSpacing: 0.8,
   },
   subscriptionTitle: {
-    color: '#FFD700',
-    fontSize: 24,
-    fontWeight: 'bold',
-    textShadowColor: 'rgba(0, 0, 0, 0.8)',
-    textShadowOffset: { width: 2, height: 2 },
-    textShadowRadius: 5,
+    color: ARCADE.textPrimary,
+    fontSize: 20,
+    fontWeight: '900',
+    letterSpacing: 0.6,
   },
   subscriptionSubtitle: {
-    color: 'white',
-    fontSize: 14,
-    marginTop: 5,
-    textShadowColor: 'rgba(0, 0, 0, 0.8)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 3,
-  },
-  subscriptionValueProp: {
-    color: '#FFD700',
-    fontSize: 11,
+    color: ARCADE.textMuted,
+    fontSize: 12.5,
     marginTop: 3,
-    fontStyle: 'italic',
-    opacity: 0.9,
+    fontWeight: '600',
   },
   subscriptionPriceContainer: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    paddingHorizontal: 15,
+    backgroundColor: ARCADE.bgDeep,
+    paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 12,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    borderWidth: 1.5,
+    borderColor: ARCADE.cyan,
   },
   subscriptionPrice: {
-    color: '#FFD700',
-    fontSize: 22,
-    fontWeight: 'bold',
+    color: ARCADE.cyan,
+    fontSize: 20,
+    fontWeight: '900',
   },
   subscriptionSavings: {
-    color: 'white',
-    fontSize: 12,
-    fontWeight: 'bold',
-    marginTop: 2,
+    color: ARCADE.textMuted,
+    fontSize: 11,
+    fontWeight: '700',
+    marginTop: 1,
   },
-  
   everythingBundleButton: {
     width: '100%',
-    height: 120,
-    borderRadius: 15,
+    height: 118,
+    borderRadius: 16,
     overflow: 'hidden',
-    borderWidth: 3,
-    borderColor: '#FFD700',
+    borderWidth: 2,
+    borderColor: ARCADE.gold,
     ...Platform.select({
       ios: {
-        shadowColor: '#FFD700',
+        shadowColor: ARCADE.gold,
         shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.6,
+        shadowOpacity: 0.45,
         shadowRadius: 10,
       },
       android: {
         elevation: 8,
-      }
+      },
     }),
   },
   bundleBackground: {
@@ -3692,7 +2787,22 @@ const styles = StyleSheet.create({
   },
   bundleOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(18, 8, 46, 0.72)',
+  },
+  bundlePurchasingOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(18, 8, 46, 0.85)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 5,
+    borderRadius: 16,
+  },
+  bundlePurchasingText: {
+    color: ARCADE.gold,
+    fontSize: 16,
+    fontWeight: '800',
+    marginTop: 12,
+    textAlign: 'center',
   },
   bundleContent: {
     flexDirection: 'row',
@@ -3702,134 +2812,154 @@ const styles = StyleSheet.create({
   },
   bundleTitleContainer: {
     flex: 1,
+    paddingRight: 10,
+  },
+  bestValuePill: {
+    alignSelf: 'flex-start',
+    backgroundColor: ARCADE.magenta,
+    borderRadius: 6,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    marginBottom: 4,
+  },
+  bestValuePillText: {
+    color: ARCADE.textPrimary,
+    fontSize: 9.5,
+    fontWeight: '900',
+    letterSpacing: 0.8,
   },
   bundleTitle: {
-    color: '#FFD700',
-    fontSize: 24,
-    fontWeight: 'bold',
-    textShadowColor: 'rgba(0, 0, 0, 0.8)',
-    textShadowOffset: { width: 2, height: 2 },
-    textShadowRadius: 5,
+    color: ARCADE.gold,
+    fontSize: 20,
+    fontWeight: '900',
+    letterSpacing: 0.6,
   },
   bundleSubtitle: {
-    color: 'white',
-    fontSize: 14,
-    marginTop: 5,
-    textShadowColor: 'rgba(0, 0, 0, 0.8)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 3,
-  },
-  bundleValueProp: {
-    color: '#FFD700',
-    fontSize: 11,
+    color: ARCADE.textPrimary,
+    fontSize: 12.5,
     marginTop: 3,
-    fontStyle: 'italic',
-    opacity: 0.9,
+    fontWeight: '600',
   },
   bundlePriceContainer: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    paddingHorizontal: 15,
+    backgroundColor: ARCADE.bgDeep,
+    paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 12,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
   },
   bundlePrice: {
-    color: '#FFD700',
-    fontSize: 22,
-    fontWeight: 'bold',
+    color: ARCADE.gold,
+    fontSize: 20,
+    fontWeight: '900',
   },
   bundleSavings: {
-    color: '#00ff00',
-    fontSize: 12,
-    fontWeight: 'bold',
+    color: ARCADE.mint,
+    fontSize: 10.5,
+    fontWeight: '900',
     marginTop: 2,
+    letterSpacing: 0.5,
   },
   everythingBundlePurchasedBar: {
-    backgroundColor: '#00C853',
-    paddingVertical: 15,
-    borderRadius: 10,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    backgroundColor: ARCADE.mint,
+    paddingVertical: 14,
+    borderRadius: 14,
     alignItems: 'center',
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
   },
   bundlePurchasedBarText: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: 'bold',
-    textShadowColor: 'rgba(0, 0, 0, 0.8)',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+    color: ARCADE.bgDeep,
+    fontSize: 16,
+    fontWeight: '900',
+    letterSpacing: 0.6,
   },
-
-  // UPDATED: Enhanced Purchase Dialog Styles
   dialogOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(10, 4, 28, 0.85)',
     justifyContent: 'center',
     alignItems: 'center',
   },
   purchaseDialog: {
-    backgroundColor: 'white',
-    borderRadius: 15,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 20,
     padding: 20,
     width: '90%',
     maxWidth: 400,
+    borderWidth: 2,
+    borderColor: ARCADE.gold,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.45,
     shadowRadius: 20,
-    elevation: 10,
+    elevation: 12,
   },
   dialogHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 16,
   },
   dialogTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
+    fontSize: 18,
+    fontWeight: '900',
+    color: ARCADE.gold,
+    letterSpacing: 0.8,
+  },
+  dialogCloseButton: {
+    backgroundColor: ARCADE.bgElevated,
+    borderRadius: 12,
+    padding: 6,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 215, 0, 0.35)',
   },
   productPreview: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 20,
-    padding: 15,
-    backgroundColor: '#F5F5F5',
-    borderRadius: 10,
+    marginBottom: 18,
+    padding: 12,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: 'rgba(0, 229, 255, 0.35)',
   },
   previewImage: {
     width: 60,
     height: 60,
     borderRadius: 10,
-    marginRight: 15,
+    marginRight: 14,
   },
   previewInfo: {
     flex: 1,
   },
   previewName: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 5,
+    fontSize: 17,
+    fontWeight: '900',
+    color: ARCADE.textPrimary,
+    marginBottom: 6,
+  },
+  previewPricePill: {
+    alignSelf: 'flex-start',
+    backgroundColor: ARCADE.gold,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 8,
   },
   previewPrice: {
-    fontSize: 16,
-    color: '#FFD700',
-    fontWeight: 'bold',
+    fontSize: 14,
+    color: ARCADE.bgDeep,
+    fontWeight: '900',
   },
-  
   purchaseDetails: {
-    marginBottom: 20,
+    marginBottom: 18,
   },
   detailsTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontSize: 14,
+    fontWeight: '800',
+    color: ARCADE.cyan,
     marginBottom: 10,
+    letterSpacing: 0.4,
   },
   benefitsList: {
     gap: 8,
@@ -3840,130 +2970,117 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   benefitText: {
-    fontSize: 14,
-    color: '#666',
+    fontSize: 13.5,
+    color: ARCADE.textPrimary,
     flex: 1,
   },
-  
   dialogActions: {
     flexDirection: 'row',
     gap: 10,
-    marginBottom: 15,
+    marginBottom: 12,
   },
   cancelDialogButton: {
     flex: 1,
-    padding: 15,
-    borderRadius: 10,
-    backgroundColor: '#E0E0E0',
+    padding: 14,
+    borderRadius: 12,
+    backgroundColor: ARCADE.bgElevated,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(196, 181, 253, 0.35)',
   },
   cancelDialogText: {
-    fontWeight: 'bold',
-    color: '#666',
+    fontWeight: '800',
+    color: ARCADE.textMuted,
   },
   confirmButton: {
     flex: 2,
-    padding: 15,
-    borderRadius: 10,
-    backgroundColor: '#FFD700',
+    padding: 14,
+    borderRadius: 12,
+    backgroundColor: ARCADE.gold,
     alignItems: 'center',
   },
   confirmButtonText: {
-    fontWeight: 'bold',
-    color: '#000',
+    fontWeight: '900',
+    color: ARCADE.bgDeep,
+    fontSize: 15,
   },
   securityNote: {
-    fontSize: 12,
-    color: '#666',
+    fontSize: 11.5,
+    color: ARCADE.textMuted,
     textAlign: 'center',
   },
-
-  // NEW: Value Comparison Card Styles
   valueComparisonCard: {
-    backgroundColor: 'rgba(0, 0, 0, 0.9)',
-    borderRadius: 15,
-    padding: 20,
-    marginBottom: 20,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 18,
+    padding: 18,
+    marginBottom: 14,
     borderWidth: 2,
-    borderColor: '#FFD700',
+    borderColor: ARCADE.gold,
     position: 'relative',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#FFD700',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 8,
-      }
-    }),
   },
   valueComparisonTitle: {
-    color: '#FFD700',
-    fontSize: 18,
-    fontWeight: 'bold',
+    color: ARCADE.gold,
+    fontSize: 16,
+    fontWeight: '900',
+    letterSpacing: 0.8,
     textAlign: 'center',
-    marginBottom: 15,
-    textShadowColor: 'black',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 3,
+    marginBottom: 14,
   },
   valueOption: {
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderRadius: 10,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 12,
     padding: 12,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
+    borderColor: 'rgba(196, 181, 253, 0.3)',
     position: 'relative',
   },
   valueOptionPopular: {
-    borderColor: '#FFD700',
+    borderColor: ARCADE.gold,
     borderWidth: 2,
-    backgroundColor: 'rgba(255, 215, 0, 0.1)',
+    backgroundColor: ARCADE.bgElevated,
   },
   valueOptionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 5,
+    marginBottom: 4,
   },
   valueOptionTitle: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
+    color: ARCADE.textPrimary,
+    fontSize: 15,
+    fontWeight: '800',
   },
   valueOptionPrice: {
-    color: '#FFD700',
+    color: ARCADE.gold,
     fontSize: 14,
-    fontWeight: 'bold',
+    fontWeight: '900',
   },
   valueOptionDesc: {
-    color: '#CCCCCC',
+    color: ARCADE.textMuted,
     fontSize: 12,
-    lineHeight: 16,
+    lineHeight: 17,
   },
   popularBadge: {
     position: 'absolute',
-    top: -8,
+    top: -9,
     right: 10,
-    backgroundColor: '#FF4500',
+    backgroundColor: ARCADE.magenta,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 8,
   },
   popularBadgeText: {
-    color: 'white',
+    color: ARCADE.textPrimary,
     fontSize: 9,
-    fontWeight: 'bold',
+    fontWeight: '900',
   },
   valueComparisonClose: {
     position: 'absolute',
-    top: 10,
-    right: 10,
-    padding: 5,
+    top: 12,
+    right: 12,
+    padding: 4,
   },
 });
- 
+
 export default TriviaPackSelectionScreen;

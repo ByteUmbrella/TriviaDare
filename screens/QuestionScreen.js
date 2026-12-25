@@ -7,111 +7,157 @@ import {
   Modal,
   ImageBackground,
   ActivityIndicator,
-  SafeAreaView,
   Platform,
   BackHandler,
   ToastAndroid,
-
+  Vibration,
 } from 'react-native';
-
 import { useNavigation, useRoute, useFocusEffect } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useGame } from '../Context/GameContext';
 import { useSettings } from '../Context/Settings';
-import { Audio } from 'expo-av';
-import { Ionicons } from '@expo/vector-icons';
+import { Audio } from '../config/AudioPlayer';
 import QuestionContainer from './QuestionContainer';
 import ScoreBanner from './ScoreBanner';
 import ScoringInfoModal from '../Context/ScoringInfoModal';
 import DarePopup from './DarePopup.js';
 import CorrectAnswerPopUp from './CorrectAnswerPopUp.js';
-import { 
-  loadPackQuestions, 
-  markQuestionAsUsed, 
+import {
+  loadPackQuestions,
+  markQuestionAsUsed,
   resetPackProgress,
   getPackStatistics,
-  checkPackAvailability,
-   
 } from '../Context/triviaPacks';
-
 import { achievementTracker } from '../Context/AchievementTracker';
-import { loadAchievements } from '../Context/AchievementModal';
-
 import { useWeeklyChallenge } from '../hooks/useWeeklyChallenge';
 
-const debounce = (func, delay) => {
-  let timeoutId;
-  return (...args) => {
-    clearTimeout(timeoutId);
-    timeoutId = setTimeout(() => func(...args), delay);
-  };
+const ARCADE = {
+  bgDeep: '#12082E',
+  bgSurface: '#1B0D42',
+  bgCard: '#231154',
+  bgElevated: '#2D176B',
+  gold: '#FFD700',
+  cyan: '#00E5FF',
+  magenta: '#FF2E93',
+  mint: '#00F5A0',
+  amber: '#FF9E00',
+  textPrimary: '#FFFFFF',
+  textMuted: '#C4B5FD',
 };
 
-const throttle = (func, limit) => {
-  let inThrottle;
-  return (...args) => {
-    if (!inThrottle) {
-      func(...args);
-      inThrottle = true;
-      setTimeout(() => inThrottle = false, limit);
+const MARQUEE_COLORS = [ARCADE.gold, ARCADE.cyan, ARCADE.magenta, ARCADE.mint];
+
+const REQUIRED_QUESTION_FIELDS = [
+  'Question ID',
+  'Question Text',
+  'Option A',
+  'Option B',
+  'Option C',
+  'Option D',
+  'Correct Answer',
+];
+
+const validateQuestion = (question) =>
+  Boolean(question && REQUIRED_QUESTION_FIELDS.every((field) => question[field]));
+
+const shuffleArray = (array) => {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
+
+const trackAchievementSafely = async (methodName, ...args) => {
+  try {
+    await achievementTracker[methodName]?.(...args);
+  } catch {
+    // Non-fatal achievement tracking error
+  }
+};
+
+const StatsTracker = {
+  async updatePackStats(packId, questionId) {
+    if (!packId || !questionId) return null;
+    try {
+      await markQuestionAsUsed(packId, questionId);
+      return await getPackStatistics(packId);
+    } catch {
+      if (Platform.OS === 'android') {
+        ToastAndroid.show('Error updating stats', ToastAndroid.SHORT);
+      }
+      return null;
+    }
+  },
+};
+
+const createSoundPlayer = (soundObject, getEffectiveVolume, screenId) => {
+  return async (volumeMultiplier = 1) => {
+    if (!soundObject || !getEffectiveVolume) return;
+
+    const volume = getEffectiveVolume(screenId);
+    if (volume === 0) return;
+
+    try {
+      await soundObject.stopAsync();
+      await soundObject.setPositionAsync(0);
+      if (Platform.OS === 'android') {
+        await soundObject.setRateAsync(1.0, false);
+      }
+      await soundObject.setVolumeAsync(volume * volumeMultiplier);
+      await soundObject.playAsync();
+    } catch {
+      // Ignore sound playback errors
     }
   };
 };
 
-const createBatchedUpdater = (setState) => {
-  const pendingUpdates = {};
-  let timeoutId;
-  
-  return (updates) => {
-    Object.assign(pendingUpdates, updates);
-    
-    if (timeoutId) {
-      clearTimeout(timeoutId);
-    }
-    
-    timeoutId = setTimeout(() => {
-      setState(prev => {
-        const newState = { ...prev, ...pendingUpdates };
-        Object.keys(pendingUpdates).forEach(key => delete pendingUpdates[key]);
-        return newState;
-      });
-    }, 0);
-  };
-};
-
-const GameshowAlert = memo(({ visible, title, message, onCancel, onConfirm, cancelText = "Cancel", confirmText = "OK", showCancel = true }) => {
-  return (
-    <Modal
-      transparent={true}
-      visible={visible}
-      animationType="fade"
-    >
+const GameshowAlert = memo(
+  ({
+    visible,
+    title,
+    message,
+    onCancel,
+    onConfirm,
+    cancelText = 'Cancel',
+    confirmText = 'OK',
+    showCancel = true,
+  }) => (
+    <Modal transparent visible={visible} animationType="fade">
       <View style={styles.alertOverlay}>
         <View style={styles.alertContainer}>
+          <LinearGradient
+            colors={[ARCADE.gold, ARCADE.magenta, ARCADE.cyan]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.alertAccentBar}
+          />
           <Text style={styles.alertTitle}>{title}</Text>
           <Text style={styles.alertMessage}>{message}</Text>
-          
-          <View style={[
-            styles.alertButtonContainer,
-            !showCancel && { justifyContent: 'center' }
-          ]}>
+
+          <View
+            style={[
+              styles.alertButtonContainer,
+              !showCancel && { justifyContent: 'center' },
+            ]}
+          >
             {showCancel && (
               <TouchableOpacity
                 style={styles.alertCancelButton}
                 onPress={onCancel}
-                activeOpacity={0.7}
+                activeOpacity={0.75}
               >
                 <Text style={styles.alertCancelText}>{cancelText}</Text>
               </TouchableOpacity>
             )}
-            
+
             <TouchableOpacity
-              style={[
-                styles.alertConfirmButton,
-                !showCancel && { width: '80%' }
-              ]}
+              style={[styles.alertConfirmButton, !showCancel && { width: '80%' }]}
               onPress={onConfirm}
-              activeOpacity={0.7}
+              activeOpacity={0.75}
             >
               <Text style={styles.alertConfirmText}>{confirmText}</Text>
             </TouchableOpacity>
@@ -119,96 +165,39 @@ const GameshowAlert = memo(({ visible, title, message, onCancel, onConfirm, canc
         </View>
       </View>
     </Modal>
-  );
-});
+  )
+);
 
-const DEBUG = __DEV__;
-const log = (...args) => {
-  if (DEBUG) {
-    if (Platform.OS === 'android') {
-    } else {
-    }
-  }
-};
-
-const trackAchievementSafely = async (methodName, ...args) => {
-  try {
-    await achievementTracker[methodName](...args);
-  } catch (error) {
-  }
-};
-
-const StatsTracker = {
-  async updatePackStats(packId, questionId, correct) {
-    try {
-      await markQuestionAsUsed(packId, questionId);
-      const stats = await getPackStatistics(packId);
-      return stats;
-    } catch (error) {
-      if (Platform.OS === 'android') {
-        ToastAndroid.show('Error updating stats', ToastAndroid.SHORT);
-      }
-      return null;
-    }
-  }
-};
-
-const validateQuestion = (question) => {
-  if (!question) return false;
-  
-  const requiredFields = [
-    'Question ID',
-    'Question Text',
-    'Option A',
-    'Option B',
-    'Option C',
-    'Option D',
-    'Correct Answer'
-  ];
-
-  return requiredFields.every(field => question[field]);
-};
-
-const MAX_PLAYERS = 8;
-const MAX_RETRIES = 3;
-
-const createSoundPlayer = (soundObject, getEffectiveVolume, screenId) => {
-  return async (volumeMultiplier = 1) => {
-    if (!soundObject || !getEffectiveVolume) return;
-    
-    const volume = getEffectiveVolume(screenId);
-    if (volume === 0) return;
-    
-    try {
-      await soundObject.stopAsync();
-      await soundObject.setPositionAsync(0);
-      
-      if (Platform.OS === 'android') {
-        await soundObject.setRateAsync(1.0, false);
-        await soundObject.setVolumeAsync(volume * volumeMultiplier);
-      } else {
-        await soundObject.setVolumeAsync(volume * volumeMultiplier);
-      }
-      
-      await soundObject.playAsync();
-    } catch (error) {
-    }
-  };
-};
+const LightBar = memo(({ count = 12, compact = false }) => (
+  <View style={[styles.lightBar, compact && styles.lightBarCompact]}>
+    {Array.from({ length: count }).map((_, i) => {
+      const color = MARQUEE_COLORS[i % MARQUEE_COLORS.length];
+      return (
+        <View
+          key={`light-${i}`}
+          style={[
+            styles.light,
+            compact && styles.lightCompact,
+            { backgroundColor: color, shadowColor: color },
+          ]}
+        />
+      );
+    })}
+  </View>
+));
 
 const QuestionScreen = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  
   const insets = useSafeAreaInsets();
-  
+
   const {
-    numberOfQuestions,
-    selectedPack: routeSelectedPack,
-    gameMode,
+    numberOfQuestions = 3,
+    selectedPack,
+    gameMode = 'TriviaDare',
     players: routePlayers,
     packName,
-    timeLimit: routeTimeLimit
+    timeLimit: routeTimeLimit,
   } = route.params || {};
 
   const { getEffectiveVolume, isAudioEnabled, audioVolume, isGloballyMuted } = useSettings();
@@ -218,7 +207,6 @@ const QuestionScreen = () => {
 
   const {
     players,
-    setPlayers,
     scores,
     setScores,
     currentPlayerIndex,
@@ -230,23 +218,25 @@ const QuestionScreen = () => {
     setCurrentScore,
     performingDare,
     setPerformingDare,
-    resetGame,
     resetTimerAndScore,
     TIMER_CONFIGS,
     questions = [],
     setQuestions,
-    currentQuestion,
     setCurrentQuestion,
     calculateDarePoints,
     updateDareStreak,
-    resetDareStreak,
     getDareStreakInfo,
-    finalDarePoints
   } = useGame();
+
+  const getActiveTimeLimit = useCallback(
+    () => routeTimeLimit || contextTimeLimit || 30,
+    [routeTimeLimit, contextTimeLimit]
+  );
+
+  const shouldShowDares = useCallback(() => gameMode !== 'TriviaONLY', [gameMode]);
 
   const [gameState, setGameState] = useState({
     timeLeft: routeTimeLimit || contextTimeLimit || 30,
-    intervalId: null,
     globalQuestionIndex: 1,
     currentQuestion: null,
     isLoadingQuestions: false,
@@ -254,40 +244,30 @@ const QuestionScreen = () => {
     isLowTimeWarningPlaying: false,
     packStats: null,
     currentRound: 1,
-    isNavigatingToResults: false
+    isNavigatingToResults: false,
   });
 
   const [uiState, setUiState] = useState({
     showWinnerButton: false,
-    isGameStarted: false,
     isDareVisible: false,
-    isPrompting: false,
     showScores: true,
     showQuestion: false,
     answerSubmitted: false,
     showScoringInfo: false,
     isCorrectAnswerVisible: false,
     isTimerPaused: false,
-    isReportModalOpen: false
+    isReportModalOpen: false,
   });
 
-  const [questionState, setQuestionState] = useState({
-    selectedOption: null,
-    questions: [],
-    loadingError: null,
-    retryCount: 0
-  });
-
-  const [achievementState, setAchievementState] = useState({
-    questionStartTime: null,
-    currentGameWrongAnswers: 0,
-    gameStartTracked: false
-  });
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [questionStartTime, setQuestionStartTime] = useState(null);
+  const [, setCurrentGameWrongAnswers] = useState(0);
+  const [gameStartTracked, setGameStartTracked] = useState(false);
 
   const [dareState, setDareState] = useState({
     calculatedDarePoints: null,
     dareStreakInfo: null,
-    showDynamicPoints: false
+    showDynamicPoints: false,
   });
 
   const [alertState, setAlertState] = useState({
@@ -298,20 +278,24 @@ const QuestionScreen = () => {
     onCancel: () => {},
     confirmText: 'OK',
     cancelText: 'Cancel',
-    showCancel: true
+    showCancel: true,
   });
-
-  const batchedGameStateUpdate = useMemo(() => createBatchedUpdater(setGameState), []);
-  const batchedUiStateUpdate = useMemo(() => createBatchedUpdater(setUiState), []);
-  const batchedQuestionStateUpdate = useMemo(() => createBatchedUpdater(setQuestionState), []);
-  const batchedAchievementStateUpdate = useMemo(() => createBatchedUpdater(setAchievementState), []);
-  const batchedDareStateUpdate = useMemo(() => createBatchedUpdater(setDareState), []);
 
   const timerRef = useRef(null);
   const isTimerPausedRef = useRef(false);
+  const isLowTimeWarningPlayingRef = useRef(false);
+  const timeLeftRef = useRef(routeTimeLimit || contextTimeLimit || 30);
+  const globalQuestionIndexRef = useRef(1);
+  const hasInitializedRef = useRef(false);
   const soundsRef = useRef({});
   const playersRef = useRef(players);
   const questionsRef = useRef(questions);
+  const currentQuestionIndexRef = useRef(currentQuestionIndex);
+  const currentPlayerIndexRef = useRef(currentPlayerIndex);
+  const scoresRef = useRef(scores);
+  const packStatsRef = useRef(gameState.packStats);
+  const isNavigatingRef = useRef(false);
+  const isMountedRef = useRef(true);
 
   useEffect(() => {
     playersRef.current = players;
@@ -322,153 +306,274 @@ const QuestionScreen = () => {
   }, [questions]);
 
   useEffect(() => {
+    currentQuestionIndexRef.current = currentQuestionIndex;
+  }, [currentQuestionIndex]);
+
+  useEffect(() => {
+    currentPlayerIndexRef.current = currentPlayerIndex;
+  }, [currentPlayerIndex]);
+
+  useEffect(() => {
+    scoresRef.current = scores;
+  }, [scores]);
+
+  useEffect(() => {
+    packStatsRef.current = gameState.packStats;
+  }, [gameState.packStats]);
+
+  useEffect(() => {
     isTimerPausedRef.current = uiState.isTimerPaused;
   }, [uiState.isTimerPaused]);
 
-  const selectedPack = routeSelectedPack;
-
-  const getActiveTimeLimit = useCallback(() => {
-    const activeLimit = routeTimeLimit || contextTimeLimit || 30;
-    return activeLimit;
-  }, [routeTimeLimit, contextTimeLimit]);
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const activeTimeLimit = getActiveTimeLimit();
-    batchedGameStateUpdate({ timeLeft: activeTimeLimit });
-  }, [getActiveTimeLimit, batchedGameStateUpdate]);
+    timeLeftRef.current = activeTimeLimit;
+    setGameState((prev) => ({ ...prev, timeLeft: activeTimeLimit }));
+  }, [getActiveTimeLimit]);
 
-  const shouldShowDares = useCallback(() => {
-    return gameMode !== 'TriviaONLY';
-  }, [gameMode]);
+  const showCustomAlert = useCallback((config) => {
+    setAlertState({
+      visible: true,
+      title: config.title || 'Alert',
+      message: config.message || '',
+      onConfirm: config.onConfirm || (() => {}),
+      onCancel: config.onCancel || (() => {}),
+      confirmText: config.confirmText || 'OK',
+      cancelText: config.cancelText || 'Cancel',
+      showCancel: config.showCancel !== false,
+    });
+  }, []);
 
   const soundPlayers = useMemo(() => {
     if (!soundsRef.current.loaded) return {};
-    
+
     return {
       playWrongAnswer: createSoundPlayer(soundsRef.current.tickSound, getEffectiveVolume, screenId),
-      playCorrectAnswer: createSoundPlayer(soundsRef.current.correctSound, getEffectiveVolume, screenId),
-      playLowTimeWarning: createSoundPlayer(soundsRef.current.lowTimeSound, getEffectiveVolume, screenId),
+      playCorrectAnswer: createSoundPlayer(
+        soundsRef.current.correctSound,
+        getEffectiveVolume,
+        screenId
+      ),
+      playLowTimeWarning: createSoundPlayer(
+        soundsRef.current.lowTimeSound,
+        getEffectiveVolume,
+        screenId
+      ),
       playBackgroundMusic: async () => {
         if (!soundsRef.current.backgroundMusic || !getEffectiveVolume) return;
-        
         const volume = getEffectiveVolume(screenId);
         if (volume === 0) return;
-        
+
         try {
           await soundsRef.current.backgroundMusic.stopAsync().catch(() => {});
           await soundsRef.current.backgroundMusic.setPositionAsync(0);
           await soundsRef.current.backgroundMusic.setVolumeAsync(volume * 0.5);
           await soundsRef.current.backgroundMusic.playAsync();
-        } catch (error) {
+        } catch {
+          // Ignore background music start error
         }
       },
       stopBackgroundMusic: async () => {
-        if (soundsRef.current.backgroundMusic) {
-          try {
-            const status = await soundsRef.current.backgroundMusic.getStatusAsync().catch(() => ({ isLoaded: false }));
-            if (status.isLoaded && status.isPlaying) {
-              await soundsRef.current.backgroundMusic.stopAsync().catch((error) => {
-                if (error.message && !error.message.includes('Seeking interrupted')) {
-                }
-              });
-            }
-          } catch (error) {
-            if (error.message && !error.message.includes('Seeking interrupted')) {
-            }
-          }
-        }
-      }
-    };
-  }, [getEffectiveVolume]);
-
-  useEffect(() => {
-    const trackGameStart = async () => {
-      if (players && players.length > 0 && !achievementState.gameStartTracked && !gameState.isLoadingQuestions) {
+        const bg = soundsRef.current.backgroundMusic;
+        if (!bg) return;
         try {
-          const playersToTrack = routePlayers || players;
-          const packForTracking = packName || selectedPack || 'Unknown Pack';
-          const modeForTracking = gameMode || 'TriviaDare';
-
-          await trackAchievementSafely(
-            'trackGameStart', 
-            playersToTrack.map(player => typeof player === 'string' ? player : player.name || player),
-            modeForTracking,
-            packForTracking
-          );
-
-          try {
-            await trackAction('GAME_START', {
-              players: playersToTrack.map(player => typeof player === 'string' ? player : player.name || player),
-              gameMode: modeForTracking,
-              packName: packForTracking
-            });
-          } catch (weeklyError) {
+          const status = await bg.getStatusAsync().catch(() => ({ isLoaded: false }));
+          if (status?.isLoaded && status.isPlaying) {
+            await bg.stopAsync().catch(() => {});
           }
-
-          batchedAchievementStateUpdate({ gameStartTracked: true });
-          
-        } catch (error) {
+        } catch {
+          // Ignore stop error
         }
-      }
+      },
     };
-    
-    trackGameStart();
-  }, [players, routePlayers, gameState.isLoadingQuestions, gameMode, packName, selectedPack, achievementState.gameStartTracked, batchedAchievementStateUpdate, trackAction]);
+  }, [getEffectiveVolume, screenId]);
 
-  useFocusEffect(
-    React.useCallback(() => {
-      const onBackPress = () => {
-        if (Platform.OS === 'android') {
-          showCustomAlert({
-            title: "Quit Game",
-            message: "Are you sure you want to quit this game?",
-            confirmText: "Quit",
-            cancelText: "Stay",
-            onConfirm: () => {
-              resetGame();
-              navigation.goBack();
-            }
-          });
-          return true;
-        }
-        return false;
+  const buildTransitionParams = useCallback(
+    (finalScores = null, latestStats = null, { endedEarly = false } = {}) => {
+      const scoresToUse = finalScores || scoresRef.current || [];
+      const activePlayers = playersRef.current || [];
+      const resolvedPackName = packName || selectedPack || 'Trivia Pack';
+      const mergedStats = {
+        ...(packStatsRef.current || {}),
+        ...(latestStats || {}),
+        packName: resolvedPackName,
+        name: resolvedPackName,
+        selectedPack: resolvedPackName,
       };
 
-      BackHandler.addEventListener('hardwareBackPress', onBackPress);
-      return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-    }, [])
+      const playerData = activePlayers.map((player, index) => ({
+        name: typeof player === 'string' ? player : player?.name || `Player ${index + 1}`,
+        score: Number(scoresToUse[index]) || 0,
+      }));
+
+      return {
+        playerData,
+        packStats: mergedStats,
+        packName: resolvedPackName,
+        selectedPack: resolvedPackName,
+        isMultiplayer: false,
+        gameMode,
+        trackingData: {
+          gameMode,
+          packName: resolvedPackName,
+          questionsCompleted: Math.max(globalQuestionIndexRef.current - 1, 0),
+          totalQuestions: numberOfQuestions,
+          endedEarly,
+        },
+      };
+    },
+    [gameMode, numberOfQuestions, packName, selectedPack]
+  );
+
+  const navigateToResults = useCallback(
+    async (finalScores = null, { endedEarly = false } = {}) => {
+      if (isNavigatingRef.current || gameState.isNavigatingToResults) return;
+      isNavigatingRef.current = true;
+      setGameState((prev) => ({ ...prev, isNavigatingToResults: true }));
+
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+      }
+      await soundPlayers.stopBackgroundMusic?.();
+      setPerformingDare(false);
+
+      const scoresToUse = finalScores || scoresRef.current;
+
+      try {
+        await trackAchievementSafely('trackGameComplete', gameMode);
+        if (!endedEarly) {
+          await new Promise((resolve) => setTimeout(resolve, 800));
+        }
+        const finalStats = await getPackStatistics(selectedPack).catch(() => null);
+        if (!isMountedRef.current) return;
+
+        navigation.replace(
+          'WinnerTransition',
+          buildTransitionParams(scoresToUse, finalStats, { endedEarly })
+        );
+      } catch {
+        if (!isMountedRef.current) return;
+        navigation.replace(
+          'WinnerTransition',
+          buildTransitionParams(scoresToUse, null, { endedEarly })
+        );
+      }
+    },
+    [
+      buildTransitionParams,
+      gameMode,
+      gameState.isNavigatingToResults,
+      navigation,
+      selectedPack,
+      setPerformingDare,
+      soundPlayers,
+    ]
+  );
+
+  const handleEndGame = useCallback(() => {
+    if (isNavigatingRef.current) return;
+    setUiState((prev) => ({ ...prev, isTimerPaused: true }));
+
+    showCustomAlert({
+      title: 'End Game Early?',
+      message:
+        'Finish the match now and head to the winner reveal and results screen with current scores?',
+      confirmText: 'Finish & See Results',
+      cancelText: 'Keep Playing',
+      onCancel: () => {
+        if (isMountedRef.current) {
+          setUiState((prev) => ({ ...prev, isTimerPaused: false }));
+        }
+      },
+      onConfirm: () => {
+        navigateToResults(scoresRef.current, { endedEarly: true });
+      },
+    });
+  }, [navigateToResults, showCustomAlert]);
+
+  useEffect(() => {
+    if (!players?.length || gameStartTracked || gameState.isLoadingQuestions) return;
+
+    const playersToTrack = (routePlayers || players).map((p) =>
+      typeof p === 'string' ? p : p?.name || p
+    );
+    const packForTracking = packName || selectedPack || 'Unknown Pack';
+
+    (async () => {
+      await trackAchievementSafely('trackGameStart', playersToTrack, gameMode, packForTracking);
+      try {
+        await trackAction('GAME_START', {
+          players: playersToTrack,
+          gameMode,
+          packName: packForTracking,
+        });
+      } catch {
+        // Non-fatal weekly challenge error
+      }
+      if (isMountedRef.current) {
+        setGameStartTracked(true);
+      }
+    })();
+  }, [
+    gameMode,
+    gameStartTracked,
+    gameState.isLoadingQuestions,
+    packName,
+    players,
+    routePlayers,
+    selectedPack,
+    trackAction,
+  ]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (Platform.OS !== 'android') return undefined;
+
+      const onBackPress = () => {
+        handleEndGame();
+        return true;
+      };
+
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => subscription?.remove?.();
+    }, [handleEndGame])
   );
 
   useEffect(() => {
     const shouldPause = uiState.showScoringInfo || uiState.isReportModalOpen;
-    batchedUiStateUpdate({ isTimerPaused: shouldPause });
-  }, [uiState.showScoringInfo, uiState.isReportModalOpen, batchedUiStateUpdate]);
+    setUiState((prev) =>
+      prev.isTimerPaused === shouldPause ? prev : { ...prev, isTimerPaused: shouldPause }
+    );
+  }, [uiState.showScoringInfo, uiState.isReportModalOpen]);
 
   useEffect(() => {
     if (!uiState.showQuestion && soundPlayers.stopBackgroundMusic) {
       soundPlayers.stopBackgroundMusic();
     }
     return () => {
-      if (soundPlayers.stopBackgroundMusic) {
-        soundPlayers.stopBackgroundMusic();
-      }
+      soundPlayers.stopBackgroundMusic?.();
     };
   }, [uiState.showQuestion, soundPlayers]);
 
   const loadSounds = useCallback(async () => {
-    if (soundsRef.current.loaded) return;
-    
+    if (soundsRef.current.loaded || !Audio?.Sound) return;
+
     try {
-      if (!isAudioEnabled || !isAudioEnabled(screenId)) {
-        return;
-      }
-
+      if (!isAudioEnabled?.(screenId)) return;
       const effectiveVolume = getEffectiveVolume ? getEffectiveVolume(screenId) : 0.6;
-      if (effectiveVolume === 0) {
-        return;
-      }
+      if (effectiveVolume === 0) return;
 
-      if (Platform.OS === 'android') {
+      if (Platform.OS === 'android' && typeof Audio.setAudioModeAsync === 'function') {
         await Audio.setAudioModeAsync({
           allowsRecordingIOS: false,
           interruptionModeIOS: 1,
@@ -483,41 +588,41 @@ const QuestionScreen = () => {
         lowTimeSound: new Audio.Sound(),
         tickSound: new Audio.Sound(),
         correctSound: new Audio.Sound(),
-        backgroundMusic: new Audio.Sound()
+        backgroundMusic: new Audio.Sound(),
       };
-      
+
       await Promise.all([
         sounds.lowTimeSound.loadAsync(require('../assets/Sounds/warningsound.mp3')),
         sounds.tickSound.loadAsync(require('../assets/Sounds/wronganswer.mp3')),
         sounds.correctSound.loadAsync(require('../assets/Sounds/correctanswer.mp3')),
-        sounds.backgroundMusic.loadAsync(require('../assets/Sounds/questionbackground.mp3'))
+        sounds.backgroundMusic.loadAsync(require('../assets/Sounds/questionbackground.mp3')),
       ]);
-      
+
       await sounds.backgroundMusic.setIsLoopingAsync(true);
       await sounds.backgroundMusic.setVolumeAsync(effectiveVolume * 0.5);
-      
+
       if (Platform.OS === 'android') {
         await Promise.all([
           sounds.lowTimeSound.setRateAsync(1.0, false),
           sounds.tickSound.setRateAsync(1.0, false),
           sounds.correctSound.setRateAsync(1.0, false),
-          sounds.backgroundMusic.setRateAsync(1.0, false)
+          sounds.backgroundMusic.setRateAsync(1.0, false),
         ]);
       }
-      
+
       await Promise.all([
         sounds.lowTimeSound.setVolumeAsync(effectiveVolume),
         sounds.tickSound.setVolumeAsync(effectiveVolume),
-        sounds.correctSound.setVolumeAsync(effectiveVolume)
+        sounds.correctSound.setVolumeAsync(effectiveVolume),
       ]);
-      
+
       soundsRef.current = { ...sounds, loaded: true };
-    } catch (error) {
+    } catch {
       if (Platform.OS === 'android') {
         ToastAndroid.show('Error loading sounds', ToastAndroid.SHORT);
       }
     }
-  }, [isAudioEnabled, getEffectiveVolume]);
+  }, [getEffectiveVolume, isAudioEnabled, screenId]);
 
   useEffect(() => {
     loadSounds();
@@ -526,9 +631,8 @@ const QuestionScreen = () => {
   useEffect(() => {
     const handleAudioChange = async () => {
       if (!soundsRef.current.loaded || !getEffectiveVolume) return;
-      
       const volume = getEffectiveVolume(screenId);
-      
+
       try {
         if (soundsRef.current.backgroundMusic) {
           if (volume === 0) {
@@ -536,7 +640,7 @@ const QuestionScreen = () => {
           } else {
             await soundsRef.current.backgroundMusic.setVolumeAsync(volume * 0.5);
             const status = await soundsRef.current.backgroundMusic.getStatusAsync();
-            if (status.isLoaded && !status.isPlaying && uiState.showQuestion) {
+            if (status?.isLoaded && !status.isPlaying && uiState.showQuestion) {
               await soundsRef.current.backgroundMusic.playAsync();
             }
           }
@@ -545,842 +649,654 @@ const QuestionScreen = () => {
         await Promise.all([
           soundsRef.current.lowTimeSound?.setVolumeAsync(volume),
           soundsRef.current.tickSound?.setVolumeAsync(volume),
-          soundsRef.current.correctSound?.setVolumeAsync(volume)
+          soundsRef.current.correctSound?.setVolumeAsync(volume),
         ]);
-      } catch (error) {
+      } catch {
+        // Ignore audio volume update errors
       }
     };
-    
-    handleAudioChange();
-  }, [isGloballyMuted, audioVolume, getEffectiveVolume, uiState.showQuestion]);
 
-  useEffect(() => {
-    const initializeGame = async () => {
+    handleAudioChange();
+  }, [audioVolume, getEffectiveVolume, isGloballyMuted, screenId, uiState.showQuestion]);
+
+  const prepareNextQuestion = useCallback(() => {
+    const activePlayers = playersRef.current;
+    const activeQuestions = questionsRef.current;
+    const activeTimeLimit = getActiveTimeLimit();
+
+    const nextPlayerIndex =
+      activePlayers.length > 1 ? (currentPlayerIndexRef.current + 1) % activePlayers.length : 0;
+    const nextGlobalIndex = globalQuestionIndexRef.current + 1;
+    const nextRound = Math.ceil(nextGlobalIndex / Math.max(activePlayers.length, 1));
+    const nextQuestionIndex = nextGlobalIndex - 1;
+
+    globalQuestionIndexRef.current = nextGlobalIndex;
+    timeLeftRef.current = activeTimeLimit;
+
+    setGameState((prev) => ({
+      ...prev,
+      globalQuestionIndex: nextGlobalIndex,
+      currentRound: nextRound,
+      isReadyForNextQuestion: true,
+      timeLeft: activeTimeLimit,
+      currentQuestion: activeQuestions[nextQuestionIndex] || null,
+    }));
+
+    setUiState((prev) => ({
+      ...prev,
+      showQuestion: false,
+      answerSubmitted: false,
+      isCorrectAnswerVisible: false,
+    }));
+
+    setSelectedOption(null);
+    setCurrentPlayerIndex(nextPlayerIndex);
+    setCurrentQuestionIndex(nextQuestionIndex);
+  }, [getActiveTimeLimit, setCurrentPlayerIndex, setCurrentQuestionIndex]);
+
+  const handleTimesUp = useCallback(async () => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+    }
+
+    await soundPlayers.stopBackgroundMusic?.();
+    await trackAchievementSafely('trackIncorrectAnswer');
+    try {
+      await trackAction('INCORRECT_ANSWER');
+    } catch {
+      // Non-fatal
+    }
+
+    setCurrentGameWrongAnswers((prev) => prev + 1);
+
+    if (Platform.OS === 'android') {
       try {
-        setCurrentPlayerIndex(0);
-        setCurrentQuestionIndex(0);
-        batchedGameStateUpdate({ 
-          globalQuestionIndex: 1,
-          currentRound: 1,
-          isLoadingQuestions: true
-        });
-        
-        batchedUiStateUpdate({
-          isGameStarted: false,
-          showQuestion: false,
-          answerSubmitted: false,
-          isCorrectAnswerVisible: false,
-        });
-        
-        resetTimerAndScore();
-    
-        if (selectedPack && numberOfQuestions) {
-          if (Platform.OS === 'android') {
-            setTimeout(async () => {
-              await loadQuestions();
-            }, 100);
-          } else {
-            await loadQuestions();
-          }
-        }
-      } catch (error) {
-        showCustomAlert({
-          title: "Error",
-          message: "There was a problem starting the game. Please try again.",
-          confirmText: "OK",
-          showCancel: false,
-          onConfirm: () => navigation.goBack()
-        });
-      } finally {
-        batchedGameStateUpdate({ isLoadingQuestions: false });
+        Vibration.vibrate([0, 100, 100, 100, 100, 100]);
+        ToastAndroid.showWithGravity("Time's up!", ToastAndroid.SHORT, ToastAndroid.CENTER);
+      } catch {
+        // Ignore vibration error
       }
-    };
-  
-    initializeGame();
-  
-    return () => {
+    }
+
+    await soundPlayers.playWrongAnswer?.();
+
+    setUiState((prev) => ({
+      ...prev,
+      showQuestion: false,
+      isCorrectAnswerVisible: true,
+    }));
+
+    const activeQ = questionsRef.current[currentQuestionIndexRef.current];
+    if (activeQ) {
+      await StatsTracker.updatePackStats(selectedPack, activeQ['Question ID']);
+    }
+  }, [selectedPack, soundPlayers, trackAction]);
+
+  const startTimer = useCallback(
+    (playerIndex) => {
       if (timerRef.current) {
         clearInterval(timerRef.current);
       }
-    };
-  }, []);
 
-  useEffect(() => {
-    if (!performingDare && 
-        players.length > 0 && 
-        questions.length > 0 && 
-        gameState.isReadyForNextQuestion) {
-      
-      promptNextPlayer(currentPlayerIndex);
-      batchedGameStateUpdate({ isReadyForNextQuestion: false });
-    }
-  }, [
-    players.length, 
-    currentPlayerIndex, 
-    questions.length,
-    performingDare, 
-    gameState.isReadyForNextQuestion
-  ]);
+      const activeTimeLimit = getActiveTimeLimit();
+      const timerConfig = TIMER_CONFIGS[activeTimeLimit] || TIMER_CONFIGS[30];
 
-  const shuffleArray = useCallback((array) => {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-  }, []);
+      timeLeftRef.current = activeTimeLimit;
+      isLowTimeWarningPlayingRef.current = false;
+
+      setGameState((prev) => ({
+        ...prev,
+        isLowTimeWarningPlaying: false,
+        timeLeft: activeTimeLimit,
+      }));
+
+      timerRef.current = setInterval(() => {
+        if (isTimerPausedRef.current) return;
+
+        const nextTime = timeLeftRef.current - 1;
+        if (nextTime > 0) {
+          timeLeftRef.current = nextTime;
+
+          if (Platform.OS === 'android' && nextTime <= 5 && !isLowTimeWarningPlayingRef.current) {
+            try {
+              Vibration.vibrate(50);
+            } catch {
+              // Ignore vibration error
+            }
+          }
+
+          if (nextTime <= 5 && !isLowTimeWarningPlayingRef.current) {
+            isLowTimeWarningPlayingRef.current = true;
+            soundPlayers.playLowTimeWarning?.();
+          }
+
+          setCurrentScore(timerConfig.baseScore + Math.floor(nextTime * 2));
+          setGameState((prev) => ({
+            ...prev,
+            timeLeft: nextTime,
+            isLowTimeWarningPlaying: isLowTimeWarningPlayingRef.current,
+          }));
+          return;
+        }
+
+        clearInterval(timerRef.current);
+        timeLeftRef.current = 0;
+        setGameState((prev) => ({ ...prev, timeLeft: 0 }));
+        soundPlayers.playWrongAnswer?.();
+        handleTimesUp(playerIndex);
+      }, 1000);
+    },
+    [TIMER_CONFIGS, getActiveTimeLimit, handleTimesUp, setCurrentScore, soundPlayers]
+  );
 
   const loadQuestions = useCallback(async () => {
-    batchedGameStateUpdate({ isLoadingQuestions: true });
-    
+    setGameState((prev) => ({ ...prev, isLoadingQuestions: true }));
+
     try {
       if (Platform.OS === 'android') {
         ToastAndroid.show('Loading questions...', ToastAndroid.SHORT);
       }
-      
+
       const result = await loadPackQuestions(selectedPack);
-      
       if (!result.success) {
         throw new Error(result.error || 'Failed to load pack questions');
       }
-  
+
       const validQuestions = result.data.filter(validateQuestion);
-      
-      if (validQuestions.length < numberOfQuestions * players.length) {
+      const totalNeeded = numberOfQuestions * Math.max(playersRef.current.length, 1);
+
+      if (validQuestions.length < totalNeeded) {
         throw new Error('Not enough valid questions available');
       }
-  
-      const shuffledQuestions = shuffleArray(validQuestions);
-      
-      let neededQuestions;
-      if (Platform.OS === 'android' && shuffledQuestions.length > 100) {
-        const chunkSize = 50;
-        const chunks = [];
-        for (let i = 0; i < numberOfQuestions * players.length; i += chunkSize) {
-          chunks.push(shuffledQuestions.slice(i, Math.min(i + chunkSize, numberOfQuestions * players.length)));
-        }
-        neededQuestions = [].concat(...chunks);
-      } else {
-        neededQuestions = shuffledQuestions.slice(0, numberOfQuestions * players.length);
-      }
-  
+
+      const neededQuestions = shuffleArray(validQuestions).slice(0, totalNeeded);
       setQuestions(neededQuestions);
       setCurrentQuestion(neededQuestions[0]);
 
+      const stats = await getPackStatistics(selectedPack);
       const activeTimeLimit = getActiveTimeLimit();
-      batchedGameStateUpdate({
+
+      globalQuestionIndexRef.current = 1;
+      timeLeftRef.current = activeTimeLimit;
+      isLowTimeWarningPlayingRef.current = false;
+
+      if (!isMountedRef.current) return;
+      setGameState((prev) => ({
+        ...prev,
         isLoadingQuestions: false,
         timeLeft: activeTimeLimit,
         globalQuestionIndex: 1,
         currentRound: 1,
-        isReadyForNextQuestion: true
-      });
-  
-      const stats = await getPackStatistics(selectedPack);
-      batchedGameStateUpdate({ packStats: stats });
-  
+        isReadyForNextQuestion: true,
+        isLowTimeWarningPlaying: false,
+        currentQuestion: neededQuestions[0],
+        packStats: stats,
+      }));
     } catch (error) {
+      if (__DEV__) {
+        console.warn('Error loading questions:', error);
+      }
+      if (!isMountedRef.current) return;
+      setGameState((prev) => ({ ...prev, isLoadingQuestions: false }));
       showCustomAlert({
-        title: "Error Loading Questions",
-        message: "There was a problem loading the questions. Would you like to try again?",
-        confirmText: "Try Again",
-        cancelText: "Cancel",
+        title: 'Error Loading Questions',
+        message: 'There was a problem loading the questions. Would you like to try again?',
+        confirmText: 'Try Again',
+        cancelText: 'Cancel',
         onConfirm: loadQuestions,
-        onCancel: () => navigation.goBack()
+        onCancel: () => navigation.goBack(),
       });
-    } finally {
-      batchedGameStateUpdate({ isLoadingQuestions: false });
     }
-  }, [selectedPack, numberOfQuestions, players.length, getActiveTimeLimit, batchedGameStateUpdate]);
+  }, [
+    getActiveTimeLimit,
+    navigation,
+    numberOfQuestions,
+    selectedPack,
+    setCurrentQuestion,
+    setQuestions,
+    showCustomAlert,
+  ]);
 
-  const promptNextPlayer = useCallback(async (index) => {
-    if (!playersRef.current?.length || index >= playersRef.current.length || !questionsRef.current.length) {
-      return;
-    }
+  useEffect(() => {
+    if (hasInitializedRef.current || !selectedPack || !numberOfQuestions) return;
+    hasInitializedRef.current = true;
 
-    try {
-      const currentQuestion = questionsRef.current[currentQuestionIndex];
-      
-      if (!currentQuestion) {
+    (async () => {
+      try {
+        setCurrentPlayerIndex(0);
+        setCurrentQuestionIndex(0);
+        resetTimerAndScore();
+        setUiState((prev) => ({
+          ...prev,
+          showQuestion: false,
+          answerSubmitted: false,
+          isCorrectAnswerVisible: false,
+        }));
+        globalQuestionIndexRef.current = 1;
+        setGameState((prev) => ({
+          ...prev,
+          globalQuestionIndex: 1,
+          currentRound: 1,
+          isLoadingQuestions: true,
+        }));
+
+        await loadQuestions();
+      } catch {
+        if (!isMountedRef.current) return;
+        setGameState((prev) => ({ ...prev, isLoadingQuestions: false }));
+        showCustomAlert({
+          title: 'Error',
+          message: 'There was a problem starting the game. Please try again.',
+          confirmText: 'OK',
+          showCancel: false,
+          onConfirm: () => navigation.goBack(),
+        });
+      }
+    })();
+  }, [
+    loadQuestions,
+    navigation,
+    numberOfQuestions,
+    resetTimerAndScore,
+    selectedPack,
+    setCurrentPlayerIndex,
+    setCurrentQuestionIndex,
+    showCustomAlert,
+  ]);
+
+  const promptNextPlayer = useCallback(
+    async (index) => {
+      const activePlayers = playersRef.current;
+      const activeQuestions = questionsRef.current;
+      if (!activePlayers?.length || index >= activePlayers.length || !activeQuestions.length) {
+        return;
+      }
+
+      const activeQ = activeQuestions[currentQuestionIndexRef.current];
+      if (!activeQ) {
         const stats = await getPackStatistics(selectedPack);
-        const unusedQuestions = stats.unusedQuestions['easy'] || 0;
-
+        const unusedQuestions = stats?.unusedQuestions?.easy || 0;
         if (unusedQuestions < numberOfQuestions) {
           showCustomAlert({
-            title: "No More Questions",
-            message: "Would you like to reset the pack and continue?",
-            confirmText: "Reset and Continue",
-            cancelText: "Cancel",
+            title: 'No More Questions',
+            message: 'Would you like to reset the pack and continue?',
+            confirmText: 'Reset and Continue',
+            cancelText: 'Cancel',
             onCancel: () => navigation.goBack(),
             onConfirm: async () => {
               await resetPackProgress(selectedPack);
               await loadQuestions();
-            }
+            },
           });
           return;
         }
       }
 
-      setCurrentQuestion(currentQuestion);
-      
+      setCurrentQuestion(activeQ || null);
       const activeTimeLimit = getActiveTimeLimit();
-      batchedGameStateUpdate({ timeLeft: activeTimeLimit });
-      
-      if (currentQuestion) {
-        await StatsTracker.updatePackStats(
-          selectedPack,
-          currentQuestion['Question ID'],
-          false
-        );
-      }
-  
-      batchedQuestionStateUpdate({ selectedOption: null });
-      
       const timerConfig = TIMER_CONFIGS[activeTimeLimit] || TIMER_CONFIGS[30];
+
+      timeLeftRef.current = activeTimeLimit;
+      setGameState((prev) => ({ ...prev, timeLeft: activeTimeLimit }));
+      setSelectedOption(null);
       setCurrentScore(timerConfig.baseScore);
-      
+
+      if (activeQ) {
+        await StatsTracker.updatePackStats(selectedPack, activeQ['Question ID']);
+      }
+
       if (timerRef.current) {
         clearInterval(timerRef.current);
       }
-  
-      showCustomAlert({
-        title: "Ready to Play?",
-        message: `${playersRef.current[index]}, are you ready to start your turn?`,
-        confirmText: "Start",
-        showCancel: false,
-        onConfirm: async () => {
-          setTimeout(async () => {
-            batchedAchievementStateUpdate({ questionStartTime: Date.now() });
-            
-            startTimer(index);
-            
-            batchedUiStateUpdate({
-              isGameStarted: true,
-              showQuestion: true
-            });
-            
-            setTimeout(() => {
-              if (soundPlayers.playBackgroundMusic) {
-                soundPlayers.playBackgroundMusic();
-              }
-            }, 100);
-          }, 0);
-        }
-      });
-      
-    } catch (error) {
-      showCustomAlert({
-        title: "Error",
-        message: "There was a problem loading the next question.",
-        confirmText: "OK",
-        showCancel: false,
-        onConfirm: () => navigation.goBack()
-      });
-    }
-  }, [currentQuestionIndex, selectedPack, getActiveTimeLimit, TIMER_CONFIGS, gameState.globalQuestionIndex, batchedGameStateUpdate, batchedQuestionStateUpdate, batchedUiStateUpdate, batchedAchievementStateUpdate, soundPlayers]);
 
-  const handleOptionSelect = useMemo(
-    () => debounce((option) => {
-      batchedQuestionStateUpdate({ selectedOption: option });
-      
-      if (Platform.OS === 'android') {
-        try {
-          const Vibration = require('react-native').Vibration;
-          Vibration.vibrate(50);
-        } catch (e) {
-        }
-      }
-    }, 100),
-    [batchedQuestionStateUpdate]
+      showCustomAlert({
+        title: 'Ready to Play?',
+        message: `${activePlayers[index]}, are you ready to start your turn?`,
+        confirmText: 'Start',
+        showCancel: false,
+        onConfirm: () => {
+          setQuestionStartTime(Date.now());
+          startTimer(index);
+          setUiState((prev) => ({
+            ...prev,
+            showQuestion: true,
+          }));
+          setTimeout(() => {
+            soundPlayers.playBackgroundMusic?.();
+          }, 100);
+        },
+      });
+    },
+    [
+      TIMER_CONFIGS,
+      getActiveTimeLimit,
+      loadQuestions,
+      navigation,
+      numberOfQuestions,
+      selectedPack,
+      setCurrentQuestion,
+      setCurrentScore,
+      showCustomAlert,
+      soundPlayers,
+      startTimer,
+    ]
   );
 
-  const calculateQuestionNumber = useCallback((globalIndex, playersCount) => {
-    return Math.floor(globalIndex / playersCount) + 1;
+  useEffect(() => {
+    if (
+      !performingDare &&
+      players.length > 0 &&
+      questions.length > 0 &&
+      gameState.isReadyForNextQuestion
+    ) {
+      setGameState((prev) => ({ ...prev, isReadyForNextQuestion: false }));
+      promptNextPlayer(currentPlayerIndex);
+    }
+  }, [
+    currentPlayerIndex,
+    gameState.isReadyForNextQuestion,
+    performingDare,
+    players.length,
+    promptNextPlayer,
+    questions.length,
+  ]);
+
+  const handleOptionSelect = useCallback((option) => {
+    setSelectedOption(option);
+    if (Platform.OS === 'android') {
+      try {
+        Vibration.vibrate(50);
+      } catch {
+        // Ignore vibration error
+      }
+    }
   }, []);
 
-  const isGameComplete = useCallback((currentGlobalIndex, questionsPerPlayer, playerCount) => {
-    const currentQuestionNumber = calculateQuestionNumber(currentGlobalIndex, playerCount);
-    const isComplete = currentQuestionNumber > questionsPerPlayer;
-    
-    return isComplete;
-  }, [calculateQuestionNumber]);
-
   const handleIncorrectAnswer = useCallback(async () => {
-    setTimeout(async () => {
-      await trackAchievementSafely('trackIncorrectAnswer');
-      
+    await trackAchievementSafely('trackIncorrectAnswer');
+    try {
+      await trackAction('INCORRECT_ANSWER');
+    } catch {
+      // Non-fatal
+    }
+    setCurrentGameWrongAnswers((prev) => prev + 1);
+
+    if (Platform.OS === 'android') {
       try {
-        await trackAction('INCORRECT_ANSWER');
-      } catch (weeklyError) {
+        Vibration.vibrate(300);
+      } catch {
+        // Ignore vibration error
       }
-      
-      batchedAchievementStateUpdate({
-        currentGameWrongAnswers: achievementState.currentGameWrongAnswers + 1
-      });
-      
-      if (Platform.OS === 'android') {
-        try {
-          const Vibration = require('react-native').Vibration;
-          Vibration.vibrate(300);
-        } catch (e) {
-        }
-      }
-      
-      if (soundPlayers.playWrongAnswer) {
-        await soundPlayers.playWrongAnswer(0.85);
-      }
+    }
 
-      setTimeout(() => {
-        batchedUiStateUpdate({ 
-          isCorrectAnswerVisible: true,
-          answerSubmitted: false,
-          showQuestion: false
-        });
-        if (soundPlayers.stopBackgroundMusic) {
-          soundPlayers.stopBackgroundMusic();
-        }
-      }, 1000);
-    }, 0);
-  }, [achievementState.currentGameWrongAnswers, batchedAchievementStateUpdate, batchedUiStateUpdate, soundPlayers, trackAction]);
+    await soundPlayers.playWrongAnswer?.(0.85);
+    await soundPlayers.stopBackgroundMusic?.();
 
-const handleCorrectAnswerContinue = useCallback(() => {
-  batchedUiStateUpdate({ isCorrectAnswerVisible: false });
-  
-  if (shouldShowDares()) {
-    const darePointsCalculation = calculateDarePoints(
-      currentPlayerIndex,
-      scores,
-      numberOfQuestions
-    );
-    const streakInfo = getDareStreakInfo(currentPlayerIndex);
-    
-    if (!darePointsCalculation) {
+    setTimeout(() => {
+      if (!isMountedRef.current) return;
+      setUiState((prev) => ({
+        ...prev,
+        isCorrectAnswerVisible: true,
+        answerSubmitted: false,
+        showQuestion: false,
+      }));
+    }, 800);
+  }, [soundPlayers, trackAction]);
+
+  const handleCorrectAnswerContinue = useCallback(() => {
+    setUiState((prev) => ({ ...prev, isCorrectAnswerVisible: false }));
+
+    if (shouldShowDares()) {
+      const streakInfo = getDareStreakInfo(currentPlayerIndex);
+      const calculated = calculateDarePoints(currentPlayerIndex, scores, numberOfQuestions);
       const activeTimeLimit = getActiveTimeLimit();
       const timerConfig = TIMER_CONFIGS[activeTimeLimit] || TIMER_CONFIGS[30];
-      const fallbackDarePoints = Math.floor(timerConfig.baseScore * 0.75);
-      
-      const fallbackCalculation = {
-        finalDarePoints: fallbackDarePoints,
+
+      const dareCalc = calculated || {
+        finalDarePoints: Math.floor(timerConfig.baseScore * 0.75),
         baseDarePoints: timerConfig.baseScore,
         streakBonus: 0,
-        difficultyMultiplier: 0.75
+        difficultyMultiplier: 0.75,
       };
-      
-      batchedDareStateUpdate({
-        calculatedDarePoints: fallbackCalculation,
+
+      setDareState({
+        calculatedDarePoints: dareCalc,
         dareStreakInfo: streakInfo,
-        showDynamicPoints: true
+        showDynamicPoints: true,
       });
-      
+
       setTimeout(() => {
+        if (!isMountedRef.current) return;
         setPerformingDare(true);
-        batchedUiStateUpdate({ isDareVisible: true });
-      }, 500);
+        setUiState((prev) => ({ ...prev, isDareVisible: true }));
+      }, 300);
     } else {
-      batchedDareStateUpdate({
-        calculatedDarePoints: darePointsCalculation,
-        dareStreakInfo: streakInfo,
-        showDynamicPoints: true
-      });
-      
       setTimeout(() => {
-        setPerformingDare(true);
-        batchedUiStateUpdate({ isDareVisible: true });
-      }, 500);
+        if (!isMountedRef.current) return;
+        const nextGlobalIndex = globalQuestionIndexRef.current + 1;
+        const nextRound =
+          players.length === 1
+            ? nextGlobalIndex
+            : Math.ceil(nextGlobalIndex / Math.max(players.length, 1));
+
+        if (nextRound > numberOfQuestions) {
+          navigateToResults(scores);
+        } else {
+          prepareNextQuestion();
+        }
+      }, 300);
     }
-  } else {
-    setTimeout(() => {
-      const nextGlobalIndex = gameState.globalQuestionIndex + 1;
-      const nextRound = players.length === 1 
-        ? nextGlobalIndex 
-        : Math.ceil(nextGlobalIndex / players.length);
-      const isLastQuestion = nextRound > numberOfQuestions;
-      
-      if (isLastQuestion) {
-        navigateToResults(scores);
-      } else {
-        prepareNextQuestion();
-      }
-    }, 500);
-  }
-}, [
-  shouldShowDares,
-  calculateDarePoints,
-  currentPlayerIndex,
-  scores,
-  numberOfQuestions,
-  getDareStreakInfo,
-  batchedDareStateUpdate,
-  batchedUiStateUpdate,
-  getActiveTimeLimit,
-  TIMER_CONFIGS,
-  gameState.globalQuestionIndex,
-  players.length,
-  navigateToResults,
-  prepareNextQuestion
-]);
+  }, [
+    TIMER_CONFIGS,
+    calculateDarePoints,
+    currentPlayerIndex,
+    getActiveTimeLimit,
+    getDareStreakInfo,
+    navigateToResults,
+    numberOfQuestions,
+    players.length,
+    prepareNextQuestion,
+    scores,
+    setPerformingDare,
+    shouldShowDares,
+  ]);
 
   const handleAnswerConfirmation = useCallback(async () => {
-    const currentQuestion = questionsRef.current[currentQuestionIndex];
-    if (!currentQuestion) return;
-
-    if (!questionState.selectedOption) {
-      return;
-    }
+    const activeQ = questionsRef.current[currentQuestionIndexRef.current];
+    if (!activeQ || !selectedOption) return;
 
     try {
-      const correctAnswerKey = currentQuestion['Correct Answer'];
-      const correctAnswer = currentQuestion[correctAnswerKey];
+      const correctAnswerKey = activeQ['Correct Answer'];
+      const correctAnswer = activeQ[correctAnswerKey];
 
       if (timerRef.current) {
         clearInterval(timerRef.current);
       }
-      
-      if (soundPlayers.stopBackgroundMusic) {
-        soundPlayers.stopBackgroundMusic();
-      }
+      await soundPlayers.stopBackgroundMusic?.();
+      setUiState((prev) => ({ ...prev, answerSubmitted: true }));
 
-      batchedUiStateUpdate({ answerSubmitted: true });
-
-      const isCorrect = questionState.selectedOption === correctAnswer;
-
-      await StatsTracker.updatePackStats(
-        selectedPack,
-        currentQuestion['Question ID'],
-        isCorrect
-      );
+      const isCorrect = selectedOption === correctAnswer;
+      await StatsTracker.updatePackStats(selectedPack, activeQ['Question ID']);
 
       if (isCorrect) {
-        const answerEndTime = Date.now();
-        const questionStartTime = achievementState.questionStartTime || answerEndTime;
-        const answerTimeMs = answerEndTime - questionStartTime;
-        
+        const answerTimeMs = Date.now() - (questionStartTime || Date.now());
         await trackAchievementSafely('trackCorrectAnswer', answerTimeMs);
-
         try {
           await trackAction('CORRECT_ANSWER', { answerTime: answerTimeMs });
-        } catch (weeklyError) {
+        } catch {
+          // Non-fatal
         }
 
         if (Platform.OS === 'android') {
           try {
-            const Vibration = require('react-native').Vibration;
             Vibration.vibrate([0, 100, 100, 100]);
-          } catch (e) {
+          } catch {
+            // Ignore vibration error
           }
         }
-        
-        if (soundPlayers.playCorrectAnswer) {
-          await soundPlayers.playCorrectAnswer(0.9);
-        }
+
+        await soundPlayers.playCorrectAnswer?.(0.9);
 
         const activeTimeLimit = getActiveTimeLimit();
         const timerConfig = TIMER_CONFIGS[activeTimeLimit] || TIMER_CONFIGS[30];
         const basePoints = timerConfig.baseScore;
-        const timeBonus = Math.floor(gameState.timeLeft * 2);
+        const timeBonus = Math.floor(timeLeftRef.current * 2);
         const totalPoints = basePoints + timeBonus;
 
-        let updatedScores;
+        const nextScores = [...scoresRef.current];
+        nextScores[currentPlayerIndex] = (Number(nextScores[currentPlayerIndex]) || 0) + totalPoints;
+        setScores(nextScores);
 
-        await new Promise(resolve => {
-          setScores(prevScores => {
-            const newScores = [...prevScores];
-            newScores[currentPlayerIndex] = (Number(newScores[currentPlayerIndex]) || 0) + totalPoints;
-            updatedScores = [...newScores];
-            resolve();
-            return newScores;
-          });
-        });
-
-        await new Promise(resolve => setTimeout(resolve, 500));
-
-        const nextGlobalIndex = gameState.globalQuestionIndex + 1;
-        const nextRound = players.length === 1 
-          ? nextGlobalIndex 
-          : Math.ceil(nextGlobalIndex / players.length);
+        const nextGlobalIndex = globalQuestionIndexRef.current + 1;
+        const nextRound =
+          players.length === 1
+            ? nextGlobalIndex
+            : Math.ceil(nextGlobalIndex / Math.max(players.length, 1));
         const isLastQuestion = nextRound > numberOfQuestions;
 
         setTimeout(() => {
+          if (!isMountedRef.current) return;
           if (Platform.OS === 'android') {
-            ToastAndroid.showWithGravity(
-              "Correct!",
-              ToastAndroid.SHORT,
-              ToastAndroid.CENTER
-            );
+            ToastAndroid.showWithGravity('Correct!', ToastAndroid.SHORT, ToastAndroid.CENTER);
           }
-          
-          showCustomAlert({
-            title: "Correct!",
-            message: `Base Score: ${basePoints}\nTime Bonus: ${timeBonus}\nTotal Points: ${totalPoints}`,
-            confirmText: "OK",
-            showCancel: false,
-            onConfirm: async () => {
-              setTimeout(() => {
-                batchedUiStateUpdate({
-                  answerSubmitted: false,
-                  showQuestion: false
-                });
 
-                if (isLastQuestion) {
-                  navigateToResults(updatedScores);
-                } else {
-                  prepareNextQuestion();
-                }
-              }, 0);
-            }
+          showCustomAlert({
+            title: 'Correct!',
+            message: `Base Score: ${basePoints}\nTime Bonus: ${timeBonus}\nTotal Points: ${totalPoints}`,
+            confirmText: 'OK',
+            showCancel: false,
+            onConfirm: () => {
+              setUiState((prev) => ({
+                ...prev,
+                answerSubmitted: false,
+                showQuestion: false,
+              }));
+              if (isLastQuestion) {
+                navigateToResults(nextScores);
+              } else {
+                prepareNextQuestion();
+              }
+            },
           });
-        }, 1000);
+        }, 700);
       } else {
         await handleIncorrectAnswer();
       }
 
-      batchedQuestionStateUpdate({ selectedOption: null });
-    } catch (error) {
-      if (soundPlayers.stopBackgroundMusic) {
-        soundPlayers.stopBackgroundMusic();
-      }
+      setSelectedOption(null);
+    } catch {
+      await soundPlayers.stopBackgroundMusic?.();
       showCustomAlert({
-        title: "Error",
-        message: "There was a problem processing your answer. Please try again.",
-        confirmText: "OK",
-        showCancel: false
+        title: 'Error',
+        message: 'There was a problem processing your answer. Please try again.',
+        confirmText: 'OK',
+        showCancel: false,
       });
     }
-  }, [currentQuestionIndex, questionState.selectedOption, gameState.timeLeft, gameState.globalQuestionIndex, players.length, numberOfQuestions, scores, currentPlayerIndex, selectedPack, achievementState.questionStartTime, getActiveTimeLimit, TIMER_CONFIGS, batchedUiStateUpdate, batchedQuestionStateUpdate, handleIncorrectAnswer, soundPlayers, trackAction]);
-
-  const startTimer = useCallback((playerIndex) => {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-    }
-    
-    batchedGameStateUpdate({ isLowTimeWarningPlaying: false });
-
-    const activeTimeLimit = getActiveTimeLimit();
-
-    timerRef.current = setInterval(() => {
-      if (!isTimerPausedRef.current) {
-        setGameState(prev => {
-          const newTime = prev.timeLeft - 1;
-          
-          if (newTime > 0) {
-            if (Platform.OS === 'android' && newTime <= 5 && !prev.isLowTimeWarningPlaying) {
-              try {
-                const Vibration = require('react-native').Vibration;
-                Vibration.vibrate(50);
-              } catch (e) {
-              }
-            }
-            
-            if (newTime <= 5 && !prev.isLowTimeWarningPlaying && soundPlayers.playLowTimeWarning) {
-              soundPlayers.playLowTimeWarning();
-              return {
-                ...prev,
-                timeLeft: newTime,
-                isLowTimeWarningPlaying: true
-              };
-            }
-            
-            const timerConfig = TIMER_CONFIGS[activeTimeLimit] || TIMER_CONFIGS[30];
-            const baseScore = timerConfig.baseScore;
-            const timeBonus = Math.floor(newTime * 2);
-            setCurrentScore(baseScore + timeBonus);
-            
-            return {
-              ...prev,
-              timeLeft: newTime
-            };
-          }
-          
-          clearInterval(timerRef.current);
-          if (soundPlayers.playWrongAnswer) {
-            soundPlayers.playWrongAnswer();
-          }
-          handleTimesUp(playerIndex);
-          
-          return {
-            ...prev,
-            timeLeft: 0
-          };
-        });
-      }
-    }, 1000);
-
-    batchedGameStateUpdate({
-      intervalId: timerRef.current,
-      timeLeft: activeTimeLimit
-    });
-  }, [getActiveTimeLimit, batchedGameStateUpdate, soundPlayers, TIMER_CONFIGS]);
-
-  const handleTimesUp = useCallback(async (playerIndex) => {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-    }
-
-    setTimeout(async () => {
-      if (soundPlayers.stopBackgroundMusic) {
-        soundPlayers.stopBackgroundMusic();
-      }
-      
-      await trackAchievementSafely('trackIncorrectAnswer');
-      
-      try {
-        await trackAction('INCORRECT_ANSWER');
-      } catch (weeklyError) {
-      }
-      
-      batchedAchievementStateUpdate({
-        currentGameWrongAnswers: achievementState.currentGameWrongAnswers + 1
-      });
-      
-      if (Platform.OS === 'android') {
-        try {
-          const Vibration = require('react-native').Vibration;
-          Vibration.vibrate([0, 100, 100, 100, 100, 100]);
-          ToastAndroid.showWithGravity(
-            "Time's up!",
-            ToastAndroid.SHORT,
-            ToastAndroid.CENTER
-          );
-        } catch (e) {
-        }
-      }
-      
-      if (soundPlayers.playWrongAnswer) {
-        await soundPlayers.playWrongAnswer();
-      }
-
-      batchedUiStateUpdate({
-        isGameStarted: false,
-        showQuestion: false,
-        isCorrectAnswerVisible: true
-      });
-
-      if (gameState.currentQuestion) {
-        await StatsTracker.updatePackStats(
-          selectedPack,
-          gameState.currentQuestion['Question ID'],
-          false
-        );
-      }
-    }, 0);
-  }, [soundPlayers, achievementState.currentGameWrongAnswers, batchedAchievementStateUpdate, batchedUiStateUpdate, gameState.currentQuestion, selectedPack, players, trackAction]);
-
-  const prepareNextQuestion = useCallback(() => {
-    setTimeout(() => {
-      const nextPlayerIndex = players.length > 1 ? (currentPlayerIndex + 1) % players.length : 0;
-      const nextGlobalIndex = gameState.globalQuestionIndex + 1;
-      const nextRound = Math.ceil(nextGlobalIndex / players.length);
-      const nextQuestionIndex = nextGlobalIndex - 1;
-      const activeTimeLimit = getActiveTimeLimit();
-
-      Promise.all([
-        new Promise(resolve => {
-          batchedGameStateUpdate({
-            globalQuestionIndex: nextGlobalIndex,
-            currentRound: nextRound,
-            isReadyForNextQuestion: true,
-            timeLeft: activeTimeLimit,
-            currentQuestion: questions[nextQuestionIndex]
-          });
-          resolve();
-        }),
-        
-        new Promise(resolve => {
-          setCurrentPlayerIndex(nextPlayerIndex);
-          setCurrentQuestionIndex(nextQuestionIndex);
-          resolve();
-        }),
-
-        new Promise(resolve => {
-          batchedQuestionStateUpdate({ selectedOption: null });
-          batchedUiStateUpdate({
-            showQuestion: false,
-            answerSubmitted: false,
-            isCorrectAnswerVisible: false,
-          });
-          resolve();
-        })
-      ]);
-    }, 0);
-  }, [players, questions, currentPlayerIndex, gameState.globalQuestionIndex, currentQuestionIndex, getActiveTimeLimit, batchedGameStateUpdate, batchedQuestionStateUpdate, batchedUiStateUpdate]);
-
-  const navigateToResults = useCallback(async (finalScores = null) => {
-    try {
-      if (gameState.isNavigatingToResults) {
-        return;
-      }
-
-      batchedGameStateUpdate({ isNavigatingToResults: true });
-
-      try {
-        await trackAchievementSafely(
-          'trackGameComplete', 
-          gameMode || 'TriviaDare'
-        );
-
-        if (achievementState.currentGameWrongAnswers === 0) {
-        }
-
-      } catch (achievementError) {
-      }
-
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      const scoresToUse = finalScores || scores;
-
-      const finalStats = await getPackStatistics(selectedPack);
-      const playerData = players.map((player, index) => {
-        const score = scoresToUse[index];
-        return {
-          name: player,
-          score: score
-        };
-      });
-      
-      navigation.navigate('WinnerTransition', {
-        playerData,
-        packStats: {
-          ...finalStats,
-          packName: selectedPack,
-          name: selectedPack,
-          selectedPack: selectedPack
-        },
-        packName: selectedPack,
-        selectedPack: selectedPack,
-        isMultiplayer: false
-      });
-    } catch (error) {
-      navigation.navigate('WinnerTransition', {
-        playerData: players.map((player, index) => ({
-          name: player,
-          score: (finalScores || scores)[index]
-        })),
-        packStats: {
-          packName: selectedPack,
-          name: selectedPack,
-          selectedPack: selectedPack
-        },
-        packName: selectedPack,
-        selectedPack: selectedPack,
-        isMultiplayer: false
-      });
-    }
-  }, [gameState.isNavigatingToResults, scores, selectedPack, players, gameMode, achievementState.currentGameWrongAnswers, batchedGameStateUpdate]);
+  }, [
+    TIMER_CONFIGS,
+    currentPlayerIndex,
+    getActiveTimeLimit,
+    handleIncorrectAnswer,
+    navigateToResults,
+    numberOfQuestions,
+    players.length,
+    prepareNextQuestion,
+    questionStartTime,
+    selectedOption,
+    selectedPack,
+    setScores,
+    showCustomAlert,
+    soundPlayers,
+    trackAction,
+  ]);
 
   const toggleScores = useCallback(() => {
-    batchedUiStateUpdate({ showScores: !uiState.showScores });
-  }, [uiState.showScores, batchedUiStateUpdate]);
+    setUiState((prev) => ({ ...prev, showScores: !prev.showScores }));
+  }, []);
 
   const handleReportModalOpen = useCallback(() => {
-    batchedUiStateUpdate({ isReportModalOpen: true });
-  }, [batchedUiStateUpdate]);
+    setUiState((prev) => ({ ...prev, isReportModalOpen: true }));
+  }, []);
 
   const handleReportModalClose = useCallback(() => {
-    batchedUiStateUpdate({ isReportModalOpen: false });
-  }, [batchedUiStateUpdate]);
-
-  const showCustomAlert = useCallback((config) => {
-    setTimeout(() => {
-      setAlertState({
-        visible: true,
-        title: config.title || 'Alert',
-        message: config.message || '',
-        onConfirm: config.onConfirm || (() => {}),
-        onCancel: config.onCancel || (() => {}),
-        confirmText: config.confirmText || 'OK',
-        cancelText: config.cancelText || 'Cancel',
-        showCancel: config.showCancel !== false
-      });
-    }, 0);
+    setUiState((prev) => ({ ...prev, isReportModalOpen: false }));
   }, []);
 
-  const QuestionCounter = memo(({ globalIndex, questionsPerPlayer, playersLength }) => {
-    const playerQuestionNumber = Math.floor(globalIndex / playersLength) + 1;
-    
-    return (
-      <View style={styles.questionCounterContainer}>
-        <Text style={styles.questionCount}>
-          {`Q: ${playerQuestionNumber} of ${questionsPerPlayer}`}
-        </Text>
-      </View>
-    );
-  });
-
-  const LightBar = memo(() => (
-    <View style={styles.lightBar}>
-      {[...Array(20)].map((_, i) => (
-        <View key={i} style={styles.light} />
-      ))}
-    </View>
-  ));
-
-  const QuestionNumber = memo(() => {
-    return (
-      <View style={styles.playerNameWithQuestionNumber}>
-        <View style={styles.questionNumberWrapper}>
-          <Text style={styles.questionNumberText}>
-            Q: {gameState.currentRound}/{numberOfQuestions}
-          </Text>
-        </View>
-        
-        <Text style={[
-          styles.currentPlayerText,
-          Platform.OS === 'android' ? styles.currentPlayerTextAndroid : {}
-        ]}>
-          {players[currentPlayerIndex]}
-        </Text>
-        
-        <View style={styles.timerWrapper}>
-          <Text style={styles.timerText}>
-            {gameState.timeLeft}s
-          </Text>
-        </View>
-      </View>
-    );
-  });
-
-  const trackVideoRecording = useCallback(async () => {
-    await trackAchievementSafely('trackVideoRecorded');
-  }, []);
-
-  const backgroundSource = (() => {
-    try {
-      return require('../assets/questionscreen.jpg');
-    } catch (error) {
-      return null;
-    }
-  })();
+  const activeTimeLimit = getActiveTimeLimit();
+  const activeTimerConfig = TIMER_CONFIGS[activeTimeLimit] || TIMER_CONFIGS[30];
+  const activeQuestion = questions[currentQuestionIndex];
+  const stageLabel = packName || selectedPack || 'STAGE';
+  const modeCode = shouldShowDares() ? 'DARE' : 'TRIVIA';
 
   return (
-    <ImageBackground 
+    <ImageBackground
       style={[
-        styles.container, 
-        !backgroundSource && { backgroundColor: '#1a1a2e' },
-        { 
-          paddingBottom: Platform.OS === 'android' ? Math.max(insets.bottom, 20) : 10
-        }
-      ]} 
-      source={backgroundSource}
+        styles.container,
+        {
+          paddingTop: Platform.OS === 'android' ? Math.max(insets.top, 25) : 54,
+          paddingBottom: Platform.OS === 'android' ? Math.max(insets.bottom, 20) : 12,
+        },
+      ]}
+      source={require('../assets/questionscreen.jpg')}
       resizeMode="cover"
-      {...(Platform.OS === 'android' ? { 
-        resizeMethod: 'resize'
-      } : {})}
+      {...(Platform.OS === 'android' ? { resizeMethod: 'resize' } : {})}
     >
+      <View style={styles.stageScrim} pointerEvents="none" />
+
       {gameState.isLoadingQuestions ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator 
-            size="large" 
-            color="#FFD700"
-            {...(Platform.OS === 'android' ? { 
-              animating: true,
-              hidesWhenStopped: true
-            } : {})}
-          />
-          <Text style={styles.loadingText}>Loading questions...</Text>
+          <View style={styles.loadingCard}>
+            <LightBar count={10} compact />
+            <ActivityIndicator size="large" color={ARCADE.cyan} animating hidesWhenStopped />
+            <Text style={styles.loadingText}>Loading questions...</Text>
+            <Text style={styles.loadingSubtext} numberOfLines={1}>
+              {stageLabel}
+            </Text>
+          </View>
         </View>
       ) : (
         <>
+          <View style={styles.stageTopBar}>
+            <View style={styles.deckBadge}>
+              <Ionicons name="tv" size={12} color={ARCADE.cyan} />
+              <Text
+                style={styles.deckBadgeText}
+                numberOfLines={1}
+                ellipsizeMode="tail"
+                maxFontSizeMultiplier={1.15}
+              >
+                {stageLabel}
+              </Text>
+            </View>
+
+            <View style={styles.headerRightCluster}>
+              <View style={styles.modeTag}>
+                <View
+                  style={[
+                    styles.modeDot,
+                    { backgroundColor: shouldShowDares() ? ARCADE.mint : ARCADE.cyan },
+                  ]}
+                />
+                <Text style={styles.modeTagText} maxFontSizeMultiplier={1.15}>
+                  {modeCode}
+                </Text>
+              </View>
+
+              <TouchableOpacity
+                style={styles.endGameButton}
+                onPress={handleEndGame}
+                activeOpacity={0.8}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <Ionicons name="stop-circle-outline" size={14} color={ARCADE.magenta} />
+                <Text style={styles.endGameText} maxFontSizeMultiplier={1.15}>
+                  END
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
           <ScoreBanner
             players={players}
             scores={scores}
@@ -1388,73 +1304,121 @@ const handleCorrectAnswerContinue = useCallback(() => {
             toggleScores={toggleScores}
             currentPlayer={currentPlayerIndex}
             timeLeft={gameState.timeLeft}
-            maxTime={getActiveTimeLimit()}
+            maxTime={activeTimeLimit}
             currentScore={currentScore}
             isPaused={uiState.isTimerPaused}
-            timerConfig={TIMER_CONFIGS[getActiveTimeLimit()] || TIMER_CONFIGS[30]}
+            timerConfig={activeTimerConfig}
           />
-   
-          <QuestionNumber />
-   
-          <View style={[
-            styles.contentContainer,
-            Platform.OS === 'android' && { 
-              paddingBottom: Math.max(insets.bottom, 20)
-            }
-          ]}>
+
+          <View style={styles.playerNameWithQuestionNumber}>
+            <View style={styles.questionNumberWrapper}>
+              <Text style={styles.questionNumberText} maxFontSizeMultiplier={1.15}>
+                Q {gameState.currentRound}/{numberOfQuestions}
+              </Text>
+            </View>
+
+            <Text
+              style={[
+                styles.currentPlayerText,
+                Platform.OS === 'android' && styles.currentPlayerTextAndroid,
+              ]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+            >
+              {players[currentPlayerIndex]}
+            </Text>
+
+            <View
+              style={[
+                styles.timerWrapper,
+                gameState.timeLeft <= 5 && styles.timerWrapperUrgent,
+              ]}
+            >
+              <Ionicons
+                name="timer-outline"
+                size={12}
+                color={gameState.timeLeft <= 5 ? ARCADE.textPrimary : ARCADE.gold}
+              />
+              <Text
+                style={[
+                  styles.timerText,
+                  gameState.timeLeft <= 5 && styles.timerTextUrgent,
+                ]}
+                maxFontSizeMultiplier={1.15}
+              >
+                {gameState.timeLeft}s
+              </Text>
+            </View>
+          </View>
+
+          <View
+            style={[
+              styles.contentContainer,
+              Platform.OS === 'android' && { paddingBottom: Math.max(insets.bottom, 20) },
+            ]}
+          >
             {!uiState.showWinnerButton ? (
-              uiState.showQuestion && questions[currentQuestionIndex] ? (
+              uiState.showQuestion && activeQuestion ? (
                 <QuestionContainer
                   key={`question-${currentQuestionIndex}`}
-                  questionText={questions[currentQuestionIndex]["Question Text"]}
+                  questionText={activeQuestion['Question Text']}
                   currentQuestion={{
-                    ...questions[currentQuestionIndex],
-                    id: questions[currentQuestionIndex]?.id || `question_${currentQuestionIndex + 1}`,
-                    pack: selectedPack?.name || "Unknown Pack",
-                    correctAnswer: questions[currentQuestionIndex]?.["Correct Answer"] || questions[currentQuestionIndex]?.correctAnswer
+                    ...activeQuestion,
+                    id: activeQuestion?.id || `question_${currentQuestionIndex + 1}`,
+                    pack: selectedPack || 'Unknown Pack',
+                    correctAnswer: activeQuestion?.['Correct Answer'] || activeQuestion?.correctAnswer,
                   }}
-                  selectedOption={questionState.selectedOption}
+                  selectedOption={selectedOption}
                   onSelectOption={handleOptionSelect}
                   onConfirm={handleAnswerConfirmation}
                   isAnswerSubmitted={uiState.answerSubmitted}
                   currentScore={currentScore}
                   showScoringInfo={uiState.showScoringInfo}
-                  onInfoPress={() => {
-                    batchedUiStateUpdate({
+                  onInfoPress={() =>
+                    setUiState((prev) => ({
+                      ...prev,
                       isTimerPaused: true,
-                      showScoringInfo: true
-                    });
-                  }}
-                  onTimerPause={(paused) => batchedUiStateUpdate({ isTimerPaused: paused })}
-                  timerConfig={TIMER_CONFIGS[getActiveTimeLimit()] || TIMER_CONFIGS[30]}
+                      showScoringInfo: true,
+                    }))
+                  }
+                  onTimerPause={(paused) =>
+                    setUiState((prev) => ({ ...prev, isTimerPaused: paused }))
+                  }
+                  timerConfig={activeTimerConfig}
                   isAndroid={Platform.OS === 'android'}
                   onReportModalOpen={handleReportModalOpen}
                   onReportModalClose={handleReportModalClose}
                 />
               ) : (
                 <View style={styles.waitingContainer}>
-                  <LightBar />
-                  <Text style={[
-                    styles.waitingText,
-                    Platform.OS === 'android' ? styles.waitingTextAndroid : {}
-                  ]}>
+                  <LightBar count={12} compact />
+                  <View style={styles.waitingBadge}>
+                    <Ionicons name="radio" size={14} color={ARCADE.mint} />
+                    <Text style={styles.waitingBadgeText}>ON DECK</Text>
+                  </View>
+                  <Text
+                    style={[
+                      styles.waitingText,
+                      Platform.OS === 'android' && styles.waitingTextAndroid,
+                    ]}
+                  >
                     Waiting for player to start...
                   </Text>
-                  <LightBar />
+                  <Text style={styles.waitingSubtext}>
+                    Round {gameState.currentRound} of {numberOfQuestions}
+                  </Text>
+                  <LightBar count={12} compact />
                 </View>
               )
             ) : (
-              <TouchableOpacity 
+              <TouchableOpacity
                 style={[
                   styles.winnerButton,
-                  Platform.OS === 'android' && { marginBottom: Math.max(insets.bottom, 20) }
-                ]} 
-                onPress={navigateToResults}
-                hitSlop={Platform.OS === 'android' ? { top: 10, bottom: 10, left: 10, right: 10 } : undefined}
+                  Platform.OS === 'android' && { marginBottom: Math.max(insets.bottom, 20) },
+                ]}
+                onPress={() => navigateToResults()}
               >
-                <Text style={styles.winnerButtonText}>
-                  And the Winner Is...
-                </Text>
+                <Text style={styles.winnerButtonText}>And the Winner Is...</Text>
               </TouchableOpacity>
             )}
           </View>
@@ -1463,110 +1427,74 @@ const handleCorrectAnswerContinue = useCallback(() => {
             visible={uiState.isCorrectAnswerVisible}
             onContinue={handleCorrectAnswerContinue}
             currentPlayer={players[currentPlayerIndex]}
-            question={questions[currentQuestionIndex]}
+            question={activeQuestion}
             gameMode={gameMode}
             onReportModalOpen={handleReportModalOpen}
             onReportModalClose={handleReportModalClose}
           />
-   
+
           {shouldShowDares() && (
             <DarePopup
               visible={uiState.isDareVisible}
               onClose={async (dareCompleted) => {
-                try {
-                  let updatedScores;
-                  if (dareCompleted) {
-                    await trackAchievementSafely('trackDareCompleted');
-                    
-                    const darePointsCalculation = dareState.calculatedDarePoints;
-                    const activeTimeLimit = getActiveTimeLimit();
-                    const timerConfig = TIMER_CONFIGS[activeTimeLimit] || TIMER_CONFIGS[30];
-                    const darePoints = darePointsCalculation ? darePointsCalculation.finalDarePoints : Math.floor(timerConfig.baseScore * 0.75);
-                    
-                    await new Promise(resolve => {
-                      setScores(prevScores => {
-                        const newScores = [...prevScores];
-                        newScores[currentPlayerIndex] = (
-                          Number(newScores[currentPlayerIndex]) || 0
-                        ) + darePoints;
-                        updatedScores = [...newScores];
-                        resolve();
-                        return newScores;
-                      });
-                    });
-                    
-                    updateDareStreak(currentPlayerIndex, true);
-                    
-                    await new Promise(resolve => setTimeout(resolve, 500));
-                    
-                    if (Platform.OS === 'android') {
-                      ToastAndroid.showWithGravity(
-                        `Dare completed! +${darePoints} points`,
-                        ToastAndroid.SHORT,
-                        ToastAndroid.CENTER
-                      );
-                    }
-                  } else {
-                    updateDareStreak(currentPlayerIndex, false);
-                    
-                    batchedAchievementStateUpdate({
-                      currentGameWrongAnswers: achievementState.currentGameWrongAnswers + 1
-                    });
-                  }
+                let updatedScores;
+                if (dareCompleted) {
+                  await trackAchievementSafely('trackDareCompleted');
+                  const darePoints =
+                    dareState.calculatedDarePoints?.finalDarePoints ??
+                    Math.floor(activeTimerConfig.baseScore * 0.75);
 
-                  if (questions[currentQuestionIndex]) {
-                    await StatsTracker.updatePackStats(
-                      selectedPack,
-                      questions[currentQuestionIndex]['Question ID'],
-                      dareCompleted
+                  updatedScores = [...scoresRef.current];
+                  updatedScores[currentPlayerIndex] =
+                    (Number(updatedScores[currentPlayerIndex]) || 0) + darePoints;
+                  setScores(updatedScores);
+                  updateDareStreak(currentPlayerIndex, true);
+
+                  if (Platform.OS === 'android') {
+                    ToastAndroid.showWithGravity(
+                      `Dare completed! +${darePoints} points`,
+                      ToastAndroid.SHORT,
+                      ToastAndroid.CENTER
                     );
                   }
+                } else {
+                  updateDareStreak(currentPlayerIndex, false);
+                  setCurrentGameWrongAnswers((prev) => prev + 1);
+                }
 
-                  const nextGlobalIndex = gameState.globalQuestionIndex + 1;
-                  const nextRound = players.length === 1 
-                    ? nextGlobalIndex 
-                    : Math.ceil(nextGlobalIndex / players.length);
-                  const isLastQuestion = nextRound > numberOfQuestions;
+                if (activeQuestion) {
+                  await StatsTracker.updatePackStats(selectedPack, activeQuestion['Question ID']);
+                }
 
-                  batchedUiStateUpdate({
-                    isDareVisible: false,
-                    answerSubmitted: false,
-                    showQuestion: false
-                  });
-                  setPerformingDare(false);
-                  
-                  batchedDareStateUpdate({
-                    calculatedDarePoints: null,
-                    dareStreakInfo: null,
-                    showDynamicPoints: false
-                  });
+                const nextGlobalIndex = globalQuestionIndexRef.current + 1;
+                const nextRound =
+                  players.length === 1
+                    ? nextGlobalIndex
+                    : Math.ceil(nextGlobalIndex / Math.max(players.length, 1));
+                const isLastQuestion = nextRound > numberOfQuestions;
 
-                  if (isLastQuestion) {
-                    const finalPlayerData = players.map((player, index) => ({
-                      name: player,
-                      score: updatedScores ? updatedScores[index] : scores[index]
-                    }));
-                    
-                    navigation.navigate('WinnerTransition', {
-                      playerData: finalPlayerData,
-                      packStats: {
-                        ...gameState.packStats,
-                        packName: selectedPack,
-                        selectedPack: selectedPack,
-                        name: selectedPack
-                      },
-                      packName: selectedPack,
-                      selectedPack: selectedPack,
-                      isMultiplayer: false
-                    });
-                  } else {
-                    prepareNextQuestion();
-                  }
-                } catch (error) {
+                setUiState((prev) => ({
+                  ...prev,
+                  isDareVisible: false,
+                  answerSubmitted: false,
+                  showQuestion: false,
+                }));
+                setPerformingDare(false);
+                setDareState({
+                  calculatedDarePoints: null,
+                  dareStreakInfo: null,
+                  showDynamicPoints: false,
+                });
+
+                if (isLastQuestion) {
+                  const finalScores = updatedScores || scoresRef.current;
+                  await navigateToResults(finalScores);
+                } else {
+                  prepareNextQuestion();
                 }
               }}
               currentPlayer={players[currentPlayerIndex]}
-              timerConfig={TIMER_CONFIGS[getActiveTimeLimit()] || TIMER_CONFIGS[30]}
+              timerConfig={activeTimerConfig}
               isAndroid={Platform.OS === 'android'}
               calculatedDarePoints={dareState.calculatedDarePoints?.finalDarePoints}
               streakInfo={dareState.dareStreakInfo}
@@ -1574,17 +1502,18 @@ const handleCorrectAnswerContinue = useCallback(() => {
               darePointsBreakdown={dareState.calculatedDarePoints}
             />
           )}
-   
+
           <ScoringInfoModal
             visible={uiState.showScoringInfo}
-            onClose={() => {
-              batchedUiStateUpdate({
+            onClose={() =>
+              setUiState((prev) => ({
+                ...prev,
                 isTimerPaused: false,
-                showScoringInfo: false
-              });
-            }}
+                showScoringInfo: false,
+              }))
+            }
             packStats={gameState.packStats}
-            timerConfig={TIMER_CONFIGS[getActiveTimeLimit()] || TIMER_CONFIGS[30]}
+            timerConfig={activeTimerConfig}
             isAndroid={Platform.OS === 'android'}
           />
 
@@ -1596,16 +1525,14 @@ const handleCorrectAnswerContinue = useCallback(() => {
             cancelText={alertState.cancelText}
             showCancel={alertState.showCancel}
             onConfirm={() => {
-              setTimeout(() => {
-                setAlertState(prev => ({ ...prev, visible: false }));
-                alertState.onConfirm();
-              }, 0);
+              const fn = alertState.onConfirm;
+              setAlertState((prev) => ({ ...prev, visible: false }));
+              fn();
             }}
             onCancel={() => {
-              setTimeout(() => {
-                setAlertState(prev => ({ ...prev, visible: false }));
-                alertState.onCancel();
-              }, 0);
+              const fn = alertState.onCancel;
+              setAlertState((prev) => ({ ...prev, visible: false }));
+              fn();
             }}
           />
         </>
@@ -1619,66 +1546,154 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: Platform.OS === 'android' ? 25 : 60,
+    backgroundColor: ARCADE.bgDeep,
+  },
+  stageScrim: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(18, 8, 46, 0.78)',
+  },
+  stageTopBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    paddingHorizontal: 12,
+    marginBottom: 6,
+    gap: 8,
+    zIndex: 4,
+  },
+  deckBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    flex: 1,
+    minWidth: 0,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 11,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.5)',
+  },
+  deckBadgeText: {
+    color: ARCADE.cyan,
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 0.3,
+    flex: 1,
+  },
+  headerRightCluster: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    flexShrink: 0,
+  },
+  modeTag: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 11,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 245, 160, 0.5)',
+  },
+  modeDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
+  modeTagText: {
+    color: ARCADE.mint,
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 0.5,
+  },
+  endGameButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 11,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    borderWidth: 1.5,
+    borderColor: ARCADE.magenta,
+  },
+  endGameText: {
+    color: ARCADE.textPrimary,
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 0.5,
   },
   playerNameWithQuestionNumber: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',
-    paddingHorizontal: 10,
-    marginTop: 10,
-    marginBottom: 10,
+    paddingHorizontal: 14,
+    marginTop: 8,
+    marginBottom: 6,
+    gap: 8,
+    zIndex: 3,
   },
   questionNumberWrapper: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    borderRadius: 12,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 11,
+    paddingVertical: 5,
+    paddingHorizontal: 9,
+    borderWidth: 1.5,
+    borderColor: ARCADE.cyan,
+    flexShrink: 0,
   },
   questionNumberText: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#FFD700',
+    fontSize: 13,
+    fontWeight: '900',
+    color: ARCADE.cyan,
     textAlign: 'center',
+    letterSpacing: 0.4,
   },
   timerWrapper: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    borderRadius: 12,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    borderWidth: 1,
-    borderColor: '#FFD700',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 11,
+    paddingVertical: 5,
+    paddingHorizontal: 9,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+    flexShrink: 0,
+  },
+  timerWrapperUrgent: {
+    backgroundColor: 'rgba(255, 46, 147, 0.28)',
+    borderColor: ARCADE.magenta,
   },
   timerText: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#FFD700',
+    fontSize: 13,
+    fontWeight: '900',
+    color: ARCADE.gold,
     textAlign: 'center',
   },
+  timerTextUrgent: {
+    color: ARCADE.textPrimary,
+  },
   currentPlayerText: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#FFD700',
+    fontSize: 26,
+    fontWeight: '900',
+    color: ARCADE.gold,
     textAlign: 'center',
     flex: 1,
-    textShadowColor: '#000',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+    letterSpacing: 0.4,
+    textShadowColor: 'rgba(0, 0, 0, 0.85)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 6,
   },
   currentPlayerTextAndroid: {
     elevation: 3,
     fontWeight: '700',
-    lineHeight: 40,
-  },
-  questionHeaderContainer: {
-    width: '100%',
-    alignItems: 'center',
-    paddingVertical: 3,
-    marginBottom: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.3)',
+    lineHeight: 34,
   },
   contentContainer: {
     flex: 1,
@@ -1686,120 +1701,145 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-start',
     paddingHorizontal: 10,
+    zIndex: 3,
   },
   waitingContainer: {
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    borderRadius: 15,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 20,
     borderWidth: 2,
-    borderColor: '#FFD700',
-    padding: 20,
+    borderColor: ARCADE.gold,
+    padding: 22,
     alignItems: 'center',
     justifyContent: 'center',
-    width: '90%',
+    width: '92%',
     overflow: 'hidden',
-    marginTop: 20,
+    marginTop: 24,
+    gap: 10,
     ...Platform.select({
       ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.4,
-        shadowRadius: 5,
+        shadowColor: ARCADE.gold,
+        shadowOffset: { width: 0, height: 5 },
+        shadowOpacity: 0.35,
+        shadowRadius: 12,
       },
       android: {
-        elevation: 6,
+        elevation: 8,
       },
     }),
   },
+  waitingBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: ARCADE.bgElevated,
+    borderRadius: 999,
+    paddingHorizontal: 11,
+    paddingVertical: 4,
+    borderWidth: 1,
+    borderColor: 'rgba(0, 245, 160, 0.5)',
+  },
+  waitingBadgeText: {
+    color: ARCADE.mint,
+    fontSize: 10.5,
+    fontWeight: '900',
+    letterSpacing: 0.9,
+  },
   waitingText: {
-    fontSize: 24,
-    color: '#FFD700',
-    fontWeight: 'bold',
+    fontSize: 21,
+    color: ARCADE.textPrimary,
+    fontWeight: '800',
     textAlign: 'center',
-    marginVertical: 20,
-    textShadowColor: '#000',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 2,
+    marginTop: 4,
+    letterSpacing: 0.3,
   },
   waitingTextAndroid: {
     elevation: 3,
     fontWeight: '700',
-    lineHeight: 32,
+    lineHeight: 30,
+  },
+  waitingSubtext: {
+    fontSize: 13,
+    color: ARCADE.textMuted,
+    fontWeight: '700',
+    letterSpacing: 0.4,
+    marginBottom: 4,
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: 'rgba(18, 8, 46, 0.85)',
+    width: '100%',
+    paddingHorizontal: 24,
+  },
+  loadingCard: {
+    width: '100%',
+    maxWidth: 320,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: ARCADE.cyan,
+    padding: 22,
+    alignItems: 'center',
+    gap: 12,
   },
   loadingText: {
-    fontSize: 18,
-    color: '#FFFFFF',
-    marginTop: 10,
-    ...Platform.select({
-      ios: {
-        textShadowColor: '#000',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 2,
-      },
-      android: {
-        elevation: 1,
-      },
-    }),
+    fontSize: 17,
+    color: ARCADE.textPrimary,
+    fontWeight: '800',
+    letterSpacing: 0.4,
+  },
+  loadingSubtext: {
+    fontSize: 12.5,
+    color: ARCADE.textMuted,
+    fontWeight: '700',
   },
   lightBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    width: '90%',
-    marginVertical: 3,
+    width: '100%',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 215, 0, 0.35)',
+  },
+  lightBarCompact: {
+    paddingVertical: 5,
+    paddingHorizontal: 9,
   },
   light: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#FFD700',
-    opacity: 0.7,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#FFD700',
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.8,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 2,
-      },
-    }),
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
+    opacity: 0.95,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.85,
+    shadowRadius: 4,
+    elevation: 2,
   },
-  questionCounterContainer: {
-    position: 'absolute',
-    top: 10,
-    right: 10,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 15,
-  },
-  questionCount: {
-    color: '#FFD700',
-    fontWeight: 'bold',
-    fontSize: 16,
+  lightCompact: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
   },
   winnerButton: {
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    backgroundColor: ARCADE.bgElevated,
     paddingVertical: 20,
-    paddingHorizontal: 40,
-    borderRadius: 30,
+    paddingHorizontal: 36,
+    borderRadius: 24,
     borderWidth: 2,
-    borderColor: '#FFD700',
-    marginTop: 50,
+    borderColor: ARCADE.gold,
+    marginTop: 48,
     alignItems: 'center',
     justifyContent: 'center',
     ...Platform.select({
       ios: {
-        shadowColor: '#FFD700',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.5,
-        shadowRadius: 8,
+        shadowColor: ARCADE.gold,
+        shadowOffset: { width: 0, height: 5 },
+        shadowOpacity: 0.55,
+        shadowRadius: 12,
       },
       android: {
         elevation: 8,
@@ -1807,137 +1847,102 @@ const styles = StyleSheet.create({
     }),
   },
   winnerButtonText: {
-    color: '#FFD700',
-    fontSize: 26,
-    fontWeight: 'bold',
+    color: ARCADE.gold,
+    fontSize: 24,
+    fontWeight: '900',
     textAlign: 'center',
-    ...Platform.select({
-      ios: {
-        textShadowColor: '#000',
-        textShadowOffset: { width: 2, height: 2 },
-        textShadowRadius: 4,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
+    letterSpacing: 0.6,
   },
-  
   alertOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: 'rgba(10, 4, 28, 0.86)',
     justifyContent: 'center',
     alignItems: 'center',
   },
   alertContainer: {
-    width: '85%',
-    maxWidth: 350,
-    backgroundColor: 'rgba(26, 35, 126, 0.95)',
-    borderRadius: 15,
-    padding: 20,
+    width: '86%',
+    maxWidth: 360,
+    backgroundColor: ARCADE.bgSurface,
+    borderRadius: 20,
+    padding: 22,
+    paddingTop: 18,
     alignItems: 'center',
+    overflow: 'hidden',
     borderWidth: 2,
-    borderColor: '#FFD700',
+    borderColor: ARCADE.gold,
     ...Platform.select({
       ios: {
-        shadowColor: '#FFD700',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.5,
-        shadowRadius: 8,
+        shadowColor: ARCADE.gold,
+        shadowOffset: { width: 0, height: 6 },
+        shadowOpacity: 0.35,
+        shadowRadius: 14,
       },
       android: {
         elevation: 10,
-      }
+      },
     }),
+  },
+  alertAccentBar: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 4,
   },
   alertTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#FFD700',
-    marginBottom: 15,
+    fontSize: 22,
+    fontWeight: '900',
+    color: ARCADE.gold,
+    marginBottom: 12,
     textAlign: 'center',
-    ...Platform.select({
-      ios: {
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
-      },
-      android: {
-        textShadowColor: 'rgba(0, 0, 0, 0.5)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 2,
-        elevation: 3,
-      }
-    }),
+    letterSpacing: 0.5,
   },
   alertMessage: {
-    fontSize: 18,
-    color: '#FFFFFF',
+    fontSize: 16,
+    color: ARCADE.textMuted,
     marginBottom: 20,
     textAlign: 'center',
-    lineHeight: 24,
+    lineHeight: 23,
+    fontWeight: '600',
   },
   alertButtonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
-    marginTop: 10,
+    gap: 10,
   },
   alertCancelButton: {
-    padding: 12,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    borderRadius: 25,
+    paddingVertical: 13,
+    paddingHorizontal: 14,
+    backgroundColor: ARCADE.bgCard,
+    borderRadius: 14,
     flex: 1,
-    marginRight: 10,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#CCCCCC',
-    minHeight: 50,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0, 229, 255, 0.45)',
     justifyContent: 'center',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.3,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 3,
-      }
-    }),
   },
   alertConfirmButton: {
-    padding: 12,
-    backgroundColor: '#304FFE',
-    borderRadius: 25,
+    paddingVertical: 13,
+    paddingHorizontal: 14,
+    backgroundColor: ARCADE.magenta,
+    borderRadius: 14,
     flex: 1,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#FFD700',
-    minHeight: 50,
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
     justifyContent: 'center',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.3,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 5,
-      }
-    }),
   },
   alertCancelText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: 'bold',
+    color: ARCADE.cyan,
+    fontSize: 15,
+    fontWeight: '800',
   },
   alertConfirmText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: 'bold',
-  }
+    color: ARCADE.textPrimary,
+    fontSize: 15,
+    fontWeight: '900',
+  },
 });
 
 QuestionScreen.displayName = 'QuestionScreen';
