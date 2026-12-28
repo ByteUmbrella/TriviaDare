@@ -152,27 +152,17 @@
     },
     {
       "Question ID": "MUSIC_16",
-      "Question Text": "In 2006, which artist released the number 1 single 'Welcome To The Black Parade'?",
-      "Option A": "Fall Out Boy",
-      "Option B": "My Chemical Romance",
-      "Option C": "Panic! at the Disco",
-      "Option D": "The Used",
+      "Question Text": "In what year did the Baha Men release 'Who Let The Dogs Out'?",
+      "Option A": "1999",
+      "Option B": "2000",
+      "Option C": "2001",
+      "Option D": "2002",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_17",
-      "Question Text": "In what year did the Baha Men release 'Who Let The Dogs Out'?",
-      "Option A": 1999,
-      "Option B": 2000,
-      "Option C": 2001,
-      "Option D": 2002,
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "MUSIC_18",
-      "Question Text": "In 2005, which artist reached number 1 with the single 'Hung up'?",
+      "Question Text": "In 2005, which artist reached number 1 with the single 'Hung Up'?",
       "Option A": "Britney Spears",
       "Option B": "Pink",
       "Option C": "Madonna",
@@ -181,8 +171,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_19",
-      "Question Text": "In 2004, which artist released the single 'Five colors In Her Hair'?",
+      "Question ID": "MUSIC_18",
+      "Question Text": "In 2004, which artist released the single '5 Colours in Her Hair'?",
       "Option A": "McFly",
       "Option B": "Busted",
       "Option C": "Westlife",
@@ -191,7 +181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_20",
+      "Question ID": "MUSIC_19",
       "Question Text": "In 2011, Drake appeared as himself in an animated series based on which NBA star?",
       "Option A": "Kobe Bryant",
       "Option B": "Michael Jordan",
@@ -201,7 +191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_21",
+      "Question ID": "MUSIC_20",
       "Question Text": "In 2005, which artist had a number 1 single with 'Stickwitu'?",
       "Option A": "Sugababes",
       "Option B": "All Saints",
@@ -211,7 +201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_22",
+      "Question ID": "MUSIC_21",
       "Question Text": "In 2005, which artist had a number 1 single with 'Push The Button'?",
       "Option A": "Girls Aloud",
       "Option B": "All Saints",
@@ -221,7 +211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_23",
+      "Question ID": "MUSIC_22",
       "Question Text": "In 2005, which group had the number 1 single 'Dakota'?",
       "Option A": "Oasis",
       "Option B": "Stereophonics",
@@ -231,7 +221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_24",
+      "Question ID": "MUSIC_23",
       "Question Text": "In 2005, which artist reached number 1 with 'That's My Goal'?",
       "Option A": "Will Young",
       "Option B": "Gareth Gates",
@@ -241,7 +231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_25",
+      "Question ID": "MUSIC_24",
       "Question Text": "In 2005, which artist had a number 1 single with 'Lyla'?",
       "Option A": "Blur",
       "Option B": "Coldplay",
@@ -251,7 +241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_26",
+      "Question ID": "MUSIC_25",
       "Question Text": "In 2005, which artist reached number 1 with 'Don't Cha'?",
       "Option A": "Sugababes",
       "Option B": "Girls Aloud",
@@ -261,158 +251,158 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_27",
+      "Question ID": "MUSIC_26",
       "Question Text": "In what year did Rihanna and David Guetta team up to release 'We Found Love'?",
-      "Option A": 2010,
-      "Option B": 2011,
-      "Option C": 2012,
-      "Option D": 2013,
+      "Option A": "2010",
+      "Option B": "2011",
+      "Option C": "2012",
+      "Option D": "2013",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "MUSIC_27",
+      "Question Text": "In what year did the Pussycat Dolls release 'Don't Cha'?",
+      "Option A": "2004",
+      "Option B": "2005",
+      "Option C": "2006",
+      "Option D": "2007",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_28",
-      "Question Text": "In what year did the Pussycat Dolls release 'Don't Cha'?",
-      "Option A": 2004,
-      "Option B": 2005,
-      "Option C": 2006,
-      "Option D": 2007,
+      "Question Text": "In what year did Kelly Clarkson win American Idol?",
+      "Option A": "2001",
+      "Option B": "2002",
+      "Option C": "2003",
+      "Option D": "2004",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_29",
-      "Question Text": "In what year did Kelly Clarkson win American Idol?",
-      "Option A": 2001,
-      "Option B": 2002,
-      "Option C": 2003,
-      "Option D": 2004,
+      "Question Text": "In what year did Beyoncé perform at the Super Bowl?",
+      "Option A": "2012",
+      "Option B": "2013",
+      "Option C": "2014",
+      "Option D": "2015",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_30",
-      "Question Text": "In what year did Beyonce perform at the Super Bowl?",
-      "Option A": 2012,
-      "Option B": 2013,
-      "Option C": 2014,
-      "Option D": 2015,
+      "Question Text": "In what year did Simon & Garfunkel officially split?",
+      "Option A": "1969",
+      "Option B": "1970",
+      "Option C": "1971",
+      "Option D": "1972",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_31",
-      "Question Text": "In what year did Simon & Garfunkel officially split?",
-      "Option A": 1969,
-      "Option B": 1970,
-      "Option C": 1971,
-      "Option D": 1972,
+      "Question Text": "In what year did Diana Ross leave 'The Supremes'?",
+      "Option A": "1969",
+      "Option B": "1970",
+      "Option C": "1971",
+      "Option D": "1972",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_32",
-      "Question Text": "In what year did Diana Ross leave 'The Supremes'?",
-      "Option A": 1969,
-      "Option B": 1970,
-      "Option C": 1971,
-      "Option D": 1972,
+      "Question Text": "In what year did Madonna first reach Number 1 with Vogue?",
+      "Option A": "1989",
+      "Option B": "1990",
+      "Option C": "1991",
+      "Option D": "1992",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_33",
-      "Question Text": "In what year did Madonna first reach Number 1 with Vogue?",
-      "Option A": 1989,
-      "Option B": 1990,
-      "Option C": 1991,
-      "Option D": 1992,
+      "Question Text": "In what year did Simon Cowell leave 'American Idol'?",
+      "Option A": "2009",
+      "Option B": "2010",
+      "Option C": "2011",
+      "Option D": "2012",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_34",
-      "Question Text": "In what year did Cowell leave American Idol?",
-      "Option A": 2009,
-      "Option B": 2010,
-      "Option C": 2011,
-      "Option D": 2012,
+      "Question Text": "In what year did Jay Z team up with Alicia Keys to release Empire State of Mind?",
+      "Option A": "2008",
+      "Option B": "2009",
+      "Option C": "2010",
+      "Option D": "2011",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_35",
-      "Question Text": "In what year did Jay Z team up with Alicia Keys to release Empire State of Mind?",
-      "Option A": 2008,
-      "Option B": 2009,
-      "Option C": 2010,
-      "Option D": 2011,
+      "Question Text": "In what year did The Killers release their second album Sam's Town?",
+      "Option A": "2005",
+      "Option B": "2006",
+      "Option C": "2007",
+      "Option D": "2008",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_36",
-      "Question Text": "In what year did The Killers release their second album Sam's Town?",
-      "Option A": 2005,
-      "Option B": 2006,
-      "Option C": 2007,
-      "Option D": 2008,
+      "Question Text": "In what year did Blur release There's No Other Way?",
+      "Option A": "1990",
+      "Option B": "1991",
+      "Option C": "1992",
+      "Option D": "1993",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_37",
-      "Question Text": "In what year did Blur release There's No Other Way?",
-      "Option A": 1990,
-      "Option B": 1991,
-      "Option C": 1992,
-      "Option D": 1993,
+      "Question Text": "In what year did Gabrielle release her UK number 1 single 'Rise'?",
+      "Option A": "1999",
+      "Option B": "2000",
+      "Option C": "2001",
+      "Option D": "2002",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_38",
-      "Question Text": "In what year did Gabrielle release her UK number 1 single 'Rise'?",
-      "Option A": 1999,
-      "Option B": 2000,
-      "Option C": 2001,
-      "Option D": 2002,
+      "Question Text": "In what year did Fergie reach No.1 with 'Big Girls Don't Cry'?",
+      "Option A": "2006",
+      "Option B": "2007",
+      "Option C": "2008",
+      "Option D": "2009",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_39",
-      "Question Text": "In what year did Fergie reach No.1 with 'Big Girls Don't Cry'?",
-      "Option A": 2006,
-      "Option B": 2007,
-      "Option C": 2008,
-      "Option D": 2009,
+      "Question Text": "In what year did Madonna release the number 1 single 'Sorry'?",
+      "Option A": "2005",
+      "Option B": "2006",
+      "Option C": "2007",
+      "Option D": "2008",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_40",
-      "Question Text": "In what year did Madonna release the number 1 single 'Sorry'?",
-      "Option A": 2005,
-      "Option B": 2006,
-      "Option C": 2007,
-      "Option D": 2008,
+      "Question Text": "In what year did Alicia Keys first chart with 'Try Sleeping with a Broken Heart'?",
+      "Option A": "2009",
+      "Option B": "2010",
+      "Option C": "2011",
+      "Option D": "2012",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_41",
-      "Question Text": "In what year did Alicia Keys first chart with 'Try Sleeping with a Broken Heart'?",
-      "Option A": 2009,
-      "Option B": 2010,
-      "Option C": 2011,
-      "Option D": 2012,
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "MUSIC_42",
-      "Question Text": "In 2007 Pink sang about 'U and UR.....'?",
+      "Question Text": "In 2007, Pink sang about 'U + Ur ___'?",
       "Option A": "Heart",
       "Option B": "Hand",
       "Option C": "Smile",
@@ -421,7 +411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_43",
+      "Question ID": "MUSIC_42",
       "Question Text": "Is a marimba a wind, string, percussion, or keyboard instrument?",
       "Option A": "Wind",
       "Option B": "String",
@@ -431,7 +421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_44",
+      "Question ID": "MUSIC_43",
       "Question Text": "Is a tambourine a wind, string, percussion, or keyboard instrument?",
       "Option A": "Wind",
       "Option B": "String",
@@ -441,7 +431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_45",
+      "Question ID": "MUSIC_44",
       "Question Text": "Is a gong a wind, string, percussion, or keyboard instrument?",
       "Option A": "Wind",
       "Option B": "String",
@@ -451,7 +441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_46",
+      "Question ID": "MUSIC_45",
       "Question Text": "Is a xylophone a wind, string, percussion, or keyboard instrument?",
       "Option A": "Wind",
       "Option B": "String",
@@ -461,57 +451,57 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_47",
+      "Question ID": "MUSIC_46",
       "Question Text": "In what year did Avril Lavigne reach No.1 with Girlfriend?",
-      "Option A": 2006,
-      "Option B": 2007,
-      "Option C": 2008,
-      "Option D": 2009,
+      "Option A": "2006",
+      "Option B": "2007",
+      "Option C": "2008",
+      "Option D": "2009",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "MUSIC_47",
+      "Question Text": "In what year did Nickelback hit the top of the charts with How You Remind Me?",
+      "Option A": "2001",
+      "Option B": "2002",
+      "Option C": "2003",
+      "Option D": "2004",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_48",
-      "Question Text": "In what year did Nickelback hit the top of the charts with How You Remind Me?",
-      "Option A": 2001,
-      "Option B": 2002,
-      "Option C": 2003,
-      "Option D": 2004,
+      "Question Text": "In what year did Hanson release the 'Underneath' album?",
+      "Option A": "2003",
+      "Option B": "2004",
+      "Option C": "2005",
+      "Option D": "2006",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_49",
-      "Question Text": "In what year did Hanson release the 'Underneath' album?",
-      "Option A": 2003,
-      "Option B": 2004,
-      "Option C": 2005,
-      "Option D": 2006,
+      "Question Text": "In what year did The Fray release 'How to Save a Life'?",
+      "Option A": "2005",
+      "Option B": "2006",
+      "Option C": "2007",
+      "Option D": "2008",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_50",
-      "Question Text": "In what year did The Fray release 'How to Save a Life'?",
-      "Option A": 2005,
-      "Option B": 2006,
-      "Option C": 2007,
-      "Option D": 2008,
+      "Question Text": "In what year did One Direction release their debut single 'What Makes You Beautiful'?",
+      "Option A": "2010",
+      "Option B": "2011",
+      "Option C": "2012",
+      "Option D": "2013",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_51",
-      "Question Text": "In what year did One Direction release their debut single 'What Makes You Beautiful'?",
-      "Option A": 2010,
-      "Option B": 2011,
-      "Option C": 2012,
-      "Option D": 2013,
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "MUSIC_52",
       "Question Text": "In what decade were Bach and Handel born?",
       "Option A": "1540s",
       "Option B": "1630s",
@@ -521,17 +511,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_53",
+      "Question ID": "MUSIC_52",
       "Question Text": "In what year did Apple introduce the iTunes Music Store?",
-      "Option A": 2001,
-      "Option B": 2002,
-      "Option C": 2003,
-      "Option D": 2004,
+      "Option A": "2001",
+      "Option B": "2002",
+      "Option C": "2003",
+      "Option D": "2004",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_54",
+      "Question ID": "MUSIC_53",
       "Question Text": "Is a fiddle a wind, string, percussion, or keyboard instrument?",
       "Option A": "Wind",
       "Option B": "String",
@@ -541,7 +531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_55",
+      "Question ID": "MUSIC_54",
       "Question Text": "In music, which major key signature has 3 flats?",
       "Option A": "D flat major",
       "Option B": "C flat major",
@@ -551,7 +541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_56",
+      "Question ID": "MUSIC_55",
       "Question Text": "Ironman was the solo debut album of which Wu-Tang member?",
       "Option A": "Method Man",
       "Option B": "Raekwon",
@@ -561,7 +551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_57",
+      "Question ID": "MUSIC_56",
       "Question Text": "In music, which minor key has the same key signature as A major?",
       "Option A": "D minor",
       "Option B": "F sharp minor",
@@ -571,7 +561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_58",
+      "Question ID": "MUSIC_57",
       "Question Text": "In what country was composer Tchaikovsky born?",
       "Option A": "Ukraine",
       "Option B": "Poland",
@@ -581,27 +571,27 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_59",
+      "Question ID": "MUSIC_58",
       "Question Text": "In country music, when was the name 'Grand Ole Opry' first used?",
-      "Option A": 1920,
-      "Option B": 1925,
-      "Option C": 1927,
-      "Option D": 1930,
+      "Option A": "1920",
+      "Option B": "1925",
+      "Option C": "1927",
+      "Option D": "1930",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "MUSIC_59",
+      "Question Text": "In the song from 'The Music Man', how many trombones led the big parade?",
+      "Option A": "56",
+      "Option B": "66",
+      "Option C": "76",
+      "Option D": "86",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "MUSIC_60",
-      "Question Text": "In the song from 'The Music Man', how many trombones led the big parade?",
-      "Option A": 56,
-      "Option B": 66,
-      "Option C": 76,
-      "Option D": 86,
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "MUSIC_61",
       "Question Text": "In the orchestra, which brass instrument is the smallest?",
       "Option A": "Trombone",
       "Option B": "French Horn",
@@ -611,7 +601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_62",
+      "Question ID": "MUSIC_61",
       "Question Text": "What was the first video played on MTV on Aug. 1, 1981?",
       "Option A": "Money for Nothing",
       "Option B": "Video Killed the Radio Star",
@@ -621,7 +611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_63",
+      "Question ID": "MUSIC_62",
       "Question Text": "Which '80s superstar portrayed Dr. Noah Drake on 'General Hospital'?",
       "Option A": "Rick Springfield",
       "Option B": "Michael Bolton",
@@ -631,7 +621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_64",
+      "Question ID": "MUSIC_63",
       "Question Text": "Which rock guitarist played on Michael Jackson's 'Beat It'?",
       "Option A": "Jimmy Page",
       "Option B": "Eddie Van Halen",
@@ -641,7 +631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_65",
+      "Question ID": "MUSIC_64",
       "Question Text": "In what '80s movie did Madonna portray a nightclub singer?",
       "Option A": "Desperately Seeking Susan",
       "Option B": "Vision Quest",
@@ -651,7 +641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_66",
+      "Question ID": "MUSIC_65",
       "Question Text": "What was Paula Abdul's first Top 40 hit?",
       "Option A": "Forever Your Girl",
       "Option B": "Straight Up",
@@ -661,7 +651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_67",
+      "Question ID": "MUSIC_66",
       "Question Text": "Which song did Tiffany cover in 1987?",
       "Option A": "I Think We're Alone Now",
       "Option B": "Mony Mony",
@@ -671,7 +661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_68",
+      "Question ID": "MUSIC_67",
       "Question Text": "Who is the other half of Eurythmics besides Annie Lennox?",
       "Option A": "Dave Stewart",
       "Option B": "Tom Petty",
@@ -681,7 +671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_69",
+      "Question ID": "MUSIC_68",
       "Question Text": "What band was known as the 'Fab Five' in the 1980s?",
       "Option A": "New Kids on the Block",
       "Option B": "Duran Duran",
@@ -691,7 +681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_70",
+      "Question ID": "MUSIC_69",
       "Question Text": "What actor appeared in Paul Simon's 'You Can Call Me Al' video?",
       "Option A": "Dan Aykroyd",
       "Option B": "Bill Murray",
@@ -701,7 +691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_71",
+      "Question ID": "MUSIC_70",
       "Question Text": "What 1984 Tina Turner song became her biopic's title?",
       "Option A": "Private Dancer",
       "Option B": "Better Be Good to Me",
@@ -711,7 +701,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_72",
+      "Question ID": "MUSIC_71",
       "Question Text": "What platinum REO Speedwagon album spawned four Top 40 hits in 1981?",
       "Option A": "Hi Infidelity",
       "Option B": "Good Trouble",
@@ -721,7 +711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_73",
+      "Question ID": "MUSIC_72",
       "Question Text": "What chart-topping album did Janet Jackson release in 1986?",
       "Option A": "Dream Street",
       "Option B": "Control",
@@ -731,7 +721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_74",
+      "Question ID": "MUSIC_73",
       "Question Text": "Which '80s band covered 'Where Did Our Love Go'?",
       "Option A": "Soft Cell",
       "Option B": "Depeche Mode",
@@ -741,7 +731,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_75",
+      "Question ID": "MUSIC_74",
       "Question Text": "Which band released the hit 'Too Shy'?",
       "Option A": "A Flock of Seagulls",
       "Option B": "Kajagoogoo",
@@ -751,7 +741,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_76",
+      "Question ID": "MUSIC_75",
       "Question Text": "Which red-headed British singer released 'Never Gonna Give You Up'?",
       "Option A": "Mick Hucknall",
       "Option B": "Rick Astley",
@@ -761,7 +751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_77",
+      "Question ID": "MUSIC_76",
       "Question Text": "What was Eddie Murphy's 1985 hit song?",
       "Option A": "Party All the Time",
       "Option B": "Girl I Love You",
@@ -771,7 +761,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_78",
+      "Question ID": "MUSIC_77",
       "Question Text": "What was John Mellencamp's original stage name?",
       "Option A": "Johnny Cougar",
       "Option B": "John Cougar",
@@ -781,7 +771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_79",
+      "Question ID": "MUSIC_78",
       "Question Text": "What was U2's first Billboard 100 charting song in 1983?",
       "Option A": "Sunday Bloody Sunday",
       "Option B": "New Year's Day",
@@ -791,7 +781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_80",
+      "Question ID": "MUSIC_79",
       "Question Text": "Which Norwegian band recorded 'Take On Me'?",
       "Option A": "A-ha",
       "Option B": "Europe",
@@ -801,7 +791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_81",
+      "Question ID": "MUSIC_80",
       "Question Text": "Which musician performed at both U.S. and London Live Aid concerts?",
       "Option A": "David Bowie",
       "Option B": "Phil Collins",
@@ -811,7 +801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_82",
+      "Question ID": "MUSIC_81",
       "Question Text": "Which 'General Hospital' actor sang 'All I Need' in 1984?",
       "Option A": "Rick Springfield",
       "Option B": "Jack Wagner",
@@ -821,7 +811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_83",
+      "Question ID": "MUSIC_82",
       "Question Text": "Which band recorded 'Red Red Wine'?",
       "Option A": "The Police",
       "Option B": "UB40",
@@ -831,7 +821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_84",
+      "Question ID": "MUSIC_83",
       "Question Text": "What was Billy Idol's 1987 #1 hit?",
       "Option A": "White Wedding",
       "Option B": "Rebel Yell",
@@ -841,7 +831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_85",
+      "Question ID": "MUSIC_84",
       "Question Text": "What 1983 song launched Cyndi Lauper's career?",
       "Option A": "Time After Time",
       "Option B": "Girls Just Want to Have Fun",
@@ -851,7 +841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_86",
+      "Question ID": "MUSIC_85",
       "Question Text": "Which 'Friends' actor appeared in Springsteen's 'Dancing in the Dark' video?",
       "Option A": "Jennifer Aniston",
       "Option B": "Lisa Kudrow",
@@ -861,7 +851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_87",
+      "Question ID": "MUSIC_86",
       "Question Text": "What do the letters in TLC stand for?",
       "Option A": "The Love Connection",
       "Option B": "The Lady Crew",
@@ -871,7 +861,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_88",
+      "Question ID": "MUSIC_87",
       "Question Text": "What was The Spice Girls' #1 hit in 1997?",
       "Option A": "Say You'll Be There",
       "Option B": "Wannabe",
@@ -881,7 +871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_89",
+      "Question ID": "MUSIC_88",
       "Question Text": "Which Lauryn Hill album won Album of the Year in 1999?",
       "Option A": "The Score",
       "Option B": "The Miseducation of Lauryn Hill",
@@ -891,7 +881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_90",
+      "Question ID": "MUSIC_89",
       "Question Text": "Which Australian soap star had a hit with 'Torn'?",
       "Option A": "Kylie Minogue",
       "Option B": "Natalie Imbruglia",
@@ -901,7 +891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_91",
+      "Question ID": "MUSIC_90",
       "Question Text": "Which No Doubt album features 'Don't Speak'?",
       "Option A": "No Doubt",
       "Option B": "Return of Saturn",
@@ -911,7 +901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_92",
+      "Question ID": "MUSIC_91",
       "Question Text": "Which Celine Dion song won the 1998 Oscar?",
       "Option A": "Because You Loved Me",
       "Option B": "My Heart Will Go On",
@@ -921,7 +911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_93",
+      "Question ID": "MUSIC_92",
       "Question Text": "What was Jennifer Lopez's first Billboard hit in 1999?",
       "Option A": "If You Had My Love",
       "Option B": "Waiting for Tonight",
@@ -931,7 +921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_94",
+      "Question ID": "MUSIC_93",
       "Question Text": "Which Swedish band recorded 'The Sign'?",
       "Option A": "ABBA",
       "Option B": "Roxette",
@@ -941,7 +931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_95",
+      "Question ID": "MUSIC_94",
       "Question Text": "Which band were Carnie and Wendy Wilson's father in?",
       "Option A": "The Beatles",
       "Option B": "The Beach Boys",
@@ -951,7 +941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_96",
+      "Question ID": "MUSIC_95",
       "Question Text": "What song is Radiohead's 'I wish I was special' lyric from?",
       "Option A": "Karma Police",
       "Option B": "Creep",
@@ -961,7 +951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_97",
+      "Question ID": "MUSIC_96",
       "Question Text": "What Disney show featured young Christina Aguilera?",
       "Option A": "The Mickey Mouse Club",
       "Option B": "Kids Incorporated",
@@ -971,7 +961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_98",
+      "Question ID": "MUSIC_97",
       "Question Text": "Which Irish band recorded 'Linger'?",
       "Option A": "U2",
       "Option B": "The Cranberries",
@@ -981,7 +971,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_99",
+      "Question ID": "MUSIC_98",
       "Question Text": "Which Backstreet Boys video references 'Thriller'?",
       "Option A": "Quit Playing Games",
       "Option B": "Everybody (Backstreet's Back)",
@@ -991,7 +981,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_100",
+      "Question ID": "MUSIC_99",
       "Question Text": "Which group recorded 'End of the Road'?",
       "Option A": "All-4-One",
       "Option B": "Boyz II Men",
@@ -1001,7 +991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_101",
+      "Question ID": "MUSIC_100",
       "Question Text": "Which '90s group featured Dawn Robinson and Terry Ellis?",
       "Option A": "TLC",
       "Option B": "SWV",
@@ -1011,7 +1001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_102",
+      "Question ID": "MUSIC_101",
       "Question Text": "Which brothers had a hit with 'MMMBop'?",
       "Option A": "Jonas Brothers",
       "Option B": "Hanson",
@@ -1021,7 +1011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_103",
+      "Question ID": "MUSIC_102",
       "Question Text": "Who recorded 'Wonderwall'?",
       "Option A": "Blur",
       "Option B": "Oasis",
@@ -1031,7 +1021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_104",
+      "Question ID": "MUSIC_103",
       "Question Text": "Which B-52's singer joined R.E.M. on 'Shiny Happy People'?",
       "Option A": "Kate Pierson",
       "Option B": "Cindy Wilson",
@@ -1041,7 +1031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_105",
+      "Question ID": "MUSIC_104",
       "Question Text": "Which song did Brandy and Monica collaborate on?",
       "Option A": "The Boy Is Mine",
       "Option B": "Have You Ever",
@@ -1051,7 +1041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_106",
+      "Question ID": "MUSIC_105",
       "Question Text": "What John Michael Montgomery song did All-4-One cover?",
       "Option A": "I Swear",
       "Option B": "I Can Love You Like That",
@@ -1061,7 +1051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_107",
+      "Question ID": "MUSIC_106",
       "Question Text": "Who is the bass guitarist for Red Hot Chili Peppers?",
       "Option A": "John Frusciante",
       "Option B": "Chad Smith",
@@ -1071,7 +1061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_108",
+      "Question ID": "MUSIC_107",
       "Question Text": "Which Stevie Nicks song is sampled in 'Bootylicious'?",
       "Option A": "Edge of Seventeen",
       "Option B": "Stand Back",
@@ -1081,7 +1071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_109",
+      "Question ID": "MUSIC_108",
       "Question Text": "What semi-autobiographical movie starred Eminem?",
       "Option A": "Get Rich or Die Tryin'",
       "Option B": "8 Mile",
@@ -1091,7 +1081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_110",
+      "Question ID": "MUSIC_109",
       "Question Text": "Which Nickelodeon star was in 'School of Rock'?",
       "Option A": "Victoria Justice",
       "Option B": "Miranda Cosgrove",
@@ -1101,17 +1091,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_111",
+      "Question ID": "MUSIC_110",
       "Question Text": "Which band released 'Apologize'?",
       "Option A": "OneRepublic",
       "Option B": "The Script",
       "Option C": "The Fray",
       "Option D": "Timbaland",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_112",
+      "Question ID": "MUSIC_111",
       "Question Text": "Who are the principal musicians in The White Stripes?",
       "Option A": "Jack and Meg White",
       "Option B": "Jack and Diane",
@@ -1121,7 +1111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_113",
+      "Question ID": "MUSIC_112",
       "Question Text": "What 2004 hit song was by Evanescence?",
       "Option A": "Bring Me to Life",
       "Option B": "My Immortal",
@@ -1131,7 +1121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_114",
+      "Question ID": "MUSIC_113",
       "Question Text": "What was Britney Spears' 2008 Billboard #1 hit?",
       "Option A": "Gimme More",
       "Option B": "Piece of Me",
@@ -1141,7 +1131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_115",
+      "Question ID": "MUSIC_114",
       "Question Text": "At which 2010 event did Lady Gaga wear a meat dress?",
       "Option A": "Grammy Awards",
       "Option B": "MTV Video Music Awards",
@@ -1151,7 +1141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_116",
+      "Question ID": "MUSIC_115",
       "Question Text": "Which artists covered 'Lady Marmalade' in 2001?",
       "Option A": "Christina, Pink, Mya, Lil' Kim",
       "Option B": "Britney, Christina, Pink, Beyoncé",
@@ -1161,7 +1151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_117",
+      "Question ID": "MUSIC_116",
       "Question Text": "Which journalist inspired 'Almost Famous'?",
       "Option A": "Hunter S. Thompson",
       "Option B": "Cameron Crowe",
@@ -1171,7 +1161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_118",
+      "Question ID": "MUSIC_117",
       "Question Text": "Which band recorded 'Who Let the Dogs Out'?",
       "Option A": "Inner Circle",
       "Option B": "Baha Men",
@@ -1181,7 +1171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_119",
+      "Question ID": "MUSIC_118",
       "Question Text": "Which girl group was Fergie in before Black Eyed Peas?",
       "Option A": "Wild Orchid",
       "Option B": "Eden's Crush",
@@ -1191,7 +1181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_120",
+      "Question ID": "MUSIC_119",
       "Question Text": "What was Justin Timberlake's 2002 debut solo album?",
       "Option A": "FutureSex/LoveSounds",
       "Option B": "Justified",
@@ -1201,7 +1191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_121",
+      "Question ID": "MUSIC_120",
       "Question Text": "Which musical is about Frankie Valli and the Four Seasons?",
       "Option A": "Beautiful",
       "Option B": "Jersey Boys",
@@ -1211,7 +1201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_122",
+      "Question ID": "MUSIC_121",
       "Question Text": "What is Eminem's real name?",
       "Option A": "Marshall Mathers",
       "Option B": "Marshall Bruce",
@@ -1221,7 +1211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_123",
+      "Question ID": "MUSIC_122",
       "Question Text": "What 2005 Gorillaz song became a hit?",
       "Option A": "Clint Eastwood",
       "Option B": "Feel Good Inc.",
@@ -1231,7 +1221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_124",
+      "Question ID": "MUSIC_123",
       "Question Text": "What was Avril Lavigne's only Billboard Hot 100 #1 hit?",
       "Option A": "Complicated",
       "Option B": "Sk8er Boi",
@@ -1241,7 +1231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_125",
+      "Question ID": "MUSIC_124",
       "Question Text": "Where did Harry Styles work before fame?",
       "Option A": "Restaurant",
       "Option B": "Bakery",
@@ -1251,7 +1241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_126",
+      "Question ID": "MUSIC_125",
       "Question Text": "Who wrote 'I Will Always Love You'?",
       "Option A": "Whitney Houston",
       "Option B": "Dolly Parton",
@@ -1261,7 +1251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_127",
+      "Question ID": "MUSIC_126",
       "Question Text": "Where did Johnny Cash perform his famous 1968 concert?",
       "Option A": "San Quentin",
       "Option B": "Folsom Prison",
@@ -1271,7 +1261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_128",
+      "Question ID": "MUSIC_127",
       "Question Text": "What Post Malone song opens 'Spider-Verse'?",
       "Option A": "Circles",
       "Option B": "Sunflower",
@@ -1281,7 +1271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_129",
+      "Question ID": "MUSIC_128",
       "Question Text": "In which movie does Aretha Franklin sing 'Think'?",
       "Option A": "The Blues Brothers",
       "Option B": "Sister Act",
@@ -1291,7 +1281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_130",
+      "Question ID": "MUSIC_129",
       "Question Text": "Who founded No Doubt?",
       "Option A": "Gwen Stefani",
       "Option B": "Tony Kanal",
@@ -1301,7 +1291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_131",
+      "Question ID": "MUSIC_130",
       "Question Text": "What is Billie Eilish's brother's name?",
       "Option A": "Finneas",
       "Option B": "Francis",
@@ -1311,7 +1301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_132",
+      "Question ID": "MUSIC_131",
       "Question Text": "Which Green Day song played in the Seinfeld finale?",
       "Option A": "Time of Your Life",
       "Option B": "Boulevard of Broken Dreams",
@@ -1321,7 +1311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_133",
+      "Question ID": "MUSIC_132",
       "Question Text": "Who sings backup on 'You're So Vain'?",
       "Option A": "David Bowie",
       "Option B": "Paul McCartney",
@@ -1331,7 +1321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_134",
+      "Question ID": "MUSIC_133",
       "Question Text": "Which singer fled SNL after a track malfunction?",
       "Option A": "Christina Aguilera",
       "Option B": "Ashlee Simpson",
@@ -1341,7 +1331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_135",
+      "Question ID": "MUSIC_134",
       "Question Text": "Who performed at the 2021 Super Bowl halftime show?",
       "Option A": "The Weeknd",
       "Option B": "Lady Gaga",
@@ -1351,7 +1341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_136",
+      "Question ID": "MUSIC_135",
       "Question Text": "What country is Rihanna from?",
       "Option A": "Trinidad",
       "Option B": "Jamaica",
@@ -1361,7 +1351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_137",
+      "Question ID": "MUSIC_136",
       "Question Text": "What is Rihanna's cosmetic line called?",
       "Option A": "Rihanna Beauty",
       "Option B": "Fenty Beauty",
@@ -1371,8 +1361,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_138",
-      "Question Text": "Name the other two members of Destiny's Child with Beyoncé.",
+      "Question ID": "MUSIC_137",
+      "Question Text": "Who were the other two members of Destiny's Child alongside Beyoncé in their final lineup?",
       "Option A": "LeToya and LaTavia",
       "Option B": "Kelly and Michelle",
       "Option C": "Kelly and LaToya",
@@ -1381,7 +1371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_139",
+      "Question ID": "MUSIC_138",
       "Question Text": "What talent show did 12-year-old Beyoncé perform on?",
       "Option A": "American Idol",
       "Option B": "Star Search",
@@ -1391,7 +1381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_140",
+      "Question ID": "MUSIC_139",
       "Question Text": "What is Elton John's real name?",
       "Option A": "Reginald Kenneth Dwight",
       "Option B": "John Elton Kenneth",
@@ -1401,7 +1391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_141",
+      "Question ID": "MUSIC_140",
       "Question Text": "Who did Ringo Starr replace in The Beatles?",
       "Option A": "Stuart Sutcliffe",
       "Option B": "Pete Best",
@@ -1411,7 +1401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_142",
+      "Question ID": "MUSIC_141",
       "Question Text": "Where did Elvis cut his first single?",
       "Option A": "RCA Studios",
       "Option B": "Sun Studio",
@@ -1421,7 +1411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_143",
+      "Question ID": "MUSIC_142",
       "Question Text": "Paul Westerberg was lead singer of which '80s alternative band?",
       "Option A": "The Replacements",
       "Option B": "Hüsker Dü",
@@ -1431,7 +1421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_144",
+      "Question ID": "MUSIC_143",
       "Question Text": "Who had a #1 hit with 'My Ding-a-Ling' in 1972?",
       "Option A": "Little Richard",
       "Option B": "Chuck Berry",
@@ -1441,7 +1431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_145",
+      "Question ID": "MUSIC_144",
       "Question Text": "What was Michael Jackson's first solo #1 hit?",
       "Option A": "Got to Be There",
       "Option B": "Ben",
@@ -1451,7 +1441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_146",
+      "Question ID": "MUSIC_145",
       "Question Text": "Which 2012 Adele song won an Oscar, Golden Globe and Grammy?",
       "Option A": "Rolling in the Deep",
       "Option B": "Skyfall",
@@ -1461,7 +1451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_147",
+      "Question ID": "MUSIC_146",
       "Question Text": "What is Taylor Swift's middle name?",
       "Option A": "Marie",
       "Option B": "Elizabeth",
@@ -1471,7 +1461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_148",
+      "Question ID": "MUSIC_147",
       "Question Text": "Taylor Swift's first single was named after which country singer?",
       "Option A": "Kenny Chesney",
       "Option B": "Tim McGraw",
@@ -1481,7 +1471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_149",
+      "Question ID": "MUSIC_148",
       "Question Text": "Who was Mariah Carey's first husband?",
       "Option A": "Tommy Mottola",
       "Option B": "Nick Cannon",
@@ -1491,7 +1481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_150",
+      "Question ID": "MUSIC_149",
       "Question Text": "Which Jay-Z and Beyoncé song spent eight weeks at #1 in 2003?",
       "Option A": "Crazy in Love",
       "Option B": "03 Bonnie & Clyde",
@@ -1501,7 +1491,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_151",
+      "Question ID": "MUSIC_150",
       "Question Text": "What is Bob Dylan's real last name?",
       "Option A": "Roberts",
       "Option B": "Zimmerman",
@@ -1511,7 +1501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_152",
+      "Question ID": "MUSIC_151",
       "Question Text": "What is John Denver's real name?",
       "Option A": "John Deutschman",
       "Option B": "Henry John Deutschendorf",
@@ -1521,7 +1511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_153",
+      "Question ID": "MUSIC_152",
       "Question Text": "Which band was Ozzy Osbourne originally in?",
       "Option A": "Black Sabbath",
       "Option B": "Deep Purple",
@@ -1531,7 +1521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_154",
+      "Question ID": "MUSIC_153",
       "Question Text": "What is Axl Rose's given first name?",
       "Option A": "Alexander",
       "Option B": "William",
@@ -1541,7 +1531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_155",
+      "Question ID": "MUSIC_154",
       "Question Text": "Which 3 Doors Down song references Superman?",
       "Option A": "Kryptonite",
       "Option B": "Here Without You",
@@ -1551,7 +1541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_156",
+      "Question ID": "MUSIC_155",
       "Question Text": "Who taught Mick Jagger his signature dance moves?",
       "Option A": "James Brown",
       "Option B": "Tina Turner",
@@ -1561,7 +1551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_157",
+      "Question ID": "MUSIC_156",
       "Question Text": "Who was Coldplay's Chris Martin married to for 13 years?",
       "Option A": "Kate Hudson",
       "Option B": "Gwyneth Paltrow",
@@ -1571,7 +1561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_158",
+      "Question ID": "MUSIC_157",
       "Question Text": "Angus Young is lead guitarist for which Australian band?",
       "Option A": "INXS",
       "Option B": "AC/DC",
@@ -1581,7 +1571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_159",
+      "Question ID": "MUSIC_158",
       "Question Text": "Patrick Stump is lead singer of which band?",
       "Option A": "Panic! At The Disco",
       "Option B": "Fall Out Boy",
@@ -1591,7 +1581,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_160",
+      "Question ID": "MUSIC_159",
       "Question Text": "Which band covered 'Crimson and Clover' in 1982?",
       "Option A": "The Runaways",
       "Option B": "Joan Jett & the Blackhearts",
@@ -1601,7 +1591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_161",
+      "Question ID": "MUSIC_160",
       "Question Text": "Which Pink Floyd album inspired a movie of the same name?",
       "Option A": "Dark Side of the Moon",
       "Option B": "The Wall",
@@ -1611,7 +1601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_162",
+      "Question ID": "MUSIC_161",
       "Question Text": "Which supergroup did George Harrison co-found after The Beatles?",
       "Option A": "The Traveling Wilburys",
       "Option B": "Cream",
@@ -1621,7 +1611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_163",
+      "Question ID": "MUSIC_162",
       "Question Text": "Bruce Springsteen is from which state?",
       "Option A": "New York",
       "Option B": "Pennsylvania",
@@ -1631,7 +1621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_164",
+      "Question ID": "MUSIC_163",
       "Question Text": "What Kinks song mentions champagne like cherry cola?",
       "Option A": "You Really Got Me",
       "Option B": "Lola",
@@ -1641,7 +1631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_165",
+      "Question ID": "MUSIC_164",
       "Question Text": "Which CCR song was in 'American Werewolf in London'?",
       "Option A": "Bad Moon Rising",
       "Option B": "Fortunate Son",
@@ -1651,7 +1641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_166",
+      "Question ID": "MUSIC_165",
       "Question Text": "Which Christmas song did David Bowie sing with Bing Crosby?",
       "Option A": "White Christmas",
       "Option B": "Little Drummer Boy/Peace on Earth",
@@ -1661,7 +1651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_167",
+      "Question ID": "MUSIC_166",
       "Question Text": "Which The Who album features 'Pinball Wizard'?",
       "Option A": "Who's Next",
       "Option B": "Tommy",
@@ -1671,7 +1661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_168",
+      "Question ID": "MUSIC_167",
       "Question Text": "Which '90s band was Dave Grohl in before Foo Fighters?",
       "Option A": "Soundgarden",
       "Option B": "Pearl Jam",
@@ -1681,7 +1671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_169",
+      "Question ID": "MUSIC_168",
       "Question Text": "Which Good Charlotte member is married to Cameron Diaz?",
       "Option A": "Joel Madden",
       "Option B": "Benji Madden",
@@ -1691,7 +1681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_170",
+      "Question ID": "MUSIC_169",
       "Question Text": "Which 2000 Creed song about welcoming a baby hit #1?",
       "Option A": "Higher",
       "Option B": "With Arms Wide Open",
@@ -1701,7 +1691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_171",
+      "Question ID": "MUSIC_170",
       "Question Text": "Jimmy Page was lead guitarist for which band?",
       "Option A": "The Who",
       "Option B": "Led Zeppelin",
@@ -1711,7 +1701,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_172",
+      "Question ID": "MUSIC_171",
       "Question Text": "The Eagles first performed backing which singer-songwriter?",
       "Option A": "Linda Ronstadt",
       "Option B": "Joni Mitchell",
@@ -1721,7 +1711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_173",
+      "Question ID": "MUSIC_172",
       "Question Text": "Which Van Halen song from '1984' won MTV awards?",
       "Option A": "Jump",
       "Option B": "Panama",
@@ -1731,7 +1721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_174",
+      "Question ID": "MUSIC_173",
       "Question Text": "Which Blink-182 member had his own MTV show in 2005?",
       "Option A": "Mark Hoppus",
       "Option B": "Tom DeLonge",
@@ -1741,7 +1731,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_175",
+      "Question ID": "MUSIC_174",
       "Question Text": "Which 1975 Willie Nelson album went multi-platinum?",
       "Option A": "Red Headed Stranger",
       "Option B": "Stardust",
@@ -1751,7 +1741,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_176",
+      "Question ID": "MUSIC_175",
       "Question Text": "Who is the best-selling female country artist of all time?",
       "Option A": "Dolly Parton",
       "Option B": "Reba McEntire",
@@ -1761,7 +1751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_177",
+      "Question ID": "MUSIC_176",
       "Question Text": "Which country singer's life story is 'Coal Miner's Daughter'?",
       "Option A": "Patsy Cline",
       "Option B": "Loretta Lynn",
@@ -1771,7 +1761,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_178",
+      "Question ID": "MUSIC_177",
       "Question Text": "Who had a hit with 'Rhinestone Cowboy'?",
       "Option A": "Kenny Rogers",
       "Option B": "Glen Campbell",
@@ -1781,7 +1771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_179",
+      "Question ID": "MUSIC_178",
       "Question Text": "Gary LeVox is lead singer of which country band?",
       "Option A": "Lonestar",
       "Option B": "Rascal Flatts",
@@ -1791,7 +1781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_180",
+      "Question ID": "MUSIC_179",
       "Question Text": "What Texas town does Waylon Jennings sing about visiting?",
       "Option A": "Austin",
       "Option B": "Luckenbach",
@@ -1801,7 +1791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_181",
+      "Question ID": "MUSIC_180",
       "Question Text": "What is Dolly Parton's husband's name?",
       "Option A": "Carl Dean",
       "Option B": "Larry Gates",
@@ -1811,7 +1801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_182",
+      "Question ID": "MUSIC_181",
       "Question Text": "Which female country singer won Best New Artist Grammy in 2007?",
       "Option A": "Taylor Swift",
       "Option B": "Carrie Underwood",
@@ -1821,7 +1811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_183",
+      "Question ID": "MUSIC_182",
       "Question Text": "Where did Johnny Cash and Elvis Presley start their careers?",
       "Option A": "RCA Studios",
       "Option B": "Sun Records",
@@ -1831,7 +1821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_184",
+      "Question ID": "MUSIC_183",
       "Question Text": "Chris Gaines was the alter ego of which country star?",
       "Option A": "Garth Brooks",
       "Option B": "Tim McGraw",
@@ -1841,7 +1831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_185",
+      "Question ID": "MUSIC_184",
       "Question Text": "Which 1970s variety show featured Roy Clark and Buck Owens?",
       "Option A": "The Porter Wagoner Show",
       "Option B": "Hee Haw",
@@ -1851,7 +1841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_186",
+      "Question ID": "MUSIC_185",
       "Question Text": "Which country star had hits with both 'New Year's Day' and 'Look What You Made Me Do'?",
       "Option A": "Carrie Underwood",
       "Option B": "Miranda Lambert",
@@ -1861,7 +1851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_187",
+      "Question ID": "MUSIC_186",
       "Question Text": "Who wrote and recorded 'Drivin' My Life Away'?",
       "Option A": "Eddie Rabbitt",
       "Option B": "Ronnie Milsap",
@@ -1871,7 +1861,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_188",
+      "Question ID": "MUSIC_187",
       "Question Text": "Which 1987 George Michael song was banned by the BBC?",
       "Option A": "Faith",
       "Option B": "I Want Your Sex",
@@ -1881,7 +1871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_189",
+      "Question ID": "MUSIC_188",
       "Question Text": "Which song did Jody Watley sing 'Hasta la vista, baby' in?",
       "Option A": "Looking for a New Love",
       "Option B": "Real Love",
@@ -1891,7 +1881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_190",
+      "Question ID": "MUSIC_189",
       "Question Text": "What band released the hits 'The Sign' and 'All That She Wants'?",
       "Option A": "Roxette",
       "Option B": "Ace of Base",
@@ -1901,7 +1891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_191",
+      "Question ID": "MUSIC_190",
       "Question Text": "Which Disney musical features Troy Bolton and Gabriella Montez?",
       "Option A": "Camp Rock",
       "Option B": "High School Musical",
@@ -1911,7 +1901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_192",
+      "Question ID": "MUSIC_191",
       "Question Text": "During which Aerosmith song does Steven Tyler use a sugar packet as a maraca?",
       "Option A": "Dream On",
       "Option B": "Sweet Emotion",
@@ -1921,17 +1911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_193",
-      "Question Text": "Who founded the band No Doubt?",
-      "Option A": "Gwen Stefani",
-      "Option B": "Tom Dumont",
-      "Option C": "Tony Kanal",
-      "Option D": "Eric Stefani",
-      "Correct Answer": "Option D",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "MUSIC_194",
+      "Question ID": "MUSIC_192",
       "Question Text": "What was The Killers' song containing 'Breaking my back just to know your name'?",
       "Option A": "Mr. Brightside",
       "Option B": "Somebody Told Me",
@@ -1941,7 +1921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_195",
+      "Question ID": "MUSIC_193",
       "Question Text": "What did Sinéad O'Connor do during her controversial 1992 SNL performance?",
       "Option A": "Walked off stage",
       "Option B": "Burned flag",
@@ -1951,7 +1931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_196",
+      "Question ID": "MUSIC_194",
       "Question Text": "Which NSYNC member appeared on 'Hannah Montana' as Joey Vitolo?",
       "Option A": "Justin Timberlake",
       "Option B": "JC Chasez",
@@ -1961,7 +1941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_197",
+      "Question ID": "MUSIC_195",
       "Question Text": "What is the title of Kenny Rogers' famous gambling song?",
       "Option A": "The Gambler",
       "Option B": "Ace of Spades",
@@ -1971,7 +1951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_198",
+      "Question ID": "MUSIC_196",
       "Question Text": "Who does Carly Simon reference in 'You're So Vain'?",
       "Option A": "Warren Beatty",
       "Option B": "Mick Jagger",
@@ -1981,7 +1961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_199",
+      "Question ID": "MUSIC_197",
       "Question Text": "What metal legend was previously in Rainbow and Black Sabbath?",
       "Option A": "Ronnie James Dio",
       "Option B": "Rob Halford",
@@ -1991,17 +1971,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_200",
-      "Question Text": "Which rock band included both Meg and Jack White?",
-      "Option A": "The Raconteurs",
-      "Option B": "The Dead Weather",
-      "Option C": "The White Stripes",
-      "Option D": "The Kills",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "MUSIC_201",
+      "Question ID": "MUSIC_198",
       "Question Text": "What was George Michael's birth name?",
       "Option A": "Georgios Panayiotou",
       "Option B": "George Mitchell",
@@ -2011,7 +1981,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_202",
+      "Question ID": "MUSIC_199",
       "Question Text": "Which Beatles album was the last they recorded together?",
       "Option A": "Let It Be",
       "Option B": "Abbey Road",
@@ -2021,7 +1991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_203",
+      "Question ID": "MUSIC_200",
       "Question Text": "What was David Bowie's first #1 hit in America?",
       "Option A": "Space Oddity",
       "Option B": "Fame",
@@ -2031,7 +2001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_204",
+      "Question ID": "MUSIC_201",
       "Question Text": "Which rock legend was known as 'The King of the Delta Blues'?",
       "Option A": "Muddy Waters",
       "Option B": "Robert Johnson",
@@ -2041,7 +2011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_205",
+      "Question ID": "MUSIC_202",
       "Question Text": "What was Elvis Presley's first #1 hit on Billboard's country chart?",
       "Option A": "That's All Right",
       "Option B": "Heartbreak Hotel",
@@ -2051,7 +2021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_206",
+      "Question ID": "MUSIC_203",
       "Question Text": "Which member of The Eagles had a hit with 'The Heat Is On'?",
       "Option A": "Don Henley",
       "Option B": "Glenn Frey",
@@ -2061,7 +2031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_207",
+      "Question ID": "MUSIC_204",
       "Question Text": "What was Madonna's first #1 hit on the Billboard Hot 100?",
       "Option A": "Holiday",
       "Option B": "Like a Virgin",
@@ -2071,7 +2041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_208",
+      "Question ID": "MUSIC_205",
       "Question Text": "Which rock band performed at Woodstock wearing Native American attire?",
       "Option A": "The Who",
       "Option B": "Redbone",
@@ -2081,7 +2051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_209",
+      "Question ID": "MUSIC_206",
       "Question Text": "What was Michael Jackson's last #1 hit during his lifetime?",
       "Option A": "Black or White",
       "Option B": "You Are Not Alone",
@@ -2091,7 +2061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_210",
+      "Question ID": "MUSIC_207",
       "Question Text": "Which rock star was known as 'The Lizard King'?",
       "Option A": "Jim Morrison",
       "Option B": "Iggy Pop",
@@ -2101,7 +2071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_211",
+      "Question ID": "MUSIC_208",
       "Question Text": "What was Whitney Houston's debut single?",
       "Option A": "You Give Good Love",
       "Option B": "Saving All My Love for You",
@@ -2111,7 +2081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_212",
+      "Question ID": "MUSIC_209",
       "Question Text": "Which band released 'Sweet Home Alabama' in response to Neil Young?",
       "Option A": "Molly Hatchet",
       "Option B": "Lynyrd Skynyrd",
@@ -2121,7 +2091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_213",
+      "Question ID": "MUSIC_210",
       "Question Text": "What was Bruce Springsteen's first Top 10 hit?",
       "Option A": "Born to Run",
       "Option B": "Hungry Heart",
@@ -2131,8 +2101,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_214",
-      "Question Text": "Which rock band featured Stevie Nicks and Lindsay Buckingham?",
+      "Question ID": "MUSIC_211",
+      "Question Text": "Which rock band featured Stevie Nicks and Lindsey Buckingham?",
       "Option A": "Heart",
       "Option B": "Jefferson Airplane",
       "Option C": "Fleetwood Mac",
@@ -2141,7 +2111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_215",
+      "Question ID": "MUSIC_212",
       "Question Text": "What was Prince's first #1 hit on the Billboard Hot 100?",
       "Option A": "Little Red Corvette",
       "Option B": "When Doves Cry",
@@ -2151,7 +2121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_216",
+      "Question ID": "MUSIC_213",
       "Question Text": "Which rock legend wrote 'Purple Haze'?",
       "Option A": "Jimi Hendrix",
       "Option B": "Eric Clapton",
@@ -2161,7 +2131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_217",
+      "Question ID": "MUSIC_214",
       "Question Text": "What was the original name of Bon Jovi's band?",
       "Option A": "Atlantic City Express",
       "Option B": "Jersey Boys",
@@ -2171,7 +2141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_218",
+      "Question ID": "MUSIC_215",
       "Question Text": "Which rock star was known as 'The Boss'?",
       "Option A": "Elvis Presley",
       "Option B": "Bruce Springsteen",
@@ -2181,7 +2151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_219",
+      "Question ID": "MUSIC_216",
       "Question Text": "What was Led Zeppelin's only Top 10 hit in America?",
       "Option A": "Stairway to Heaven",
       "Option B": "Whole Lotta Love",
@@ -2191,7 +2161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_220",
+      "Question ID": "MUSIC_217",
       "Question Text": "Which rock band was originally called 'Mookie Blaylock'?",
       "Option A": "Pearl Jam",
       "Option B": "Soundgarden",
@@ -2201,7 +2171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_221",
+      "Question ID": "MUSIC_218",
       "Question Text": "What was Tina Turner's birth name?",
       "Option A": "Anna Mae Bullock",
       "Option B": "Christina Turner",
@@ -2211,7 +2181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_222",
+      "Question ID": "MUSIC_219",
       "Question Text": "Which rock band featured Roger Waters and David Gilmour?",
       "Option A": "The Who",
       "Option B": "Pink Floyd",
@@ -2221,7 +2191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_223",
+      "Question ID": "MUSIC_220",
       "Question Text": "What was Queen's first Top 10 hit in America?",
       "Option A": "We Will Rock You",
       "Option B": "Bohemian Rhapsody",
@@ -2231,7 +2201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_224",
+      "Question ID": "MUSIC_221",
       "Question Text": "Which rock legend was known as 'The Man in Black'?",
       "Option A": "Roy Orbison",
       "Option B": "Johnny Cash",
@@ -2241,7 +2211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_225",
+      "Question ID": "MUSIC_222",
       "Question Text": "What was the original name of The Grateful Dead?",
       "Option A": "The Warlocks",
       "Option B": "The Dead",
@@ -2251,7 +2221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_226",
+      "Question ID": "MUSIC_223",
       "Question Text": "Which rock band featured Don Henley and Glenn Frey?",
       "Option A": "The Eagles",
       "Option B": "Poco",
@@ -2261,7 +2231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_227",
+      "Question ID": "MUSIC_224",
       "Question Text": "What was Elton John's first Top 10 hit in America?",
       "Option A": "Your Song",
       "Option B": "Crocodile Rock",
@@ -2271,7 +2241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_228",
+      "Question ID": "MUSIC_225",
       "Question Text": "Which rock star was known as 'The Godfather of Soul'?",
       "Option A": "James Brown",
       "Option B": "Ray Charles",
@@ -2281,7 +2251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_229",
+      "Question ID": "MUSIC_226",
       "Question Text": "What was The Beach Boys' first #1 hit?",
       "Option A": "Surfin' USA",
       "Option B": "I Get Around",
@@ -2291,7 +2261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_230",
+      "Question ID": "MUSIC_227",
       "Question Text": "Which rock band featured Robert Plant and Jimmy Page?",
       "Option A": "Deep Purple",
       "Option B": "Black Sabbath",
@@ -2301,7 +2271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_231",
+      "Question ID": "MUSIC_228",
       "Question Text": "What was Bob Dylan's first Top 10 hit as a songwriter?",
       "Option A": "Blowin' in the Wind",
       "Option B": "Mr. Tambourine Man",
@@ -2311,7 +2281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_232",
+      "Question ID": "MUSIC_229",
       "Question Text": "Which rock star was known as 'The King of Rock and Roll'?",
       "Option A": "Chuck Berry",
       "Option B": "Little Richard",
@@ -2321,9 +2291,9 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_233",
+      "Question ID": "MUSIC_230",
       "Question Text": "What was The Rolling Stones' first #1 hit in America?",
-      "Option A": "Satisfaction",
+      "Option A": "Jumpin' Jack Flash",
       "Option B": "Paint It Black",
       "Option C": "Ruby Tuesday",
       "Option D": "(I Can't Get No) Satisfaction",
@@ -2331,7 +2301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_234",
+      "Question ID": "MUSIC_231",
       "Question Text": "Which rock band featured Pete Townshend and Roger Daltrey?",
       "Option A": "The Kinks",
       "Option B": "The Who",
@@ -2341,7 +2311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_235",
+      "Question ID": "MUSIC_232",
       "Question Text": "What was The Beatles' first #1 hit in America?",
       "Option A": "Love Me Do",
       "Option B": "Please Please Me",
@@ -2351,7 +2321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_236",
+      "Question ID": "MUSIC_233",
       "Question Text": "Which rock star was known as 'The Duke of Earl'?",
       "Option A": "Gene Chandler",
       "Option B": "Ben E. King",
@@ -2361,7 +2331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_237",
+      "Question ID": "MUSIC_234",
       "Question Text": "What was Rod Stewart's first solo Top 10 hit?",
       "Option A": "Maggie May",
       "Option B": "You Wear It Well",
@@ -2371,7 +2341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_238",
+      "Question ID": "MUSIC_235",
       "Question Text": "Which rock band featured Brian Wilson and Mike Love?",
       "Option A": "The Beach Boys",
       "Option B": "Jan and Dean",
@@ -2381,7 +2351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_239",
+      "Question ID": "MUSIC_236",
       "Question Text": "What was Stevie Wonder's first #1 hit as a solo artist?",
       "Option A": "Fingertips Pt. 2",
       "Option B": "I Was Made to Love Her",
@@ -2391,7 +2361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_240",
+      "Question ID": "MUSIC_237",
       "Question Text": "Which rock star was known as 'The Killer'?",
       "Option A": "Jerry Lee Lewis",
       "Option B": "Little Richard",
@@ -2401,7 +2371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_241",
+      "Question ID": "MUSIC_238",
       "Question Text": "What was CCR's highest-charting single?",
       "Option A": "Proud Mary",
       "Option B": "Bad Moon Rising",
@@ -2411,7 +2381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_242",
+      "Question ID": "MUSIC_239",
       "Question Text": "Which rock band featured Ray and Dave Davies?",
       "Option A": "The Who",
       "Option B": "The Kinks",
@@ -2421,7 +2391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_243",
+      "Question ID": "MUSIC_240",
       "Question Text": "What was Diana Ross's first solo #1 hit?",
       "Option A": "Ain't No Mountain High Enough",
       "Option B": "Touch Me in the Morning",
@@ -2431,7 +2401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_244",
+      "Question ID": "MUSIC_241",
       "Question Text": "Which rock star was known as 'The Queen of Soul'?",
       "Option A": "Aretha Franklin",
       "Option B": "Tina Turner",
@@ -2441,7 +2411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_245",
+      "Question ID": "MUSIC_242",
       "Question Text": "What was The Supremes' first #1 hit?",
       "Option A": "Where Did Our Love Go",
       "Option B": "Baby Love",
@@ -2451,7 +2421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_246",
+      "Question ID": "MUSIC_243",
       "Question Text": "Which rock band featured John Fogerty?",
       "Option A": "Buffalo Springfield",
       "Option B": "Creedence Clearwater Revival",
@@ -2461,7 +2431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_247",
+      "Question ID": "MUSIC_244",
       "Question Text": "What was Marvin Gaye's first solo #1 hit?",
       "Option A": "I Heard It Through the Grapevine",
       "Option B": "Let's Get It On",
@@ -2471,7 +2441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_248",
+      "Question ID": "MUSIC_245",
       "Question Text": "Which rock star was known as 'The Genius'?",
       "Option A": "Ray Charles",
       "Option B": "Sam Cooke",
@@ -2481,7 +2451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_249",
+      "Question ID": "MUSIC_246",
       "Question Text": "What was Simon & Garfunkel's first #1 hit?",
       "Option A": "The Sound of Silence",
       "Option B": "Mrs. Robinson",
@@ -2491,7 +2461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_250",
+      "Question ID": "MUSIC_247",
       "Question Text": "Which rock band featured Grace Slick?",
       "Option A": "Big Brother and the Holding Company",
       "Option B": "Jefferson Airplane",
@@ -2501,13 +2471,13 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "MUSIC_251",
-      "Question Text": "What was The Doors' only #1 hit?",
+      "Question ID": "MUSIC_248",
+      "Question Text": "What was The Doors' first #1 hit on the Billboard Hot 100?",
       "Option A": "Light My Fire",
       "Option B": "Hello, I Love You",
       "Option C": "Touch Me",
       "Option D": "Riders on the Storm",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     }
   ]

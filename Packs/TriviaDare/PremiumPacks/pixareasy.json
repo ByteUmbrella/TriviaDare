@@ -393,10 +393,10 @@
     {
       "Question ID": "PIXAR_40",
       "Question Text": "In Pixar's Cars, What Is Doc Hudson's Racing Number?",
-      "Option A": 43,
-      "Option B": 51,
-      "Option C": 86,
-      "Option D": 95,
+      "Option A": "43",
+      "Option B": "51",
+      "Option C": "86",
+      "Option D": "95",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
@@ -442,7 +442,7 @@
     },
     {
       "Question ID": "PIXAR_45",
-      "Question Text": "In Pixar's  Cars 2, Which Japanese City Does Lightning McQueen First Arrive In From The Available Flight List?",
+      "Question Text": "In Pixar's Cars 2, Which Japanese City Does Lightning McQueen First Arrive In From The Available Flight List?",
       "Option A": "Osaka",
       "Option B": "Kyoto",
       "Option C": "Nagoya",
@@ -452,7 +452,7 @@
     },
     {
       "Question ID": "PIXAR_46",
-      "Question Text": "In Pixar's  Cars 2, What Happens When Mater Mistakenly Enters The Left Restroom In Tokyo?",
+      "Question Text": "In Pixar's Cars 2, What Happens When Mater Mistakenly Enters The Left Restroom In Tokyo?",
       "Option A": "Wrong Bathroom",
       "Option B": "Gets Lost",
       "Option C": "Meets Spy",
@@ -462,7 +462,7 @@
     },
     {
       "Question ID": "PIXAR_47",
-      "Question Text": "In Pixar's  Cars 2, Which Formula One Car Defeats Lightning McQueen After Mater's Bad Advice In The First Race?",
+      "Question Text": "In Pixar's Cars 2, Which Formula One Car Defeats Lightning McQueen After Mater's Bad Advice In The First Race?",
       "Option A": "Francesco Bernoulli",
       "Option B": "Lewis Hamilton",
       "Option C": "Jeff Gorvette",
@@ -593,10 +593,10 @@
     {
       "Question ID": "PIXAR_60",
       "Question Text": "In Pixar's Cars 3, What Is Cruz's Racing Number?",
-      "Option A": 95,
-      "Option B": 43,
-      "Option C": 51,
-      "Option D": 86,
+      "Option A": "95",
+      "Option B": "43",
+      "Option C": "51",
+      "Option D": "86",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -762,16 +762,6 @@
     },
     {
       "Question ID": "PIXAR_77",
-      "Question Text": "In Pixar's Coco, What Is the Name of Miguel's Dog?",
-      "Option A": "Dante",
-      "Option B": "Pepita",
-      "Option C": "Rico",
-      "Option D": "Cheech",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "PIXAR_78",
       "Question Text": "In Pixar's Coco, What Is Héctor's Talent Competition Disguise?",
       "Option A": "Mariachi",
       "Option B": "Dancer",
@@ -781,7 +771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_79",
+      "Question ID": "PIXAR_78",
       "Question Text": "In Pixar's Coco, What Does De la Cruz Steal from Héctor?",
       "Option A": "Guitar",
       "Option B": "Song Book",
@@ -791,7 +781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_80",
+      "Question ID": "PIXAR_79",
       "Question Text": "In Pixar's Coco, What Is the Name of the Bridge to the Land of the Dead?",
       "Option A": "Flower Bridge",
       "Option B": "Petal Bridge",
@@ -801,7 +791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_81",
+      "Question ID": "PIXAR_80",
       "Question Text": "Which Pixar Character Must Get Their Family's Blessing Before Sunrise?",
       "Option A": "Héctor",
       "Option B": "Ernesto",
@@ -811,7 +801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_82",
+      "Question ID": "PIXAR_81",
       "Question Text": "In Pixar's Coco, What Does Héctor Need to Cross the Bridge?",
       "Option A": "Blessing",
       "Option B": "Guitar",
@@ -821,7 +811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_83",
+      "Question ID": "PIXAR_82",
       "Question Text": "In Pixar's Coco, What Is the Name of Miguel's Great-Great-Grandmother?",
       "Option A": "Mamá Imelda",
       "Option B": "Mamá Coco",
@@ -831,7 +821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_84",
+      "Question ID": "PIXAR_83",
       "Question Text": "In Pixar's Coco, What Instrument Is Banned in Miguel's Family?",
       "Option A": "Piano",
       "Option B": "Guitar",
@@ -841,7 +831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_85",
+      "Question ID": "PIXAR_84",
       "Question Text": "In Pixar's Elemental, What Is Wade's Job?",
       "Option A": "Plumber",
       "Option B": "Inspector",
@@ -851,7 +841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_86",
+      "Question ID": "PIXAR_85",
       "Question Text": "Which Pixar Character Lives in Firetown?",
       "Option A": "Wade",
       "Option B": "Clod",
@@ -861,7 +851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_87",
+      "Question ID": "PIXAR_86",
       "Question Text": "In Pixar's Elemental, What Is the Name of Ember's Father's Shop?",
       "Option A": "Fire Shop",
       "Option B": "Flame Store",
@@ -871,7 +861,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_88",
+      "Question ID": "PIXAR_87",
       "Question Text": "In Pixar's Elemental, What Does Wade's Father Do?",
       "Option A": "Works Office",
       "Option B": "Runs a Flower Shop",
@@ -881,7 +871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_89",
+      "Question ID": "PIXAR_88",
       "Question Text": "In Pixar's Elemental, What Is the Name of the City Where the Story Takes Place?",
       "Option A": "Fire City",
       "Option B": "Water Town",
@@ -891,7 +881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_90",
+      "Question ID": "PIXAR_89",
       "Question Text": "In Pixar's Elemental, What Element Are Bernie And Cinder Lumen?",
       "Option A": "Water",
       "Option B": "Air",
@@ -901,7 +891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_91",
+      "Question ID": "PIXAR_90",
       "Question Text": "In Pixar's Elemental, What Do Bernie And Cinder Name Their Daughter?",
       "Option A": "Flame",
       "Option B": "Spark",
@@ -911,7 +901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_92",
+      "Question ID": "PIXAR_91",
       "Question Text": "In Pixar's Elemental, What Event Was Happening When The Pipes Burst?",
       "Option A": "Red Dot Sale",
       "Option B": "Blue Tag Sale",
@@ -921,7 +911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_93",
+      "Question ID": "PIXAR_92",
       "Question Text": "In Pixar's Elemental, What's The Name Of Gale Cumulus's Favorite Airball Team?",
       "Option A": "Windbreakers",
       "Option B": "Stormchasers",
@@ -931,7 +921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_94",
+      "Question ID": "PIXAR_93",
       "Question Text": "In Pixar's Elemental, What Movie Do Wade And Ember Watch On Their Date?",
       "Option A": "Wave Notes",
       "Option B": "Water World",
@@ -941,7 +931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_95",
+      "Question ID": "PIXAR_94",
       "Question Text": "In Pixar's Elemental, What Is Wade Deathly Afraid Of According To His Family?",
       "Option A": "Sponges",
       "Option B": "Towels",
@@ -951,8 +941,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_101",
-      "Question Text": "In Pixar's  Finding Dory, Who Was Dory's Childhood Friend That She Talked To Through Pipes?",
+      "Question ID": "PIXAR_95",
+      "Question Text": "In Pixar's Finding Dory, Who Was Dory's Childhood Friend That She Talked To Through Pipes?",
       "Option A": "Bailey",
       "Option B": "Hank",
       "Option C": "Charlie",
@@ -961,8 +951,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_102",
-      "Question Text": "In Pixar's  Finding Dory, Who Was The Persistent Sea Lion Trying To Get On The Rock?",
+      "Question ID": "PIXAR_96",
+      "Question Text": "In Pixar's Finding Dory, Who Was The Persistent Sea Lion Trying To Get On The Rock?",
       "Option A": "Fluke",
       "Option B": "Gerald",
       "Option C": "Rudder",
@@ -971,8 +961,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_103",
-      "Question Text": "In Pixar's  Finding Dory, What Made Hank The Octopus Unique?",
+      "Question ID": "PIXAR_97",
+      "Question Text": "In Pixar's Finding Dory, What Made Hank The Octopus Unique?",
       "Option A": "Color Change",
       "Option B": "Camouflage",
       "Option C": "Seven Tentacles",
@@ -981,8 +971,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_104",
-      "Question Text": "In Pixar's  Finding Dory, Which City Was The Truck Taking Marlin And Nemo To?",
+      "Question ID": "PIXAR_98",
+      "Question Text": "In Pixar's Finding Dory, Which City Was The Truck Taking Marlin And Nemo To?",
       "Option A": "Cleveland",
       "Option B": "Chicago",
       "Option C": "Detroit",
@@ -991,8 +981,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_105",
-      "Question Text": "In Pixar's  Finding Dory, What Did Dory's Parents Use To Create A Path Home?",
+      "Question ID": "PIXAR_99",
+      "Question Text": "In Pixar's Finding Dory, What Did Dory's Parents Use To Create A Path Home?",
       "Option A": "Rocks",
       "Option B": "Coral",
       "Option C": "Sand",
@@ -1001,8 +991,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_106",
-      "Question Text": "In Pixar's  Finding Dory, In Which State Did Dory Remember Living As A Child?",
+      "Question ID": "PIXAR_100",
+      "Question Text": "In Pixar's Finding Dory, In Which State Did Dory Remember Living As A Child?",
       "Option A": "Florida",
       "Option B": "Oregon",
       "Option C": "California",
@@ -1011,7 +1001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_96",
+      "Question ID": "PIXAR_101",
       "Question Text": "In Pixar's Finding Dory, What Is Written on the Tag of Dory's Fin?",
       "Option A": "Transport Tag",
       "Option B": "Fish ID",
@@ -1021,7 +1011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_97",
+      "Question ID": "PIXAR_102",
       "Question Text": "Which Pixar Octopus Helps Find Dory's Parents?",
       "Option A": "Bailey",
       "Option B": "Destiny",
@@ -1031,7 +1021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_98",
+      "Question ID": "PIXAR_103",
       "Question Text": "In Pixar's Finding Dory, What Is the Name of Dory's Parents?",
       "Option A": "Bob and Barbara",
       "Option B": "Tom and Terry",
@@ -1041,7 +1031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_99",
+      "Question ID": "PIXAR_104",
       "Question Text": "In Pixar's Finding Dory, What Does Hank Want from Dory?",
       "Option A": "Transportation Tag",
       "Option B": "Freedom",
@@ -1051,7 +1041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_100",
+      "Question ID": "PIXAR_105",
       "Question Text": "In Pixar's Finding Dory, What Is the Name of the Near-Sighted Whale Shark?",
       "Option A": "Bailey",
       "Option B": "Destiny",
@@ -1061,7 +1051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_107",
+      "Question ID": "PIXAR_106",
       "Question Text": "In Pixar's Finding Nemo, What Is the Name of the Dentist?",
       "Option A": "Dr. Sherman",
       "Option B": "Dr. Smith",
@@ -1071,7 +1061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_108",
+      "Question ID": "PIXAR_107",
       "Question Text": "In Pixar's Finding Nemo, What Is the Tank Gang's Name for the Ocean?",
       "Option A": "The Deep Blue",
       "Option B": "The Big Blue",
@@ -1081,7 +1071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_109",
+      "Question ID": "PIXAR_108",
       "Question Text": "Which Pixar Fish Suffers from Short-Term Memory Loss?",
       "Option A": "Dory",
       "Option B": "Nemo",
@@ -1091,7 +1081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_110",
+      "Question ID": "PIXAR_109",
       "Question Text": "In Pixar's Finding Nemo, What Type of Fish Is Gill?",
       "Option A": "Angelfish",
       "Option B": "Moorish Idol",
@@ -1101,7 +1091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_111",
+      "Question ID": "PIXAR_110",
       "Question Text": "In Pixar's Finding Nemo, What Does P. Sherman Do with Fish That Die in His Tank?",
       "Option A": "Bury Them",
       "Option B": "Feed Them",
@@ -1111,7 +1101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_112",
+      "Question ID": "PIXAR_111",
       "Question Text": "In Pixar's Finding Nemo, What Street Is P. Sherman's Office On?",
       "Option A": "Sydney Way",
       "Option B": "Harbor Way",
@@ -1121,7 +1111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_113",
+      "Question ID": "PIXAR_112",
       "Question Text": "Which Pixar Fish Can Speak Whale?",
       "Option A": "Marlin",
       "Option B": "Dory",
@@ -1131,7 +1121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_114",
+      "Question ID": "PIXAR_113",
       "Question Text": "In Pixar's Finding Nemo, What Is the Name of the Dentist's Niece?",
       "Option A": "Darla",
       "Option B": "Dana",
@@ -1141,7 +1131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_115",
+      "Question ID": "PIXAR_114",
       "Question Text": "In Pixar's Finding Nemo, What Is the Ring Leader of the Tank Gang?",
       "Option A": "Gill",
       "Option B": "Bloat",
@@ -1151,7 +1141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_116",
+      "Question ID": "PIXAR_115",
       "Question Text": "In Pixar's Finding Nemo, What Is the Name of the Pelican?",
       "Option A": "Gerald",
       "Option B": "Bruce",
@@ -1161,7 +1151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_117",
+      "Question ID": "PIXAR_116",
       "Question Text": "In Pixar's Finding Nemo, What Is the Name of the Dentist's Practice?",
       "Option A": "Sherman Dental",
       "Option B": "Ocean View Dentistry",
@@ -1171,7 +1161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_118",
+      "Question ID": "PIXAR_117",
       "Question Text": "Which Pixar Fish Has a Lucky Fin?",
       "Option A": "Marlin",
       "Option B": "Dory",
@@ -1181,7 +1171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_119",
+      "Question ID": "PIXAR_118",
       "Question Text": "In Pixar's Finding Nemo, What Are the Names of the Fish in the Tank Gang?",
       "Option A": "Gill Bubbles Deb",
       "Option B": "Jacques Peach Bloat",
@@ -1191,7 +1181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_120",
+      "Question ID": "PIXAR_119",
       "Question Text": "In Pixar's Finding Nemo, What Is the Ring Leader of the Tank Gang's Escape Plan Called?",
       "Option A": "The Escape",
       "Option B": "The Plan",
@@ -1201,7 +1191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_121",
+      "Question ID": "PIXAR_120",
       "Question Text": "In Pixar's Finding Nemo, What Is Written on the Scuba Goggles?",
       "Option A": "D. Sherman",
       "Option B": "P. Sherman",
@@ -1211,7 +1201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_122",
+      "Question ID": "PIXAR_121",
       "Question Text": "In Pixar's Finding Nemo, What Is the Name of the Fishing Boat?",
       "Option A": "The USS Marina",
       "Option B": "The SS Fisher",
@@ -1221,7 +1211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_123",
+      "Question ID": "PIXAR_122",
       "Question Text": "Which Pixar Fish Can Read the Word 'Escape'?",
       "Option A": "Gill",
       "Option B": "Dory",
@@ -1231,27 +1221,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_124",
+      "Question ID": "PIXAR_123",
       "Question Text": "In Pixar's Finding Nemo, What Street Number Is the Dentist's Office?",
-      "Option A": 42,
-      "Option B": 44,
-      "Option C": 46,
-      "Option D": 48,
+      "Option A": "42",
+      "Option B": "44",
+      "Option C": "46",
+      "Option D": "48",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_125",
-      "Question Text": "In Pixar's Finding Nemo, What Is the Name of the Dentist's Niece?",
-      "Option A": "Darla",
-      "Option B": "Dorothy",
-      "Option C": "Dana",
-      "Option D": "Donna",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "PIXAR_126",
+      "Question ID": "PIXAR_124",
       "Question Text": "In Pixar's Finding Nemo, What Does Crush Call Marlin?",
       "Option A": "Dude",
       "Option B": "Jellyman",
@@ -1261,7 +1241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_127",
+      "Question ID": "PIXAR_125",
       "Question Text": "In Pixar's Inside Out, What Color Is Joy?",
       "Option A": "Yellow",
       "Option B": "Blue",
@@ -1271,7 +1251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_128",
+      "Question ID": "PIXAR_126",
       "Question Text": "In Pixar's Inside Out, What Are the Names of All Five Main Emotions?",
       "Option A": "Joy Fear Anger",
       "Option B": "Sadness Joy Fear",
@@ -1281,7 +1261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_129",
+      "Question ID": "PIXAR_127",
       "Question Text": "Which Pixar Character Works as a Train of Thought Conductor?",
       "Option A": "Bobby",
       "Option B": "George",
@@ -1291,7 +1271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_130",
+      "Question ID": "PIXAR_128",
       "Question Text": "In Pixar's Inside Out, What Is the Name of Riley's Imaginary Friend?",
       "Option A": "Bing Bong",
       "Option B": "Ring Wong",
@@ -1301,7 +1281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_131",
+      "Question ID": "PIXAR_129",
       "Question Text": "In Pixar's Inside Out, What Is Bing Bong Made Of?",
       "Option A": "Sugar",
       "Option B": "Candy",
@@ -1311,7 +1291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_132",
+      "Question ID": "PIXAR_130",
       "Question Text": "In Pixar's Inside Out, What Are the Names of the Islands of Personality?",
       "Option A": "Joy Love Peace Fun Love",
       "Option B": "Family Friendship Hockey Honesty Goofball",
@@ -1321,7 +1301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_133",
+      "Question ID": "PIXAR_131",
       "Question Text": "Which Pixar Emotion Accidentally Makes Core Memories Sad?",
       "Option A": "Sadness",
       "Option B": "Joy",
@@ -1331,7 +1311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_134",
+      "Question ID": "PIXAR_132",
       "Question Text": "In Pixar's Inside Out, What Is the Name of the Place Where Memories Are Stored?",
       "Option A": "Memory Bank",
       "Option B": "Memory Center",
@@ -1341,7 +1321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_135",
+      "Question ID": "PIXAR_133",
       "Question Text": "In Pixar's Inside Out, What Is the Job of the Mind Workers?",
       "Option A": "Sending Up Random Facts",
       "Option B": "Sorting Memories",
@@ -1351,7 +1331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_136",
+      "Question ID": "PIXAR_134",
       "Question Text": "In Pixar's Inside Out, What Is Bing Bong's Song?",
       "Option A": "The Happy Song",
       "Option B": "The Memory Song",
@@ -1361,7 +1341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_137",
+      "Question ID": "PIXAR_135",
       "Question Text": "In Pixar's Inside Out, What Is the Name of Riley's Imaginary Boyfriend?",
       "Option A": "Jordan",
       "Option B": "Justin",
@@ -1371,7 +1351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_138",
+      "Question ID": "PIXAR_136",
       "Question Text": "Which Pixar Memory Worker Sings the Advertising Jingle?",
       "Option A": "Mind Worker",
       "Option B": "Brain Worker",
@@ -1381,7 +1361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_139",
+      "Question ID": "PIXAR_137",
       "Question Text": "In Pixar's Inside Out, What Color Are Sadness's Glasses?",
       "Option A": "Green",
       "Option B": "Red",
@@ -1391,7 +1371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_140",
+      "Question ID": "PIXAR_138",
       "Question Text": "In Pixar's Inside Out, What Game Does Riley Play with Her Parents?",
       "Option A": "Soccer",
       "Option B": "Baseball",
@@ -1401,7 +1381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_141",
+      "Question ID": "PIXAR_139",
       "Question Text": "In Pixar's Inside Out, What Is the Name of the Memory Dump?",
       "Option A": "The Pit",
       "Option B": "Memory Dump",
@@ -1411,7 +1391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_142",
+      "Question ID": "PIXAR_140",
       "Question Text": "In Pixar's Inside Out, What Powers the Train of Thought?",
       "Option A": "Memories",
       "Option B": "Dreams",
@@ -1421,7 +1401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_143",
+      "Question ID": "PIXAR_141",
       "Question Text": "Which Pixar Character Works in Long-Term Memory Storage?",
       "Option A": "Paula",
       "Option B": "Mary",
@@ -1431,7 +1411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_144",
+      "Question ID": "PIXAR_142",
       "Question Text": "In Pixar's Inside Out, What Is the Name of Riley's Favorite Hockey Team?",
       "Option A": "Wild Dogs",
       "Option B": "Ice Dogs",
@@ -1441,7 +1421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_145",
+      "Question ID": "PIXAR_143",
       "Question Text": "In Pixar's Inside Out, What Does Bing Bong's Rocket Run On?",
       "Option A": "Fuel",
       "Option B": "Energy",
@@ -1451,7 +1431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_146",
+      "Question ID": "PIXAR_144",
       "Question Text": "In Pixar's Inside Out, What Is the First Core Memory Joy Creates?",
       "Option A": "Family Memory",
       "Option B": "Hockey Memory",
@@ -1461,7 +1441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_147",
+      "Question ID": "PIXAR_145",
       "Question Text": "In Pixar's Inside Out, What Game Makes Riley Cry During the Hockey Tryouts?",
       "Option A": "Hockey",
       "Option B": "Soccer",
@@ -1471,7 +1451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_148",
+      "Question ID": "PIXAR_146",
       "Question Text": "Which Pixar Character Has Islands of Personality?",
       "Option A": "Joy",
       "Option B": "Sadness",
@@ -1481,7 +1461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_149",
+      "Question ID": "PIXAR_147",
       "Question Text": "In Pixar's Inside Out, What Is the Name of the Forgotten Imaginary Friend?",
       "Option A": "Rainbow Horse",
       "Option B": "Happy Elephant",
@@ -1491,7 +1471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_150",
+      "Question ID": "PIXAR_148",
       "Question Text": "In Pixar's Inside Out, What Is Riley's Favorite Memory?",
       "Option A": "Family Dinner",
       "Option B": "School Day",
@@ -1501,7 +1481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_151",
+      "Question ID": "PIXAR_149",
       "Question Text": "In Pixar's Inside Out, What Is the Color of Fear?",
       "Option A": "Green",
       "Option B": "Red",
@@ -1511,7 +1491,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_152",
+      "Question ID": "PIXAR_150",
       "Question Text": "In Pixar's Inside Out 2, Which Character Tries To Help The Emotions Escape The Jar?",
       "Option A": "Anxiety",
       "Option B": "Bloofy",
@@ -1521,7 +1501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_153",
+      "Question ID": "PIXAR_151",
       "Question Text": "In Pixar's Inside Out 2, What Vegetable Do The Emotions Ride In The Stream Of Consciousness?",
       "Option A": "Carrot",
       "Option B": "Broccoli",
@@ -1531,7 +1511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_154",
+      "Question ID": "PIXAR_152",
       "Question Text": "In Pixar's Inside Out 2, Which New Emotion Is Told To Come Back In Ten Years?",
       "Option A": "Envy",
       "Option B": "Nostalgia",
@@ -1541,7 +1521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_155",
+      "Question ID": "PIXAR_153",
       "Question Text": "In Pixar's Inside Out 2, Which Emotion Appears When Riley's Puberty Button Beeps?",
       "Option A": "Anxiety",
       "Option B": "Fear",
@@ -1551,7 +1531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_156",
+      "Question ID": "PIXAR_154",
       "Question Text": "In Pixar's Inside Out 2, Which Emotion Is Sent To Regain Control From Anxiety?",
       "Option A": "Sadness",
       "Option B": "Joy",
@@ -1561,7 +1541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_157",
+      "Question ID": "PIXAR_155",
       "Question Text": "In Pixar's Inside Out 2, Which Friend Reveals They're Going To Different Schools?",
       "Option A": "Sarah",
       "Option B": "Emma",
@@ -1571,7 +1551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_158",
+      "Question ID": "PIXAR_156",
       "Question Text": "In Pixar's Inside Out 2, What Team Does Coach Roberts Want Riley To Try Out For?",
       "Option A": "Eagles",
       "Option B": "Hawks",
@@ -1581,7 +1561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_159",
+      "Question ID": "PIXAR_157",
       "Question Text": "In Pixar's Inside Out 2, What Does Riley Learn From Coach's Red Notebook?",
       "Option A": "She Was Too Slow",
       "Option B": "She Was Too Young",
@@ -1591,7 +1571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_160",
+      "Question ID": "PIXAR_158",
       "Question Text": "In Pixar's Inside Out 2, How Many Years After The Original Does The Sequel Take Place?",
       "Option A": "One Year",
       "Option B": "Three Years",
@@ -1601,7 +1581,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_161",
+      "Question ID": "PIXAR_159",
       "Question Text": "In Pixar's Inside Out 2, What Is Riley's Deep Dark Secret About?",
       "Option A": "Burned Rug Hole",
       "Option B": "Broken Window",
@@ -1611,7 +1591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_162",
+      "Question ID": "PIXAR_160",
       "Question Text": "In Pixar's Inside Out 2, What Wrong Secret Does Joy Guess About The Pool?",
       "Option A": "Running",
       "Option B": "Splashing",
@@ -1621,7 +1601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_163",
+      "Question ID": "PIXAR_161",
       "Question Text": "In Pixar's Inside Out 2, Which Emotion Is First Seen As Riley Prepares For Hockey?",
       "Option A": "Fear",
       "Option B": "Joy",
@@ -1631,7 +1611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_164",
+      "Question ID": "PIXAR_162",
       "Question Text": "In Pixar's Inside Out 2, Which Island Is Larger Than Riley's Family Island?",
       "Option A": "Friendship Island",
       "Option B": "Hockey Island",
@@ -1641,7 +1621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_165",
+      "Question ID": "PIXAR_163",
       "Question Text": "In Pixar's Inside Out 2, What Causes The Emotions To Break Free From The Jar?",
       "Option A": "Anger",
       "Option B": "Fear",
@@ -1651,7 +1631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_166",
+      "Question ID": "PIXAR_164",
       "Question Text": "In Pixar's Lightyear, What Is the Name of Buzz's Robot Companion?",
       "Option A": "Box",
       "Option B": "Fox",
@@ -1661,7 +1641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_167",
+      "Question ID": "PIXAR_165",
       "Question Text": "Which Pixar Character Tries to Perfect Test Flight 0819?",
       "Option A": "Commander Hawthorne",
       "Option B": "Izzy",
@@ -1671,7 +1651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_168",
+      "Question ID": "PIXAR_166",
       "Question Text": "In Pixar's Lightyear, What Is the Name of the Planet They're Stranded On?",
       "Option A": "Nova Prime",
       "Option B": "Alpha Prime",
@@ -1681,7 +1661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_169",
+      "Question ID": "PIXAR_167",
       "Question Text": "In Pixar's Lightyear, What Does Sox Help Buzz Calculate?",
       "Option A": "Crystallic Fusion",
       "Option B": "Space Travel",
@@ -1691,7 +1671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_170",
+      "Question ID": "PIXAR_168",
       "Question Text": "In Pixar's Lightyear, Who Is Buzz's Best Friend at the Beginning?",
       "Option A": "Commander",
       "Option B": "Izzy",
@@ -1701,7 +1681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_171",
+      "Question ID": "PIXAR_169",
       "Question Text": "In Pixar's Lightyear, What Root Vegetable Nickname Does Buzz Give The Spaceship?",
       "Option A": "The Turnip",
       "Option B": "The Carrot",
@@ -1711,7 +1691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_172",
+      "Question ID": "PIXAR_170",
       "Question Text": "In Pixar's Lightyear, What Is The Rookie's Full Name That Buzz Simplifies?",
       "Option A": "Weatheringhamston",
       "Option B": "Leatheringhamstan",
@@ -1721,7 +1701,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_173",
+      "Question ID": "PIXAR_171",
       "Question Text": "In Pixar's Lightyear, What Flight Feature Does Buzz Dislike Using?",
       "Option A": "Autopilot",
       "Option B": "Manual Control",
@@ -1731,7 +1711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_174",
+      "Question ID": "PIXAR_172",
       "Question Text": "In Pixar's Lightyear, What Velocity Must Buzz Reach To Leave T'Kani Prime?",
       "Option A": "Light Speed",
       "Option B": "Warp Speed",
@@ -1741,7 +1721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_175",
+      "Question ID": "PIXAR_173",
       "Question Text": "In Pixar's Lightyear, How Does Zurg Control T'Kani Prime's Inhabitants?",
       "Option A": "Mind Control",
       "Option B": "AI Systems",
@@ -1751,7 +1731,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_176",
+      "Question ID": "PIXAR_174",
       "Question Text": "In Pixar's Lightyear, What Suit Feature Helps Them Pass The Aggressive Insects?",
       "Option A": "Invisibility",
       "Option B": "Shield Mode",
@@ -1761,7 +1741,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_177",
+      "Question ID": "PIXAR_175",
       "Question Text": "In Pixar's Lightyear, What Fear Does Buzz Say Izzy Has Of Space?",
       "Option A": "Spaceophobia",
       "Option B": "Cosmophobia",
@@ -1771,7 +1751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_178",
+      "Question ID": "PIXAR_176",
       "Question Text": "In Pixar's Lightyear, What Does Zurg Plan To Do With The Fuel Cell Crystals?",
       "Option A": "Go Back In Time",
       "Option B": "Control Space",
@@ -1781,7 +1761,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_179",
+      "Question ID": "PIXAR_177",
       "Question Text": "In Pixar's Luca, What Type of Fish Is Luca's Family?",
       "Option A": "Merfolk",
       "Option B": "Ocean Folk",
@@ -1791,7 +1771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_180",
+      "Question ID": "PIXAR_178",
       "Question Text": "Which Pixar Character Dreams of Owning a Vespa?",
       "Option A": "Luca",
       "Option B": "Alberto",
@@ -1801,7 +1781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_181",
+      "Question ID": "PIXAR_179",
       "Question Text": "In Pixar's Luca, What Is the Name of the Town Where the Story Takes Place?",
       "Option A": "Porto Verde",
       "Option B": "Porto Rosso",
@@ -1811,7 +1791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_182",
+      "Question ID": "PIXAR_180",
       "Question Text": "In Pixar's Luca, What Sport Do Luca and Alberto Train For?",
       "Option A": "Triathlon",
       "Option B": "Marathon",
@@ -1821,7 +1801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_183",
+      "Question ID": "PIXAR_181",
       "Question Text": "In Pixar's Luca, What Is Alberto's Favorite Phrase?",
       "Option A": "Andiamo",
       "Option B": "Silenzio Bruno!",
@@ -1831,7 +1811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_184",
+      "Question ID": "PIXAR_182",
       "Question Text": "In Pixar's Luca, What Does Giulia's Father Do for a Living?",
       "Option A": "Chef",
       "Option B": "Merchant",
@@ -1841,7 +1821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_185",
+      "Question ID": "PIXAR_183",
       "Question Text": "Which Pixar Character Lives Alone in an Abandoned Tower?",
       "Option A": "Alberto",
       "Option B": "Luca",
@@ -1851,7 +1831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_186",
+      "Question ID": "PIXAR_184",
       "Question Text": "In Pixar's Luca, What Food Do the Boys Love Most?",
       "Option A": "Pasta",
       "Option B": "Pizza",
@@ -1861,7 +1841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_187",
+      "Question ID": "PIXAR_185",
       "Question Text": "In Pixar's Luca, What Is the Prize for Winning the Portorosso Cup?",
       "Option A": "Trophy",
       "Option B": "Medal",
@@ -1871,7 +1851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_188",
+      "Question ID": "PIXAR_186",
       "Question Text": "In Pixar's Luca, What Does Luca's Family Farm?",
       "Option A": "Seaweed",
       "Option B": "Fish",
@@ -1881,7 +1861,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_189",
+      "Question ID": "PIXAR_187",
       "Question Text": "In Pixar's Monsters Inc., What Type of Monster Is Sulley?",
       "Option A": "Blue-furred with Purple Spots",
       "Option B": "Green with One Eye",
@@ -1891,7 +1871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_190",
+      "Question ID": "PIXAR_188",
       "Question Text": "Which Pixar Character Holds the All-Time Scare Record?",
       "Option A": "Mike Wazowski",
       "Option B": "Randall Boggs",
@@ -1901,7 +1881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_191",
+      "Question ID": "PIXAR_189",
       "Question Text": "In Pixar's Monsters Inc., What Does Mike Give Sulley for His Birthday?",
       "Option A": "New Hat",
       "Option B": "New Slippers",
@@ -1911,7 +1891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_192",
+      "Question ID": "PIXAR_190",
       "Question Text": "In Pixar's Monsters Inc., What Does CDA Stand For?",
       "Option A": "Children Defense Agency",
       "Option B": "Child Detection Authority",
@@ -1921,7 +1901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_193",
+      "Question ID": "PIXAR_191",
       "Question Text": "In Pixar's Monsters Inc., What Is the Name of the Restaurant Where Mike Takes Celia?",
       "Option A": "Monster Diner",
       "Option B": "Scare Cafe",
@@ -1931,7 +1911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_194",
+      "Question ID": "PIXAR_192",
       "Question Text": "In Pixar's Monsters Inc., What Door Does Boo Originally Come Through?",
       "Option A": "Red Door with Stars",
       "Option B": "White Door with Flowers",
@@ -1941,7 +1921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_195",
+      "Question ID": "PIXAR_193",
       "Question Text": "Which Pixar Monster Holds the All-Time Scare Record?",
       "Option A": "Randall",
       "Option B": "Mike",
@@ -1951,17 +1931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_196",
-      "Question Text": "In Pixar's Monsters Inc., What Is the Name of the Restaurant Where Mike Takes Celia?",
-      "Option A": "Monster Cafe",
-      "Option B": "Scare Diner",
-      "Option C": "Harryhausen's",
-      "Option D": "The Scream Room",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "PIXAR_197",
+      "Question ID": "PIXAR_194",
       "Question Text": "In Pixar's Monsters Inc., What Is the Color of Boo's Door When Active?",
       "Option A": "White",
       "Option B": "Blue",
@@ -1971,7 +1941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_198",
+      "Question ID": "PIXAR_195",
       "Question Text": "In Pixar's Monsters Inc., What Is Written on Mike's Hat When Training?",
       "Option A": "OK",
       "Option B": "MI",
@@ -1981,7 +1951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_199",
+      "Question ID": "PIXAR_196",
       "Question Text": "In Pixar's Monsters University, What Is the Name of the Scare Games Event?",
       "Option A": "Scare Games",
       "Option B": "Monster Games",
@@ -1991,7 +1961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_200",
+      "Question ID": "PIXAR_197",
       "Question Text": "Which Pixar Character Gets Expelled from the Scare Program?",
       "Option A": "Sulley",
       "Option B": "Randall",
@@ -2001,7 +1971,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_201",
+      "Question ID": "PIXAR_198",
       "Question Text": "In Pixar's Monsters University, What Is the Name of the Top Fraternity?",
       "Option A": "Theta Pi Theta",
       "Option B": "Jaws Theta Chi",
@@ -2011,7 +1981,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_202",
+      "Question ID": "PIXAR_199",
       "Question Text": "In Pixar's Monsters University, Who Is the Dean of the School?",
       "Option A": "Dean Abigail",
       "Option B": "Dean Hardscrabble",
@@ -2021,7 +1991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_203",
+      "Question ID": "PIXAR_200",
       "Question Text": "In Pixar's Monsters University, What Is the Name of the First Scare Games Event?",
       "Option A": "Fear Challenge",
       "Option B": "Toxicity Challenge",
@@ -2031,7 +2001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_204",
+      "Question ID": "PIXAR_201",
       "Question Text": "In Pixar's Monsters University, What Is Mike's Roommate's Name?",
       "Option A": "Randall",
       "Option B": "Art",
@@ -2041,7 +2011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_205",
+      "Question ID": "PIXAR_202",
       "Question Text": "Which Pixar Character Starts College Wanting to Be a Scarer?",
       "Option A": "Randall",
       "Option B": "Art",
@@ -2051,7 +2021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_206",
+      "Question ID": "PIXAR_203",
       "Question Text": "In Pixar's Monsters University, What Subject Does Mike Excel At?",
       "Option A": "Scream History",
       "Option B": "Scaring Theory",
@@ -2061,7 +2031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_207",
+      "Question ID": "PIXAR_204",
       "Question Text": "In Pixar's Monsters University, What Is the Name of the Scare Simulator?",
       "Option A": "Fear Room",
       "Option B": "Scream Room",
@@ -2071,7 +2041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_208",
+      "Question ID": "PIXAR_205",
       "Question Text": "In Pixar's Monsters University, What Job Do Mike and Sulley Get at Monsters Inc?",
       "Option A": "Mail Sorters",
       "Option B": "Janitors",
@@ -2081,7 +2051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_209",
+      "Question ID": "PIXAR_206",
       "Question Text": "In Pixar's Onward, What Is the Name of the Magical Staff?",
       "Option A": "Phoenix Gem Staff",
       "Option B": "Dragon Staff",
@@ -2091,7 +2061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_210",
+      "Question ID": "PIXAR_207",
       "Question Text": "Which Pixar Characters Use a Spell to Bring Back Their Father for One Day?",
       "Option A": "Tom and Jerry",
       "Option B": "Ian and Barley",
@@ -2101,7 +2071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_211",
+      "Question ID": "PIXAR_208",
       "Question Text": "In Pixar's Onward, What Is the Name of Barley's Van?",
       "Option A": "Excalibur",
       "Option B": "Merlin",
@@ -2111,7 +2081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_212",
+      "Question ID": "PIXAR_209",
       "Question Text": "In Pixar's Onward, What Game Is Barley Obsessed With?",
       "Option A": "Knights of Legend",
       "Option B": "Dungeons & Dragons",
@@ -2121,7 +2091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_213",
+      "Question ID": "PIXAR_210",
       "Question Text": "In Pixar's Onward, What Is the Name of Ian's High School?",
       "Option A": "Mushroomton High",
       "Option B": "New Mushroomton High",
@@ -2131,7 +2101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_214",
+      "Question ID": "PIXAR_211",
       "Question Text": "In Pixar's Onward, What Creature Runs the Tavern?",
       "Option A": "Dragon",
       "Option B": "Griffin",
@@ -2141,7 +2111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_215",
+      "Question ID": "PIXAR_212",
       "Question Text": "Which Pixar Character Learns Magic on His 16th Birthday?",
       "Option A": "Barley",
       "Option B": "Tom",
@@ -2151,7 +2121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_216",
+      "Question ID": "PIXAR_213",
       "Question Text": "In Pixar's Onward, What Is the Name of Ian and Barley's Mother?",
       "Option A": "Laura",
       "Option B": "Linda",
@@ -2161,7 +2131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_217",
+      "Question ID": "PIXAR_214",
       "Question Text": "In Pixar's Onward, What Is Ian's Father's Name?",
       "Option A": "Wilden",
       "Option B": "William",
@@ -2171,7 +2141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_218",
+      "Question ID": "PIXAR_215",
       "Question Text": "In Pixar's Onward, What Modern Invention Replaced Magic in Their World?",
       "Option A": "Technology",
       "Option B": "Science",
@@ -2181,7 +2151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_219",
+      "Question ID": "PIXAR_216",
       "Question Text": "In Pixar's Ratatouille, What Is the Name of the Restaurant Where Remy Cooks?",
       "Option A": "Le Petit Chef",
       "Option B": "La Ratatouille",
@@ -2191,7 +2161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_220",
+      "Question ID": "PIXAR_217",
       "Question Text": "Which Pixar Rat Dreams of Becoming a Chef?",
       "Option A": "Django",
       "Option B": "Emile",
@@ -2201,7 +2171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_221",
+      "Question ID": "PIXAR_218",
       "Question Text": "In Pixar's Ratatouille, What Is Gusteau's Famous Saying?",
       "Option A": "Anyone Can Cook",
       "Option B": "Everyone Can Chef",
@@ -2211,7 +2181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_222",
+      "Question ID": "PIXAR_219",
       "Question Text": "In Pixar's Ratatouille, What Is the Name of the Food Critic?",
       "Option A": "August Ego",
       "Option B": "Anton Ego",
@@ -2221,7 +2191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_223",
+      "Question ID": "PIXAR_220",
       "Question Text": "In Pixar's Ratatouille, What Dish Makes Anton Ego Remember His Childhood?",
       "Option A": "Soup",
       "Option B": "Ratatouille",
@@ -2231,7 +2201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_224",
+      "Question ID": "PIXAR_221",
       "Question Text": "In Pixar's Ratatouille, What Is Linguini's Full Name?",
       "Option A": "Antonio Linguini",
       "Option B": "Alberto Linguini",
@@ -2241,27 +2211,27 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_225",
+      "Question ID": "PIXAR_222",
       "Question Text": "Which Pixar Character Inherits a Famous Restaurant?",
       "Option A": "Linguini",
       "Option B": "Colette",
       "Option C": "Horst",
       "Option D": "Chef Skinner",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_226",
+      "Question ID": "PIXAR_223",
       "Question Text": "In Pixar's Ratatouille, What Is the Name of Remy's Brother?",
       "Option A": "Emile",
       "Option B": "Django",
       "Option C": "Git",
       "Option D": "Emil",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_227",
+      "Question ID": "PIXAR_224",
       "Question Text": "In Pixar's Ratatouille, What Position Does Colette Work As?",
       "Option A": "Head Chef",
       "Option B": "Sous Chef",
@@ -2271,7 +2241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_228",
+      "Question ID": "PIXAR_225",
       "Question Text": "In Pixar's Ratatouille, What Does Ego Write in His Review?",
       "Option A": "Great Food",
       "Option B": "Perfect Meal",
@@ -2281,7 +2251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_229",
+      "Question ID": "PIXAR_226",
       "Question Text": "In Pixar's Ratatouille, What Does Remy's Colony Steal Food From?",
       "Option A": "Farm",
       "Option B": "Market",
@@ -2291,7 +2261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_230",
+      "Question ID": "PIXAR_227",
       "Question Text": "Which Pixar Character Can Control Someone by Pulling Their Hair?",
       "Option A": "Linguini",
       "Option B": "Colette",
@@ -2301,7 +2271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_231",
+      "Question ID": "PIXAR_228",
       "Question Text": "In Pixar's Ratatouille, What Is the Name of the Food Critic's Column?",
       "Option A": "The Food Judge",
       "Option B": "The Taste Master",
@@ -2311,7 +2281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_232",
+      "Question ID": "PIXAR_229",
       "Question Text": "In Pixar's Ratatouille, What Is Linguini's Mother's Name?",
       "Option A": "Rosetta",
       "Option B": "Regina",
@@ -2321,7 +2291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_233",
+      "Question ID": "PIXAR_230",
       "Question Text": "In Pixar's Ratatouille, What Does Colette Say Is the Most Important Rule in the Kitchen?",
       "Option A": "Keep Clean",
       "Option B": "Stay Sharp",
@@ -2331,7 +2301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_234",
+      "Question ID": "PIXAR_231",
       "Question Text": "In Pixar's Ratatouille, What Does Auguste Gusteau Die From?",
       "Option A": "Illness",
       "Option B": "Broken Heart",
@@ -2341,7 +2311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_235",
+      "Question ID": "PIXAR_232",
       "Question Text": "Which Pixar Character Can Control Others by Pulling Their Hair?",
       "Option A": "Linguini",
       "Option B": "Colette",
@@ -2351,7 +2321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_236",
+      "Question ID": "PIXAR_233",
       "Question Text": "In Pixar's Ratatouille, What Is the Name of Linguini's Mother?",
       "Option A": "Rosa",
       "Option B": "Rebecca",
@@ -2361,7 +2331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_237",
+      "Question ID": "PIXAR_234",
       "Question Text": "In Pixar's Ratatouille, What Is Chef Skinner's First Name?",
       "Option A": "Anton",
       "Option B": "Albert",
@@ -2371,7 +2341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_238",
+      "Question ID": "PIXAR_235",
       "Question Text": "In Pixar's Ratatouille, What Is Written on Gusteau's Restaurant?",
       "Option A": "Anyone Can Cook",
       "Option B": "Good Food Here",
@@ -2381,7 +2351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_239",
+      "Question ID": "PIXAR_236",
       "Question Text": "In Pixar's Soul, What Instrument Does Joe Gardner Play?",
       "Option A": "Guitar",
       "Option B": "Saxophone",
@@ -2391,7 +2361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_240",
+      "Question ID": "PIXAR_237",
       "Question Text": "Which Pixar Character Gets Their Dream Job Right Before Falling Down a Manhole?",
       "Option A": "Joe Gardner",
       "Option B": "Terry",
@@ -2401,7 +2371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_241",
+      "Question ID": "PIXAR_238",
       "Question Text": "In Pixar's Soul, What Is 22's Mentor Before Joe?",
       "Option A": "Mother Teresa",
       "Option B": "Gandhi",
@@ -2411,7 +2381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_242",
+      "Question ID": "PIXAR_239",
       "Question Text": "In Pixar's Soul, What Is the Name of the Zone Where Lost Souls Go?",
       "Option A": "The Lost Zone",
       "Option B": "The Dark Zone",
@@ -2421,7 +2391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_243",
+      "Question ID": "PIXAR_240",
       "Question Text": "In Pixar's Soul, What Does Joe Teach at the Middle School?",
       "Option A": "Music Class",
       "Option B": "Art Class",
@@ -2431,7 +2401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_244",
+      "Question ID": "PIXAR_241",
       "Question Text": "In Pixar's Soul, What Club Does Joe Play at Before His Accident?",
       "Option A": "Blue Note Club",
       "Option B": "Half Note Club",
@@ -2441,7 +2411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_245",
+      "Question ID": "PIXAR_242",
       "Question Text": "Which Pixar Character Becomes a Mentor in The Great Before?",
       "Option A": "Terry",
       "Option B": "Joe Gardner",
@@ -2451,7 +2421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_246",
+      "Question ID": "PIXAR_243",
       "Question Text": "In Pixar's Soul, What Is 22's Problem?",
       "Option A": "Can't Leave Earth",
       "Option B": "Won't Go to Earth",
@@ -2461,7 +2431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_247",
+      "Question ID": "PIXAR_244",
       "Question Text": "In Pixar's Soul, What Is the Name of Joe's Barber?",
       "Option A": "Dan",
       "Option B": "Dave",
@@ -2471,7 +2441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_248",
+      "Question ID": "PIXAR_245",
       "Question Text": "In Pixar's Soul, What Instrument Does Joe's Student Connie Play?",
       "Option A": "Trombone",
       "Option B": "Trumpet",
@@ -2481,7 +2451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_249",
+      "Question ID": "PIXAR_246",
       "Question Text": "In Pixar's Soul, Who Is Dorothea Williams?",
       "Option A": "Piano Teacher",
       "Option B": "Music Teacher",
@@ -2491,7 +2461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_250",
+      "Question ID": "PIXAR_247",
       "Question Text": "Which Pixar Character Gets Stuck in a Cat While Their Body Is in a Hospital?",
       "Option A": "Joe Gardner",
       "Option B": "22",
@@ -2501,7 +2471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_251",
+      "Question ID": "PIXAR_248",
       "Question Text": "In Pixar's Soul, What Is the Name of the Zone Where Musicians Get Lost?",
       "Option A": "The Zone",
       "Option B": "The Flow",
@@ -2511,7 +2481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_252",
+      "Question ID": "PIXAR_249",
       "Question Text": "In Pixar's Soul, What Does Joe's Mother Want Him to Do for a Career?",
       "Option A": "Full-time Teaching",
       "Option B": "Music Store",
@@ -2521,7 +2491,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_253",
+      "Question ID": "PIXAR_250",
       "Question Text": "In Pixar's Soul, What Is the Name of the Cat Joe's Soul Enters?",
       "Option A": "Mr. Whiskers",
       "Option B": "Mr. Mittens",
@@ -2531,7 +2501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_254",
+      "Question ID": "PIXAR_251",
       "Question Text": "In Pixar's The Good Dinosaur, What Is Arlo's Father's Name?",
       "Option A": "Henry",
       "Option B": "Harold",
@@ -2541,7 +2511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_255",
+      "Question ID": "PIXAR_252",
       "Question Text": "Which Pixar Dinosaur Must 'Make His Mark' to Earn His Place?",
       "Option A": "Buck",
       "Option B": "Libby",
@@ -2551,7 +2521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_256",
+      "Question ID": "PIXAR_253",
       "Question Text": "In Pixar's The Good Dinosaur, What Kind of Dinosaur Is Arlo?",
       "Option A": "Brontosaurus",
       "Option B": "Apatosaurus",
@@ -2561,7 +2531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_257",
+      "Question ID": "PIXAR_254",
       "Question Text": "In Pixar's The Good Dinosaur, What Does Arlo's Family Farm?",
       "Option A": "Wheat",
       "Option B": "Rice",
@@ -2571,7 +2541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_258",
+      "Question ID": "PIXAR_255",
       "Question Text": "In Pixar's The Good Dinosaur, What Is the Name of the T-Rex Family?",
       "Option A": "The Ranchers",
       "Option B": "The Farmers",
@@ -2581,8 +2551,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_259",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Type Of Farmers Are Arlo's Parents?",
+      "Question ID": "PIXAR_256",
+      "Question Text": "In Pixar's The Good Dinosaur, What Type Of Farmers Are Arlo's Parents?",
       "Option A": "Brontosaurus",
       "Option B": "Diplodocus",
       "Option C": "Apatosaurus",
@@ -2591,8 +2561,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_260",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Must Each Sibling Do To The Corn Silo To Show Their Achievement?",
+      "Question ID": "PIXAR_257",
+      "Question Text": "In Pixar's The Good Dinosaur, What Must Each Sibling Do To The Corn Silo To Show Their Achievement?",
       "Option A": "Paint It",
       "Option B": "Sign It",
       "Option C": "Make Their Mark",
@@ -2601,8 +2571,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_261",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Natural Disaster Causes Henry's Death?",
+      "Question ID": "PIXAR_258",
+      "Question Text": "In Pixar's The Good Dinosaur, What Natural Disaster Causes Henry's Death?",
       "Option A": "Storm",
       "Option B": "Flash Flood",
       "Option C": "Landslide",
@@ -2611,8 +2581,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_262",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Name Does Arlo Give The Caveboy During The Naming Competition?",
+      "Question ID": "PIXAR_259",
+      "Question Text": "In Pixar's The Good Dinosaur, What Name Does Arlo Give The Caveboy During The Naming Competition?",
       "Option A": "Kid",
       "Option B": "Boy",
       "Option C": "Human",
@@ -2621,8 +2591,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_263",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Species Is The Eccentric Dinosaur Named Forrest Woodbush?",
+      "Question ID": "PIXAR_260",
+      "Question Text": "In Pixar's The Good Dinosaur, What Species Is The Eccentric Dinosaur Named Forrest Woodbush?",
       "Option A": "Styracosaurus",
       "Option B": "Triceratops",
       "Option C": "Ankylosaurus",
@@ -2631,8 +2601,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_264",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Animals Did The T-Rex Family Lose In The South?",
+      "Question ID": "PIXAR_261",
+      "Question Text": "In Pixar's The Good Dinosaur, What Animals Did The T-Rex Family Lose In The South?",
       "Option A": "Cattle",
       "Option B": "Longhorns",
       "Option C": "Bison",
@@ -2641,8 +2611,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_265",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Species Were The Cattle Rustlers?",
+      "Question ID": "PIXAR_262",
+      "Question Text": "In Pixar's The Good Dinosaur, What Species Were The Cattle Rustlers?",
       "Option A": "Raptors",
       "Option B": "Allosaurs",
       "Option C": "Carnotaurus",
@@ -2651,8 +2621,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_266",
-      "Question Text": "In Pixar's  The Good Dinosaur, Which Predatory Flying Creatures Try To Eat Spot?",
+      "Question ID": "PIXAR_263",
+      "Question Text": "In Pixar's The Good Dinosaur, Which Predatory Flying Creatures Try To Eat Spot?",
       "Option A": "Eagles",
       "Option B": "Vultures",
       "Option C": "Pterodactyls",
@@ -2661,8 +2631,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_267",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Does Arlo See That Shows He's Near Home?",
+      "Question ID": "PIXAR_264",
+      "Question Text": "In Pixar's The Good Dinosaur, What Does Arlo See That Shows He's Near Home?",
       "Option A": "River",
       "Option B": "Trees",
       "Option C": "Clouds",
@@ -2671,8 +2641,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_268",
-      "Question Text": "In Pixar's  The Good Dinosaur, Where Does Arlo Finally Make His Mark?",
+      "Question ID": "PIXAR_265",
+      "Question Text": "In Pixar's The Good Dinosaur, Where Does Arlo Finally Make His Mark?",
       "Option A": "On Door",
       "Option B": "On Wall",
       "Option C": "Between Parents' Marks",
@@ -2681,8 +2651,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_269",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Are The Names Of Arlo's Two Siblings?",
+      "Question ID": "PIXAR_266",
+      "Question Text": "In Pixar's The Good Dinosaur, What Are The Names Of Arlo's Two Siblings?",
       "Option A": "Billy and Beth",
       "Option B": "Buck and Betty",
       "Option C": "Libby and Buck",
@@ -2691,8 +2661,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_270",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Type Of Tree Does Spot Lead Arlo To For Food?",
+      "Question ID": "PIXAR_267",
+      "Question Text": "In Pixar's The Good Dinosaur, What Type Of Tree Does Spot Lead Arlo To For Food?",
       "Option A": "Berry Tree",
       "Option B": "Apple Tree",
       "Option C": "Fruit Tree",
@@ -2701,8 +2671,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_271",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Is The Name Of The Female T-Rex Who Helps Arlo?",
+      "Question ID": "PIXAR_268",
+      "Question Text": "In Pixar's The Good Dinosaur, What Is The Name Of The Female T-Rex Who Helps Arlo?",
       "Option A": "Ruby",
       "Option B": "Randy",
       "Option C": "Ramsey",
@@ -2711,8 +2681,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_272",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Dangerous Animal Does Spot Save Arlo From Near The Berry Tree?",
+      "Question ID": "PIXAR_269",
+      "Question Text": "In Pixar's The Good Dinosaur, What Dangerous Animal Does Spot Save Arlo From Near The Berry Tree?",
       "Option A": "Spider",
       "Option B": "Scorpion",
       "Option C": "Snake",
@@ -2721,7 +2691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_273",
+      "Question ID": "PIXAR_270",
       "Question Text": "In Pixar's The Good Dinosaur, What Does Arlo Use To Track His Way Home Initially?",
       "Option A": "Mountains",
       "Option B": "Riverbank",
@@ -2731,8 +2701,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_274",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Traps Arlo's Leg After Being Swept Downstream?",
+      "Question ID": "PIXAR_271",
+      "Question Text": "In Pixar's The Good Dinosaur, What Traps Arlo's Leg After Being Swept Downstream?",
       "Option A": "Log",
       "Option B": "Boulder",
       "Option C": "Rock",
@@ -2741,8 +2711,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_275",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Does Spot Do To Help Free Arlo's Trapped Leg?",
+      "Question ID": "PIXAR_272",
+      "Question Text": "In Pixar's The Good Dinosaur, What Does Spot Do To Help Free Arlo's Trapped Leg?",
       "Option A": "Pulls",
       "Option B": "Pushes",
       "Option C": "Lifts",
@@ -2751,8 +2721,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_276",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Does Arlo Have A Vision Of During The Final Storm?",
+      "Question ID": "PIXAR_273",
+      "Question Text": "In Pixar's The Good Dinosaur, What Does Arlo Have A Vision Of During The Final Storm?",
       "Option A": "His Father",
       "Option B": "His Mother",
       "Option C": "His Siblings",
@@ -2761,8 +2731,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_277",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Happens To Spot At The End Of The Movie?",
+      "Question ID": "PIXAR_274",
+      "Question Text": "In Pixar's The Good Dinosaur, What Happens To Spot At The End Of The Movie?",
       "Option A": "Stays with Arlo",
       "Option B": "Returns Home",
       "Option C": "Dies",
@@ -2771,8 +2741,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_278",
-      "Question Text": "In Pixar's  The Good Dinosaur, What Historical Event Never Happened In This Timeline?",
+      "Question ID": "PIXAR_275",
+      "Question Text": "In Pixar's The Good Dinosaur, What Historical Event Never Happened In This Timeline?",
       "Option A": "Ice Age",
       "Option B": "Meteor Strike",
       "Option C": "Dinosaur Extinction",
@@ -2781,7 +2751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_279",
+      "Question ID": "PIXAR_276",
       "Question Text": "In Pixar's The Incredibles, What Power Does Jack-Jack First Display?",
       "Option A": "Fire",
       "Option B": "Teleportation",
@@ -2791,7 +2761,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_280",
+      "Question ID": "PIXAR_277",
       "Question Text": "Which Pixar Baby Has 17 Different Super Powers?",
       "Option A": "Jack-Jack Parr",
       "Option B": "Dash Parr",
@@ -2801,7 +2771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_281",
+      "Question ID": "PIXAR_278",
       "Question Text": "In Pixar's The Incredibles, What Is Elastigirl's Real Name?",
       "Option A": "Helen Parr",
       "Option B": "Helen Richards",
@@ -2811,7 +2781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_282",
+      "Question ID": "PIXAR_279",
       "Question Text": "In Pixar's The Incredibles, What Is the Name of Syndrome's Island?",
       "Option A": "Secret Island",
       "Option B": "Nomanisan Island",
@@ -2821,7 +2791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_283",
+      "Question ID": "PIXAR_280",
       "Question Text": "In Pixar's The Incredibles, What Is the Maximum Speed Dash Can Run?",
       "Option A": "170 mph",
       "Option B": "180 mph",
@@ -2831,7 +2801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_284",
+      "Question ID": "PIXAR_281",
       "Question Text": "In Pixar's The Incredibles, What Is Frozone's Real Name?",
       "Option A": "Louis Best",
       "Option B": "Larry Best",
@@ -2841,7 +2811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_285",
+      "Question ID": "PIXAR_282",
       "Question Text": "Which Pixar Superhero Can Create Ice?",
       "Option A": "Dash",
       "Option B": "Frozone",
@@ -2851,7 +2821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_286",
+      "Question ID": "PIXAR_283",
       "Question Text": "In Pixar's The Incredibles, What Is the Name of Syndrome's Island Base?",
       "Option A": "Nomanisan Island",
       "Option B": "Evil Island",
@@ -2861,7 +2831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_287",
+      "Question ID": "PIXAR_284",
       "Question Text": "In Pixar's The Incredibles, What Does NSA Stand For?",
       "Option A": "National Security Agency",
       "Option B": "National Super Authority",
@@ -2871,7 +2841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_288",
+      "Question ID": "PIXAR_285",
       "Question Text": "In Pixar's The Incredibles, What Is Bob's Cover Job?",
       "Option A": "Accountant",
       "Option B": "Bank Teller",
@@ -2881,8 +2851,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_289",
-      "Question Text": "In Pixar's  Incredibles 2, Who Is The Underground Villain At The Start Of The Film?",
+      "Question ID": "PIXAR_286",
+      "Question Text": "In Pixar's Incredibles 2, Who Is The Underground Villain At The Start Of The Film?",
       "Option A": "Screenslaver",
       "Option B": "Syndrome",
       "Option C": "Digger",
@@ -2891,18 +2861,18 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_290",
-      "Question Text": "In Pixar's  Incredibles 2, From Whose Mind Did Mr. Dicker Have To Erase Memories Of Violet?",
+      "Question ID": "PIXAR_287",
+      "Question Text": "In Pixar's Incredibles 2, From Whose Mind Did Mr. Dicker Have To Erase Memories Of Violet?",
       "Option A": "Jack",
       "Option B": "Tony Rydinger",
       "Option C": "Bob",
       "Option D": "Rick",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_291",
-      "Question Text": "In Pixar's  Incredibles 2, What Is The Name Of Winston Deavor's Gadget-Designing Sister?",
+      "Question ID": "PIXAR_288",
+      "Question Text": "In Pixar's Incredibles 2, What Is The Name Of Winston Deavor's Gadget-Designing Sister?",
       "Option A": "Ellen",
       "Option B": "Emily",
       "Option C": "Evelyn",
@@ -2911,8 +2881,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_292",
-      "Question Text": "In Pixar's  Incredibles 2, Does The Parr Family's New Home Have A Pool?",
+      "Question ID": "PIXAR_289",
+      "Question Text": "In Pixar's Incredibles 2, Does The Parr Family's New Home Have A Pool?",
       "Option A": "Yes",
       "Option B": "No",
       "Option C": "Maybe",
@@ -2921,8 +2891,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_293",
-      "Question Text": "In Pixar's  Incredibles 2, Which School Subject Does Dash Need Help With From His Dad?",
+      "Question ID": "PIXAR_290",
+      "Question Text": "In Pixar's Incredibles 2, Which School Subject Does Dash Need Help With From His Dad?",
       "Option A": "English",
       "Option B": "Science",
       "Option C": "Math",
@@ -2931,8 +2901,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_294",
-      "Question Text": "In Pixar's  Incredibles 2, Who Does Elastigirl Discover Caused The Monorail Incident?",
+      "Question ID": "PIXAR_291",
+      "Question Text": "In Pixar's Incredibles 2, Who Does Elastigirl Discover Caused The Monorail Incident?",
       "Option A": "Ambassador",
       "Option B": "Evelyn",
       "Option C": "Winston",
@@ -2941,8 +2911,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_295",
-      "Question Text": "In Pixar's  Incredibles 2, How Many Times Does Jack-Jack Escape His Crib After Bedtime?",
+      "Question ID": "PIXAR_292",
+      "Question Text": "In Pixar's Incredibles 2, How Many Times Does Jack-Jack Escape His Crib After Bedtime?",
       "Option A": "One",
       "Option B": "Two",
       "Option C": "Three",
@@ -2951,8 +2921,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_296",
-      "Question Text": "In Pixar's  Incredibles 2, What Animal Does Jack-Jack See Through The Glass Door?",
+      "Question ID": "PIXAR_293",
+      "Question Text": "In Pixar's Incredibles 2, What Animal Does Jack-Jack See Through The Glass Door?",
       "Option A": "Squirrel",
       "Option B": "Cat",
       "Option C": "Raccoon",
@@ -2961,8 +2931,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_297",
-      "Question Text": "In Pixar's  Incredibles 2, Why Does Jack-Jack Attack The Raccoon?",
+      "Question ID": "PIXAR_294",
+      "Question Text": "In Pixar's Incredibles 2, Why Does Jack-Jack Attack The Raccoon?",
       "Option A": "Resembles Movie Robber",
       "Option B": "Stole Food",
       "Option C": "Made Noise",
@@ -2971,8 +2941,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_298",
-      "Question Text": "In Pixar's  Incredibles 2, What Is Jack-Jack's First Power Used To Leave The House?",
+      "Question ID": "PIXAR_295",
+      "Question Text": "In Pixar's Incredibles 2, What Is Jack-Jack's First Power Used To Leave The House?",
       "Option A": "Teleportation",
       "Option B": "Flying",
       "Option C": "Phasing Through Glass",
@@ -2981,8 +2951,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_299",
-      "Question Text": "In Pixar's  Incredibles 2, What Is The Fake Screenslaver's Real Job?",
+      "Question ID": "PIXAR_296",
+      "Question Text": "In Pixar's Incredibles 2, What Is The Fake Screenslaver's Real Job?",
       "Option A": "Pizza Delivery Driver",
       "Option B": "Mail Carrier",
       "Option C": "Bus Driver",
@@ -2991,8 +2961,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_300",
-      "Question Text": "In Pixar's  Incredibles 2, What Is Void's Real First Name?",
+      "Question ID": "PIXAR_297",
+      "Question Text": "In Pixar's Incredibles 2, What Is Void's Real First Name?",
       "Option A": "Kelly",
       "Option B": "Kathy",
       "Option C": "Kim",
@@ -3001,8 +2971,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_301",
-      "Question Text": "In Pixar's  Incredibles 2, Where Does Bob Take The Kids To See Violet's Crush?",
+      "Question ID": "PIXAR_298",
+      "Question Text": "In Pixar's Incredibles 2, Where Does Bob Take The Kids To See Violet's Crush?",
       "Option A": "Happy Platter",
       "Option B": "Burger Place",
       "Option C": "Diner",
@@ -3011,8 +2981,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_302",
-      "Question Text": "In Pixar's  Incredibles 2, Who Does Elastigirl Discover Is The Real Screenslaver?",
+      "Question ID": "PIXAR_299",
+      "Question Text": "In Pixar's Incredibles 2, Who Does Elastigirl Discover Is The Real Screenslaver?",
       "Option A": "Winston",
       "Option B": "Ambassador",
       "Option C": "Pizza Guy",
@@ -3021,8 +2991,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_303",
-      "Question Text": "In Pixar's  Incredibles 2, What Stops The Family From Watching 'Dementia 113' With Tony?",
+      "Question ID": "PIXAR_300",
+      "Question Text": "In Pixar's Incredibles 2, What Stops The Family From Watching 'Dementia 113' With Tony?",
       "Option A": "Emergency",
       "Option B": "Fire",
       "Option C": "Crime",
@@ -3031,7 +3001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_304",
+      "Question ID": "PIXAR_301",
       "Question Text": "In Pixar's The Incredibles 2, What Company Wants to Make Supers Legal Again?",
       "Option A": "Super Corp",
       "Option B": "DevTech",
@@ -3041,7 +3011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_305",
+      "Question ID": "PIXAR_302",
       "Question Text": "Which Pixar Superhero Gets Chosen for a Secret Mission Instead of Her Husband?",
       "Option A": "Violet",
       "Option B": "Elastigirl",
@@ -3051,7 +3021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_306",
+      "Question ID": "PIXAR_303",
       "Question Text": "In Pixar's The Incredibles 2, What Is the Name of the Screenslaver's Mask?",
       "Option A": "Hypno-goggles",
       "Option B": "Mind Mask",
@@ -3061,7 +3031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_307",
+      "Question ID": "PIXAR_304",
       "Question Text": "In Pixar's The Incredibles 2, What New Power Does Jack-Jack Show First?",
       "Option A": "Teleportation",
       "Option B": "Fire",
@@ -3071,7 +3041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_308",
+      "Question ID": "PIXAR_305",
       "Question Text": "In Pixar's The Incredibles 2, What Is Winston Deavor's Sister's Name?",
       "Option A": "Eleanor",
       "Option B": "Elizabeth",
@@ -3081,7 +3051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_309",
+      "Question ID": "PIXAR_306",
       "Question Text": "In Pixar's Toy Story, What Is Written on the Bottom of Woody's Boot?",
       "Option A": "Name",
       "Option B": "Owner",
@@ -3091,7 +3061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_310",
+      "Question ID": "PIXAR_307",
       "Question Text": "Which Pixar Toy Has the Words 'Andy' Written on Their Boot?",
       "Option A": "Woody",
       "Option B": "Buzz",
@@ -3101,7 +3071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_311",
+      "Question ID": "PIXAR_308",
       "Question Text": "In Pixar's Toy Story, What Is the Name of Sid's Sister?",
       "Option A": "Holly",
       "Option B": "Hannah",
@@ -3111,7 +3081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_312",
+      "Question ID": "PIXAR_309",
       "Question Text": "In Pixar's Toy Story, What Is the Pizza Planet Delivery Truck's License Plate Number?",
       "Option A": "RES1234",
       "Option B": "RES1536",
@@ -3121,7 +3091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_313",
+      "Question ID": "PIXAR_310",
       "Question Text": "In Pixar's Toy Story, What Game Do the Aliens in the Claw Machine Worship?",
       "Option A": "The Claw",
       "Option B": "The Game",
@@ -3131,7 +3101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_314",
+      "Question ID": "PIXAR_311",
       "Question Text": "In Pixar's Toy Story, What Toy Company Makes Mr. Potato Head?",
       "Option A": "Mattel",
       "Option B": "Hasbro",
@@ -3141,7 +3111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_315",
+      "Question ID": "PIXAR_312",
       "Question Text": "In Pixar's Toy Story, What Is The Only Thing That Could Drag Sid Away From Torturing Woody?",
       "Option A": "Pop Tarts",
       "Option B": "Ice Cream",
@@ -3151,7 +3121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_316",
+      "Question ID": "PIXAR_313",
       "Question Text": "In Pixar's Toy Story, What Is Mr. Potato Head Called During Andy's Opening Play Scene?",
       "Option A": "Bad Guy",
       "Option B": "One-Eyed Bart",
@@ -3161,7 +3131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_317",
+      "Question ID": "PIXAR_314",
       "Question Text": "In Pixar's Toy Story, What Real Estate Company Tries To Sell Andy's Mom's House?",
       "Option A": "Home Sales",
       "Option B": "Virtual Realty",
@@ -3171,7 +3141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_318",
+      "Question ID": "PIXAR_315",
       "Question Text": "In Pixar's Toy Story, Which Sector Was Buzz Headed To Before Landing In Andy's Room?",
       "Option A": "Sector 10",
       "Option B": "Sector 11",
@@ -3181,8 +3151,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_319",
-      "Question Text": "In Pixar's  Toy Story, Zurg Is The Sworn Enemy Of The What Alliance?",
+      "Question ID": "PIXAR_316",
+      "Question Text": "In Pixar's Toy Story, Zurg Is The Sworn Enemy Of The What Alliance?",
       "Option A": "Space Alliance",
       "Option B": "Galactic Alliance",
       "Option C": "Star Alliance",
@@ -3191,8 +3161,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_320",
-      "Question Text": "In Pixar's  Toy Story, What Is Snake And Robot's Job During The Staff Meeting?",
+      "Question ID": "PIXAR_317",
+      "Question Text": "In Pixar's Toy Story, What Is Snake And Robot's Job During The Staff Meeting?",
       "Option A": "Podium Duty",
       "Option B": "Security",
       "Option C": "Reception",
@@ -3201,8 +3171,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_321",
-      "Question Text": "In Pixar's  Toy Story, What Is The Name Of The Large Toy Soldier That Sid Blows Up?",
+      "Question ID": "PIXAR_318",
+      "Question Text": "In Pixar's Toy Story, What Is The Name Of The Large Toy Soldier That Sid Blows Up?",
       "Option A": "Sergeant Sam",
       "Option B": "Major Mike",
       "Option C": "Captain Carl",
@@ -3211,8 +3181,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_322",
-      "Question Text": "In Pixar's  Toy Story, In Which Country Is The Buzz Lightyear Toy Made?",
+      "Question ID": "PIXAR_319",
+      "Question Text": "In Pixar's Toy Story, In Which Country Is The Buzz Lightyear Toy Made?",
       "Option A": "China",
       "Option B": "Taiwan",
       "Option C": "Japan",
@@ -3221,8 +3191,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_323",
-      "Question Text": "In Pixar's  Toy Story, Who Held A Meeting About Plastic Corrosion Awareness?",
+      "Question ID": "PIXAR_320",
+      "Question Text": "In Pixar's Toy Story, Who Held A Meeting About Plastic Corrosion Awareness?",
       "Option A": "Mr. Spell",
       "Option B": "Mr. Mike",
       "Option C": "Mr. Snake",
@@ -3231,8 +3201,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_324",
-      "Question Text": "In Pixar's  Toy Story, Who Is Ducky's Partner In The Escape From Sid's House?",
+      "Question ID": "PIXAR_321",
+      "Question Text": "In Pixar's Toy Story, Who Is Ducky's Partner In The Escape From Sid's House?",
       "Option A": "Hand",
       "Option B": "Legs",
       "Option C": "Arms",
@@ -3241,7 +3211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_325",
+      "Question ID": "PIXAR_322",
       "Question Text": "In Pixar's Toy Story 2, What Store Steals Woody?",
       "Option A": "Toy Store",
       "Option B": "Thrift Store",
@@ -3251,7 +3221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_326",
+      "Question ID": "PIXAR_323",
       "Question Text": "Which Pixar Toy Discovers They're Part of a Valuable Collectible Set?",
       "Option A": "Buzz",
       "Option B": "Jessie",
@@ -3261,7 +3231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_327",
+      "Question ID": "PIXAR_324",
       "Question Text": "In Pixar's Toy Story 2, What Is the Name of the Horse in Woody's Roundup?",
       "Option A": "Bullseye",
       "Option B": "Thunder",
@@ -3271,7 +3241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_328",
+      "Question ID": "PIXAR_325",
       "Question Text": "In Pixar's Toy Story 2, Who Is the Prospector?",
       "Option A": "Pete",
       "Option B": "Stinky Pete",
@@ -3281,7 +3251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_329",
+      "Question ID": "PIXAR_326",
       "Question Text": "In Pixar's Toy Story 2, What Does Al's Commercial Nickname Him?",
       "Option A": "The Bird Man",
       "Option B": "The Chicken Man",
@@ -3291,7 +3261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_330",
+      "Question ID": "PIXAR_327",
       "Question Text": "In Pixar's Toy Story 2, What Japanese Company Wants to Buy Woody?",
       "Option A": "Tokyo Toys",
       "Option B": "Nippon Toys",
@@ -3301,7 +3271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_331",
+      "Question ID": "PIXAR_328",
       "Question Text": "Which Pixar Toy Repairs Woody's Torn Arm?",
       "Option A": "Stinky Pete",
       "Option B": "Bullseye",
@@ -3311,7 +3281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_332",
+      "Question ID": "PIXAR_329",
       "Question Text": "In Pixar's Toy Story 2, What Is the Name of Al's Apartment Complex?",
       "Option A": "Rotunda Apartments",
       "Option B": "Sunset Apartments",
@@ -3321,7 +3291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_333",
+      "Question ID": "PIXAR_330",
       "Question Text": "In Pixar's Toy Story 2, What Airport Terminal Do the Toys End Up At?",
       "Option A": "Terminal A",
       "Option B": "Terminal B",
@@ -3331,7 +3301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_334",
+      "Question ID": "PIXAR_331",
       "Question Text": "In Pixar's Toy Story 2, What Cleaning Tool Does the Old Man Use on Woody?",
       "Option A": "Cotton Swab",
       "Option B": "Cloth",
@@ -3341,7 +3311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_335",
+      "Question ID": "PIXAR_332",
       "Question Text": "Which Pixar Toy Becomes the Leader of Sunnyside Daycare?",
       "Option A": "Lotso",
       "Option B": "Big Baby",
@@ -3351,7 +3321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_336",
+      "Question ID": "PIXAR_333",
       "Question Text": "In Pixar's Toy Story 3, What Is the Name of the Daycare's Baby Room?",
       "Option A": "Caterpillar Room",
       "Option B": "Butterfly Room",
@@ -3361,7 +3331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_337",
+      "Question ID": "PIXAR_334",
       "Question Text": "In Pixar's Toy Story 3, What Does Big Baby Have Under Its Right Eye?",
       "Option A": "Purple Tear",
       "Option B": "Blue Tear",
@@ -3371,8 +3341,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_338",
-      "Question Text": "In Pixar's  Toy Story 3, What Was The Name Of The Daycare Where The Toys Ended Up?",
+      "Question ID": "PIXAR_335",
+      "Question Text": "In Pixar's Toy Story 3, What Was The Name Of The Daycare Where The Toys Ended Up?",
       "Option A": "Happy Days",
       "Option B": "Playtime",
       "Option C": "Rainbow",
@@ -3381,8 +3351,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_339",
-      "Question Text": "IIn Pixar's Toy Story 3, How Did Lotso Get Buzz To Join His Side?",
+      "Question ID": "PIXAR_336",
+      "Question Text": "In Pixar's 'Toy Story 3,' how did Lotso get Buzz to join his side?",
       "Option A": "Mind Control",
       "Option B": "He Switched Him To Demo Mode",
       "Option C": "Reprogrammed Him",
@@ -3391,8 +3361,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_340",
-      "Question Text": "In Pixar's  Toy Story 3, What Kind Of Animal Toy Watched The Televisions In The Security Room?",
+      "Question ID": "PIXAR_337",
+      "Question Text": "In Pixar's Toy Story 3, What Kind Of Animal Toy Watched The Televisions In The Security Room?",
       "Option A": "Bear",
       "Option B": "Dog",
       "Option C": "Monkey",
@@ -3401,8 +3371,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_341",
-      "Question Text": "In Pixar's  Toy Story 3, Which Of Andy's Toys Stayed Behind At The Daycare After The Dumpster Scene?",
+      "Question ID": "PIXAR_338",
+      "Question Text": "In Pixar's Toy Story 3, Which Of Andy's Toys Stayed Behind At The Daycare After The Dumpster Scene?",
       "Option A": "Ken",
       "Option B": "Barbie",
       "Option C": "Big Baby",
@@ -3411,8 +3381,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_342",
-      "Question Text": "In Pixar's  Toy Story 3, What Object Fell On Buzz That Helped Him Regain His Memory?",
+      "Question ID": "PIXAR_339",
+      "Question Text": "In Pixar's Toy Story 3, What Object Fell On Buzz That Helped Him Regain His Memory?",
       "Option A": "Box",
       "Option B": "Book",
       "Option C": "Radio",
@@ -3421,8 +3391,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_343",
-      "Question Text": "In Pixar's  Toy Story 3, Which Toy Did Lotso Send To The Sandbox For Being Mouthy?",
+      "Question ID": "PIXAR_340",
+      "Question Text": "In Pixar's Toy Story 3, Which Toy Did Lotso Send To The Sandbox For Being Mouthy?",
       "Option A": "Rex",
       "Option B": "Hamm",
       "Option C": "Slinky",
@@ -3431,8 +3401,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_344",
-      "Question Text": "In Pixar's  Toy Story 3, What Was The First Toy Andy Showed Bonnie From The Box?",
+      "Question ID": "PIXAR_341",
+      "Question Text": "In Pixar's Toy Story 3, What Was The First Toy Andy Showed Bonnie From The Box?",
       "Option A": "Woody",
       "Option B": "Buzz",
       "Option C": "Jessie",
@@ -3441,8 +3411,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_345",
-      "Question Text": "In Pixar's  Toy Story 3, Which Toy Had Their Own Dream House?",
+      "Question ID": "PIXAR_342",
+      "Question Text": "In Pixar's Toy Story 3, Which Toy Had Their Own Dream House?",
       "Option A": "Barbie",
       "Option B": "Ken",
       "Option C": "Big Baby",
@@ -3451,8 +3421,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_346",
-      "Question Text": "In Pixar's  Toy Story 3, Which Toy Complained About Losing A Part On The First Day At Daycare?",
+      "Question ID": "PIXAR_343",
+      "Question Text": "In Pixar's Toy Story 3, Which Toy Complained About Losing A Part On The First Day At Daycare?",
       "Option A": "Rex",
       "Option B": "Hamm",
       "Option C": "Slinky",
@@ -3461,8 +3431,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_347",
-      "Question Text": "In Pixar's  Toy Story 3, Which Toy Told Woody The Story About How Lotso Became Mean?",
+      "Question ID": "PIXAR_344",
+      "Question Text": "In Pixar's Toy Story 3, Which Toy Told Woody The Story About How Lotso Became Mean?",
       "Option A": "Chuckles",
       "Option B": "Big Baby",
       "Option C": "Ken",
@@ -3471,7 +3441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_348",
+      "Question ID": "PIXAR_345",
       "Question Text": "Which Pixar Toy Is Made from a Spork?",
       "Option A": "Sporky",
       "Option B": "Utensil",
@@ -3481,7 +3451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_349",
+      "Question ID": "PIXAR_346",
       "Question Text": "In Pixar's Toy Story 4, What Is the Name of the Antique Store?",
       "Option A": "First Chance Antiques",
       "Option B": "Old Time Antiques",
@@ -3491,7 +3461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_350",
+      "Question ID": "PIXAR_347",
       "Question Text": "In Pixar's Toy Story 4, Who Is Gabby Gabby's Assistant?",
       "Option A": "Vincent",
       "Option B": "Bernard",
@@ -3501,7 +3471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_351",
+      "Question ID": "PIXAR_348",
       "Question Text": "In Pixar's Toy Story 4, What Carnival Game Does Buzz Get Stuck In?",
       "Option A": "Space Race",
       "Option B": "Rocket Race",
@@ -3511,8 +3481,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_352",
-      "Question Text": "In Pixar's  Toy Story 4, What Toy Were They Trying To Rescue From The Rain At The Start?",
+      "Question ID": "PIXAR_349",
+      "Question Text": "In Pixar's Toy Story 4, What Toy Were They Trying To Rescue From The Rain At The Start?",
       "Option A": "Action Figure",
       "Option B": "Race Car",
       "Option C": "Doll",
@@ -3521,8 +3491,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_353",
-      "Question Text": "In Pixar's  Toy Story 4, Where Did Woody First See Bo Peep Again After Nine Years?",
+      "Question ID": "PIXAR_350",
+      "Question Text": "In Pixar's Toy Story 4, Where Did Woody First See Bo Peep Again After Nine Years?",
       "Option A": "Park",
       "Option B": "Store",
       "Option C": "Carnival",
@@ -3531,8 +3501,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_354",
-      "Question Text": "In Pixar's  Toy Story 4, What Was The Name Of The Doll With The Broken Voice Box?",
+      "Question ID": "PIXAR_351",
+      "Question Text": "In Pixar's Toy Story 4, What Was The Name Of The Doll With The Broken Voice Box?",
       "Option A": "Baby-Baby",
       "Option B": "Gabby-Gabby",
       "Option C": "Lucy-Lucy",
@@ -3541,18 +3511,18 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_355",
-      "Question Text": "In Pixar's  Toy Story 4, What Object Did Bonnie Use To Create Her New Toy?",
+      "Question ID": "PIXAR_352",
+      "Question Text": "In Pixar's Toy Story 4, What Object Did Bonnie Use To Create Her New Toy?",
       "Option A": "Plastic Fork",
       "Option B": "Plastic Knife",
       "Option C": "Plastic Spoon",
       "Option D": "Plastic Spork",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_356",
-      "Question Text": "In Pixar's  Toy Story 4, What Two Stuffed Animals Did Buzz Meet At The Carnival Game?",
+      "Question ID": "PIXAR_353",
+      "Question Text": "In Pixar's Toy Story 4, What Two Stuffed Animals Did Buzz Meet At The Carnival Game?",
       "Option A": "Cat and Dog",
       "Option B": "Lion and Tiger",
       "Option C": "Bear and Wolf",
@@ -3561,8 +3531,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_357",
-      "Question Text": "In Pixar's  Toy Story 4, Which Toy Stayed With Bo Peep At The Carnival?",
+      "Question ID": "PIXAR_354",
+      "Question Text": "In Pixar's Toy Story 4, Which Toy Stayed With Bo Peep At The Carnival?",
       "Option A": "Woody",
       "Option B": "Buzz",
       "Option C": "Jessie",
@@ -3571,8 +3541,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_358",
-      "Question Text": "In Pixar's  Toy Story 4, How Did Jessie Keep Bonnie's Parents From Leaving Grand Basin?",
+      "Question ID": "PIXAR_355",
+      "Question Text": "In Pixar's Toy Story 4, How Did Jessie Keep Bonnie's Parents From Leaving Grand Basin?",
       "Option A": "Flat Tire",
       "Option B": "Dead Battery",
       "Option C": "Jessie Punctured A Tire On The RV",
@@ -3581,7 +3551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_359",
+      "Question ID": "PIXAR_356",
       "Question Text": "In Pixar's Turning Red, What Animal Does Mei Turn Into?",
       "Option A": "Red Panda",
       "Option B": "Giant Panda",
@@ -3591,7 +3561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_360",
+      "Question ID": "PIXAR_357",
       "Question Text": "Which Pixar Character Turns Into a Red Panda When Excited?",
       "Option A": "Ming",
       "Option B": "Mei Lee",
@@ -3601,7 +3571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_361",
+      "Question ID": "PIXAR_358",
       "Question Text": "In Pixar's Turning Red, What Is the Name of Mei's Boy Band Obsession?",
       "Option A": "3*Town",
       "Option B": "4*Town",
@@ -3611,7 +3581,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_362",
+      "Question ID": "PIXAR_359",
       "Question Text": "In Pixar's Turning Red, What Is the Name of Mei's Temple?",
       "Option A": "Moon Temple",
       "Option B": "Star Temple",
@@ -3621,7 +3591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_363",
+      "Question ID": "PIXAR_360",
       "Question Text": "In Pixar's Turning Red, What Year Does the Movie Take Place?",
       "Option A": "1999",
       "Option B": "2000",
@@ -3631,7 +3601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_364",
+      "Question ID": "PIXAR_361",
       "Question Text": "In Pixar's Turning Red, What Is Mei's Mother's Job?",
       "Option A": "Tour Guide",
       "Option B": "Gift Shop Owner",
@@ -3641,7 +3611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_365",
+      "Question ID": "PIXAR_362",
       "Question Text": "Which Pixar Character Sells Red Panda Merchandise at School?",
       "Option A": "Ming",
       "Option B": "Miriam",
@@ -3651,7 +3621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_366",
+      "Question ID": "PIXAR_363",
       "Question Text": "In Pixar's Turning Red, What Is the Name of Mei's Friend Group?",
       "Option A": "Girl Squad",
       "Option B": "Best Friends",
@@ -3661,7 +3631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_367",
+      "Question ID": "PIXAR_364",
       "Question Text": "In Pixar's Turning Red, What City Does the Story Take Place In?",
       "Option A": "Vancouver",
       "Option B": "Montreal",
@@ -3671,7 +3641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_368",
+      "Question ID": "PIXAR_365",
       "Question Text": "In Pixar's Turning Red, What Grade Is Mei In?",
       "Option A": "5th Grade",
       "Option B": "6th Grade",
@@ -3681,7 +3651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_369",
+      "Question ID": "PIXAR_366",
       "Question Text": "In Pixar's Turning Red, What Is Mei's Mother's Job at the Temple?",
       "Option A": "Tour Guide",
       "Option B": "Caretaker",
@@ -3691,7 +3661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_370",
+      "Question ID": "PIXAR_367",
       "Question Text": "Which Pixar Character Sells Red Panda Merchandise?",
       "Option A": "Mei Lee",
       "Option B": "Ming",
@@ -3701,7 +3671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_371",
+      "Question ID": "PIXAR_368",
       "Question Text": "In Pixar's Turning Red, What Song Does 4*Town Perform at the Concert?",
       "Option A": "U and Me",
       "Option B": "1 True Love",
@@ -3711,7 +3681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_372",
+      "Question ID": "PIXAR_369",
       "Question Text": "In Pixar's Turning Red, What Is the Name of Mei's Grandmother?",
       "Option A": "Lee",
       "Option B": "Ming",
@@ -3721,7 +3691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_373",
+      "Question ID": "PIXAR_370",
       "Question Text": "In Pixar's Turning Red, What Is the Name of Mei's Red Panda Merchandise Business?",
       "Option A": "Panda Sales",
       "Option B": "Red Business",
@@ -3731,7 +3701,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_374",
+      "Question ID": "PIXAR_371",
       "Question Text": "In Pixar's Up, What Badge Does Russell Need to Become a Senior Wilderness Explorer?",
       "Option A": "Assisting the Elderly",
       "Option B": "Camping",
@@ -3741,7 +3711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_375",
+      "Question ID": "PIXAR_372",
       "Question Text": "Which Pixar Character's House Flies Away Using Balloons?",
       "Option A": "Russell",
       "Option B": "Charles",
@@ -3751,7 +3721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_376",
+      "Question ID": "PIXAR_373",
       "Question Text": "In Pixar's Up, What Is the Name of Charles Muntz's Dirigible?",
       "Option A": "Spirit of Adventure",
       "Option B": "Spirit of Discovery",
@@ -3761,7 +3731,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_377",
+      "Question ID": "PIXAR_374",
       "Question Text": "In Pixar's Up, What Is Written on Ellie's Adventure Book?",
       "Option A": "Adventures Book",
       "Option B": "Our Adventure Book",
@@ -3771,7 +3741,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_378",
+      "Question ID": "PIXAR_375",
       "Question Text": "In Pixar's Up, What Is the Name of Kevin's Species?",
       "Option A": "Rare Bird",
       "Option B": "Giant Bird",
@@ -3781,7 +3751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_379",
+      "Question ID": "PIXAR_376",
       "Question Text": "Which Pixar Character Collects Bottle Caps?",
       "Option A": "Carl",
       "Option B": "Charles",
@@ -3791,7 +3761,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_380",
+      "Question ID": "PIXAR_377",
       "Question Text": "In Pixar's Up, What Is the Name of Russell's Wilderness Explorer Troop?",
       "Option A": "Troop 52",
       "Option B": "Troop 54",
@@ -3801,7 +3771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_381",
+      "Question ID": "PIXAR_378",
       "Question Text": "In Pixar's Up, What Is Carl's Profession Before Retiring?",
       "Option A": "Balloon Salesman",
       "Option B": "Toy Seller",
@@ -3811,7 +3781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_382",
+      "Question ID": "PIXAR_379",
       "Question Text": "In Pixar's Up, What Is Written in Ellie's Adventure Book?",
       "Option A": "Go Have Fun",
       "Option B": "Thanks for the Adventure - Now Go Have a New One",
@@ -3821,7 +3791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_383",
+      "Question ID": "PIXAR_380",
       "Question Text": "In Pixar's Up, What Badge Is Russell Missing to Become a Senior Wilderness Explorer?",
       "Option A": "Bird Study",
       "Option B": "First Aid",
@@ -3831,7 +3801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_384",
+      "Question ID": "PIXAR_381",
       "Question Text": "Which Pixar Character's Name Is Written on a Grape Soda Badge?",
       "Option A": "Ellie",
       "Option B": "Carl",
@@ -3841,7 +3811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_385",
+      "Question ID": "PIXAR_382",
       "Question Text": "In Pixar's Up, What Ice Cream Flavor Does Carl eat at Fentons Creamery?",
       "Option A": "Chocolate",
       "Option B": "Vanilla",
@@ -3851,7 +3821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_386",
+      "Question ID": "PIXAR_383",
       "Question Text": "In Pixar's Up, What Kind of Bird Is Kevin?",
       "Option A": "Paradise Falls Bird",
       "Option B": "Mountain Bird",
@@ -3861,7 +3831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_387",
+      "Question ID": "PIXAR_384",
       "Question Text": "Which Pixar Character Uses Tennis Balls on Their Walker?",
       "Option A": "Russell",
       "Option B": "Charles",
@@ -3871,7 +3841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_388",
+      "Question ID": "PIXAR_385",
       "Question Text": "In Pixar's Up, What Is the Name of the Explorer That Carl Admired as a Child?",
       "Option A": "Charles Muntz",
       "Option B": "Charles Darwin",
@@ -3881,7 +3851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_389",
+      "Question ID": "PIXAR_386",
       "Question Text": "In Pixar's Up, What Badge Does Russell Need to Complete His Collection?",
       "Option A": "Assisting the Elderly",
       "Option B": "Animal Care",
@@ -3891,17 +3861,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_390",
-      "Question Text": "In Pixar's Up, What Is Written in Ellie's Adventure Book?",
-      "Option A": "Keep Exploring",
-      "Option B": "Thanks for the Adventure",
-      "Option C": "Never Give Up",
-      "Option D": "Always Dream",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "PIXAR_391",
+      "Question ID": "PIXAR_387",
       "Question Text": "Which Pixar Robot Collects Hello Dolly Memorabilia?",
       "Option A": "EVE",
       "Option B": "M-O",
@@ -3911,7 +3871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_392",
+      "Question ID": "PIXAR_388",
       "Question Text": "In Pixar's Wall-E, What Does EVE Stand For?",
       "Option A": "Earth Vegetation Explorer",
       "Option B": "Environmental Vehicle Expert",
@@ -3921,7 +3881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_393",
+      "Question ID": "PIXAR_389",
       "Question Text": "In Pixar's Wall-E, What Is the Name of the Ship Where Humans Live?",
       "Option A": "Atlas",
       "Option B": "Aurora",
@@ -3931,7 +3891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_394",
+      "Question ID": "PIXAR_390",
       "Question Text": "In Pixar's Wall-E, What Plant Does EVE Find on Earth?",
       "Option A": "Flower",
       "Option B": "Small Green Plant",
@@ -3941,7 +3901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_395",
+      "Question ID": "PIXAR_391",
       "Question Text": "In Pixar's WALL-E, What Song Does WALL-E Play from Hello, Dolly?",
       "Option A": "Dancing Time",
       "Option B": "Let's Go Out",
@@ -3951,7 +3911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_396",
+      "Question ID": "PIXAR_392",
       "Question Text": "Which Pixar Robot Can Create Force Fields?",
       "Option A": "WALL-E",
       "Option B": "M-O",
@@ -3961,7 +3921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_397",
+      "Question ID": "PIXAR_393",
       "Question Text": "In Pixar's WALL-E, What Is the Name of the Captain?",
       "Option A": "Captain A. McCrea",
       "Option B": "Captain B. McCrea",
@@ -3971,7 +3931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_398",
+      "Question ID": "PIXAR_394",
       "Question Text": "In Pixar's WALL-E, What Does AUTO Try to Prevent?",
       "Option A": "Return to Earth",
       "Option B": "Plant Growth",
@@ -3981,7 +3941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_399",
+      "Question ID": "PIXAR_395",
       "Question Text": "In Pixar's WALL-E, What Is the Directive Given to EVE?",
       "Option A": "Find Signs of Life",
       "Option B": "Clean Earth",
@@ -3991,7 +3951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_400",
+      "Question ID": "PIXAR_396",
       "Question Text": "In Pixar's Wall-E, What Does Eve's Plant Scanner Look Like?",
       "Option A": "Red Light",
       "Option B": "Green Light",
@@ -4001,7 +3961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_401",
+      "Question ID": "PIXAR_397",
       "Question Text": "Which Pixar Robot Keeps a Cockroach as a Pet?",
       "Option A": "EVE",
       "Option B": "M-O",
@@ -4011,7 +3971,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_402",
+      "Question ID": "PIXAR_398",
       "Question Text": "In Pixar's Wall-E, What Game Does Wall-E Play with His Trash?",
       "Option A": "Baseball",
       "Option B": "Soccer",
@@ -4021,7 +3981,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_403",
+      "Question ID": "PIXAR_399",
       "Question Text": "In Pixar's Wall-E, What Is the Name of the Ship's Computer?",
       "Option A": "System",
       "Option B": "Control",
@@ -4031,7 +3991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_404",
+      "Question ID": "PIXAR_400",
       "Question Text": "In Pixar's Wall-E, What Does M-O Stand For?",
       "Option A": "Machine Operator",
       "Option B": "Mechanical Officer",
@@ -4041,7 +4001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_405",
+      "Question ID": "PIXAR_401",
       "Question Text": "In Pixar's WALL-E, What Does WALL-E Collect in His Home?",
       "Option A": "Machine Parts",
       "Option B": "Robot Parts",
@@ -4051,7 +4011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_406",
+      "Question ID": "PIXAR_402",
       "Question Text": "Which Pixar Robot Has a Cockroach Friend Named Hal?",
       "Option A": "EVE",
       "Option B": "M-O",
@@ -4061,7 +4021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_407",
+      "Question ID": "PIXAR_403",
       "Question Text": "In Pixar's WALL-E, What Is the Name of the Luxury Starliner?",
       "Option A": "Atlas",
       "Option B": "Aurora",
@@ -4071,7 +4031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_408",
+      "Question ID": "PIXAR_404",
       "Question Text": "In Pixar's WALL-E, What Company Controls Everything in the Future?",
       "Option A": "Buy n Large",
       "Option B": "Mega Corp",
@@ -4081,7 +4041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "PIXAR_409",
+      "Question ID": "PIXAR_405",
       "Question Text": "In Pixar's WALL-E, What Does EVE Search For on Earth?",
       "Option A": "Animal Life",
       "Option B": "Water",

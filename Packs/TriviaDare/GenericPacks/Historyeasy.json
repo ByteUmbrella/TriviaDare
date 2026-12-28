@@ -27,7 +27,7 @@
       "Option B": "South Carolina",
       "Option C": "Virginia",
       "Option D": "Georgia",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
@@ -162,7 +162,7 @@
     },
     {
       "Question ID": "HISTORY_17",
-      "Question Text": "Kennedy was elected to the US parliament in 1946 to represent which state?",
+      "Question Text": "John F. Kennedy was elected to the US Congress in 1946 to represent which state?",
       "Option A": "New York",
       "Option B": "Massachusetts",
       "Option C": "Rhode Island",
@@ -172,7 +172,7 @@
     },
     {
       "Question ID": "HISTORY_18",
-      "Question Text": "Britain transported convicts to which country, starting in 1840?",
+      "Question Text": "Britain began transporting convicts to which country in 1788?",
       "Option A": "Canada",
       "Option B": "New Zealand",
       "Option C": "Australia",
@@ -182,7 +182,7 @@
     },
     {
       "Question ID": "HISTORY_19",
-      "Question Text": "What was the term for the UK's adoption of a new currency in 1970?",
+      "Question Text": "What was the term for the UK's adoption of a new decimal currency in 1971?",
       "Option A": "Decimalization",
       "Option B": "Monetization",
       "Option C": "Standardization",
@@ -232,16 +232,6 @@
     },
     {
       "Question ID": "HISTORY_24",
-      "Question Text": "What is the name of Bill Clinton's only daughter?",
-      "Option A": "Chelsea",
-      "Option B": "Hillary",
-      "Option C": "Laura",
-      "Option D": "Rebecca",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "HISTORY_25",
       "Question Text": "Which country hosted the first Eurovision song contest?",
       "Option A": "France",
       "Option B": "Italy",
@@ -251,7 +241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_26",
+      "Question ID": "HISTORY_25",
       "Question Text": "The Battle of Hamburger Hill was a feature of which conflict?",
       "Option A": "Korean War",
       "Option B": "World War II",
@@ -261,7 +251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_27",
+      "Question ID": "HISTORY_26",
       "Question Text": "What was the first name of US President Coolidge?",
       "Option A": "Charles",
       "Option B": "Herbert",
@@ -271,7 +261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_28",
+      "Question ID": "HISTORY_27",
       "Question Text": "In 1840, a French colony became established in Akaroa in which country?",
       "Option A": "Australia",
       "Option B": "New Zealand",
@@ -281,7 +271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_29",
+      "Question ID": "HISTORY_28",
       "Question Text": "What was the generic term for North America after it was first discovered?",
       "Option A": "Old World",
       "Option B": "Western World",
@@ -291,7 +281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_30",
+      "Question ID": "HISTORY_29",
       "Question Text": "What was the term for people who rushed to California to look for gold?",
       "Option A": "Gold Seekers",
       "Option B": "Prospectors",
@@ -301,7 +291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_31",
+      "Question ID": "HISTORY_30",
       "Question Text": "President James Monroe was from which US state?",
       "Option A": "North Carolina",
       "Option B": "South Carolina",
@@ -311,7 +301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_32",
+      "Question ID": "HISTORY_31",
       "Question Text": "Hessians were soldiers from which country who came to fight in America?",
       "Option A": "Austria",
       "Option B": "Prussia",
@@ -321,7 +311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_33",
+      "Question ID": "HISTORY_32",
       "Question Text": "Leonid Brezhnev was a 20th-century leader of which country?",
       "Option A": "Poland",
       "Option B": "Czechoslovakia",
@@ -331,7 +321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_34",
+      "Question ID": "HISTORY_33",
       "Question Text": "Which term refers to the USSR and Americans stockpiling nuclear weapons?",
       "Option A": "Nuclear Race",
       "Option B": "Weapon Race",
@@ -341,7 +331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_35",
+      "Question ID": "HISTORY_34",
       "Question Text": "The Molotov Cocktail is named after a foreign minister from which country?",
       "Option A": "Soviet Union",
       "Option B": "Russia",
@@ -351,7 +341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_36",
+      "Question ID": "HISTORY_35",
       "Question Text": "Which European is credited with discovering America?",
       "Option A": "Vespucci",
       "Option B": "Magellan",
@@ -361,7 +351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_37",
+      "Question ID": "HISTORY_36",
       "Question Text": "Edo is the former name of which world capital?",
       "Option A": "Beijing",
       "Option B": "Seoul",
@@ -371,7 +361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_38",
+      "Question ID": "HISTORY_37",
       "Question Text": "The first African football World Cup was held in 2010 in which country?",
       "Option A": "Nigeria",
       "Option B": "Egypt",
@@ -381,7 +371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_39",
+      "Question ID": "HISTORY_38",
       "Question Text": "The 'Livre Tournois' was the currency in which country before an 18th-century revolution?",
       "Option A": "Spain",
       "Option B": "Italy",
@@ -391,7 +381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_40",
+      "Question ID": "HISTORY_39",
       "Question Text": "What was Aristotle's job in Ancient Greece?",
       "Option A": "Scientist",
       "Option B": "Politician",
@@ -401,7 +391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_41",
+      "Question ID": "HISTORY_40",
       "Question Text": "The Viet Cong fought in a conflict in which country?",
       "Option A": "Laos",
       "Option B": "Cambodia",
@@ -411,7 +401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_42",
+      "Question ID": "HISTORY_41",
       "Question Text": "Which Nobel prize did Nelson Mandela win?",
       "Option A": "Literature",
       "Option B": "Peace",
@@ -421,7 +411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_43",
+      "Question ID": "HISTORY_42",
       "Question Text": "Princess Victoria, heir to the throne of which country, got married in 2010?",
       "Option A": "Norway",
       "Option B": "Sweden",
@@ -431,7 +421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_44",
+      "Question ID": "HISTORY_43",
       "Question Text": "Which hurricane devastated New Orleans in 2005?",
       "Option A": "Rita",
       "Option B": "Ike",
@@ -441,7 +431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_45",
+      "Question ID": "HISTORY_44",
       "Question Text": "Anne of Denmark was crowned Queen of which country in 1590?",
       "Option A": "England",
       "Option B": "Ireland",
@@ -451,7 +441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_46",
+      "Question ID": "HISTORY_45",
       "Question Text": "The British surrendered to Washington at Yorktown in which state?",
       "Option A": "Maryland",
       "Option B": "North Carolina",
@@ -461,7 +451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_47",
+      "Question ID": "HISTORY_46",
       "Question Text": "Which ancient city was famous for its Hanging Gardens?",
       "Option A": "Troy",
       "Option B": "Athens",
@@ -471,7 +461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_48",
+      "Question ID": "HISTORY_47",
       "Question Text": "The Ionian islands became part of which country in 1864?",
       "Option A": "Italy",
       "Option B": "Turkey",
@@ -481,7 +471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_49",
+      "Question ID": "HISTORY_48",
       "Question Text": "People in which part of the world built traditional shelters called tepees?",
       "Option A": "South America",
       "Option B": "North America",
@@ -491,7 +481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_50",
+      "Question ID": "HISTORY_49",
       "Question Text": "The Jacobins were the driving force behind which country's revolution?",
       "Option A": "Russia",
       "Option B": "United States",
@@ -501,7 +491,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_51",
+      "Question ID": "HISTORY_50",
       "Question Text": "What was the surname of the first female US Attorney General?",
       "Option A": "Rusk",
       "Option B": "Reno",
@@ -511,7 +501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_52",
+      "Question ID": "HISTORY_51",
       "Question Text": "Lederhosen are traditional German shorts made from which material?",
       "Option A": "Cotton",
       "Option B": "Wool",
@@ -521,7 +511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_53",
+      "Question ID": "HISTORY_52",
       "Question Text": "Which was the first country to put a man into space?",
       "Option A": "United States",
       "Option B": "China",
@@ -531,7 +521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_54",
+      "Question ID": "HISTORY_53",
       "Question Text": "Sarah Good, Sarah Osborne, and Tituba were accused of what crime in Salem in 1692?",
       "Option A": "Treason",
       "Option B": "Witchcraft",
@@ -541,7 +531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_55",
+      "Question ID": "HISTORY_54",
       "Question Text": "The Sino-Japanese war was fought between Japan and which country?",
       "Option A": "Korea",
       "Option B": "Philippines",
@@ -551,7 +541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_56",
+      "Question ID": "HISTORY_55",
       "Question Text": "Tokugawa Ieyasu was the founder of a ruling dynasty in which country?",
       "Option A": "China",
       "Option B": "Korea",
@@ -561,7 +551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_57",
+      "Question ID": "HISTORY_56",
       "Question Text": "Tenochtitlan was the capital of which Empire?",
       "Option A": "Inca",
       "Option B": "Maya",
@@ -571,7 +561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_58",
+      "Question ID": "HISTORY_57",
       "Question Text": "What did Charles Blondin cross on a tightrope in 1859?",
       "Option A": "Hudson River",
       "Option B": "Mississippi River",
@@ -581,7 +571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_59",
+      "Question ID": "HISTORY_58",
       "Question Text": "What is a nickname for William Shakespeare?",
       "Option A": "The Poet",
       "Option B": "The Bard",
@@ -591,7 +581,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_60",
+      "Question ID": "HISTORY_59",
       "Question Text": "What was the name of John F Kennedy's initiative to send American volunteers abroad?",
       "Option A": "Freedom Corps",
       "Option B": "Hope Corps",
@@ -601,7 +591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_61",
+      "Question ID": "HISTORY_60",
       "Question Text": "Which U.S. president issued the Emancipation Proclamation?",
       "Option A": "Andrew Johnson",
       "Option B": "Ulysses S. Grant",
@@ -611,7 +601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_62",
+      "Question ID": "HISTORY_61",
       "Question Text": "Who was the first person to sign the Declaration of Independence?",
       "Option A": "Samuel Adams",
       "Option B": "Thomas Jefferson",
@@ -621,7 +611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_63",
+      "Question ID": "HISTORY_62",
       "Question Text": "Marshal Tito was a post-WW2 leader of which European country?",
       "Option A": "Czechoslovakia",
       "Option B": "Poland",
@@ -631,7 +621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_64",
+      "Question ID": "HISTORY_63",
       "Question Text": "Which General led the Confederate forces in the US Civil War?",
       "Option A": "Stonewall Jackson",
       "Option B": "Robert E. Lee",
@@ -641,7 +631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_65",
+      "Question ID": "HISTORY_64",
       "Question Text": "Who was the principal author of the Declaration of Independence?",
       "Option A": "John Adams",
       "Option B": "Benjamin Franklin",
@@ -651,7 +641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_66",
+      "Question ID": "HISTORY_65",
       "Question Text": "Which 11th-century Scottish king is the subject of a Shakespeare play?",
       "Option A": "Malcolm",
       "Option B": "Duncan",
@@ -661,7 +651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_67",
+      "Question ID": "HISTORY_66",
       "Question Text": "Principia Mathematica was a 1687 work by which world-famous thinker?",
       "Option A": "Leibniz",
       "Option B": "Galileo",
@@ -671,7 +661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_68",
+      "Question ID": "HISTORY_67",
       "Question Text": "The Finnish Civil War in 1918 was a battle for independence from which country?",
       "Option A": "Sweden",
       "Option B": "Denmark",
@@ -681,7 +671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_69",
+      "Question ID": "HISTORY_68",
       "Question Text": "Countries around which body of water were hit by a tsunami in December 2004?",
       "Option A": "Pacific Ocean",
       "Option B": "Atlantic Ocean",
@@ -691,7 +681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_70",
+      "Question ID": "HISTORY_69",
       "Question Text": "Until 2000, which technology was restricted to the US military?",
       "Option A": "Satellite Imaging",
       "Option B": "Internet",
@@ -701,7 +691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_71",
+      "Question ID": "HISTORY_70",
       "Question Text": "What were the anti-government protests which shook the Arab world in 2010?",
       "Option A": "Arab Uprising",
       "Option B": "Arab Revolution",
@@ -711,7 +701,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_72",
+      "Question ID": "HISTORY_71",
       "Question Text": "In which country were the Tiananmen Square protests in 1989?",
       "Option A": "Taiwan",
       "Option B": "North Korea",
@@ -721,7 +711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_73",
+      "Question ID": "HISTORY_72",
       "Question Text": "The Watergate scandal involved an office building in which US city?",
       "Option A": "Chicago",
       "Option B": "New York",
@@ -731,7 +721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_74",
+      "Question ID": "HISTORY_73",
       "Question Text": "Which country sent ships in an Armada to invade England in 1588?",
       "Option A": "France",
       "Option B": "Portugal",
@@ -741,7 +731,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_75",
+      "Question ID": "HISTORY_74",
       "Question Text": "The Santa Fe trail led from Missouri to which state?",
       "Option A": "Colorado",
       "Option B": "Arizona",
@@ -751,7 +741,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_76",
+      "Question ID": "HISTORY_75",
       "Question Text": "Fidel Castro was President and Prime Minister of which country?",
       "Option A": "Dominican Republic",
       "Option B": "Nicaragua",
@@ -761,7 +751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_77",
+      "Question ID": "HISTORY_76",
       "Question Text": "Hugo Chavez was elected President of which country in 1998?",
       "Option A": "Colombia",
       "Option B": "Peru",
@@ -771,7 +761,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_78",
+      "Question ID": "HISTORY_77",
       "Question Text": "Which US President announced sanctions against the USSR when it invaded Afghanistan?",
       "Option A": "Reagan",
       "Option B": "Ford",
@@ -781,7 +771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_79",
+      "Question ID": "HISTORY_78",
       "Question Text": "Emperor Theodosius II was in charge of which empire?",
       "Option A": "Roman",
       "Option B": "Greek",
@@ -791,18 +781,18 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_80",
+      "Question ID": "HISTORY_79",
       "Question Text": "In what year did the United States declare its independence from Great Britain?",
-      "Option A": 1770,
-      "Option B": 1775,
-      "Option C": 1776,
-      "Option D": 1780,
+      "Option A": "1770",
+      "Option B": "1775",
+      "Option C": "1776",
+      "Option D": "1780",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_81",
-      "Question Text": "Ranier III came to the throne of which small state in 1949?",
+      "Question ID": "HISTORY_80",
+      "Question Text": "Rainier III came to the throne of which small state in 1949?",
       "Option A": "Liechtenstein",
       "Option B": "Monaco",
       "Option C": "Andorra",
@@ -811,7 +801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_82",
+      "Question ID": "HISTORY_81",
       "Question Text": "What was the last major battle of the American Revolution?",
       "Option A": "Battle of Bunker Hill",
       "Option B": "Battle of Saratoga",
@@ -821,7 +811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_83",
+      "Question ID": "HISTORY_82",
       "Question Text": "What was the language of the Moors, who lived in Spain until 1492?",
       "Option A": "Turkish",
       "Option B": "Persian",
@@ -831,7 +821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_84",
+      "Question ID": "HISTORY_83",
       "Question Text": "Who was the Prime Minister of the United Kingdom during World War II?",
       "Option A": "Clement Attlee",
       "Option B": "Neville Chamberlain",
@@ -841,7 +831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_85",
+      "Question ID": "HISTORY_84",
       "Question Text": "What was invented by Louis Braille?",
       "Option A": "Typewriter",
       "Option B": "Writing System",
@@ -851,7 +841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_86",
+      "Question ID": "HISTORY_85",
       "Question Text": "What was the surname of the inventor of the electric light bulb?",
       "Option A": "Tesla",
       "Option B": "Bell",
@@ -861,7 +851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_87",
+      "Question ID": "HISTORY_86",
       "Question Text": "Explorer Vasco da Gama came from which country?",
       "Option A": "Spain",
       "Option B": "Italy",
@@ -871,7 +861,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_88",
+      "Question ID": "HISTORY_87",
       "Question Text": "The Roman military defensive move of 'testudo' takes its name from which animal?",
       "Option A": "Lion",
       "Option B": "Turtle",
@@ -881,7 +871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_89",
+      "Question ID": "HISTORY_88",
       "Question Text": "What word means events told in date order?",
       "Option A": "Sequential",
       "Option B": "Chronological",
@@ -891,7 +881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_90",
+      "Question ID": "HISTORY_89",
       "Question Text": "Which US city was called Yerba Buena until 1847?",
       "Option A": "San Diego",
       "Option B": "Los Angeles",
@@ -901,7 +891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_91",
+      "Question ID": "HISTORY_90",
       "Question Text": "Rosa Parks made her bus protest in which US state?",
       "Option A": "Georgia",
       "Option B": "Mississippi",
@@ -911,7 +901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_92",
+      "Question ID": "HISTORY_91",
       "Question Text": "In which US city did Washington make the first State of the Union address?",
       "Option A": "Philadelphia",
       "Option B": "Boston",
@@ -921,17 +911,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_93",
-      "Question Text": "Which US state was originally called New Netherlands?",
+      "Question ID": "HISTORY_92",
+      "Question Text": "Which US state's colony of New Amsterdam was part of New Netherland?",
       "Option A": "New York",
       "Option B": "Pennsylvania",
       "Option C": "New Jersey",
       "Option D": "Delaware",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_94",
+      "Question ID": "HISTORY_93",
       "Question Text": "King Tut is the nickname of a ruler from which country?",
       "Option A": "Mesopotamia",
       "Option B": "Greece",
@@ -941,7 +931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_95",
+      "Question ID": "HISTORY_94",
       "Question Text": "Who was the first president of the United States?",
       "Option A": "George Washington",
       "Option B": "John Adams",
@@ -951,7 +941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_96",
+      "Question ID": "HISTORY_95",
       "Question Text": "Where was the Declaration of Independence signed?",
       "Option A": "Boston",
       "Option B": "Philadelphia",
@@ -961,17 +951,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_97",
+      "Question ID": "HISTORY_96",
       "Question Text": "How many original colonies were there?",
-      "Option A": 11,
-      "Option B": 12,
-      "Option C": 13,
-      "Option D": 14,
+      "Option A": "11",
+      "Option B": "12",
+      "Option C": "13",
+      "Option D": "14",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_98",
+      "Question ID": "HISTORY_97",
       "Question Text": "Which war did Abraham Lincoln lead the US through?",
       "Option A": "Revolutionary War",
       "Option B": "War of 1812",
@@ -981,7 +971,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_99",
+      "Question ID": "HISTORY_98",
       "Question Text": "What famous rock did the Mayflower pilgrims land on?",
       "Option A": "Plymouth Rock",
       "Option B": "Independence Rock",
@@ -991,7 +981,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_100",
+      "Question ID": "HISTORY_99",
       "Question Text": "Which state is home to Plymouth Rock today?",
       "Option A": "Maine",
       "Option B": "Massachusetts",
@@ -1001,7 +991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_101",
+      "Question ID": "HISTORY_100",
       "Question Text": "Where was Abraham Lincoln assassinated?",
       "Option A": "Globe Theater",
       "Option B": "Capitol Theater",
@@ -1011,7 +1001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_102",
+      "Question ID": "HISTORY_101",
       "Question Text": "What are the first three words of the Constitution?",
       "Option A": "In Congress Assembled",
       "Option B": "By Popular Demand",
@@ -1021,7 +1011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_103",
+      "Question ID": "HISTORY_102",
       "Question Text": "Which Native American tribe first met the Pilgrims?",
       "Option A": "Wampanoag",
       "Option B": "Cherokee",
@@ -1031,7 +1021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_104",
+      "Question ID": "HISTORY_103",
       "Question Text": "What caused thousands of Wampanoag deaths after Pilgrims arrived?",
       "Option A": "Warfare",
       "Option B": "Epidemics",
@@ -1041,7 +1031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_105",
+      "Question ID": "HISTORY_104",
       "Question Text": "What glasses did Benjamin Franklin invent?",
       "Option A": "Reading glasses",
       "Option B": "Sunglasses",
@@ -1051,17 +1041,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_106",
+      "Question ID": "HISTORY_105",
       "Question Text": "What year was the US Constitution written?",
-      "Option A": 1776,
-      "Option B": 1781,
-      "Option C": 1783,
-      "Option D": 1787,
+      "Option A": "1776",
+      "Option B": "1781",
+      "Option C": "1783",
+      "Option D": "1787",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_107",
+      "Question ID": "HISTORY_106",
       "Question Text": "Which branch contains the Office of President?",
       "Option A": "Executive",
       "Option B": "Legislative",
@@ -1071,7 +1061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_108",
+      "Question ID": "HISTORY_107",
       "Question Text": "Who wrote the Star Spangled Banner?",
       "Option A": "George M. Cohan",
       "Option B": "Francis Scott Key",
@@ -1081,7 +1071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_109",
+      "Question ID": "HISTORY_108",
       "Question Text": "Which city became the capital after Philadelphia?",
       "Option A": "New York",
       "Option B": "Boston",
@@ -1091,7 +1081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_110",
+      "Question ID": "HISTORY_109",
       "Question Text": "Who was the first president to live in the White House?",
       "Option A": "George Washington",
       "Option B": "Thomas Jefferson",
@@ -1101,7 +1091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_111",
+      "Question ID": "HISTORY_110",
       "Question Text": "Who created the first American flag?",
       "Option A": "Betsy Ross",
       "Option B": "Martha Washington",
@@ -1111,17 +1101,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_112",
+      "Question ID": "HISTORY_111",
       "Question Text": "What year was slavery abolished by the 13th Amendment?",
-      "Option A": 1863,
-      "Option B": 1865,
-      "Option C": 1866,
-      "Option D": 1867,
+      "Option A": "1863",
+      "Option B": "1865",
+      "Option C": "1866",
+      "Option D": "1867",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_113",
+      "Question ID": "HISTORY_112",
       "Question Text": "Which ancient Greek poet created The Iliad?",
       "Option A": "Sophocles",
       "Option B": "Aristotle",
@@ -1131,7 +1121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_114",
+      "Question ID": "HISTORY_113",
       "Question Text": "What was the capital of the Byzantine empire?",
       "Option A": "Rome",
       "Option B": "Athens",
@@ -1141,7 +1131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_115",
+      "Question ID": "HISTORY_114",
       "Question Text": "What language was spoken in ancient Rome?",
       "Option A": "Latin",
       "Option B": "Greek",
@@ -1151,7 +1141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_116",
+      "Question ID": "HISTORY_115",
       "Question Text": "Which ancient structure in Rome hosted gladiator fights?",
       "Option A": "Pantheon",
       "Option B": "Colosseum",
@@ -1161,7 +1151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_117",
+      "Question ID": "HISTORY_116",
       "Question Text": "Who painted the Sistine Chapel ceiling?",
       "Option A": "Da Vinci",
       "Option B": "Raphael",
@@ -1171,7 +1161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_118",
+      "Question ID": "HISTORY_117",
       "Question Text": "What mythical creatures did Chinese emperors claim descent from?",
       "Option A": "Phoenix",
       "Option B": "Unicorn",
@@ -1181,7 +1171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_119",
+      "Question ID": "HISTORY_118",
       "Question Text": "What ancient Egyptian writing system used symbols?",
       "Option A": "Hieroglyphics",
       "Option B": "Cuneiform",
@@ -1191,7 +1181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_120",
+      "Question ID": "HISTORY_119",
       "Question Text": "What were ancient Egyptian rulers called?",
       "Option A": "Pharaohs",
       "Option B": "Emperors",
@@ -1201,7 +1191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_121",
+      "Question ID": "HISTORY_120",
       "Question Text": "Which famous statue has a lion's body and human head?",
       "Option A": "Colossus",
       "Option B": "Sphinx",
@@ -1211,7 +1201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_122",
+      "Question ID": "HISTORY_121",
       "Question Text": "What process preserved ancient Egyptian dead?",
       "Option A": "Cremation",
       "Option B": "Burial",
@@ -1221,7 +1211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_123",
+      "Question ID": "HISTORY_122",
       "Question Text": "Which city did Greeks conquer using a wooden horse?",
       "Option A": "Athens",
       "Option B": "Sparta",
@@ -1231,7 +1221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_124",
+      "Question ID": "HISTORY_123",
       "Question Text": "Which temple honored Athena in ancient Athens?",
       "Option A": "Parthenon",
       "Option B": "Acropolis",
@@ -1241,7 +1231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_125",
+      "Question ID": "HISTORY_124",
       "Question Text": "Which 'great' ruler created the Ancient Greek Empire?",
       "Option A": "Cyrus",
       "Option B": "Alexander the Great",
@@ -1251,7 +1241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_126",
+      "Question ID": "HISTORY_125",
       "Question Text": "Which empire did Queen Victoria rule?",
       "Option A": "Roman",
       "Option B": "French",
@@ -1261,7 +1251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_127",
+      "Question ID": "HISTORY_126",
       "Question Text": "Where did Shakespeare produce his famous plays?",
       "Option A": "Royal Theater",
       "Option B": "Swan Theater",
@@ -1271,17 +1261,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_128",
+      "Question ID": "HISTORY_127",
       "Question Text": "When did the French Revolution begin?",
-      "Option A": 1789,
-      "Option B": 1790,
-      "Option C": 1791,
-      "Option D": 1792,
+      "Option A": "1789",
+      "Option B": "1790",
+      "Option C": "1791",
+      "Option D": "1792",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_129",
+      "Question ID": "HISTORY_128",
       "Question Text": "Which French philosopher said 'I think, therefore I am'?",
       "Option A": "Voltaire",
       "Option B": "René Descartes",
@@ -1291,27 +1281,27 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_130",
+      "Question ID": "HISTORY_129",
       "Question Text": "When did the Berlin Wall fall?",
-      "Option A": 1987,
-      "Option B": 1988,
-      "Option C": 1989,
-      "Option D": 1990,
+      "Option A": "1987",
+      "Option B": "1988",
+      "Option C": "1989",
+      "Option D": "1990",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_131",
+      "Question ID": "HISTORY_130",
       "Question Text": "What year did humans first land on the moon?",
-      "Option A": 1967,
-      "Option B": 1968,
-      "Option C": 1970,
-      "Option D": 1969,
+      "Option A": "1967",
+      "Option B": "1968",
+      "Option C": "1970",
+      "Option D": "1969",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_132",
+      "Question ID": "HISTORY_131",
       "Question Text": "Who invented the telephone with first US patent?",
       "Option A": "Alexander Graham Bell",
       "Option B": "Thomas Edison",
@@ -1321,7 +1311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_133",
+      "Question ID": "HISTORY_132",
       "Question Text": "What brothers achieved the first powered flight?",
       "Option A": "Edison Brothers",
       "Option B": "Wright Brothers",
@@ -1331,7 +1321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_134",
+      "Question ID": "HISTORY_133",
       "Question Text": "Where was the first powered flight achieved?",
       "Option A": "Boston",
       "Option B": "Philadelphia",
@@ -1341,7 +1331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_135",
+      "Question ID": "HISTORY_134",
       "Question Text": "What was the first satellite in space?",
       "Option A": "Explorer",
       "Option B": "Vanguard",
@@ -1351,7 +1341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_136",
+      "Question ID": "HISTORY_135",
       "Question Text": "Who discovered polonium and radium?",
       "Option A": "Marie Curie",
       "Option B": "Albert Einstein",
@@ -1361,7 +1351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_137",
+      "Question ID": "HISTORY_136",
       "Question Text": "What was the first recorded antibiotic?",
       "Option A": "Tetracycline",
       "Option B": "Penicillin",
@@ -1371,7 +1361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_138",
+      "Question ID": "HISTORY_137",
       "Question Text": "Which ancient civilization invented the wheel?",
       "Option A": "Egyptians",
       "Option B": "Babylonians",
@@ -1381,17 +1371,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_139",
+      "Question ID": "HISTORY_138",
       "Question Text": "What year was the first television invented?",
-      "Option A": 1925,
-      "Option B": 1926,
-      "Option C": 1928,
-      "Option D": 1927,
+      "Option A": "1925",
+      "Option B": "1926",
+      "Option C": "1928",
+      "Option D": "1927",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_140",
+      "Question ID": "HISTORY_139",
       "Question Text": "Who created the first gasoline-powered car?",
       "Option A": "Karl Benz",
       "Option B": "Henry Ford",
@@ -1401,42 +1391,42 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_141",
+      "Question ID": "HISTORY_140",
       "Question Text": "What was the first computer's weight in pounds?",
-      "Option A": 12000,
-      "Option B": 16000,
-      "Option C": 20000,
-      "Option D": 24000,
+      "Option A": "12000",
+      "Option B": "16000",
+      "Option C": "20000",
+      "Option D": "24000",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_142",
+      "Question ID": "HISTORY_141",
       "Question Text": "When did the Titanic sink?",
-      "Option A": 1910,
-      "Option B": 1911,
-      "Option C": 1912,
-      "Option D": 1913,
+      "Option A": "1910",
+      "Option B": "1911",
+      "Option C": "1912",
+      "Option D": "1913",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_143",
+      "Question ID": "HISTORY_142",
       "Question Text": "When did Hawaii become a state?",
-      "Option A": 1957,
-      "Option B": 1958,
-      "Option C": 1960,
-      "Option D": 1959,
+      "Option A": "1957",
+      "Option B": "1958",
+      "Option C": "1960",
+      "Option D": "1959",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HISTORY_144",
+      "Question ID": "HISTORY_143",
       "Question Text": "When did World War II end?",
-      "Option A": "1945-09-02T04:00:00.000Z",
-      "Option B": "1945-08-15T04:00:00.000Z",
-      "Option C": "1945-10-01T05:00:00.000Z",
-      "Option D": "1945-07-04T04:00:00.000Z",
+      "Option A": "September 2, 1945",
+      "Option B": "August 15, 1945",
+      "Option C": "October 1, 1945",
+      "Option D": "July 4, 1945",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     }

@@ -3,20 +3,20 @@
     {
       "Question ID": "HHNORLANDO_1",
       "Question Text": "In UO HHN33, how many demon queens are featured in the Hollywood Scarezone?",
-      "Option A": 3,
-      "Option B": 4,
-      "Option C": 5,
-      "Option D": 6,
+      "Option A": "3",
+      "Option B": "4",
+      "Option C": "5",
+      "Option D": "6",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "HHNORLANDO_2",
       "Question Text": "In UO HHN33, how many different monsters are featured in Monstrous house?",
-      "Option A": 2,
-      "Option B": 5,
-      "Option C": 3,
-      "Option D": 4,
+      "Option A": "2",
+      "Option B": "5",
+      "Option C": "3",
+      "Option D": "4",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -82,7 +82,7 @@
     },
     {
       "Question ID": "HHNORLANDO_9",
-      "Question Text": "In UO HHN33, the banner throughout the Goblins house says \"_____ Goblins Feast.\"",
+      "Question Text": "In UO HHN33, what does the banner throughout the Goblins house say: \"_____ Goblins Feast\"?",
       "Option A": "Greedy Goblins Feast",
       "Option B": "Good Goblins Feast",
       "Option C": "Ghoulish Goblins Feast",
@@ -154,7 +154,7 @@
       "Question ID": "HHNORLANDO_16",
       "Question Text": "In UO HHN33, which house features Red Lipstick Face Demons?",
       "Option A": "Eternal Bloodlines",
-      "Option B": "Insideous",
+      "Option B": "Insidious",
       "Option C": "Monstrous",
       "Option D": "Slaughter Cinema",
       "Correct Answer": "Option B",
@@ -183,7 +183,7 @@
     {
       "Question ID": "HHNORLANDO_19",
       "Question Text": "In UO HHN33, you enter the Ghostbusters house through which famous location from the Ghostbusters movie?",
-      "Option A": "Rays Occult Shop",
+      "Option A": "Ray's Occult Books",
       "Option B": "Dana's Apartment Building",
       "Option C": "The Firehouse",
       "Option D": "Columbia University",
@@ -193,10 +193,10 @@
     {
       "Question ID": "HHNORLANDO_20",
       "Question Text": "In UO HHN32, what was the number of the pier for the Shipyard scare zone?",
-      "Option A": 30,
-      "Option B": 31,
-      "Option C": 32,
-      "Option D": 33,
+      "Option A": "30",
+      "Option B": "31",
+      "Option C": "32",
+      "Option D": "33",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -232,7 +232,7 @@
     },
     {
       "Question ID": "HHNORLANDO_24",
-      "Question Text": "In UO HHN32, which city is the Last of Us house take place in?",
+      "Question Text": "In UO HHN32, which city does 'The Last of Us' house take place in?",
       "Option A": "Pittsburgh",
       "Option B": "Cleveland",
       "Option C": "Detroit",
@@ -263,8 +263,8 @@
     {
       "Question ID": "HHNORLANDO_27",
       "Question Text": "In UO HHN32, fill in the blank: In the Darkest Deal, the last location is the ______ House Blues?",
-      "Option A": "Barrell",
-      "Option B": "Barrel",
+      "Option A": "Barrel",
+      "Option B": "Barn",
       "Option C": "Bourbon",
       "Option D": "Branch",
       "Correct Answer": "Option A",
@@ -272,7 +272,7 @@
     },
     {
       "Question ID": "HHNORLANDO_28",
-      "Question Text": "In UO HHN32, who's shadow can be seen ripping off the Phantom's mask by his piano?",
+      "Question Text": "In UO HHN32, whose shadow can be seen ripping off the Phantom's mask by his piano?",
       "Option A": "Raoul",
       "Option B": "Christine",
       "Option C": "Carlotta",
@@ -313,10 +313,10 @@
     {
       "Question ID": "HHNORLANDO_32",
       "Question Text": "In UO HHN32, how many EXTRA EXTRA's are there in Monsters?",
-      "Option A": 2,
-      "Option B": 3,
-      "Option C": 4,
-      "Option D": 5,
+      "Option A": "2",
+      "Option B": "3",
+      "Option C": "4",
+      "Option D": "5",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
@@ -363,10 +363,10 @@
     {
       "Question ID": "HHNORLANDO_37",
       "Question Text": "In UO HHN32, in Monsters, when you encounter the dark room with the various invisible men, how many are there in the room?",
-      "Option A": 4,
-      "Option B": 5,
-      "Option C": 6,
-      "Option D": 7,
+      "Option A": "4",
+      "Option B": "5",
+      "Option C": "6",
+      "Option D": "7",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -443,10 +443,10 @@
     {
       "Question ID": "HHNORLANDO_45",
       "Question Text": "In UO HHN32, in the Vamp 69' scare zone, there are multiple vendor stands on the street, how much does a hookah cost?",
-      "Option A": 10,
-      "Option B": 15,
-      "Option C": 20,
-      "Option D": 25,
+      "Option A": "$10",
+      "Option B": "$15",
+      "Option C": "$20",
+      "Option D": "$25",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
@@ -462,7 +462,7 @@
     },
     {
       "Question ID": "HHNORLANDO_47",
-      "Question Text": "In UO HHN32, what was Chucky getting mad at Universal for Universal continuously doing what to him? This is found out during the Queue.",
+      "Question Text": "In UO HHN32, what was Chucky mad at Universal for continuously doing to him in the queue?",
       "Option A": "Censoring Him \"They Didn't Suffer\"",
       "Option B": "Replacing His Voice",
       "Option C": "Changing His Appearance",
@@ -612,7 +612,7 @@
     },
     {
       "Question ID": "HHNORLANDO_62",
-      "Question Text": "Throughout UO HHN history, which HHN house had the description of \"Enter an abandoned carnival attraction and find yourself in a nightmarish fairytale world where there's never a happy ending\"? It was also one of the 5 houses featured during HHN11.",
+      "Question Text": "Throughout UO HHN history, which HHN house had the description of \"Enter an abandoned carnival attraction and find yourself in a nightmarish fairytale world where there's never a happy ending\"? It was also one of the 5 houses featured during HHN11?",
       "Option A": "Twisted Tales",
       "Option B": "Dark Fairytales",
       "Option C": "Scary Tales",
@@ -622,7 +622,7 @@
     },
     {
       "Question ID": "HHNORLANDO_63",
-      "Question Text": "Throughout UO HHN history, in 2016, Legendary Truth made a huge comeback in the form of what? (Name the attraction)",
+      "Question Text": "Throughout UO HHN history, in 2016, Legendary Truth made a huge comeback in the form of what? (Name the attraction)?",
       "Option A": "The Archive",
       "Option B": "The Repository",
       "Option C": "The Vault",
@@ -632,7 +632,7 @@
     },
     {
       "Question ID": "HHNORLANDO_64",
-      "Question Text": "Throughout UO HHN history, during Islands of Fear in 2002, Dr. Seuss's widow Aubrey Geisel vetoed attempts to host a scare zone in the Seuss Landing area of the park, what did they ultimately settle on? (Name of zone)",
+      "Question Text": "Throughout UO HHN history, during Islands of Fear in 2002, Dr. Seuss's widow Aubrey Geisel vetoed attempts to host a scare zone in the Seuss Landing area of the park, what did they ultimately settle on? (Name of zone)?",
       "Option A": "Who-ville",
       "Option B": "Scare-ville",
       "Option C": "Boo-ville",
@@ -702,11 +702,11 @@
     },
     {
       "Question ID": "HHNORLANDO_71",
-      "Question Text": "Throughout UO HHN history, The Rocky Horror Picture Show: A Tribute was featured during how many HHNs? Bonus point (2) if you can name the 3rd year it was featured.",
-      "Option A": 4,
-      "Option B": 5,
-      "Option C": 6,
-      "Option D": 3,
+      "Question Text": "Throughout UO HHN history, 'The Rocky Horror Picture Show: A Tribute' was featured during how many HHNs?",
+      "Option A": "4",
+      "Option B": "5",
+      "Option C": "6",
+      "Option D": "3",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
@@ -742,7 +742,7 @@
     },
     {
       "Question ID": "HHNORLANDO_75",
-      "Question Text": "Throughout UO HHN history, John \"Jack\" Schmidt was a carnival performer who loved to entertain children with his practical pranks and pratfalls during his stint with Dr. Oddfellow's what? (full name)",
+      "Question Text": "Throughout UO HHN history, John \"Jack\" Schmidt was a carnival performer who loved to entertain children with his practical pranks and pratfalls during his stint with Dr. Oddfellow's what? (full name)?",
       "Option A": "Carnival of Thrills",
       "Option B": "Circus of Wonders",
       "Option C": "Show of Delights",
@@ -1273,10 +1273,10 @@
     {
       "Question ID": "HHNORLANDO_128",
       "Question Text": "In UO HHN history, The Usher died in what year while dealing with a rowdy moviegoer?",
-      "Option A": 1938,
-      "Option B": 1939,
-      "Option C": 1940,
-      "Option D": 1941,
+      "Option A": "1938",
+      "Option B": "1939",
+      "Option C": "1940",
+      "Option D": "1941",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -1583,10 +1583,10 @@
     {
       "Question ID": "HHNORLANDO_159",
       "Question Text": "In what year did Bill & Ted's Excellent Halloween Adventure make its debut at Halloween Horror Nights?",
-      "Option A": 1991,
-      "Option B": 1992,
-      "Option C": 1993,
-      "Option D": 1994,
+      "Option A": "1991",
+      "Option B": "1992",
+      "Option C": "1993",
+      "Option D": "1994",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },

@@ -3,10 +3,10 @@
     {
       "Question ID": "ART_1",
       "Question Text": "For how many whirlwind years did Van Gogh relentlessly create art?",
-      "Option A": 5,
-      "Option B": 10,
-      "Option C": 15,
-      "Option D": 20,
+      "Option A": "5",
+      "Option B": "10",
+      "Option C": "15",
+      "Option D": "20",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
@@ -132,16 +132,6 @@
     },
     {
       "Question ID": "ART_14",
-      "Question Text": "For how many whirlwind years did Van Gogh relentlessly create art?",
-      "Option A": 5,
-      "Option B": 10,
-      "Option C": 15,
-      "Option D": 20,
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "ART_15",
       "Question Text": "Which 20th century art legend cycled through a Blue Period and a Rose Period?",
       "Option A": "Monet",
       "Option B": "Matisse",
@@ -151,7 +141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_16",
+      "Question ID": "ART_15",
       "Question Text": "What was the surname of Renaissance prodigy Raphael?",
       "Option A": "Santi",
       "Option B": "Della Rovere",
@@ -161,7 +151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_17",
+      "Question ID": "ART_16",
       "Question Text": "Before art, what humble role did LS Lowry spend most of his life fulfilling?",
       "Option A": "Teacher",
       "Option B": "Rent Collector",
@@ -171,7 +161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_18",
+      "Question ID": "ART_17",
       "Question Text": "Which rugged material did Michelangelo use to carve David?",
       "Option A": "Granite",
       "Option B": "Limestone",
@@ -181,17 +171,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_19",
+      "Question ID": "ART_18",
       "Question Text": "In what year did Andy Warhol first exhibit his iconic soup can paintings?",
-      "Option A": 1960,
-      "Option B": 1962,
-      "Option C": 1964,
-      "Option D": 1966,
+      "Option A": "1960",
+      "Option B": "1962",
+      "Option C": "1964",
+      "Option D": "1966",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_20",
+      "Question ID": "ART_19",
       "Question Text": "Which eccentric 20th century surrealist had a wife and muse named Gala?",
       "Option A": "Magritte",
       "Option B": "Picasso",
@@ -201,7 +191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_21",
+      "Question ID": "ART_20",
       "Question Text": "Albert Namatjira is celebrated as a famous artist from which country?",
       "Option A": "New Zealand",
       "Option B": "Australia",
@@ -211,7 +201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_22",
+      "Question ID": "ART_21",
       "Question Text": "In 'The Birth of Venus,' upon what does the goddess gracefully stand?",
       "Option A": "Rock",
       "Option B": "Cloud",
@@ -221,7 +211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_23",
+      "Question ID": "ART_22",
       "Question Text": "Which buzzing US city was the dynamic playground for graffiti legend Jean-Michel Basquiat?",
       "Option A": "Chicago",
       "Option B": "Los Angeles",
@@ -231,7 +221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_24",
+      "Question ID": "ART_23",
       "Question Text": "What's the first name of the British pop art icon Mr. Hockney?",
       "Option A": "Peter",
       "Option B": "John",
@@ -241,7 +231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_25",
+      "Question ID": "ART_24",
       "Question Text": "In which county would you wander through 'Constable Country'?",
       "Option A": "Devon",
       "Option B": "Cornwall",
@@ -251,7 +241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_26",
+      "Question ID": "ART_25",
       "Question Text": "Which French artist stirred up a brilliant feast of color in 'The Dessert: Harmony in Red'?",
       "Option A": "Monet",
       "Option B": "Matisse",
@@ -261,7 +251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_27",
+      "Question ID": "ART_26",
       "Question Text": "In which vibrant UK city is the Kelvingrove Art Gallery located?",
       "Option A": "Edinburgh",
       "Option B": "Manchester",
@@ -271,7 +261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_28",
+      "Question ID": "ART_27",
       "Question Text": "Which childhood illness did Frida Kahlo bravely battle?",
       "Option A": "Tuberculosis",
       "Option B": "Polio",
@@ -281,7 +271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_29",
+      "Question ID": "ART_28",
       "Question Text": "Which football team did the legendary painter LS Lowry cheer for?",
       "Option A": "Manchester United",
       "Option B": "Liverpool",
@@ -291,7 +281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_30",
+      "Question ID": "ART_29",
       "Question Text": "Which Dutch genius, born in 1632, was famous for depicting domestic life in Delft?",
       "Option A": "Rembrandt",
       "Option B": "Frans Hals",
@@ -301,7 +291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_31",
+      "Question ID": "ART_30",
       "Question Text": "Which starry-eyed artist painted 'The Starry Night Over The Rhone' in 1888?",
       "Option A": "Gauguin",
       "Option B": "Monet",
@@ -311,7 +301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_32",
+      "Question ID": "ART_31",
       "Question Text": "Which pointillism pioneer dotted together the iconic 'A Sunday on La Grande Jatte'?",
       "Option A": "Pissarro",
       "Option B": "Signac",
@@ -321,7 +311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_33",
+      "Question ID": "ART_32",
       "Question Text": "Which country is the birthplace of Wassily Kandinsky?",
       "Option A": "Germany",
       "Option B": "Russia",
@@ -331,28 +321,28 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_34",
+      "Question ID": "ART_33",
       "Question Text": "In 'American Gothic,' how many figures stand before the farmhouse?",
-      "Option A": 1,
-      "Option B": 2,
-      "Option C": 3,
-      "Option D": 4,
+      "Option A": "1",
+      "Option B": "2",
+      "Option C": "3",
+      "Option D": "4",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_35",
-      "Question Text": "Who's the genius behind 'Salvator Mundi,' which fetched $407 million at auction?",
+      "Question ID": "ART_34",
+      "Question Text": "Who is the genius behind 'Salvator Mundi,' which fetched over $450 million at auction?",
       "Option A": "Michelangelo",
-      "Option B": "Rafael",
+      "Option B": "Raphael",
       "Option C": "Leonardo da Vinci",
       "Option D": "Caravaggio",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_36",
-      "Question Text": "What's the first name of the French painter Cezanne?",
+      "Question ID": "ART_35",
+      "Question Text": "What's the first name of the French painter Cézanne?",
       "Option A": "Pierre",
       "Option B": "Paul",
       "Option C": "Jean",
@@ -361,8 +351,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_37",
-      "Question Text": "Finish this Rembrandt title: 'The Night ___'",
+      "Question ID": "ART_36",
+      "Question Text": "Finish this Rembrandt title: 'The Night ___'?",
       "Option A": "Watch",
       "Option B": "Guard",
       "Option C": "Shift",
@@ -371,7 +361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_38",
+      "Question ID": "ART_37",
       "Question Text": "Which revolutionary artist shook up 1907 with 'Les Demoiselles d'Avignon'?",
       "Option A": "Matisse",
       "Option B": "Braque",
@@ -381,7 +371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_39",
+      "Question ID": "ART_38",
       "Question Text": "In Aussie aboriginal art, what fiery pigment brings a bold splash of tradition to life?",
       "Option A": "Yellow",
       "Option B": "Red",
@@ -391,7 +381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_40",
+      "Question ID": "ART_39",
       "Question Text": "What's the first name of the French maestro who practically invented impressionism?",
       "Option A": "Pierre",
       "Option B": "Claude",
@@ -401,8 +391,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_41",
-      "Question Text": "In which charming French city is the Musee D'Orsay located?",
+      "Question ID": "ART_40",
+      "Question Text": "In which charming French city is the Musée d'Orsay located?",
       "Option A": "Lyon",
       "Option B": "Marseille",
       "Option C": "Paris",
@@ -411,7 +401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_42",
+      "Question ID": "ART_41",
       "Question Text": "Which art movement had Renoir leading the charge with sun-dappled scenes?",
       "Option A": "Post-Impressionism",
       "Option B": "Expressionism",
@@ -421,7 +411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_43",
+      "Question ID": "ART_42",
       "Question Text": "In which decade did the mysterious Banksy start turning urban walls into art statements?",
       "Option A": "1980s",
       "Option B": "1990s",
@@ -431,7 +421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_44",
+      "Question ID": "ART_43",
       "Question Text": "Which country proudly birthed Georgia O'Keeffe in the 20th century?",
       "Option A": "Canada",
       "Option B": "United States",
@@ -441,8 +431,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_45",
-      "Question Text": "Name the crooner who turned Van Gogh's starry saga into a 70s hit song",
+      "Question ID": "ART_44",
+      "Question Text": "Who turned Van Gogh's life into the 1970s hit song 'Vincent'?",
       "Option A": "Bob Dylan",
       "Option B": "Neil Young",
       "Option C": "Don McLean",
@@ -451,17 +441,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_46",
+      "Question ID": "ART_45",
       "Question Text": "Who's the Spanish maestro behind 'Old Woman Frying Eggs'?",
       "Option A": "El Greco",
-      "Option B": "Velasquez",
+      "Option B": "Velázquez",
       "Option C": "Zurbarán",
       "Option D": "Murillo",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_47",
+      "Question ID": "ART_46",
       "Question Text": "What's the first name of the bold British modern maverick Ms. Emin?",
       "Option A": "Sarah",
       "Option B": "Rachel",
@@ -471,7 +461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_48",
+      "Question ID": "ART_47",
       "Question Text": "Which first name pairs with the famous Norwegian artist of 'The Scream'?",
       "Option A": "Erik",
       "Option B": "Edvard",
@@ -481,7 +471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_49",
+      "Question ID": "ART_48",
       "Question Text": "In 'The Last Supper', what color accessory is Jesus sporting?",
       "Option A": "Red",
       "Option B": "Green",
@@ -491,7 +481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_50",
+      "Question ID": "ART_49",
       "Question Text": "Which legendary Dutch artist, whose full name is a tongue-twister, went by a name synonymous with brilliance?",
       "Option A": "Rembrandt",
       "Option B": "Vermeer",
@@ -501,8 +491,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_51",
-      "Question Text": "Name the iconic masterpiece by Hans Holbein the Younger featuring two diplomats",
+      "Question ID": "ART_50",
+      "Question Text": "What is the iconic masterpiece by Hans Holbein the Younger featuring two diplomats?",
       "Option A": "The Ambassadors",
       "Option B": "The Merchants",
       "Option C": "The Nobles",
@@ -511,7 +501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_52",
+      "Question ID": "ART_51",
       "Question Text": "In which Spanish capital does 'Las Meninas' capture royal court life?",
       "Option A": "Seville",
       "Option B": "Barcelona",
@@ -521,7 +511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_53",
+      "Question ID": "ART_52",
       "Question Text": "During which century did Rembrandt cast his dramatic chiaroscuro spell?",
       "Option A": "16th",
       "Option B": "17th",
@@ -531,7 +521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_54",
+      "Question ID": "ART_53",
       "Question Text": "Which adventurous French artist set sail for Tahiti in 1891?",
       "Option A": "Monet",
       "Option B": "Cézanne",
@@ -541,7 +531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_55",
+      "Question ID": "ART_54",
       "Question Text": "In which city is the Met—the ultimate treasure trove of art and culture—located?",
       "Option A": "Boston",
       "Option B": "Washington D.C.",
@@ -551,7 +541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_56",
+      "Question ID": "ART_55",
       "Question Text": "This 18th century virtuoso, Canaletto, painted dreamy vistas. From which country did he hail?",
       "Option A": "France",
       "Option B": "Italy",
@@ -561,7 +551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_57",
+      "Question ID": "ART_56",
       "Question Text": "Which British brush-wielding genius captured countryside charm in the painting 'The Hay Wain'?",
       "Option A": "Turner",
       "Option B": "Constable",
@@ -571,7 +561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_58",
+      "Question ID": "ART_57",
       "Question Text": "Which modern sculptor gifted us the towering 'Angel of the North'?",
       "Option A": "Kapoor",
       "Option B": "Moore",
@@ -581,7 +571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_59",
+      "Question ID": "ART_58",
       "Question Text": "Who's the Italian master behind the dramatic 'Beheading of St John the Baptist'?",
       "Option A": "Raphael",
       "Option B": "Caravaggio",
@@ -591,7 +581,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_60",
+      "Question ID": "ART_59",
       "Question Text": "Which Renaissance maestro known for his intricate prints hailed from Germany?",
       "Option A": "Dürer",
       "Option B": "Holbein",
@@ -601,7 +591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_61",
+      "Question ID": "ART_60",
       "Question Text": "This modern art maestro, Gerhard Richter, hails from which country?",
       "Option A": "France",
       "Option B": "Italy",
@@ -611,7 +601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_62",
+      "Question ID": "ART_61",
       "Question Text": "In which stylish European city did Picasso sign his very first art contract?",
       "Option A": "London",
       "Option B": "Madrid",
@@ -621,7 +611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_63",
+      "Question ID": "ART_62",
       "Question Text": "Which British artist made waves with 'The Splash' and 'A Bigger Splash'?",
       "Option A": "Freud",
       "Option B": "Bacon",
@@ -631,7 +621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_64",
+      "Question ID": "ART_63",
       "Question Text": "Which revolutionary icon was immortalized in Andy Warhol's pop art?",
       "Option A": "Che Guevara",
       "Option B": "Fidel Castro",
@@ -641,7 +631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_65",
+      "Question ID": "ART_64",
       "Question Text": "Which 20th century Mexican artist battled polio as a child but still painted her pain into power?",
       "Option A": "Frida Kahlo",
       "Option B": "Diego Rivera",
@@ -651,7 +641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_66",
+      "Question ID": "ART_65",
       "Question Text": "In which buzzing US city does the Solomon R. Guggenheim Museum call home?",
       "Option A": "Los Angeles",
       "Option B": "Chicago",
@@ -661,7 +651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_67",
+      "Question ID": "ART_66",
       "Question Text": "Which floaty water bloom transformed Claude Monet's canvases into a dreamscape wonderland?",
       "Option A": "Roses",
       "Option B": "Water Lilies",
@@ -671,7 +661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_68",
+      "Question ID": "ART_67",
       "Question Text": "During which century did early Dutch maestro Jan van Eyck dazzle us with his art skills?",
       "Option A": "14th",
       "Option B": "15th",
@@ -681,7 +671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_69",
+      "Question ID": "ART_68",
       "Question Text": "Which Italian Renaissance rockstar of the 16th century took on dragons with his brush in 'St George and the Dragon'?",
       "Option A": "Leonardo da Vinci",
       "Option B": "Raphael",
@@ -691,7 +681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_70",
+      "Question ID": "ART_69",
       "Question Text": "Fill in the blank: Leonardo da Vinci's epic 'The Last ___' featured a meal so legendary it might've ruined any dinner party?",
       "Option A": "Feast",
       "Option B": "Supper",
@@ -701,18 +691,18 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_71",
+      "Question ID": "ART_70",
       "Question Text": "Which surreal, eccentric artist once claimed he was the reincarnation of his dead brother?",
       "Option A": "Picasso",
       "Option B": "Magritte",
-      "Option C": "Salvador Dali",
-      "Option D": "René Magritte",
+      "Option C": "Salvador Dalí",
+      "Option D": "Max Ernst",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_72",
-      "Question Text": "Guess which bizarre creature went up in flames in Salvador Dali's masterpiece 'The Burning ___'?",
+      "Question ID": "ART_71",
+      "Question Text": "Guess which bizarre creature went up in flames in Salvador Dalí's masterpiece 'The Burning ___'?",
       "Option A": "Horse",
       "Option B": "Elephant",
       "Option C": "Giraffe",
@@ -721,17 +711,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_73",
+      "Question ID": "ART_72",
       "Question Text": "Which quirky Spanish painter churned out masterpieces like 'The Tilled Field' and 'The Farm'?",
       "Option A": "Picasso",
       "Option B": "Joan Miró",
-      "Option C": "Salvador Dali",
+      "Option C": "Salvador Dalí",
       "Option D": "Juan Gris",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_74",
+      "Question ID": "ART_73",
       "Question Text": "Peter Paul, a German artist born in 1577, had a surname as bold as his brushstrokes. What is it?",
       "Option A": "Van Dyck",
       "Option B": "Dürer",
@@ -741,7 +731,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_75",
+      "Question ID": "ART_74",
       "Question Text": "Which biblical dude doubled as the name of Michelangelo's legendary marble masterpiece?",
       "Option A": "Moses",
       "Option B": "Solomon",
@@ -751,27 +741,27 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_76",
+      "Question ID": "ART_75",
       "Question Text": "In what year did Claude Monet make his grand entrance into the world?",
-      "Option A": 1830,
-      "Option B": 1840,
-      "Option C": 1850,
-      "Option D": 1860,
+      "Option A": "1830",
+      "Option B": "1840",
+      "Option C": "1850",
+      "Option D": "1860",
+      "Correct Answer": "Option B",
+      "Difficulty": "Easy"
+    },
+    {
+      "Question ID": "ART_76",
+      "Question Text": "Van Gogh's art life was as turbulent as his hair, but how many paintings did he manage to sell in his lifetime?",
+      "Option A": "0",
+      "Option B": "1",
+      "Option C": "2",
+      "Option D": "3",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "ART_77",
-      "Question Text": "Van Gogh's art life was as turbulent as his hair, but how many paintings did he manage to sell in his lifetime?",
-      "Option A": 0,
-      "Option B": 1,
-      "Option C": 2,
-      "Option D": 3,
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "ART_78",
       "Question Text": "In which turbulent decade did Picasso paint 'Guernica'?",
       "Option A": "1920s",
       "Option B": "1930s",
@@ -781,97 +771,37 @@
       "Difficulty": "Easy"
     },
     {
+      "Question ID": "ART_78",
+      "Question Text": "Channeling timeless vibes, what color outfit is the iconic lady rocking in 'Whistler's Mother'?",
+      "Option A": "White",
+      "Option B": "Brown",
+      "Option C": "Black",
+      "Option D": "Gray",
+      "Correct Answer": "Option C",
+      "Difficulty": "Easy"
+    },
+    {
       "Question ID": "ART_79",
-      "Question Text": "Channeling timeless vibes, what color outfit is the iconic lady rocking in 'Whistler's Mother'?",
-      "Option A": "White",
-      "Option B": "Brown",
-      "Option C": "Black",
-      "Option D": "Gray",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "ART_80",
-      "Question Text": "What's the first name of the British pop art icon Mr. Hockney?",
-      "Option A": "Peter",
-      "Option B": "John",
-      "Option C": "David",
-      "Option D": "Michael",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "ART_81",
-      "Question Text": "In 'American Gothic,' how many figures stand before the farmhouse?",
-      "Option A": 1,
-      "Option B": 2,
-      "Option C": 3,
-      "Option D": 4,
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "ART_82",
-      "Question Text": "Which country proudly birthed Georgia O'Keeffe in the 20th century?",
-      "Option A": "Canada",
-      "Option B": "United States",
-      "Option C": "Mexico",
-      "Option D": "Brazil",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "ART_83",
-      "Question Text": "Which adventurous French artist set sail for Tahiti in 1891?",
-      "Option A": "Monet",
-      "Option B": "Cézanne",
-      "Option C": "Gauguin",
-      "Option D": "Renoir",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "ART_84",
-      "Question Text": "Which revolutionary icon was immortalized in Andy Warhol's pop art?",
-      "Option A": "Che Guevara",
-      "Option B": "Fidel Castro",
-      "Option C": "Nelson Mandela",
-      "Option D": "Martin Luther King Jr.",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "ART_85",
-      "Question Text": "Channeling timeless vibes, what color outfit is the iconic lady rocking in 'Whistler's Mother'?",
-      "Option A": "White",
-      "Option B": "Brown",
-      "Option C": "Black",
-      "Option D": "Gray",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "ART_86",
       "Question Text": "Who painted The Mona Lisa?",
       "Option A": "Michelangelo",
-      "Option B": "Leonardo Da Vinci",
+      "Option B": "Leonardo da Vinci",
       "Option C": "Raphael",
       "Option D": "Botticelli",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_87",
+      "Question ID": "ART_80",
       "Question Text": "Which famous artist cut off his own ear?",
       "Option A": "Paul Gauguin",
-      "Option B": "Vincent Van Gogh",
+      "Option B": "Vincent van Gogh",
       "Option C": "Claude Monet",
       "Option D": "Edgar Degas",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_88",
+      "Question ID": "ART_81",
       "Question Text": "What art movement is associated with Pablo Picasso?",
       "Option A": "Impressionism",
       "Option B": "Surrealism",
@@ -881,7 +811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_89",
+      "Question ID": "ART_82",
       "Question Text": "In which city is the Louvre Museum located?",
       "Option A": "Rome",
       "Option B": "London",
@@ -891,9 +821,9 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_90",
+      "Question ID": "ART_83",
       "Question Text": "Who painted the ceiling of the Sistine Chapel?",
-      "Option A": "Leonardo Da Vinci",
+      "Option A": "Leonardo da Vinci",
       "Option B": "Michelangelo",
       "Option C": "Raphael",
       "Option D": "Donatello",
@@ -901,7 +831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_91",
+      "Question ID": "ART_84",
       "Question Text": "Who painted 'The Persistence of Memory'?",
       "Option A": "Pablo Picasso",
       "Option B": "Salvador Dalí",
@@ -911,7 +841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_92",
+      "Question ID": "ART_85",
       "Question Text": "Which Dutch artist is known for 'The Night Watch'?",
       "Option A": "Johannes Vermeer",
       "Option B": "Rembrandt",
@@ -921,7 +851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_93",
+      "Question ID": "ART_86",
       "Question Text": "What is the primary characteristic of Impressionism?",
       "Option A": "Geometric Shapes",
       "Option B": "Dark Colors",
@@ -931,7 +861,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_94",
+      "Question ID": "ART_87",
       "Question Text": "Which artist is known for the mural 'Guernica'?",
       "Option A": "Salvador Dalí",
       "Option B": "Pablo Picasso",
@@ -941,7 +871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_95",
+      "Question ID": "ART_88",
       "Question Text": "Which American artist is known for Western depictions?",
       "Option A": "Norman Rockwell",
       "Option B": "Frederic Remington",
@@ -951,7 +881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_96",
+      "Question ID": "ART_89",
       "Question Text": "What style is Jackson Pollock known for?",
       "Option A": "Pop Art",
       "Option B": "Abstract Expressionism",
@@ -961,7 +891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_97",
+      "Question ID": "ART_90",
       "Question Text": "Who is known for paintings with melting clocks?",
       "Option A": "René Magritte",
       "Option B": "Salvador Dalí",
@@ -971,7 +901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_98",
+      "Question ID": "ART_91",
       "Question Text": "Who created the sculpture 'David'?",
       "Option A": "Donatello",
       "Option B": "Michelangelo",
@@ -981,7 +911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_99",
+      "Question ID": "ART_92",
       "Question Text": "Who painted 'The Birth of Venus'?",
       "Option A": "Leonardo da Vinci",
       "Option B": "Sandro Botticelli",
@@ -991,7 +921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_100",
+      "Question ID": "ART_93",
       "Question Text": "Which female artist is known for Mexican self-portraits?",
       "Option A": "Georgia O'Keeffe",
       "Option B": "Frida Kahlo",
@@ -1001,7 +931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_101",
+      "Question ID": "ART_94",
       "Question Text": "What art movement is Claude Monet associated with?",
       "Option A": "Cubism",
       "Option B": "Surrealism",
@@ -1011,7 +941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_102",
+      "Question ID": "ART_95",
       "Question Text": "Who created the 'Campbell's Soup Cans' artwork?",
       "Option A": "Roy Lichtenstein",
       "Option B": "Andy Warhol",
@@ -1021,7 +951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_103",
+      "Question ID": "ART_96",
       "Question Text": "Who painted 'Girl with a Pearl Earring'?",
       "Option A": "Rembrandt",
       "Option B": "Johannes Vermeer",
@@ -1031,7 +961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_104",
+      "Question ID": "ART_97",
       "Question Text": "What is a painting done on wet plaster called?",
       "Option A": "Tempera",
       "Option B": "Fresco",
@@ -1041,17 +971,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_105",
+      "Question ID": "ART_98",
       "Question Text": "Who painted 'The Last Supper'?",
       "Option A": "Michelangelo",
-      "Option B": "Leonardo Da Vinci",
+      "Option B": "Leonardo da Vinci",
       "Option C": "Raphael",
       "Option D": "Botticelli",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_106",
+      "Question ID": "ART_99",
       "Question Text": "Who created 'The Thinker' sculpture?",
       "Option A": "Auguste Rodin",
       "Option B": "Constantin Brâncuși",
@@ -1061,7 +991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_107",
+      "Question ID": "ART_100",
       "Question Text": "What is the primary focus of Surrealism?",
       "Option A": "Nature",
       "Option B": "Reality",
@@ -1071,7 +1001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_108",
+      "Question ID": "ART_101",
       "Question Text": "Who painted 'American Gothic'?",
       "Option A": "Edward Hopper",
       "Option B": "Grant Wood",
@@ -1081,7 +1011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_109",
+      "Question ID": "ART_102",
       "Question Text": "Which artist had Blue and Rose periods?",
       "Option A": "Vincent van Gogh",
       "Option B": "Pablo Picasso",
@@ -1091,7 +1021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_110",
+      "Question ID": "ART_103",
       "Question Text": "What art movement is Wassily Kandinsky associated with?",
       "Option A": "Impressionism",
       "Option B": "Cubism",
@@ -1101,7 +1031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_111",
+      "Question ID": "ART_104",
       "Question Text": "Who is famous for Water Lilies paintings?",
       "Option A": "Vincent van Gogh",
       "Option B": "Claude Monet",
@@ -1111,7 +1041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_112",
+      "Question ID": "ART_105",
       "Question Text": "Who painted 'The Scream'?",
       "Option A": "Gustav Klimt",
       "Option B": "Edvard Munch",
@@ -1121,7 +1051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_113",
+      "Question ID": "ART_106",
       "Question Text": "Who painted 'The School of Athens'?",
       "Option A": "Leonardo da Vinci",
       "Option B": "Michelangelo",
@@ -1131,7 +1061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_114",
+      "Question ID": "ART_107",
       "Question Text": "What technique did Georges Seurat develop?",
       "Option A": "Impasto",
       "Option B": "Sfumato",
@@ -1141,7 +1071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_115",
+      "Question ID": "ART_108",
       "Question Text": "Who is famous for paintings of ballerinas?",
       "Option A": "Auguste Renoir",
       "Option B": "Edgar Degas",
@@ -1151,7 +1081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_116",
+      "Question ID": "ART_109",
       "Question Text": "What are the famous prehistoric cave paintings in France?",
       "Option A": "Altamira",
       "Option B": "Lascaux",
@@ -1161,7 +1091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_117",
+      "Question ID": "ART_110",
       "Question Text": "Who painted 'The Garden of Earthly Delights'?",
       "Option A": "Albrecht Dürer",
       "Option B": "Hieronymus Bosch",
@@ -1171,7 +1101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_118",
+      "Question ID": "ART_111",
       "Question Text": "Who is known for large-scale flower paintings?",
       "Option A": "Mary Cassatt",
       "Option B": "Georgia O'Keeffe",
@@ -1181,7 +1111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_119",
+      "Question ID": "ART_112",
       "Question Text": "What is the main subject of 'Christina's World'?",
       "Option A": "A Woman in a Field",
       "Option B": "A Farm House",
@@ -1191,8 +1121,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_120",
-      "Question Text": "Who is known as father of modern art criticism?",
+      "Question ID": "ART_113",
+      "Question Text": "Who is known as the father of modern art criticism?",
       "Option A": "John Ruskin",
       "Option B": "Charles Baudelaire",
       "Option C": "Roger Fry",
@@ -1201,7 +1131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_121",
+      "Question ID": "ART_114",
       "Question Text": "Who painted 'The Hay Wain'?",
       "Option A": "William Turner",
       "Option B": "John Constable",
@@ -1211,7 +1141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_122",
+      "Question ID": "ART_115",
       "Question Text": "What technique creates texture with thick paint?",
       "Option A": "Impasto",
       "Option B": "Glazing",
@@ -1221,7 +1151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_123",
+      "Question ID": "ART_116",
       "Question Text": "Who created the mobile sculpture?",
       "Option A": "Henry Moore",
       "Option B": "Alexander Calder",
@@ -1231,7 +1161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_124",
+      "Question ID": "ART_117",
       "Question Text": "Who painted 'Liberty Leading the People'?",
       "Option A": "Jacques-Louis David",
       "Option B": "Eugène Delacroix",
@@ -1241,7 +1171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_125",
+      "Question ID": "ART_118",
       "Question Text": "Who painted 'The Kiss'?",
       "Option A": "Edvard Munch",
       "Option B": "Gustav Klimt",
@@ -1251,7 +1181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_126",
+      "Question ID": "ART_119",
       "Question Text": "Who painted 'Las Meninas'?",
       "Option A": "El Greco",
       "Option B": "Diego Velázquez",
@@ -1261,7 +1191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_127",
+      "Question ID": "ART_120",
       "Question Text": "Who was a leading figure in Dada?",
       "Option A": "Salvador Dalí",
       "Option B": "Marcel Duchamp",
@@ -1271,7 +1201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_128",
+      "Question ID": "ART_121",
       "Question Text": "What art movement is Henri Matisse associated with?",
       "Option A": "Cubism",
       "Option B": "Fauvism",
@@ -1281,7 +1211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_129",
+      "Question ID": "ART_122",
       "Question Text": "Who painted 'Nighthawks'?",
       "Option A": "Norman Rockwell",
       "Option B": "Edward Hopper",
@@ -1291,7 +1221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_130",
+      "Question ID": "ART_123",
       "Question Text": "What movement uses geometric shapes and bright colors?",
       "Option A": "Impressionism",
       "Option B": "Expressionism",
@@ -1301,7 +1231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_131",
+      "Question ID": "ART_124",
       "Question Text": "Who painted 'The Sleeping Gypsy'?",
       "Option A": "Paul Gauguin",
       "Option B": "Henri Rousseau",
@@ -1311,7 +1241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_132",
+      "Question ID": "ART_125",
       "Question Text": "Who created 'The Age of Bronze'?",
       "Option A": "Auguste Rodin",
       "Option B": "Constantin Brâncuși",
@@ -1321,7 +1251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_133",
+      "Question ID": "ART_126",
       "Question Text": "What is art created by manipulating landscapes called?",
       "Option A": "Environmental Art",
       "Option B": "Land Art",
@@ -1331,7 +1261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_134",
+      "Question ID": "ART_127",
       "Question Text": "Who created 'The Great Wave off Kanagawa'?",
       "Option A": "Hiroshige",
       "Option B": "Hokusai",
@@ -1341,7 +1271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_135",
+      "Question ID": "ART_128",
       "Question Text": "Who created 'Physical Impossibility of Death'?",
       "Option A": "Jeff Koons",
       "Option B": "Damien Hirst",
@@ -1351,7 +1281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_136",
+      "Question ID": "ART_129",
       "Question Text": "Who depicts American urban and rural scenes?",
       "Option A": "Norman Rockwell",
       "Option B": "Edward Hopper",
@@ -1361,7 +1291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_137",
+      "Question ID": "ART_130",
       "Question Text": "What creates illusion of depth on flat surface?",
       "Option A": "Perspective",
       "Option B": "Foreshortening",
@@ -1371,7 +1301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_138",
+      "Question ID": "ART_131",
       "Question Text": "Who painted 'Whistler's Mother'?",
       "Option A": "John Singer Sargent",
       "Option B": "James McNeill Whistler",
@@ -1381,7 +1311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_139",
+      "Question ID": "ART_132",
       "Question Text": "What movement is Andy Warhol associated with?",
       "Option A": "Abstract Expressionism",
       "Option B": "Pop Art",
@@ -1391,7 +1321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_140",
+      "Question ID": "ART_133",
       "Question Text": "Who is known for paper 'Cut-Outs'?",
       "Option A": "Pablo Picasso",
       "Option B": "Henri Matisse",
@@ -1401,7 +1331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_141",
+      "Question ID": "ART_134",
       "Question Text": "What is a three-panel painting called?",
       "Option A": "Diptych",
       "Option B": "Triptych",
@@ -1411,7 +1341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_142",
+      "Question ID": "ART_135",
       "Question Text": "Who painted 'Impression, Sunrise'?",
       "Option A": "Pierre-Auguste Renoir",
       "Option B": "Claude Monet",
@@ -1421,7 +1351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_143",
+      "Question ID": "ART_136",
       "Question Text": "What movement features dreamy, illogical images?",
       "Option A": "Expressionism",
       "Option B": "Dadaism",
@@ -1431,7 +1361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_144",
+      "Question ID": "ART_137",
       "Question Text": "Who created the 'Fountain' readymade?",
       "Option A": "Salvador Dalí",
       "Option B": "Marcel Duchamp",
@@ -1441,7 +1371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_145",
+      "Question ID": "ART_138",
       "Question Text": "Who painted 'Storm on the Sea of Galilee'?",
       "Option A": "J.M.W. Turner",
       "Option B": "Rembrandt",
@@ -1451,7 +1381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_146",
+      "Question ID": "ART_139",
       "Question Text": "What movement uses simple shapes and limited colors?",
       "Option A": "Maximalism",
       "Option B": "Minimalism",
@@ -1461,7 +1391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_147",
+      "Question ID": "ART_140",
       "Question Text": "Who painted 'The Garden of Love'?",
       "Option A": "Antoine Watteau",
       "Option B": "Peter Paul Rubens",
@@ -1471,7 +1401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_148",
+      "Question ID": "ART_141",
       "Question Text": "What is a preliminary sketch called?",
       "Option A": "Study",
       "Option B": "Cartoon",
@@ -1481,7 +1411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_149",
+      "Question ID": "ART_142",
       "Question Text": "Who painted 'The Card Players' series?",
       "Option A": "Vincent van Gogh",
       "Option B": "Paul Cézanne",
@@ -1491,7 +1421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_150",
+      "Question ID": "ART_143",
       "Question Text": "Who created the 'LOVE' sculpture?",
       "Option A": "Claes Oldenburg",
       "Option B": "Robert Indiana",
@@ -1501,7 +1431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_151",
+      "Question ID": "ART_144",
       "Question Text": "What is a painting of inanimate objects called?",
       "Option A": "Portrait",
       "Option B": "Landscape",
@@ -1511,7 +1441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_152",
+      "Question ID": "ART_145",
       "Question Text": "Who painted 'The Peasant Wedding'?",
       "Option A": "Hieronymus Bosch",
       "Option B": "Pieter Bruegel the Elder",
@@ -1521,7 +1451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_153",
+      "Question ID": "ART_146",
       "Question Text": "Who painted 'The Death of Marat'?",
       "Option A": "Eugène Delacroix",
       "Option B": "Jacques-Louis David",
@@ -1531,7 +1461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_154",
+      "Question ID": "ART_147",
       "Question Text": "What technique created the 'Pietà'?",
       "Option A": "Bronze Casting",
       "Option B": "Marble Sculpture",
@@ -1541,7 +1471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_155",
+      "Question ID": "ART_148",
       "Question Text": "Who painted 'The Gross Clinic'?",
       "Option A": "Winslow Homer",
       "Option B": "Thomas Eakins",
@@ -1551,7 +1481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_156",
+      "Question ID": "ART_149",
       "Question Text": "What is a large outdoor painting called?",
       "Option A": "Mural",
       "Option B": "Fresco",
@@ -1561,7 +1491,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_157",
+      "Question ID": "ART_150",
       "Question Text": "Who is known for drip paintings?",
       "Option A": "Willem de Kooning",
       "Option B": "Jackson Pollock",
@@ -1571,7 +1501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_158",
+      "Question ID": "ART_151",
       "Question Text": "Who painted 'The Oath of the Horatii'?",
       "Option A": "Nicolas Poussin",
       "Option B": "Jacques-Louis David",
@@ -1581,7 +1511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_159",
+      "Question ID": "ART_152",
       "Question Text": "Who created 'The Raft of the Medusa'?",
       "Option A": "Eugène Delacroix",
       "Option B": "Théodore Géricault",
@@ -1591,7 +1521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_160",
+      "Question ID": "ART_153",
       "Question Text": "Who painted 'The Red Vineyard'?",
       "Option A": "Paul Cézanne",
       "Option B": "Vincent van Gogh",
@@ -1601,7 +1531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_161",
+      "Question ID": "ART_154",
       "Question Text": "Who painted 'The Anatomy Lesson'?",
       "Option A": "Frans Hals",
       "Option B": "Rembrandt",
@@ -1611,7 +1541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_162",
+      "Question ID": "ART_155",
       "Question Text": "Who created 'Bird in Space'?",
       "Option A": "Henry Moore",
       "Option B": "Constantin Brâncuși",
@@ -1621,7 +1551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_163",
+      "Question ID": "ART_156",
       "Question Text": "What is a painting of a person called?",
       "Option A": "Figure",
       "Option B": "Portrait",
@@ -1631,7 +1561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_164",
+      "Question ID": "ART_157",
       "Question Text": "Who painted 'Olympia'?",
       "Option A": "Pierre-Auguste Renoir",
       "Option B": "Édouard Manet",
@@ -1641,7 +1571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_165",
+      "Question ID": "ART_158",
       "Question Text": "Who painted 'The Blue Boy'?",
       "Option A": "Joshua Reynolds",
       "Option B": "Thomas Gainsborough",
@@ -1651,7 +1581,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_166",
+      "Question ID": "ART_159",
       "Question Text": "Who is known for mother-child paintings?",
       "Option A": "Berthe Morisot",
       "Option B": "Mary Cassatt",
@@ -1661,7 +1591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_167",
+      "Question ID": "ART_160",
       "Question Text": "What uses carved wooden blocks for printing?",
       "Option A": "Lithography",
       "Option B": "Woodcut",
@@ -1671,7 +1601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_168",
+      "Question ID": "ART_161",
       "Question Text": "Who painted 'Burial of Count Orgaz'?",
       "Option A": "Diego Velázquez",
       "Option B": "El Greco",
@@ -1681,7 +1611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_169",
+      "Question ID": "ART_162",
       "Question Text": "Who is known for colorful abstract works?",
       "Option A": "Paul Klee",
       "Option B": "Wassily Kandinsky",
@@ -1691,7 +1621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_170",
+      "Question ID": "ART_163",
       "Question Text": "What movement is Mark Rothko associated with?",
       "Option A": "Abstract Expressionism",
       "Option B": "Color Field Painting",
@@ -1701,17 +1631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "ART_171",
-      "Question Text": "Who painted 'The Sleeping Gypsy'?",
-      "Option A": "Paul Gauguin",
-      "Option B": "Henri Rousseau",
-      "Option C": "Georges Seurat",
-      "Option D": "Paul Cézanne",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "ART_172",
+      "Question ID": "ART_164",
       "Question Text": "Who created 'The Bride Stripped Bare'?",
       "Option A": "Salvador Dalí",
       "Option B": "Marcel Duchamp",

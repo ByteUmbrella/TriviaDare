@@ -20,7 +20,7 @@ import {
   Image,
 } from 'react-native';
 import {
-  TRIVIA_PACKS,
+  getDynamicTriviaPacks,
   checkPackAvailability,
   getPackStatistics,
   getFeaturedPacks,
@@ -28,6 +28,7 @@ import {
   shouldShowPack,
   isPackComingSoon,
 } from '../Context/triviaPacks';
+import packService from '../Services/PackService';
 import { Ionicons } from '@expo/vector-icons';
 import { Asset } from 'expo-asset';
 import { useFirebase } from '../Context/multiplayer/FirebaseContext';
@@ -35,11 +36,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { Audio } from '../config/AudioPlayer';
 import { useSettings } from '../Context/Settings';
 import { achievementTracker } from '../Context/AchievementTracker';
-import revenueCatManager, {
-  PRODUCT_IDS,
-  PACK_TO_PRODUCT_MAP,
-  DARES_TO_PRODUCT_MAP,
-} from '../Context/RevenueCatManager';
+import revenueCatManager, { PRODUCT_IDS } from '../Context/RevenueCatManager';
 
 const ARCADE = {
   bgDeep: '#12082E',
@@ -70,19 +67,20 @@ const CATEGORY_FILTERS = [
   { key: 'Coming Soon', label: '🔮 Soon' },
 ];
 
-const resolveVisiblePacksAndComingSoon = async () => {
+const resolveVisiblePacksAndComingSoon = async (userUnlockedPacks = []) => {
+  const dynamicPacks = await getDynamicTriviaPacks();
   const basicPacks = [];
   const premiumPacks = [];
   const comingSoonSet = new Set();
 
-  for (const pack of TRIVIA_PACKS.Basic) {
-    if (await shouldShowPack(pack.id)) {
+  for (const pack of dynamicPacks.Basic) {
+    if (await shouldShowPack(pack.id, userUnlockedPacks)) {
       basicPacks.push(pack);
     }
   }
 
-  for (const pack of TRIVIA_PACKS.Premium) {
-    if (await shouldShowPack(pack.id)) {
+  for (const pack of dynamicPacks.Premium) {
+    if (await shouldShowPack(pack.id, userUnlockedPacks)) {
       premiumPacks.push(pack);
       if (await isPackComingSoon(pack.id)) {
         comingSoonSet.add(pack.id);
@@ -96,10 +94,10 @@ const resolveVisiblePacksAndComingSoon = async () => {
   };
 };
 
-const evaluatePackEntry = async (pack, comingSoonSet) => {
+const evaluatePackEntry = async (pack, comingSoonSet, userUnlockedPacks = []) => {
   try {
-    const result = await checkPackAvailability(pack);
-    const isUnlocked = await revenueCatManager.isPackPurchased(pack.id);
+    const result = await checkPackAvailability(pack, userUnlockedPacks);
+    const isUnlocked = await revenueCatManager.hasAccess(pack.id, userUnlockedPacks);
     return {
       id: pack.id,
       result: {
@@ -179,7 +177,7 @@ const PurchaseDialog = ({ visible, product, onClose, onConfirm }) => {
                 <Text style={styles.benefitText}>
                   {product.id === 'everything_bundle'
                     ? 'Permanent access to ALL current + future packs'
-                    : 'Permanent access to this pack'}
+                    : 'Permanent access to this pack on your account'}
                 </Text>
               </View>
               <View style={styles.benefit}>
@@ -188,7 +186,7 @@ const PurchaseDialog = ({ visible, product, onClose, onConfirm }) => {
               </View>
               <View style={styles.benefit}>
                 <Ionicons name="checkmark-circle" size={18} color={ARCADE.mint} />
-                <Text style={styles.benefitText}>Available on all your devices</Text>
+                <Text style={styles.benefitText}>Synced across all your signed-in devices</Text>
               </View>
               {product.id === 'everything_bundle' && (
                 <View style={styles.benefit}>
@@ -253,6 +251,11 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
   const [comingSoonPacks, setComingSoonPacks] = useState(() => new Set());
 
   const firebase = useFirebase();
+  const user = firebase?.user;
+  const isAuthenticated = Boolean(firebase?.isAuthenticated);
+  const unlockedPacks = firebase?.unlockedPacks || [];
+  const grantUnlockedPack = firebase?.grantUnlockedPack;
+
   const isDevMode = Boolean(firebase?.isDevMode);
   const isSimulatorDev = Platform.OS === 'ios' && __DEV__;
 
@@ -292,12 +295,8 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
 
   useEffect(() => {
     return () => {
-      if (toastTimerRef.current) {
-        clearTimeout(toastTimerRef.current);
-      }
-      if (longPressTimer.current) {
-        clearTimeout(longPressTimer.current);
-      }
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      if (longPressTimer.current) clearTimeout(longPressTimer.current);
     };
   }, []);
 
@@ -326,67 +325,74 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
     return counts;
   }, [comingSoonPacks, visiblePacks.Premium]);
 
-  const loadPackStats = useCallback(async () => {
-    setLoading(true);
-    const stats = {};
+  const loadPackStats = useCallback(
+    async (syncRemote = false) => {
+      setLoading(true);
+      const stats = {};
 
-    try {
-      const [isBetaEnabled, featured] = await Promise.all([
-        isBetaMode(),
-        getFeaturedPacks(),
-      ]);
-      setBetaModeState(isBetaEnabled);
-      setFeaturedPackIds(featured);
-
-      if (!revenueCatManager.isInitialized) {
-        await revenueCatManager.initialize();
-      }
-
-      const [bundlePurchased, subStatus, resolved] = await Promise.all([
-        revenueCatManager.isPurchased(PRODUCT_IDS.EVERYTHING_BUNDLE),
-        revenueCatManager.getSubscriptionStatus(),
-        resolveVisiblePacksAndComingSoon(),
-      ]);
-
-      setSubscriptionStatus(subStatus);
-      setVisiblePacks(resolved.visible);
-      setComingSoonPacks(resolved.comingSoonSet);
-
-      const allVisiblePacks = [...resolved.visible.Basic, ...resolved.visible.Premium];
-      const batchSize = Platform.OS === 'android' ? 5 : allVisiblePacks.length || 1;
-
-      for (let i = 0; i < allVisiblePacks.length; i += batchSize) {
-        const batch = allVisiblePacks.slice(i, i + batchSize);
-        const batchResults = await Promise.all(
-          batch.map((pack) => evaluatePackEntry(pack, resolved.comingSoonSet))
-        );
-        for (const { id, result } of batchResults) {
-          stats[id] = result;
+      try {
+        if (syncRemote) {
+          await packService.syncManifest().catch(() => {});
         }
-      }
 
-      stats[PRODUCT_IDS.EVERYTHING_BUNDLE] = {
-        purchased: bundlePurchased,
-        isAvailable: true,
-        stats: { total: 0 },
-      };
-    } catch (error) {
-      Alert.alert('Error', 'Failed to load pack statistics. Please try again.');
-    } finally {
-      setPackStats(stats);
-      setLoading(false);
-    }
-  }, []);
+        const [isBetaEnabled, featured] = await Promise.all([
+          isBetaMode(),
+          getFeaturedPacks(),
+        ]);
+        setBetaModeState(isBetaEnabled);
+        setFeaturedPackIds(featured);
+
+        if (!revenueCatManager.isInitialized) {
+          await revenueCatManager.initialize(user && !user.isAnonymous ? user.uid : null);
+        }
+
+        const [bundlePurchased, subStatus, resolved] = await Promise.all([
+          revenueCatManager.isPurchased(PRODUCT_IDS.EVERYTHING_BUNDLE),
+          revenueCatManager.getSubscriptionStatus(),
+          resolveVisiblePacksAndComingSoon(unlockedPacks),
+        ]);
+
+        setSubscriptionStatus(subStatus);
+        setVisiblePacks(resolved.visible);
+        setComingSoonPacks(resolved.comingSoonSet);
+
+        const allVisiblePacks = [...resolved.visible.Basic, ...resolved.visible.Premium];
+        const batchSize = Platform.OS === 'android' ? 5 : allVisiblePacks.length || 1;
+
+        for (let i = 0; i < allVisiblePacks.length; i += batchSize) {
+          const batch = allVisiblePacks.slice(i, i + batchSize);
+          const batchResults = await Promise.all(
+            batch.map((pack) => evaluatePackEntry(pack, resolved.comingSoonSet, unlockedPacks))
+          );
+          for (const { id, result } of batchResults) {
+            stats[id] = result;
+          }
+        }
+
+        stats[PRODUCT_IDS.EVERYTHING_BUNDLE] = {
+          purchased: bundlePurchased,
+          isAvailable: true,
+          stats: { total: 0 },
+        };
+      } catch (error) {
+        Alert.alert('Error', 'Failed to load pack statistics. Please try again.');
+      } finally {
+        setPackStats(stats);
+        setLoading(false);
+      }
+    },
+    [unlockedPacks, user]
+  );
 
   useEffect(() => {
-    revenueCatManager.initialize().catch(() => {});
-    loadPackStats();
+    revenueCatManager.initialize(user && !user.isAnonymous ? user.uid : null).catch(() => {});
+    loadPackStats(true);
     Animated.timing(fadeAnim, {
       toValue: 1,
       duration: Platform.OS === 'android' ? 200 : 300,
       useNativeDriver: true,
     }).start();
-  }, [fadeAnim, loadPackStats]);
+  }, [fadeAnim, loadPackStats, user]);
 
   // Background audio lifecycle
   useEffect(() => {
@@ -409,7 +415,7 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
         } else {
           await sound.unloadAsync();
         }
-      } catch (error) {
+      } catch {
         // Ignore audio load errors in restricted environments
       }
     };
@@ -442,7 +448,7 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
             await sound.playAsync();
           }
         }
-      } catch (error) {
+      } catch {
         // Ignore audio state errors
       }
     };
@@ -450,15 +456,17 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
     handleAudioChange();
   }, [isGloballyMuted, audioVolume, getEffectiveVolume, screenId]);
 
-  // Preload pack cover assets once on mount
+  // Preload bundled pack cover assets once on mount (skips remote OTA { uri } objects)
   useEffect(() => {
     let isMounted = true;
 
     const preloadPackImages = async () => {
       setLoadingImages(true);
       try {
-        const { visible } = await resolveVisiblePacksAndComingSoon();
-        const allVisiblePacks = [...visible.Basic, ...visible.Premium];
+        const { visible } = await resolveVisiblePacksAndComingSoon(unlockedPacks);
+        const allVisiblePacks = [...visible.Basic, ...visible.Premium].filter(
+          (p) => typeof p.image === 'number'
+        );
         const batchSize = Platform.OS === 'android' ? 4 : 10;
 
         for (let i = 0; i < allVisiblePacks.length; i += batchSize) {
@@ -478,16 +486,14 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
                 } else {
                   await loadPromise;
                 }
-              } catch (error) {
+              } catch {
                 // Non-fatal asset preload miss
               }
             })
           );
         }
       } finally {
-        if (isMounted) {
-          setLoadingImages(false);
-        }
+        if (isMounted) setLoadingImages(false);
       }
     };
 
@@ -538,7 +544,7 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      await loadPackStats();
+      await loadPackStats(true);
     } finally {
       setRefreshing(false);
     }
@@ -546,21 +552,32 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
 
   const isPurchasing = useCallback((packId) => purchasingPacks.has(packId), [purchasingPacks]);
 
-  const handlePurchase = useCallback((pack) => {
-    const productId = PACK_TO_PRODUCT_MAP[pack.id] || DARES_TO_PRODUCT_MAP[pack.id];
-    if (!productId) {
-      Alert.alert('Error', 'Could not find product information for this pack.');
-      return;
-    }
+  // Works for both legacy packs and any future OTA pack via generic consumable
+  const handlePurchase = useCallback(
+    (pack) => {
+      if (!isAuthenticated || !user || user.isAnonymous) {
+        Alert.alert(
+          'Sign In Required',
+          'Sign in to your TriviaDARE account before unlocking a pack so it syncs permanently across all your devices.',
+          [
+            { text: 'Cancel', style: 'cancel' },
+            { text: 'Sign In', onPress: () => navigation.navigate('SignIn') },
+          ]
+        );
+        return;
+      }
 
-    setPendingProduct({
-      ...pack,
-      productId,
-      price: pack.defaultPrice || '$3.99',
-      storeTitle: pack.name,
-    });
-    setShowPurchaseDialog(true);
-  }, []);
+      setPendingProduct({
+        ...pack,
+        productId: PRODUCT_IDS.CONSUMABLE_TRIVIA_PACK,
+        isConsumablePack: true,
+        price: pack.defaultPrice || '$3.99',
+        storeTitle: pack.name,
+      });
+      setShowPurchaseDialog(true);
+    },
+    [isAuthenticated, navigation, user]
+  );
 
   const confirmPurchase = useCallback(async () => {
     if (!pendingProduct) return;
@@ -572,24 +589,44 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
     showToastMessage(`Starting purchase for ${product.name}...`);
 
     try {
-      await revenueCatManager.purchaseProductWithCallback(product.productId, async (result) => {
-        setPurchasingPacks((prev) => {
-          const next = new Set(prev);
-          next.delete(product.id);
-          return next;
-        });
+      if (product.isConsumablePack) {
+        await revenueCatManager.purchasePackCredit(product.id, 'trivia', {
+          uid: user?.uid,
+          grantPackCallback: grantUnlockedPack,
+          onComplete: async (result) => {
+            setPurchasingPacks((prev) => {
+              const next = new Set(prev);
+              next.delete(product.id);
+              return next;
+            });
 
-        if (result.success) {
-          showToastMessage('Purchase successful!');
-          achievementTracker.trackPackPurchase(product.id).catch(() => {});
-          setTimeout(() => {
-            loadPackStats();
-          }, 1000);
-        } else if (!result.cancelled) {
-          showToastMessage(`Purchase failed: ${result.error}`);
-        }
-      });
-    } catch (error) {
+            if (result.success) {
+              showToastMessage('Pack unlocked!');
+              achievementTracker.trackPackPurchase(product.id).catch(() => {});
+              setTimeout(() => loadPackStats(false), 600);
+            } else if (!result.cancelled) {
+              showToastMessage(`Purchase failed: ${result.error}`);
+            }
+          },
+        });
+      } else {
+        await revenueCatManager.purchaseProductWithCallback(product.productId, async (result) => {
+          setPurchasingPacks((prev) => {
+            const next = new Set(prev);
+            next.delete(product.id);
+            return next;
+          });
+
+          if (result.success) {
+            showToastMessage('Purchase successful!');
+            achievementTracker.trackPackPurchase(product.id).catch(() => {});
+            setTimeout(() => loadPackStats(false), 1000);
+          } else if (!result.cancelled) {
+            showToastMessage(`Purchase failed: ${result.error}`);
+          }
+        });
+      }
+    } catch {
       setPurchasingPacks((prev) => {
         const next = new Set(prev);
         next.delete(product.id);
@@ -597,7 +634,7 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
       });
       showToastMessage('Failed to start purchase. Please try again.');
     }
-  }, [loadPackStats, pendingProduct, showToastMessage]);
+  }, [grantUnlockedPack, loadPackStats, pendingProduct, showToastMessage, user?.uid]);
 
   const handleSubscriptionPurchaseFromDialog = useCallback(async () => {
     try {
@@ -610,7 +647,7 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
         (result) => {
           setIsLoadingSubscription(false);
           if (result.success) {
-            loadPackStats();
+            loadPackStats(false);
             showToastMessage('Subscription activated successfully!');
           } else if (!result.cancelled) {
             showToastMessage(`Subscription failed: ${result.error}`);
@@ -618,10 +655,8 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
         }
       );
 
-      if (!success) {
-        setIsLoadingSubscription(false);
-      }
-    } catch (error) {
+      if (!success) setIsLoadingSubscription(false);
+    } catch {
       setIsLoadingSubscription(false);
       showToastMessage('Subscription failed. Please try again.');
     }
@@ -632,6 +667,7 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
       id: 'everything_bundle',
       name: 'Everything Bundle',
       productId: PRODUCT_IDS.EVERYTHING_BUNDLE,
+      isConsumablePack: false,
       price: '$49.99',
       storeTitle: 'Everything Bundle',
       description: 'All Premium Packs + Future Updates',
@@ -647,13 +683,16 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
         navigation.navigate('LobbyScreen', {
           selectedPack: pack.id,
           packName: pack.displayName || pack.name,
+          packVersion: pack.version || 1,
           fromPackSelection: true,
           _timestamp: Date.now(),
         });
       } else {
         navigation.navigate('LobbyScreen', {
           selectedPack: pack.name,
+          packId: pack.id,
           packName: pack.displayName || pack.name,
+          packVersion: pack.version || 1,
           backgroundMusic: backgroundMusicRef.current,
         });
       }
@@ -677,10 +716,9 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
         return;
       }
 
-      const isPremium = TRIVIA_PACKS.Premium.some((p) => p.id === pack.id);
-      const isUnlocked = await revenueCatManager.isPackPurchased(pack.id);
-      const shouldShowValueProp =
-        isPremium && !isUnlocked && !betaMode && (!isDevMode || isSimulatorDev);
+      const isPremium = pack.tier === 'Premium' || pack.isPaid === true;
+      const isUnlocked = await revenueCatManager.hasAccess(pack.id, unlockedPacks);
+      const shouldShowValueProp = isPremium && !isUnlocked && !betaMode && !isDevMode;
 
       if (shouldShowValueProp) {
         Alert.alert(
@@ -688,36 +726,9 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
           `Choose how you'd like to access this premium content:\n\nThis Pack Only: $3.99 (yours forever)\nEverything Bundle: $49.99 (all current + future packs forever)\nMonthly Access: $4.99/month (all packs while subscribed)`,
           [
             { text: 'Not Now', style: 'cancel' },
-            {
-              text: 'Buy Pack ($3.99)',
-              onPress: () => {
-                if (isSimulatorDev) {
-                  Alert.alert('Development Mode', 'IAP not available in simulator.');
-                } else {
-                  handlePurchase(pack);
-                }
-              },
-            },
-            {
-              text: 'Everything Bundle',
-              onPress: () => {
-                if (isSimulatorDev) {
-                  Alert.alert('Development Mode', 'IAP not available in simulator.');
-                } else {
-                  handleEverythingBundlePurchase();
-                }
-              },
-            },
-            {
-              text: 'Subscribe',
-              onPress: () => {
-                if (isSimulatorDev) {
-                  Alert.alert('Development Mode', 'IAP not available in simulator.');
-                } else {
-                  handleSubscriptionPurchaseFromDialog();
-                }
-              },
-            },
+            { text: 'Buy Pack ($3.99)', onPress: () => handlePurchase(pack) },
+            { text: 'Everything Bundle', onPress: handleEverythingBundlePurchase },
+            { text: 'Subscribe', onPress: handleSubscriptionPurchaseFromDialog },
           ]
         );
         return;
@@ -749,10 +760,13 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
             if (firebase?.currentRoom) {
               firebase
                 .updateGameState({
+                  packId: pack.id,
+                  packVersion: pack.version || 1,
                   gameData: {
                     ...firebase.gameState?.gameData,
                     packName: pack.name,
                     packId: pack.id,
+                    packVersion: pack.version || 1,
                     packDisplayName: pack.displayName || pack.name,
                   },
                 })
@@ -777,12 +791,13 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
               players,
               gameMode,
               packId: pack.id,
+              packVersion: pack.version || 1,
               navigationConfig,
               backgroundMusic: backgroundMusicRef.current,
             });
           }
         });
-      } catch (error) {
+      } catch {
         Alert.alert('Error', 'Failed to load pack. Please try again.');
       }
     },
@@ -797,11 +812,11 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
       handleSubscriptionPurchaseFromDialog,
       isDevMode,
       isMultiplayerFlow,
-      isSimulatorDev,
       navigateToLobbyWithPack,
       navigation,
       packStats,
       players,
+      unlockedPacks,
     ]
   );
 
@@ -824,9 +839,9 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
 
   const showPackDetail = useCallback(
     async (pack) => {
-      const isUnlocked = await revenueCatManager.isPackPurchased(pack.id);
+      const isUnlocked = await revenueCatManager.hasAccess(pack.id, unlockedPacks);
       const isComingSoon = comingSoonPacks.has(pack.id) || pack.enabled === false;
-      const isPremium = TRIVIA_PACKS.Premium.some((p) => p.id === pack.id);
+      const isPremium = pack.tier === 'Premium' || pack.isPaid === true;
 
       if (isPremium && !isUnlocked) {
         setUserInteractionCount((prev) => {
@@ -845,12 +860,10 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
       setSelectedDetailPack({ ...pack, isUnlocked, isComingSoon });
       setPackDetailVisible(true);
     },
-    [comingSoonPacks, packStats, subscriptionStatus.isActive]
+    [comingSoonPacks, packStats, subscriptionStatus.isActive, unlockedPacks]
   );
 
-  const closePackDetail = useCallback(() => {
-    setPackDetailVisible(false);
-  }, []);
+  const closePackDetail = useCallback(() => setPackDetailVisible(false), []);
 
   const handleTabChange = useCallback(
     (tab) => {
@@ -968,7 +981,6 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
   const renderValueComparison = useCallback(() => {
     const hasAnyPurchase =
       hasFullAccess || Object.values(packStats).some((stat) => stat.purchased);
-
     if (hasAnyPurchase) return null;
 
     return (
@@ -1111,16 +1123,10 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
             <View style={styles.overlay} />
             <View style={styles.textGradient} />
 
-            {/* Top-left signal: Category or Featured star */}
             {item.category ? (
               <View style={styles.categoryBadge}>
                 {isFeatured && (
-                  <Ionicons
-                    name="star"
-                    size={10}
-                    color={ARCADE.gold}
-                    style={{ marginRight: 3 }}
-                  />
+                  <Ionicons name="star" size={10} color={ARCADE.gold} style={{ marginRight: 3 }} />
                 )}
                 <Text style={styles.categoryBadgeText}>{item.category}</Text>
               </View>
@@ -1130,7 +1136,6 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
               </View>
             ) : null}
 
-            {/* Top-right single state badge: Owned / Coming Soon / Price / Error */}
             {hasErrors && !isDevMode ? (
               <View style={styles.errorIndicator}>
                 <Ionicons name="warning" size={18} color={ARCADE.magenta} />
@@ -1503,7 +1508,7 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
           {isDevMode && isSimulatorDev && (
             <View style={styles.devModeContainer}>
               <Text style={styles.devModeContainerText}>
-                Dev Mode (Simulator - IAP Disabled)
+                Dev Mode (Mock Purchases Active)
               </Text>
               <TouchableOpacity
                 style={styles.devModeButton}
@@ -1681,9 +1686,7 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
                             <View style={styles.detailComingSoonBadge}>
                               <Text style={styles.detailStatusBadgeText}>COMING SOON</Text>
                             </View>
-                          ) : TRIVIA_PACKS.Premium.some(
-                              (p) => p.id === selectedDetailPack.id
-                            ) &&
+                          ) : (selectedDetailPack.tier === 'Premium' || selectedDetailPack.isPaid) &&
                             !betaMode &&
                             !isDevMode ? (
                             <View style={styles.packDetailPrice}>
@@ -1715,7 +1718,7 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
                           <Text style={styles.comingSoonButtonText}>Get Everything Bundle</Text>
                           <Ionicons name="gift" size={22} color={ARCADE.bgDeep} />
                         </TouchableOpacity>
-                      ) : TRIVIA_PACKS.Premium.some((p) => p.id === selectedDetailPack.id) &&
+                      ) : (selectedDetailPack.tier === 'Premium' || selectedDetailPack.isPaid) &&
                         !selectedDetailPack.isUnlocked &&
                         !betaMode &&
                         !isDevMode ? (
@@ -1808,9 +1811,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
     textAlign: 'center',
   },
-  content: {
-    flex: 1,
-  },
+  content: { flex: 1 },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1834,16 +1835,8 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     elevation: 4,
   },
-  headerTitleContainer: {
-    flex: 1,
-    alignItems: 'center',
-    paddingHorizontal: 56,
-  },
-  twoToneTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  headerTitleContainer: { flex: 1, alignItems: 'center', paddingHorizontal: 56 },
+  twoToneTitleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   headerTitleGold: {
     fontSize: Platform.OS === 'android' ? 21 : 23,
     color: ARCADE.gold,
@@ -1894,12 +1887,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: ARCADE.mint,
   },
-  subscribedLabelText: {
-    color: ARCADE.mint,
-    fontWeight: '900',
-    fontSize: 11,
-    letterSpacing: 0.8,
-  },
+  subscribedLabelText: { color: ARCADE.mint, fontWeight: '900', fontSize: 11, letterSpacing: 0.8 },
   marqueeStrip: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -1921,9 +1909,7 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 3,
   },
-  tabContainerWrapper: {
-    marginBottom: 10,
-  },
+  tabContainerWrapper: { marginBottom: 10 },
   tabContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -1956,12 +1942,8 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: 0.4,
   },
-  activeBasicTabText: {
-    color: ARCADE.cyan,
-  },
-  activePremiumTabText: {
-    color: ARCADE.gold,
-  },
+  activeBasicTabText: { color: ARCADE.cyan },
+  activePremiumTabText: { color: ARCADE.gold },
   basicTabIndicator: {
     position: 'absolute',
     bottom: 2,
@@ -1989,12 +1971,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: ARCADE.gold,
   },
-  newBadgeText: {
-    color: ARCADE.textPrimary,
-    fontSize: 9,
-    fontWeight: '900',
-    letterSpacing: 0.5,
-  },
+  newBadgeText: { color: ARCADE.textPrimary, fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2006,20 +1983,9 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: 'rgba(0, 229, 255, 0.42)',
   },
-  searchInput: {
-    flex: 1,
-    color: ARCADE.textPrimary,
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  premiumHeaderBlock: {
-    marginBottom: 8,
-  },
-  compactUpsellBar: {
-    flexDirection: 'row',
-    gap: 10,
-    marginBottom: 12,
-  },
+  searchInput: { flex: 1, color: ARCADE.textPrimary, fontSize: 15, fontWeight: '600' },
+  premiumHeaderBlock: { marginBottom: 8 },
+  compactUpsellBar: { flexDirection: 'row', gap: 10, marginBottom: 12 },
   compactUpsellPill: {
     flex: 1,
     flexDirection: 'row',
@@ -2030,26 +1996,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     borderRadius: 12,
   },
-  compactBundlePill: {
-    backgroundColor: ARCADE.gold,
-  },
-  compactBundlePillText: {
-    color: ARCADE.bgDeep,
-    fontSize: 12.5,
-    fontWeight: '900',
-    letterSpacing: 0.3,
-  },
-  compactVipPill: {
-    backgroundColor: ARCADE.bgElevated,
-    borderWidth: 1.5,
-    borderColor: ARCADE.cyan,
-  },
-  compactVipPillText: {
-    color: ARCADE.cyan,
-    fontSize: 12.5,
-    fontWeight: '900',
-    letterSpacing: 0.3,
-  },
+  compactBundlePill: { backgroundColor: ARCADE.gold },
+  compactBundlePillText: { color: ARCADE.bgDeep, fontSize: 12.5, fontWeight: '900', letterSpacing: 0.3 },
+  compactVipPill: { backgroundColor: ARCADE.bgElevated, borderWidth: 1.5, borderColor: ARCADE.cyan },
+  compactVipPillText: { color: ARCADE.cyan, fontSize: 12.5, fontWeight: '900', letterSpacing: 0.3 },
   featuredSection: {
     marginBottom: 12,
     backgroundColor: 'rgba(27, 13, 66, 0.78)',
@@ -2066,20 +2016,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
     paddingVertical: 6,
   },
-  featuredTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  featuredTitle: {
-    color: ARCADE.gold,
-    fontSize: 13.5,
-    fontWeight: '900',
-    letterSpacing: 1.1,
-  },
-  featuredScrollContent: {
-    paddingTop: 4,
-    paddingBottom: 6,
-  },
+  featuredTitleRow: { flexDirection: 'row', alignItems: 'center' },
+  featuredTitle: { color: ARCADE.gold, fontSize: 13.5, fontWeight: '900', letterSpacing: 1.1 },
+  featuredScrollContent: { paddingTop: 4, paddingBottom: 6 },
   compactFeaturedPack: {
     height: 92,
     marginRight: 10,
@@ -2088,18 +2027,9 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: ARCADE.gold,
   },
-  compactFeaturedPackOwned: {
-    borderColor: ARCADE.mint,
-  },
-  compactFeaturedPackImage: {
-    width: '100%',
-    height: '100%',
-    justifyContent: 'flex-end',
-  },
-  compactFeaturedPackOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(18, 8, 46, 0.22)',
-  },
+  compactFeaturedPackOwned: { borderColor: ARCADE.mint },
+  compactFeaturedPackImage: { width: '100%', height: '100%', justifyContent: 'flex-end' },
+  compactFeaturedPackOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(18, 8, 46, 0.22)' },
   compactFeaturedStar: {
     position: 'absolute',
     top: 7,
@@ -2117,11 +2047,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 2,
   },
-  compactFeaturedPriceText: {
-    color: ARCADE.bgDeep,
-    fontSize: 10,
-    fontWeight: '900',
-  },
+  compactFeaturedPriceText: { color: ARCADE.bgDeep, fontSize: 10, fontWeight: '900' },
   compactFeaturedTextContainer: {
     position: 'absolute',
     bottom: 0,
@@ -2131,16 +2057,8 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     backgroundColor: 'rgba(18, 8, 46, 0.9)',
   },
-  compactFeaturedPackName: {
-    color: ARCADE.textPrimary,
-    fontSize: 13.5,
-    fontWeight: '800',
-  },
-  compactFeaturedPackQuestions: {
-    color: ARCADE.mint,
-    fontSize: 10.5,
-    fontWeight: '800',
-  },
+  compactFeaturedPackName: { color: ARCADE.textPrimary, fontSize: 13.5, fontWeight: '800' },
+  compactFeaturedPackQuestions: { color: ARCADE.mint, fontSize: 10.5, fontWeight: '800' },
   compactFeaturedPackPurchased: {
     position: 'absolute',
     top: 7,
@@ -2153,10 +2071,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     zIndex: 3,
   },
-  categoryChipRow: {
-    paddingBottom: 8,
-    gap: 8,
-  },
+  categoryChipRow: { paddingBottom: 8, gap: 8 },
   categoryChip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2168,42 +2083,20 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(196, 181, 253, 0.35)',
     gap: 6,
   },
-  categoryChipActive: {
-    backgroundColor: 'rgba(0, 229, 255, 0.2)',
-    borderColor: ARCADE.cyan,
-  },
-  categoryChipText: {
-    color: ARCADE.textMuted,
-    fontSize: 13,
-    fontWeight: '800',
-  },
-  categoryChipTextActive: {
-    color: ARCADE.textPrimary,
-  },
+  categoryChipActive: { backgroundColor: 'rgba(0, 229, 255, 0.2)', borderColor: ARCADE.cyan },
+  categoryChipText: { color: ARCADE.textMuted, fontSize: 13, fontWeight: '800' },
+  categoryChipTextActive: { color: ARCADE.textPrimary },
   categoryChipCount: {
     backgroundColor: ARCADE.bgElevated,
     borderRadius: 999,
     paddingHorizontal: 6,
     paddingVertical: 1,
   },
-  categoryChipCountActive: {
-    backgroundColor: ARCADE.cyan,
-  },
-  categoryChipCountText: {
-    color: ARCADE.textMuted,
-    fontSize: 11,
-    fontWeight: '900',
-  },
-  categoryChipCountTextActive: {
-    color: ARCADE.bgDeep,
-  },
-  gridRow: {
-    justifyContent: 'space-between',
-    marginBottom: 12,
-  },
-  listContent: {
-    paddingBottom: Platform.OS === 'android' ? 40 : 20,
-  },
+  categoryChipCountActive: { backgroundColor: ARCADE.cyan },
+  categoryChipCountText: { color: ARCADE.textMuted, fontSize: 11, fontWeight: '900' },
+  categoryChipCountTextActive: { color: ARCADE.bgDeep },
+  gridRow: { justifyContent: 'space-between', marginBottom: 12 },
+  listContent: { paddingBottom: Platform.OS === 'android' ? 40 : 20 },
   packItem: {
     borderRadius: 14,
     overflow: 'hidden',
@@ -2218,22 +2111,12 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.3,
         shadowRadius: 7,
       },
-      android: {
-        elevation: 5,
-      },
+      android: { elevation: 5 },
     }),
   },
-  disabledPack: {
-    opacity: 0.72,
-  },
-  errorPack: {
-    borderColor: ARCADE.magenta,
-    borderWidth: 2,
-  },
-  featuredPackItem: {
-    borderColor: ARCADE.gold,
-    borderWidth: 2,
-  },
+  disabledPack: { opacity: 0.72 },
+  errorPack: { borderColor: ARCADE.magenta, borderWidth: 2 },
+  featuredPackItem: { borderColor: ARCADE.gold, borderWidth: 2 },
   purchasedPackItem: {
     borderColor: ARCADE.mint,
     borderWidth: 2,
@@ -2243,19 +2126,9 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 6,
   },
-  comingSoonPackItem: {
-    borderColor: ARCADE.amber,
-    borderWidth: 1.5,
-  },
-  imageBackground: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-  },
-  overlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(18, 8, 46, 0.16)',
-  },
+  comingSoonPackItem: { borderColor: ARCADE.amber, borderWidth: 1.5 },
+  imageBackground: { flex: 1, justifyContent: 'flex-end', alignItems: 'center' },
+  overlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(18, 8, 46, 0.16)' },
   textGradient: {
     position: 'absolute',
     bottom: 0,
@@ -2288,12 +2161,7 @@ const styles = StyleSheet.create({
     textShadowRadius: 3,
     includeFontPadding: false,
   },
-  questionCountText: {
-    color: ARCADE.mint,
-    fontSize: 10.5,
-    fontWeight: '800',
-    marginTop: 2,
-  },
+  questionCountText: { color: ARCADE.mint, fontSize: 10.5, fontWeight: '800', marginTop: 2 },
   purchasedCheckmark: {
     position: 'absolute',
     top: 8,
@@ -2316,12 +2184,7 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     zIndex: 3,
   },
-  comingSoonText: {
-    color: ARCADE.bgDeep,
-    fontSize: 9.5,
-    fontWeight: '900',
-    letterSpacing: 0.4,
-  },
+  comingSoonText: { color: ARCADE.bgDeep, fontSize: 9.5, fontWeight: '900', letterSpacing: 0.4 },
   errorIndicator: {
     position: 'absolute',
     top: 8,
@@ -2345,12 +2208,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(0, 229, 255, 0.7)',
     zIndex: 2,
   },
-  categoryBadgeText: {
-    color: ARCADE.cyan,
-    fontSize: 10,
-    fontWeight: '800',
-    letterSpacing: 0.3,
-  },
+  categoryBadgeText: { color: ARCADE.cyan, fontSize: 10, fontWeight: '800', letterSpacing: 0.3 },
   featuredStarIndicator: {
     position: 'absolute',
     top: 8,
@@ -2372,11 +2230,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     zIndex: 3,
   },
-  priceTagText: {
-    color: ARCADE.bgDeep,
-    fontWeight: '900',
-    fontSize: 12,
-  },
+  priceTagText: { color: ARCADE.bgDeep, fontWeight: '900', fontSize: 12 },
   purchasingOverlay: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: 'rgba(18, 8, 46, 0.84)',
@@ -2397,39 +2251,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 18,
   },
-  loadMoreText: {
-    color: ARCADE.cyan,
-    marginLeft: 10,
-    fontSize: 14.5,
-    fontWeight: '700',
-  },
-  noResultsContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
-    marginTop: 32,
-  },
-  noResultsText: {
-    color: ARCADE.gold,
-    fontSize: 19,
-    fontWeight: '900',
-    marginTop: 10,
-  },
-  noResultsSubText: {
-    color: ARCADE.textMuted,
-    fontSize: 14.5,
-    marginTop: 4,
-    textAlign: 'center',
-  },
-  endOfListContainer: {
-    padding: 16,
-    alignItems: 'center',
-  },
-  endOfListText: {
-    color: ARCADE.textMuted,
-    fontSize: 13,
-    fontWeight: '600',
-  },
+  loadMoreText: { color: ARCADE.cyan, marginLeft: 10, fontSize: 14.5, fontWeight: '700' },
+  noResultsContainer: { justifyContent: 'center', alignItems: 'center', padding: 24, marginTop: 32 },
+  noResultsText: { color: ARCADE.gold, fontSize: 19, fontWeight: '900', marginTop: 10 },
+  noResultsSubText: { color: ARCADE.textMuted, fontSize: 14.5, marginTop: 4, textAlign: 'center' },
+  endOfListContainer: { padding: 16, alignItems: 'center' },
+  endOfListText: { color: ARCADE.textMuted, fontSize: 13, fontWeight: '600' },
   toastContainer: {
     position: 'absolute',
     top: 104,
@@ -2466,12 +2293,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  devModeContainerText: {
-    color: ARCADE.amber,
-    fontSize: 11.5,
-    fontWeight: '800',
-    flex: 1,
-  },
+  devModeContainerText: { color: ARCADE.amber, fontSize: 11.5, fontWeight: '800', flex: 1 },
   devModeButton: {
     backgroundColor: ARCADE.bgSurface,
     paddingHorizontal: 9,
@@ -2480,11 +2302,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: ARCADE.amber,
   },
-  devModeButtonText: {
-    color: ARCADE.textPrimary,
-    fontSize: 11,
-    fontWeight: '700',
-  },
+  devModeButtonText: { color: ARCADE.textPrimary, fontSize: 11, fontWeight: '700' },
   modalBackground: {
     flex: 1,
     backgroundColor: 'rgba(10, 4, 28, 0.85)',
@@ -2506,9 +2324,7 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.35,
         shadowRadius: 14,
       },
-      android: {
-        elevation: 12,
-      },
+      android: { elevation: 12 },
     }),
   },
   packDetailHeader: {
@@ -2534,35 +2350,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  detailBadgeLeftGroup: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
+  detailBadgeLeftGroup: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   detailPurchasedBadge: {
     backgroundColor: ARCADE.mint,
     paddingHorizontal: 9,
     paddingVertical: 4,
     borderRadius: 8,
   },
-  detailOwnedBadgeText: {
-    color: ARCADE.bgDeep,
-    fontSize: 11,
-    fontWeight: '900',
-    letterSpacing: 0.5,
-  },
+  detailOwnedBadgeText: { color: ARCADE.bgDeep, fontSize: 11, fontWeight: '900', letterSpacing: 0.5 },
   detailComingSoonBadge: {
     backgroundColor: ARCADE.amber,
     paddingHorizontal: 9,
     paddingVertical: 4,
     borderRadius: 8,
   },
-  detailStatusBadgeText: {
-    color: ARCADE.bgDeep,
-    fontSize: 11,
-    fontWeight: '900',
-    letterSpacing: 0.5,
-  },
+  detailStatusBadgeText: { color: ARCADE.bgDeep, fontSize: 11, fontWeight: '900', letterSpacing: 0.5 },
   packDetailImage: {
     height: 155,
     width: '100%',
@@ -2572,10 +2374,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(0, 229, 255, 0.4)',
   },
-  packDetailOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(18, 8, 46, 0.25)',
-  },
+  packDetailOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(18, 8, 46, 0.25)' },
   packDetailCategory: {
     backgroundColor: 'rgba(18, 8, 46, 0.88)',
     paddingHorizontal: 10,
@@ -2584,35 +2383,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: ARCADE.cyan,
   },
-  packDetailCategoryText: {
-    color: ARCADE.cyan,
-    fontSize: 11.5,
-    fontWeight: '800',
-  },
+  packDetailCategoryText: { color: ARCADE.cyan, fontSize: 11.5, fontWeight: '800' },
   packDetailPrice: {
     backgroundColor: ARCADE.gold,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 8,
   },
-  packDetailPriceText: {
-    color: ARCADE.bgDeep,
-    fontSize: 14,
-    fontWeight: '900',
-  },
-  packDetailFeatured: {
-    backgroundColor: ARCADE.gold,
-    padding: 5,
-    borderRadius: 12,
-  },
-  packDetailInfo: {
-    marginBottom: 18,
-  },
-  packDetailDescription: {
-    color: ARCADE.textPrimary,
-    fontSize: 15,
-    lineHeight: 22,
-  },
+  packDetailPriceText: { color: ARCADE.bgDeep, fontSize: 14, fontWeight: '900' },
+  packDetailFeatured: { backgroundColor: ARCADE.gold, padding: 5, borderRadius: 12 },
+  packDetailInfo: { marginBottom: 18 },
+  packDetailDescription: { color: ARCADE.textPrimary, fontSize: 15, lineHeight: 22 },
   playPackButton: {
     flexDirection: 'row',
     backgroundColor: ARCADE.mint,
@@ -2638,12 +2419,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  purchasePackButtonText: {
-    color: ARCADE.bgDeep,
-    fontSize: 17,
-    fontWeight: '900',
-    marginRight: 8,
-  },
+  purchasePackButtonText: { color: ARCADE.bgDeep, fontSize: 17, fontWeight: '900', marginRight: 8 },
   comingSoonButton: {
     flexDirection: 'row',
     backgroundColor: ARCADE.amber,
@@ -2653,12 +2429,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  comingSoonButtonText: {
-    color: ARCADE.bgDeep,
-    fontSize: 17,
-    fontWeight: '900',
-    marginRight: 8,
-  },
+  comingSoonButtonText: { color: ARCADE.bgDeep, fontSize: 17, fontWeight: '900', marginRight: 8 },
   everythingBundleContainer: {
     marginBottom: Platform.OS === 'android' ? 30 : 20,
     marginTop: 8,
@@ -2678,9 +2449,7 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.4,
         shadowRadius: 8,
       },
-      android: {
-        elevation: 6,
-      },
+      android: { elevation: 6 },
     }),
   },
   subscriptionBackground: {
@@ -2709,10 +2478,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 15,
   },
-  subscriptionTitleContainer: {
-    flex: 1,
-    paddingRight: 10,
-  },
+  subscriptionTitleContainer: { flex: 1, paddingRight: 10 },
   vipPill: {
     alignSelf: 'flex-start',
     backgroundColor: 'rgba(0, 229, 255, 0.18)',
@@ -2723,24 +2489,9 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     marginBottom: 4,
   },
-  vipPillText: {
-    color: ARCADE.cyan,
-    fontSize: 9.5,
-    fontWeight: '900',
-    letterSpacing: 0.8,
-  },
-  subscriptionTitle: {
-    color: ARCADE.textPrimary,
-    fontSize: 20,
-    fontWeight: '900',
-    letterSpacing: 0.6,
-  },
-  subscriptionSubtitle: {
-    color: ARCADE.textMuted,
-    fontSize: 12.5,
-    marginTop: 3,
-    fontWeight: '600',
-  },
+  vipPillText: { color: ARCADE.cyan, fontSize: 9.5, fontWeight: '900', letterSpacing: 0.8 },
+  subscriptionTitle: { color: ARCADE.textPrimary, fontSize: 20, fontWeight: '900', letterSpacing: 0.6 },
+  subscriptionSubtitle: { color: ARCADE.textMuted, fontSize: 12.5, marginTop: 3, fontWeight: '600' },
   subscriptionPriceContainer: {
     backgroundColor: ARCADE.bgDeep,
     paddingHorizontal: 14,
@@ -2750,17 +2501,8 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: ARCADE.cyan,
   },
-  subscriptionPrice: {
-    color: ARCADE.cyan,
-    fontSize: 20,
-    fontWeight: '900',
-  },
-  subscriptionSavings: {
-    color: ARCADE.textMuted,
-    fontSize: 11,
-    fontWeight: '700',
-    marginTop: 1,
-  },
+  subscriptionPrice: { color: ARCADE.cyan, fontSize: 20, fontWeight: '900' },
+  subscriptionSavings: { color: ARCADE.textMuted, fontSize: 11, fontWeight: '700', marginTop: 1 },
   everythingBundleButton: {
     width: '100%',
     height: 118,
@@ -2775,20 +2517,11 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.45,
         shadowRadius: 10,
       },
-      android: {
-        elevation: 8,
-      },
+      android: { elevation: 8 },
     }),
   },
-  bundleBackground: {
-    width: '100%',
-    height: '100%',
-    justifyContent: 'center',
-  },
-  bundleOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(18, 8, 46, 0.72)',
-  },
+  bundleBackground: { width: '100%', height: '100%', justifyContent: 'center' },
+  bundleOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(18, 8, 46, 0.72)' },
   bundlePurchasingOverlay: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: 'rgba(18, 8, 46, 0.85)',
@@ -2810,10 +2543,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 15,
   },
-  bundleTitleContainer: {
-    flex: 1,
-    paddingRight: 10,
-  },
+  bundleTitleContainer: { flex: 1, paddingRight: 10 },
   bestValuePill: {
     alignSelf: 'flex-start',
     backgroundColor: ARCADE.magenta,
@@ -2822,24 +2552,9 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     marginBottom: 4,
   },
-  bestValuePillText: {
-    color: ARCADE.textPrimary,
-    fontSize: 9.5,
-    fontWeight: '900',
-    letterSpacing: 0.8,
-  },
-  bundleTitle: {
-    color: ARCADE.gold,
-    fontSize: 20,
-    fontWeight: '900',
-    letterSpacing: 0.6,
-  },
-  bundleSubtitle: {
-    color: ARCADE.textPrimary,
-    fontSize: 12.5,
-    marginTop: 3,
-    fontWeight: '600',
-  },
+  bestValuePillText: { color: ARCADE.textPrimary, fontSize: 9.5, fontWeight: '900', letterSpacing: 0.8 },
+  bundleTitle: { color: ARCADE.gold, fontSize: 20, fontWeight: '900', letterSpacing: 0.6 },
+  bundleSubtitle: { color: ARCADE.textPrimary, fontSize: 12.5, marginTop: 3, fontWeight: '600' },
   bundlePriceContainer: {
     backgroundColor: ARCADE.bgDeep,
     paddingHorizontal: 14,
@@ -2849,18 +2564,8 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: ARCADE.gold,
   },
-  bundlePrice: {
-    color: ARCADE.gold,
-    fontSize: 20,
-    fontWeight: '900',
-  },
-  bundleSavings: {
-    color: ARCADE.mint,
-    fontSize: 10.5,
-    fontWeight: '900',
-    marginTop: 2,
-    letterSpacing: 0.5,
-  },
+  bundlePrice: { color: ARCADE.gold, fontSize: 20, fontWeight: '900' },
+  bundleSavings: { color: ARCADE.mint, fontSize: 10.5, fontWeight: '900', marginTop: 2, letterSpacing: 0.5 },
   everythingBundlePurchasedBar: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -2869,12 +2574,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     alignItems: 'center',
   },
-  bundlePurchasedBarText: {
-    color: ARCADE.bgDeep,
-    fontSize: 16,
-    fontWeight: '900',
-    letterSpacing: 0.6,
-  },
+  bundlePurchasedBarText: { color: ARCADE.bgDeep, fontSize: 16, fontWeight: '900', letterSpacing: 0.6 },
   dialogOverlay: {
     flex: 1,
     backgroundColor: 'rgba(10, 4, 28, 0.85)',
@@ -2901,12 +2601,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 16,
   },
-  dialogTitle: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: ARCADE.gold,
-    letterSpacing: 0.8,
-  },
+  dialogTitle: { fontSize: 18, fontWeight: '900', color: ARCADE.gold, letterSpacing: 0.8 },
   dialogCloseButton: {
     backgroundColor: ARCADE.bgElevated,
     borderRadius: 12,
@@ -2924,21 +2619,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(0, 229, 255, 0.35)',
   },
-  previewImage: {
-    width: 60,
-    height: 60,
-    borderRadius: 10,
-    marginRight: 14,
-  },
-  previewInfo: {
-    flex: 1,
-  },
-  previewName: {
-    fontSize: 17,
-    fontWeight: '900',
-    color: ARCADE.textPrimary,
-    marginBottom: 6,
-  },
+  previewImage: { width: 60, height: 60, borderRadius: 10, marginRight: 14 },
+  previewInfo: { flex: 1 },
+  previewName: { fontSize: 17, fontWeight: '900', color: ARCADE.textPrimary, marginBottom: 6 },
   previewPricePill: {
     alignSelf: 'flex-start',
     backgroundColor: ARCADE.gold,
@@ -2946,39 +2629,13 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
     borderRadius: 8,
   },
-  previewPrice: {
-    fontSize: 14,
-    color: ARCADE.bgDeep,
-    fontWeight: '900',
-  },
-  purchaseDetails: {
-    marginBottom: 18,
-  },
-  detailsTitle: {
-    fontSize: 14,
-    fontWeight: '800',
-    color: ARCADE.cyan,
-    marginBottom: 10,
-    letterSpacing: 0.4,
-  },
-  benefitsList: {
-    gap: 8,
-  },
-  benefit: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  benefitText: {
-    fontSize: 13.5,
-    color: ARCADE.textPrimary,
-    flex: 1,
-  },
-  dialogActions: {
-    flexDirection: 'row',
-    gap: 10,
-    marginBottom: 12,
-  },
+  previewPrice: { fontSize: 14, color: ARCADE.bgDeep, fontWeight: '900' },
+  purchaseDetails: { marginBottom: 18 },
+  detailsTitle: { fontSize: 14, fontWeight: '800', color: ARCADE.cyan, marginBottom: 10, letterSpacing: 0.4 },
+  benefitsList: { gap: 8 },
+  benefit: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  benefitText: { fontSize: 13.5, color: ARCADE.textPrimary, flex: 1 },
+  dialogActions: { flexDirection: 'row', gap: 10, marginBottom: 12 },
   cancelDialogButton: {
     flex: 1,
     padding: 14,
@@ -2988,10 +2645,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(196, 181, 253, 0.35)',
   },
-  cancelDialogText: {
-    fontWeight: '800',
-    color: ARCADE.textMuted,
-  },
+  cancelDialogText: { fontWeight: '800', color: ARCADE.textMuted },
   confirmButton: {
     flex: 2,
     padding: 14,
@@ -2999,16 +2653,8 @@ const styles = StyleSheet.create({
     backgroundColor: ARCADE.gold,
     alignItems: 'center',
   },
-  confirmButtonText: {
-    fontWeight: '900',
-    color: ARCADE.bgDeep,
-    fontSize: 15,
-  },
-  securityNote: {
-    fontSize: 11.5,
-    color: ARCADE.textMuted,
-    textAlign: 'center',
-  },
+  confirmButtonText: { fontWeight: '900', color: ARCADE.bgDeep, fontSize: 15 },
+  securityNote: { fontSize: 11.5, color: ARCADE.textMuted, textAlign: 'center' },
   valueComparisonCard: {
     backgroundColor: ARCADE.bgSurface,
     borderRadius: 18,
@@ -3035,32 +2681,16 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(196, 181, 253, 0.3)',
     position: 'relative',
   },
-  valueOptionPopular: {
-    borderColor: ARCADE.gold,
-    borderWidth: 2,
-    backgroundColor: ARCADE.bgElevated,
-  },
+  valueOptionPopular: { borderColor: ARCADE.gold, borderWidth: 2, backgroundColor: ARCADE.bgElevated },
   valueOptionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 4,
   },
-  valueOptionTitle: {
-    color: ARCADE.textPrimary,
-    fontSize: 15,
-    fontWeight: '800',
-  },
-  valueOptionPrice: {
-    color: ARCADE.gold,
-    fontSize: 14,
-    fontWeight: '900',
-  },
-  valueOptionDesc: {
-    color: ARCADE.textMuted,
-    fontSize: 12,
-    lineHeight: 17,
-  },
+  valueOptionTitle: { color: ARCADE.textPrimary, fontSize: 15, fontWeight: '800' },
+  valueOptionPrice: { color: ARCADE.gold, fontSize: 14, fontWeight: '900' },
+  valueOptionDesc: { color: ARCADE.textMuted, fontSize: 12, lineHeight: 17 },
   popularBadge: {
     position: 'absolute',
     top: -9,
@@ -3070,17 +2700,8 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     borderRadius: 8,
   },
-  popularBadgeText: {
-    color: ARCADE.textPrimary,
-    fontSize: 9,
-    fontWeight: '900',
-  },
-  valueComparisonClose: {
-    position: 'absolute',
-    top: 12,
-    right: 12,
-    padding: 4,
-  },
+  popularBadgeText: { color: ARCADE.textPrimary, fontSize: 9, fontWeight: '900' },
+  valueComparisonClose: { position: 'absolute', top: 12, right: 12, padding: 4 },
 });
 
 export default TriviaPackSelectionScreen;

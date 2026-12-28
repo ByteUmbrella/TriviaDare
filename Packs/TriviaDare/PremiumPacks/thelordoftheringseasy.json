@@ -403,10 +403,10 @@
     {
       "Question ID": "THELORDOFTHERINGS_41",
       "Question Text": "In The Hobbit: The Battle of the Five Armies, What Age Is Bilbo Turning In The Final Scene?",
-      "Option A": 109,
-      "Option B": 110,
-      "Option C": 111,
-      "Option D": 112,
+      "Option A": "109",
+      "Option B": "110",
+      "Option C": "111",
+      "Option D": "112",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -1003,10 +1003,10 @@
     {
       "Question ID": "THELORDOFTHERINGS_101",
       "Question Text": "In The Hobbit: An Unexpected Journey, How Old Is Bilbo When He Begins Writing His Adventure Story?",
-      "Option A": 111,
-      "Option B": 110,
-      "Option C": 112,
-      "Option D": 113,
+      "Option A": "111",
+      "Option B": "110",
+      "Option C": "112",
+      "Option D": "113",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
@@ -1043,20 +1043,20 @@
     {
       "Question ID": "THELORDOFTHERINGS_105",
       "Question Text": "In The Hobbit: An Unexpected Journey, How Old Is Bilbo When Gandalf Visits Him?",
-      "Option A": 45,
-      "Option B": 48,
-      "Option C": 50,
-      "Option D": 52,
+      "Option A": "45",
+      "Option B": "48",
+      "Option C": "50",
+      "Option D": "52",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "THELORDOFTHERINGS_106",
       "Question Text": "In The Hobbit: An Unexpected Journey, How Many Dwarves Come To Bilbo's House?",
-      "Option A": 11,
-      "Option B": 12,
-      "Option C": 13,
-      "Option D": 14,
+      "Option A": "11",
+      "Option B": "12",
+      "Option C": "13",
+      "Option D": "14",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -2353,10 +2353,10 @@
     {
       "Question ID": "THELORDOFTHERINGS_236",
       "Question Text": "In TLOTR: Return of the King, How Many Riders Does Théoden Gather At Dunharrow?",
-      "Option A": 5000,
-      "Option B": 6000,
-      "Option C": 7000,
-      "Option D": 8000,
+      "Option A": "5000",
+      "Option B": "6000",
+      "Option C": "7000",
+      "Option D": "8000",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
@@ -2977,7 +2977,7 @@
       "Option B": "Sauron",
       "Option C": "Dark Magic",
       "Option D": "Grima Wormtongue",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
@@ -3043,10 +3043,10 @@
     {
       "Question ID": "THELORDOFTHERINGS_305",
       "Question Text": "In TLOTR: The Two Towers, How Many Riders Does Gandalf Promise To Return With?",
-      "Option A": 1000,
-      "Option B": 1500,
-      "Option C": 3000,
-      "Option D": 2000,
+      "Option A": "1000",
+      "Option B": "1500",
+      "Option C": "3000",
+      "Option D": "2000",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
@@ -3057,16 +3057,16 @@
       "Option B": "The Drain",
       "Option C": "The Keep",
       "Option D": "The Outer Wall",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
       "Question ID": "THELORDOFTHERINGS_307",
       "Question Text": "In TLOTR: The Two Towers, How Large Is Saruman's Army That Attacks Helm's Deep?",
-      "Option A": 10000,
-      "Option B": 8000,
-      "Option C": 12000,
-      "Option D": 15000,
+      "Option A": "10000",
+      "Option B": "8000",
+      "Option C": "12000",
+      "Option D": "15000",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
@@ -3317,7 +3317,7 @@
       "Option B": "Wyvern",
       "Option C": "Fell Beast",
       "Option D": "Winged Beast",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
@@ -3447,7 +3447,7 @@
       "Option B": "Good and Evil",
       "Option C": "Sméagol and Gollum",
       "Option D": "Past and Present",
-      "Correct Answer": "Option A",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {

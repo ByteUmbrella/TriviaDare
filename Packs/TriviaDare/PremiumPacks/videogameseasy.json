@@ -117,7 +117,7 @@
       "Option B": "EVE",
       "Option C": "Vigors",
       "Option D": "Salts",
-      "Correct Answer": "Option A",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
@@ -567,7 +567,7 @@
       "Option B": "Flynn Taggart",
       "Option C": "Samuel Hayden",
       "Option D": "Commander Keen",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
@@ -637,7 +637,7 @@
       "Option B": "2",
       "Option C": "3",
       "Option D": "4",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
@@ -1537,7 +1537,7 @@
       "Option B": "Gold",
       "Option C": "Diamond",
       "Option D": "Netherite",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
@@ -2087,7 +2087,7 @@
       "Option B": "Isshin Ashina",
       "Option C": "Owl Father",
       "Option D": "Genichiro",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
@@ -2863,10 +2863,10 @@
     {
       "Question ID": "VIDEOGAMES_287",
       "Question Text": "In which order do you need to hit some Deku Scrubs to open the first boss door in Ocarina of Time?",
-      "Option A": "Thu Jan 02 2003 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option B": "Fri Mar 01 2002 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option C": "Fri Mar 02 2001 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option D": "Sat Feb 03 2001 00:00:00 GMT-0500 (Eastern Standard Time)",
+      "Option A": "1-2-3",
+      "Option B": "3-1-2",
+      "Option C": "3-2-1",
+      "Option D": "2-3-1",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
@@ -2942,7 +2942,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_295",
-      "Question Text": "In Diablo lore this lesser evil spawned from one of the seven heads of Tathamet and was known as the Maiden of Anguish.",
+      "Question Text": "In Diablo lore this lesser evil spawned from one of the seven heads of Tathamet and was known as the Maiden of Anguish?",
       "Option A": "Andariel",
       "Option B": "Diablo",
       "Option C": "Duriel",
@@ -3113,10 +3113,10 @@
     {
       "Question ID": "VIDEOGAMES_312",
       "Question Text": "When was Garry's Mod released?",
-      "Option A": "Fri Jan 02 2004 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option B": "Tue Jun 15 2004 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option C": "Mon Aug 30 2004 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option D": "Fri Dec 24 2004 00:00:00 GMT-0500 (Eastern Standard Time)",
+      "Option A": "January 2, 2004",
+      "Option B": "June 15, 2004",
+      "Option C": "August 30, 2004",
+      "Option D": "December 24, 2004",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
@@ -3652,7 +3652,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_366",
-      "Question Text": "How long was the World Record Speed Run of Valve Software's Half-Life that was done in 2014.",
+      "Question Text": "How long was the World Record Speed Run of Valve Software's Half-Life that was done in 2014?",
       "Option A": "35 Minutes 2 Seconds",
       "Option B": "27 Minutes 51 Seconds",
       "Option C": "24 Minutes 8 Seconds",
@@ -3712,7 +3712,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_372",
-      "Question Text": "What is Pikachu's National Pok√É¬©Dex Number?",
+      "Question Text": "What is Pikachu's National Pokédex Number?",
       "Option A": "#021",
       "Option B": "#001",
       "Option C": "#025",
@@ -3742,7 +3742,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_375",
-      "Question Text": "The protagonist of the hit game Half-Life 2 is called:",
+      "Question Text": "The protagonist of the hit game Half-Life 2 is called?",
       "Option A": "Gordon Freeman",
       "Option B": "Alyx Vance",
       "Option C": "Barney Calhoun",
@@ -3823,10 +3823,10 @@
     {
       "Question ID": "VIDEOGAMES_383",
       "Question Text": "When was the Sega Genesis released in Japan?",
-      "Option A": "Mon Dec 07 1987 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option B": "Wed May 18 1988 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option C": "Sat Oct 29 1988 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option D": "Mon Jan 30 1989 00:00:00 GMT-0500 (Eastern Standard Time)",
+      "Option A": "December 7, 1987",
+      "Option B": "May 18, 1988",
+      "Option C": "October 29, 1988",
+      "Option D": "January 30, 1989",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -3862,7 +3862,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_387",
-      "Question Text": "Rocket League is a game which features..",
+      "Question Text": "Rocket League is a game which features?",
       "Option A": "Cars",
       "Option B": "Rockets",
       "Option C": "Astronauts",
@@ -4102,7 +4102,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_411",
-      "Question Text": "Why were only only 300000 copies of Uniracers were produced?",
+      "Question Text": "Why were only 300,000 copies of Uniracers produced?",
       "Option A": "The game wasn't popular",
       "Option B": "Nintendo discontinued the SNES",
       "Option C": "DMA Designs was sued by Pixar preventing more copies from being produced",
@@ -4397,7 +4397,7 @@
       "Option B": "Pokemon Silver",
       "Option C": "Pokemon Crystal",
       "Option D": "Pokemon Yellow",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
@@ -4452,7 +4452,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_446",
-      "Question Text": "Tomb Raider icon Lara Croft was originally called...",
+      "Question Text": "Tomb Raider icon Lara Croft was originally called?",
       "Option A": "Laura Cruise",
       "Option B": "Laura Cruz",
       "Option C": "Lara Cruz",
@@ -4543,10 +4543,10 @@
     {
       "Question ID": "VIDEOGAMES_455",
       "Question Text": "What was the release date of Grand Theft Auto IV?",
-      "Option A": "Tue Mar 18 2008 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option B": "Wed Apr 02 2008 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option C": "Thu May 15 2008 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option D": "Tue Apr 29 2008 00:00:00 GMT-0400 (Eastern Daylight Time)",
+      "Option A": "March 18, 2008",
+      "Option B": "April 2, 2008",
+      "Option C": "May 15, 2008",
+      "Option D": "April 29, 2008",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
@@ -4633,10 +4633,10 @@
     {
       "Question ID": "VIDEOGAMES_464",
       "Question Text": "When was the Valve Corporation founded?",
-      "Option A": "Sat Aug 24 1996 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option B": "Tue Sep 30 1997 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option C": "Mon May 15 1995 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option D": "Sat Oct 10 1998 00:00:00 GMT-0400 (Eastern Daylight Time)",
+      "Option A": "August 24, 1996",
+      "Option B": "September 30, 1997",
+      "Option C": "May 15, 1995",
+      "Option D": "October 10, 1998",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
@@ -4694,7 +4694,7 @@
       "Question ID": "VIDEOGAMES_470",
       "Question Text": "Who composed the soundtrack for the game VVVVVV?",
       "Option A": "Terry Cavanagh",
-      "Option B": "Magnus P√É¬•lsson",
+      "Option B": "Magnus Pålsson",
       "Option C": "Chipzel",
       "Option D": "Danny Baranowsky",
       "Correct Answer": "Option B",
@@ -4717,7 +4717,7 @@
       "Option B": "Game Boy Pocket",
       "Option C": "Game Boy Light",
       "Option D": "Game Boy Advance",
-      "Correct Answer": "Option A",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
@@ -5063,7 +5063,7 @@
     {
       "Question ID": "VIDEOGAMES_507",
       "Question Text": "In Call Of Duty: Black Ops II who is the main antagonist?",
-      "Option A": "Raul Men√É¬©ndez",
+      "Option A": "Raul Menendez",
       "Option B": "Vladimir Makarov",
       "Option C": "Imran Zakhaev",
       "Option D": "Nikita Dragovich",
@@ -5302,7 +5302,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_531",
-      "Question Text": "In Dota 2 Wraith King was previously known as...",
+      "Question Text": "In Dota 2 Wraith King was previously known as?",
       "Option A": "Skeleton King",
       "Option B": "Leoric",
       "Option C": "Ostarion",
@@ -5343,10 +5343,10 @@
     {
       "Question ID": "VIDEOGAMES_535",
       "Question Text": "When was the original Star Wars: Battlefront II released?",
-      "Option A": "Thu Sep 15 2005 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option B": "Fri Sep 30 2005 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option C": "Sat Oct 15 2005 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option D": "Mon Oct 31 2005 00:00:00 GMT-0500 (Eastern Standard Time)",
+      "Option A": "September 15, 2005",
+      "Option B": "September 30, 2005",
+      "Option C": "October 15, 2005",
+      "Option D": "October 31, 2005",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
@@ -5422,11 +5422,11 @@
     },
     {
       "Question ID": "VIDEOGAMES_543",
-      "Question Text": "In Overwatch what is L√É¬∫cio's full name?",
-      "Option A": "L√É¬∫cio Santos",
-      "Option B": "L√É¬∫cio Oliveira",
-      "Option C": "L√É¬∫cio Correia Dos Santos",
-      "Option D": "L√É¬∫cio Silva",
+      "Question Text": "In Overwatch what is Lúcio's full name?",
+      "Option A": "Lúcio Santos",
+      "Option B": "Lúcio Oliveira",
+      "Option C": "Lúcio Correia Dos Santos",
+      "Option D": "Lúcio Silva",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -5963,10 +5963,10 @@
     {
       "Question ID": "VIDEOGAMES_597",
       "Question Text": "When was Club Penguin launched?",
-      "Option A": "Mon Oct 24 2005 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option B": "Tue Aug 15 2006 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option C": "Thu Nov 17 2005 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option D": "Sun Jan 30 2005 00:00:00 GMT-0500 (Eastern Standard Time)",
+      "Option A": "October 24, 2005",
+      "Option B": "August 15, 2006",
+      "Option C": "November 17, 2005",
+      "Option D": "January 30, 2005",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
@@ -6002,11 +6002,11 @@
     },
     {
       "Question ID": "VIDEOGAMES_601",
-      "Question Text": "The original Planetside was released in North America on...",
-      "Option A": "Mon Apr 07 2003 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option B": "Wed May 07 2003 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option C": "Tue May 20 2003 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option D": "Mon Jun 02 2003 00:00:00 GMT-0400 (Eastern Daylight Time)",
+      "Question Text": "The original Planetside was released in North America on?",
+      "Option A": "April 7, 2003",
+      "Option B": "May 7, 2003",
+      "Option C": "May 20, 2003",
+      "Option D": "June 2, 2003",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -6072,7 +6072,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_608",
-      "Question Text": "This weapon in Counter-Strike: Global Offensive does not exist in real life.",
+      "Question Text": "This weapon in Counter-Strike: Global Offensive does not exist in real life?",
       "Option A": "M4A4",
       "Option B": "AK-47",
       "Option C": "Desert Eagle",
@@ -6872,7 +6872,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_688",
-      "Question Text": "The Bracken from Lethal Company is also known as:",
+      "Question Text": "The Bracken from Lethal Company is also known as?",
       "Option A": "The Mimicker",
       "Option B": "The Flower Man",
       "Option C": "The Dancer",
@@ -6913,10 +6913,10 @@
     {
       "Question ID": "VIDEOGAMES_692",
       "Question Text": "When was the video game P.A.M.E.L.A. released on Steam?",
-      "Option A": "Thu Mar 09 2017 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option B": "Thu May 18 2017 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option C": "Sat Jul 22 2017 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option D": "Sat Nov 04 2017 00:00:00 GMT-0400 (Eastern Daylight Time)",
+      "Option A": "March 9, 2017",
+      "Option B": "May 18, 2017",
+      "Option C": "July 22, 2017",
+      "Option D": "November 4, 2017",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
@@ -7053,10 +7053,10 @@
     {
       "Question ID": "VIDEOGAMES_706",
       "Question Text": "When was the first Call of Duty title released?",
-      "Option A": "Wed Aug 27 2003 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option B": "Wed Oct 29 2003 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option C": "Fri Nov 14 2003 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option D": "Mon Dec 01 2003 00:00:00 GMT-0500 (Eastern Standard Time)",
+      "Option A": "August 27, 2003",
+      "Option B": "October 29, 2003",
+      "Option C": "November 14, 2003",
+      "Option D": "December 1, 2003",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
@@ -7083,10 +7083,10 @@
     {
       "Question ID": "VIDEOGAMES_709",
       "Question Text": "When was the video game publisher Ubisoft founded ?",
-      "Option A": "Mon Mar 12 1984 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option B": "Fri Jun 28 1985 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option C": "Sat Mar 01 1986 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option D": "Thu Sep 10 1987 00:00:00 GMT-0400 (Eastern Daylight Time)",
+      "Option A": "March 12, 1984",
+      "Option B": "June 28, 1985",
+      "Option C": "March 1, 1986",
+      "Option D": "September 10, 1987",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -7112,7 +7112,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_712",
-      "Question Text": "Which Sonic the Hedgehog game introudced Knuckles the Echidna?",
+      "Question Text": "Which Sonic the Hedgehog game introduced Knuckles the Echidna?",
       "Option A": "Sonic the Hedgehog 2",
       "Option B": "Sonic the Hedgehog 3",
       "Option C": "Sonic & Knuckles",
@@ -7157,7 +7157,7 @@
       "Option B": "2",
       "Option C": "3",
       "Option D": "4",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
@@ -7173,11 +7173,11 @@
     {
       "Question ID": "VIDEOGAMES_718",
       "Question Text": "What was the original release date of Grand Theft Auto V?",
-      "Option A": "Thu Aug 15 2013 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option B": "Tue Sep 17 2013 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option C": "Mon Oct 21 2013 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option D": "Tue Nov 05 2013 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Correct Answer": "Option C",
+      "Option A": "August 15, 2013",
+      "Option B": "September 17, 2013",
+      "Option C": "October 21, 2013",
+      "Option D": "November 5, 2013",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
@@ -7187,7 +7187,7 @@
       "Option B": "Mew",
       "Option C": "Rhyhorn",
       "Option D": "Rhydon",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
@@ -7427,7 +7427,7 @@
       "Option B": "November 2nd 2077",
       "Option C": "December 25th 2077",
       "Option D": "September 5th 2077",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
@@ -7812,7 +7812,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_782",
-      "Question Text": "The creator of the Touhou Project series is:",
+      "Question Text": "The creator of the Touhou Project series is?",
       "Option A": "Jun Maeda",
       "Option B": "Daisuke Ishiwatari",
       "Option C": "ZUN",
@@ -8002,7 +8002,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_801",
-      "Question Text": "In the Half-Life series Gordon Freeman's signature weapon is a:",
+      "Question Text": "In the Half-Life series Gordon Freeman's signature weapon is a?",
       "Option A": "Gravity Gun",
       "Option B": "Pistol",
       "Option C": "Crowbar",
@@ -8214,7 +8214,7 @@
       "Question ID": "VIDEOGAMES_822",
       "Question Text": "In the game Overwatch which hero out of the following 4 is from Brazil?",
       "Option A": "D.Va",
-      "Option B": "L√É¬∫cio",
+      "Option B": "Lúcio",
       "Option C": "Reaper",
       "Option D": "McCree",
       "Correct Answer": "Option B",
@@ -8302,7 +8302,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_831",
-      "Question Text": "The protagonist in the game Cave Story is named",
+      "Question Text": "The protagonist in the game Cave Story is named?",
       "Option A": "Curly Brace",
       "Option B": "Balrog",
       "Option C": "Misery",
@@ -8387,7 +8387,7 @@
       "Option B": "Terraria",
       "Option C": "Starbound",
       "Option D": "Stardew Valley",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
@@ -8582,7 +8582,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_859",
-      "Question Text": "The acronym DOTA stands for",
+      "Question Text": "The acronym DOTA stands for?",
       "Option A": "Defenders of the Ancient",
       "Option B": "Dungeon of the Abyss",
       "Option C": "Defense of the Ancients",
@@ -8672,7 +8672,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_868",
-      "Question Text": "In which year did the orignal Sims game release?",
+      "Question Text": "In which year did the original Sims game release?",
       "Option A": "1999",
       "Option B": "2001",
       "Option C": "2000",
@@ -8713,11 +8713,11 @@
     {
       "Question ID": "VIDEOGAMES_872",
       "Question Text": "When was Left 4 Dead 2 released?",
-      "Option A": "Sat Oct 17 2009 00:00:00 GMT-0400 (Eastern Daylight Time)",
-      "Option B": "Tue Nov 17 2009 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option C": "Thu Dec 17 2009 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Option D": "Sun Jan 17 2010 00:00:00 GMT-0500 (Eastern Standard Time)",
-      "Correct Answer": "Option C",
+      "Option A": "October 17, 2009",
+      "Option B": "November 17, 2009",
+      "Option C": "December 17, 2009",
+      "Option D": "January 17, 2010",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
@@ -8882,7 +8882,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_889",
-      "Question Text": "Without enchantments which pickaxe in minecraft mines blocks the quickest.",
+      "Question Text": "Without enchantments which pickaxe in minecraft mines blocks the quickest?",
       "Option A": "Diamond",
       "Option B": "Iron",
       "Option C": "Netherite",
@@ -9142,7 +9142,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_915",
-      "Question Text": "The default playermodel of Garry's Mod is this Half Life 2 character.",
+      "Question Text": "The default playermodel of Garry's Mod is this Half Life 2 character?",
       "Option A": "Gordon Freeman",
       "Option B": "Isaac Kleiner",
       "Option C": "Barney Calhoun",
@@ -9455,7 +9455,7 @@
       "Question Text": "What numbers did Sayaka Maizono write on the wall in Dangan Ronpa Trigger Happy Havoc?",
       "Option A": "11037",
       "Option B": "28-15-4",
-      "Option C": "Fri Sep 25 2015 00:00:00 GMT-0400 (Eastern Daylight Time)",
+      "Option C": "9-25-15",
       "Option D": "167-19",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
@@ -9492,7 +9492,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_950",
-      "Question Text": "In the game The World Ends With You all of these characters act as a game partner with Neku for a week except:",
+      "Question Text": "In the game The World Ends With You all of these characters act as a game partner with Neku for a week except?",
       "Option A": "Rhyme",
       "Option B": "Shiki",
       "Option C": "Joshua",
@@ -9644,7 +9644,7 @@
       "Question ID": "VIDEOGAMES_965",
       "Question Text": "In Super Mario RPG: Legend of The Seven Stars what is Geno's real name?",
       "Option A": "Heart",
-      "Option B": "√¢¬ô¬°√¢¬ô¬™!?",
+      "Option B": "♥♪!?",
       "Option C": "Mallow",
       "Option D": "Star",
       "Correct Answer": "Option B",
@@ -9682,7 +9682,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_969",
-      "Question Text": "In Portal 2 the iconic character GLaDOS is turned into:",
+      "Question Text": "In Portal 2 the iconic character GLaDOS is turned into?",
       "Option A": "A potato",
       "Option B": "A robot",
       "Option C": "A turret",
@@ -9692,7 +9692,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_970",
-      "Question Text": "The most graphically violent game to precede the creation of the ESRB (Entertainment Software Rating Board) was...",
+      "Question Text": "The most graphically violent game to precede the creation of the ESRB (Entertainment Software Rating Board) was?",
       "Option A": "Doom",
       "Option B": "Night Trap",
       "Option C": "Mortal Kombat",
@@ -9722,7 +9722,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_973",
-      "Question Text": "What is the default name of the Vampire character in Shining Soul 2.",
+      "Question Text": "What is the default name of the Vampire character in Shining Soul 2?",
       "Option A": "Lash",
       "Option B": "Elma",
       "Option C": "Souma",
@@ -9762,7 +9762,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_977",
-      "Question Text": "In what year were achivements added to Steam?",
+      "Question Text": "In what year were achievements added to Steam?",
       "Option A": "2007",
       "Option B": "2008",
       "Option C": "2009",
@@ -9802,7 +9802,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_981",
-      "Question Text": "Which of the following is NOT one of the main characters in Grand Theft Auto V√¢¬Ä¬ôs story mode?",
+      "Question Text": "Which of the following is NOT one of the main characters in Grand Theft Auto V's story mode?",
       "Option A": "Michael De Santa",
       "Option B": "Franklin Clinton",
       "Option C": "Trevor Philips",
@@ -9912,7 +9912,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_992",
-      "Question Text": "The original mascot of the popular Nintendo game Splatoon was going to be...",
+      "Question Text": "The original mascot of the popular Nintendo game Splatoon was going to be?",
       "Option A": "Mario",
       "Option B": "Rabbids",
       "Option C": "Toads",
@@ -9972,7 +9972,7 @@
     },
     {
       "Question ID": "VIDEOGAMES_998",
-      "Question Text": "Rollercoaster Tycoon was programmed mostly entirely in...",
+      "Question Text": "Rollercoaster Tycoon was programmed mostly entirely in?",
       "Option A": "C++",
       "Option B": "Visual Basic",
       "Option C": "Java",
@@ -10184,7 +10184,7 @@
       "Question ID": "VIDEOGAMES_1019",
       "Question Text": "Which Nintendo 64 game did NOT have Luigi in it?",
       "Option A": "Paper Mario",
-      "Option B": "Super Mario 64",
+      "Option B": "Mario Party",
       "Option C": "Mario Kart 64",
       "Option D": "Super Mario 64",
       "Correct Answer": "Option D",

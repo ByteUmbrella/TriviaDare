@@ -17,8 +17,9 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import revenueCatManager from './RevenueCatManager';
-import { TRIVIA_PACKS } from './triviaPacks';
+import packService from '../Services/PackService';
 import PromoCodeManager from './PromoCode';
+import { useFirebase } from './multiplayer/FirebaseContext';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -36,58 +37,15 @@ const ARCADE = {
   textMuted: '#C4B5FD',
 };
 
-const DARE_PACKS = [
-  {
-    id: 'couples',
-    name: 'Couples',
-    image: require('../assets/DaresOnly/couples.jpg'),
-    description: 'Strengthen your bond with fun and romantic dares.',
-    defaultPrice: '$3.99',
-    category: 'Couples',
-    tags: ['couples', 'romantic', 'intimate'],
-    ageRestricted: true,
-    isPremium: true,
-  },
-  {
-    id: 'bar',
-    name: 'Bar',
-    image: require('../assets/DaresOnly/bar.jpg'),
-    description: 'Night out? Spice it up with these bar-themed dares. 18+ only.',
-    defaultPrice: '$3.99',
-    category: 'Nightlife',
-    tags: ['bar', 'nightlife', 'drinks'],
-    ageRestricted: true,
-    isPremium: true,
-  },
-  {
-    id: 'houseparty',
-    name: 'House Party',
-    image: require('../assets/DaresOnly/houseparty.jpg'),
-    description: 'Wanting to make the house party even more crazy? This pack is for you!',
-    defaultPrice: '$3.99',
-    category: 'Party',
-    tags: ['party', 'fun', 'group'],
-    ageRestricted: true,
-    isPremium: true,
-  },
-  {
-    id: 'spicy',
-    name: 'Spicy',
-    image: require('../assets/DaresOnly/spicy.jpg'),
-    description: 'Turn up the heat with these daring challenges. 18+ only.',
-    defaultPrice: '$3.99',
-    category: 'Adult',
-    tags: ['spicy', 'adult', 'bold'],
-    ageRestricted: true,
-    isPremium: true,
-  },
-];
-
 const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
+  const { user, isAuthenticated, unlockedPacks, grantUnlockedPack } = useFirebase();
+
   const [currentTab, setCurrentTab] = useState('trivia');
   const [filterMode, setFilterMode] = useState('all'); // 'all' | 'unowned' | 'owned'
   const [searchText, setSearchText] = useState('');
   const [loadingPurchases, setLoadingPurchases] = useState({});
+  const [triviaCatalog, setTriviaCatalog] = useState([]);
+  const [dareCatalog, setDareCatalog] = useState([]);
   const [purchasedPacks, setPurchasedPacks] = useState([]);
   const [purchasedDares, setPurchasedDares] = useState([]);
   const [everythingBundlePurchased, setEverythingBundlePurchased] = useState(false);
@@ -118,11 +76,11 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
   const [secretTapCount, setSecretTapCount] = useState(0);
   const [showAdminPanel, setShowAdminPanel] = useState(false);
   const [adminPromoData, setAdminPromoData] = useState(null);
+  const [devMockEnabled, setDevMockEnabled] = useState(revenueCatManager.isDevMockEnabled());
 
   const spinAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    loadPurchaseStates();
     const loop = Animated.loop(
       Animated.timing(spinAnim, {
         toValue: 1,
@@ -134,18 +92,31 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
     return () => loop.stop();
   }, [spinAnim]);
 
+  useEffect(() => {
+    loadPurchaseStates();
+  }, [unlockedPacks]);
+
   const loadPurchaseStates = async () => {
     try {
       setIsLoading(true);
+      await packService.syncManifest().catch(() => {});
+
       if (!revenueCatManager.isInitialized) {
-        await revenueCatManager.initialize();
+        await revenueCatManager.initialize(user && !user.isAnonymous ? user.uid : null);
       }
-      const [triviaList, daresList, bundleOwned, subStatus] = await Promise.all([
-        revenueCatManager.getPurchasedPacks(),
-        revenueCatManager.getPurchasedDaresPacks(),
-        revenueCatManager.isPurchased(revenueCatManager.PRODUCT_IDS.EVERYTHING_BUNDLE),
-        revenueCatManager.getSubscriptionStatus(),
-      ]);
+
+      const [allTrivia, allDares, triviaList, daresList, bundleOwned, subStatus] =
+        await Promise.all([
+          packService.getAvailablePacks({ packType: 'trivia', tier: 'Premium' }),
+          packService.getAvailablePacks({ packType: 'dares' }),
+          revenueCatManager.getPurchasedPacks(unlockedPacks),
+          revenueCatManager.getPurchasedDaresPacks(unlockedPacks),
+          revenueCatManager.isPurchased(revenueCatManager.PRODUCT_IDS.EVERYTHING_BUNDLE),
+          revenueCatManager.getSubscriptionStatus(),
+        ]);
+
+      setTriviaCatalog(allTrivia || []);
+      setDareCatalog(allDares || []);
       setPurchasedPacks(triviaList || []);
       setPurchasedDares(daresList || []);
       setEverythingBundlePurchased(Boolean(bundleOwned));
@@ -166,36 +137,72 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
 
   const handlePurchase = async (packId, packType = 'trivia') => {
     try {
-      setLoadingPurchases((prev) => ({ ...prev, [packId]: true }));
-      if (Platform.OS === 'android') setIsProcessingPurchase(true);
+      // Everything Bundle stays on its existing non-consumable flow
+      if (packType === 'bundle') {
+        setLoadingPurchases((prev) => ({ ...prev, [packId]: true }));
+        if (Platform.OS === 'android') setIsProcessingPurchase(true);
 
-      const productId =
-        packType === 'trivia'
-          ? revenueCatManager.PACK_TO_PRODUCT_MAP[packId]
-          : packType === 'dares'
-            ? revenueCatManager.DARES_TO_PRODUCT_MAP[packId]
-            : revenueCatManager.PRODUCT_IDS.EVERYTHING_BUNDLE;
+        const started = await revenueCatManager.purchaseProductWithCallback(
+          revenueCatManager.PRODUCT_IDS.EVERYTHING_BUNDLE,
+          async (result) => {
+            setLoadingPurchases((prev) => ({ ...prev, [packId]: false }));
+            if (result?.success) {
+              if (Platform.OS === 'android') {
+                setTimeout(async () => {
+                  await loadPurchaseStates();
+                  setIsProcessingPurchase(false);
+                }, 700);
+              } else {
+                await loadPurchaseStates();
+              }
+            } else if (Platform.OS === 'android') {
+              setIsProcessingPurchase(false);
+            }
+          }
+        );
 
-      if (!productId) {
-        clearPurchaseLoading(packId);
-        Alert.alert('Unavailable', 'This pack is not available right now.');
+        if (!started) {
+          clearPurchaseLoading(packId);
+        }
         return;
       }
 
-      const started = await revenueCatManager.purchaseProductWithCallback(productId, async (result) => {
-        setLoadingPurchases((prev) => ({ ...prev, [packId]: false }));
-        if (result?.success) {
-          if (Platform.OS === 'android') {
-            setTimeout(async () => {
+      // v1.1 Sign-In Gate for generic consumable pack credits
+      if (!isAuthenticated || !user || user.isAnonymous) {
+        Alert.alert(
+          'Sign In Required',
+          'Sign in to your TriviaDARE account before unlocking a pack so it syncs permanently across all your devices.',
+          [
+            { text: 'Cancel', style: 'cancel' },
+            ...(navigation
+              ? [{ text: 'Sign In', onPress: () => navigation.navigate('SignIn') }]
+              : []),
+          ]
+        );
+        return;
+      }
+
+      setLoadingPurchases((prev) => ({ ...prev, [packId]: true }));
+      if (Platform.OS === 'android') setIsProcessingPurchase(true);
+
+      const started = await revenueCatManager.purchasePackCredit(packId, packType, {
+        uid: user.uid,
+        grantPackCallback: grantUnlockedPack,
+        onComplete: async (result) => {
+          setLoadingPurchases((prev) => ({ ...prev, [packId]: false }));
+          if (result?.success) {
+            if (Platform.OS === 'android') {
+              setTimeout(async () => {
+                await loadPurchaseStates();
+                setIsProcessingPurchase(false);
+              }, 700);
+            } else {
               await loadPurchaseStates();
-              setIsProcessingPurchase(false);
-            }, 700);
-          } else {
-            await loadPurchaseStates();
+            }
+          } else if (Platform.OS === 'android') {
+            setIsProcessingPurchase(false);
           }
-        } else if (Platform.OS === 'android') {
-          setIsProcessingPurchase(false);
-        }
+        },
       });
 
       if (!started) {
@@ -292,6 +299,7 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
         Promise.resolve(PromoCodeManager.getAvailablePromoCodes()),
       ]);
       setAdminPromoData({ status, allCodes });
+      setDevMockEnabled(revenueCatManager.isDevMockEnabled());
       setShowAdminPanel(true);
     } else {
       setSecretTapCount(next);
@@ -299,20 +307,22 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
   };
 
   const ownedCount = useMemo(() => {
-    const enabledTrivia = (TRIVIA_PACKS.Premium || []).filter((p) => p.enabled !== false);
+    const enabledTrivia = triviaCatalog.filter((p) => p.enabled !== false && p.hide !== 'coming_soon');
     const triviaOwned = enabledTrivia.filter((p) => purchasedPacks.includes(p.id)).length;
-    const daresOwned = DARE_PACKS.filter((p) => purchasedDares.includes(p.id)).length;
+    const daresOwned = dareCatalog.filter((p) => purchasedDares.includes(p.id)).length;
     return {
       triviaOwned,
       triviaTotal: enabledTrivia.length,
       daresOwned,
-      daresTotal: DARE_PACKS.length,
+      daresTotal: dareCatalog.length,
     };
-  }, [purchasedPacks, purchasedDares]);
+  }, [triviaCatalog, dareCatalog, purchasedPacks, purchasedDares]);
 
   // True when user has full access via bundle, active pass, or owning every individual pack
   const ownsEverything = useMemo(() => {
     if (everythingBundlePurchased || subscriptionStatus.isActive) return true;
+    const totalAvailable = ownedCount.triviaTotal + ownedCount.daresTotal;
+    if (totalAvailable === 0) return false;
     return (
       ownedCount.triviaOwned >= ownedCount.triviaTotal &&
       ownedCount.daresOwned >= ownedCount.daresTotal
@@ -322,16 +332,16 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
   // Unowned packs available for personalized "Recommended Next" spotlight
   const unownedPool = useMemo(() => {
     if (ownsEverything) return [];
-    const unownedTrivia = (TRIVIA_PACKS.Premium || [])
-      .filter((p) => p.enabled !== false && !purchasedPacks.includes(p.id))
+    const unownedTrivia = triviaCatalog
+      .filter((p) => p.enabled !== false && p.hide !== 'coming_soon' && !purchasedPacks.includes(p.id))
       .map((p) => ({ ...p, packType: 'trivia' }));
-    const unownedDares = DARE_PACKS
+    const unownedDares = dareCatalog
       .filter((p) => !purchasedDares.includes(p.id))
       .map((p) => ({ ...p, packType: 'dares' }));
 
     const activePool = currentTab === 'trivia' ? unownedTrivia : unownedDares;
     return activePool.length > 0 ? activePool : [...unownedTrivia, ...unownedDares];
-  }, [ownsEverything, currentTab, purchasedPacks, purchasedDares]);
+  }, [ownsEverything, currentTab, triviaCatalog, dareCatalog, purchasedPacks, purchasedDares]);
 
   const suggestedPack = useMemo(() => {
     if (unownedPool.length === 0) return null;
@@ -339,7 +349,7 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
   }, [unownedPool, suggestionOffset]);
 
   const visiblePacks = useMemo(() => {
-    const source = currentTab === 'trivia' ? TRIVIA_PACKS.Premium || [] : DARE_PACKS;
+    const source = currentTab === 'trivia' ? triviaCatalog : dareCatalog;
     const ownedIds = currentTab === 'trivia' ? purchasedPacks : purchasedDares;
     const q = searchText.trim().toLowerCase();
 
@@ -348,7 +358,9 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
         const isOwned =
           ownedIds.includes(pack.id) || everythingBundlePurchased || subscriptionStatus.isActive;
         const isComingSoon =
-          currentTab === 'trivia' && pack.enabled === false && !ownedIds.includes(pack.id);
+          currentTab === 'trivia' &&
+          (pack.enabled === false || pack.hide === 'coming_soon') &&
+          !ownedIds.includes(pack.id);
         if (isComingSoon) return false;
         if (filterMode === 'owned' && !isOwned) return false;
         if (filterMode === 'unowned' && isOwned) return false;
@@ -366,6 +378,8 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
       });
   }, [
     currentTab,
+    triviaCatalog,
+    dareCatalog,
     purchasedPacks,
     purchasedDares,
     everythingBundlePurchased,
@@ -376,10 +390,12 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
 
   const comingSoonPacks = useMemo(() => {
     if (currentTab !== 'trivia') return [];
-    return (TRIVIA_PACKS.Premium || []).filter(
-      (pack) => pack.enabled === false && !purchasedPacks.includes(pack.id)
+    return triviaCatalog.filter(
+      (pack) =>
+        (pack.enabled === false || pack.hide === 'coming_soon') &&
+        !purchasedPacks.includes(pack.id)
     );
-  }, [currentTab, purchasedPacks]);
+  }, [currentTab, triviaCatalog, purchasedPacks]);
 
   if (isLoading) {
     return (
@@ -776,15 +792,31 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
           </View>
         )}
 
-        {/* Dev Promo Panel */}
+        {/* Dev & Promo Diagnostics Panel (7-tap unlock) */}
         {showAdminPanel && adminPromoData && (
           <View style={styles.devPanel}>
             <View style={styles.devHeader}>
-              <Text style={styles.devTitle}>Promo Diagnostics</Text>
+              <Text style={styles.devTitle}>Dev & Promo Diagnostics</Text>
               <TouchableOpacity onPress={() => setShowAdminPanel(false)}>
                 <Ionicons name="close" size={18} color={ARCADE.magenta} />
               </TouchableOpacity>
             </View>
+
+            {__DEV__ && (
+              <TouchableOpacity
+                style={styles.devClearBtn}
+                onPress={() => {
+                  const next = !devMockEnabled;
+                  revenueCatManager.setDevMockPurchases(next);
+                  setDevMockEnabled(next);
+                }}
+              >
+                <Text style={[styles.devClearText, { color: devMockEnabled ? ARCADE.mint : ARCADE.amber }]}>
+                  DEV Mock Purchases: {devMockEnabled ? 'ON' : 'OFF'}
+                </Text>
+              </TouchableOpacity>
+            )}
+
             <TouchableOpacity
               style={styles.devClearBtn}
               onPress={async () => {

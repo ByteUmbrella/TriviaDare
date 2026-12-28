@@ -7,7 +7,7 @@
       "Option B": "Proof-of-Work",
       "Option C": "Delegated Proof-of-Stake",
       "Option D": "Proof-of-Authority",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
@@ -112,16 +112,6 @@
     },
     {
       "Question ID": "TECHNOLOGY_12",
-      "Question Text": "What is the consensus algorithm used by Ethereum?",
-      "Option A": "Proof-of-Stake",
-      "Option B": "Proof-of-Work",
-      "Option C": "Delegated Proof-of-Stake",
-      "Option D": "Proof-of-Authority",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "TECHNOLOGY_13",
       "Question Text": "Apple's facial recognition is called what?",
       "Option A": "Face Lock",
       "Option B": "Face Scan",
@@ -131,7 +121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_14",
+      "Question ID": "TECHNOLOGY_13",
       "Question Text": "Apple took which company to court over using a GUI similar to their Lisa product?",
       "Option A": "Dell",
       "Option B": "HP",
@@ -141,7 +131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_15",
+      "Question ID": "TECHNOLOGY_14",
       "Question Text": "A URL which is easy to type and remember is described in which way?",
       "Option A": "Short",
       "Option B": "Easy",
@@ -151,7 +141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_16",
+      "Question ID": "TECHNOLOGY_15",
       "Question Text": "All blogs online and their interconnections is known as what?",
       "Option A": "Blog Network",
       "Option B": "Web Blog",
@@ -161,7 +151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_17",
+      "Question ID": "TECHNOLOGY_16",
       "Question Text": "After releasing confidential documents on the internet, Edward Snowden fled to which country?",
       "Option A": "China",
       "Option B": "United States",
@@ -171,7 +161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_18",
+      "Question ID": "TECHNOLOGY_17",
       "Question Text": "A type of computer virus shares its name with which insect?",
       "Option A": "Spider",
       "Option B": "Ant",
@@ -181,7 +171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_19",
+      "Question ID": "TECHNOLOGY_18",
       "Question Text": "An end tag in HTML design has which other name?",
       "Option A": "Stop Tag",
       "Option B": "End Tag",
@@ -191,7 +181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_20",
+      "Question ID": "TECHNOLOGY_19",
       "Question Text": "ASCII text is alternatively known as which sort of text?",
       "Option A": "Raw",
       "Option B": "Basic",
@@ -201,7 +191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_21",
+      "Question ID": "TECHNOLOGY_20",
       "Question Text": "B2B is shorthand for which term?",
       "Option A": "Back to Back",
       "Option B": "Business to Business",
@@ -211,7 +201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_22",
+      "Question ID": "TECHNOLOGY_21",
       "Question Text": "As of 2019, what was the second most popular search engine?",
       "Option A": "Yahoo",
       "Option B": "DuckDuckGo",
@@ -221,7 +211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_23",
+      "Question ID": "TECHNOLOGY_22",
       "Question Text": "Avast is a popular brand of which free software?",
       "Option A": "Firewall",
       "Option B": "Anti-Virus",
@@ -231,7 +221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_24",
+      "Question ID": "TECHNOLOGY_23",
       "Question Text": "Active Desktop was an operating feature introduced by which company in 1997?",
       "Option A": "Apple",
       "Option B": "Google",
@@ -241,7 +231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_25",
+      "Question ID": "TECHNOLOGY_24",
       "Question Text": "Adding a picture or other file to an email is known as sending a what?",
       "Option A": "Link",
       "Option B": "Share",
@@ -251,7 +241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_26",
+      "Question ID": "TECHNOLOGY_25",
       "Question Text": "Ctrl plus C does what in Windows application?",
       "Option A": "Cut",
       "Option B": "Paste",
@@ -261,7 +251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_27",
+      "Question ID": "TECHNOLOGY_26",
       "Question Text": "Apple opened its first European store in which capital city?",
       "Option A": "Paris",
       "Option B": "Berlin",
@@ -271,7 +261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_28",
+      "Question ID": "TECHNOLOGY_27",
       "Question Text": "A topic which is generating a lot of traffic on Twitter has which name?",
       "Option A": "Popular",
       "Option B": "Hot",
@@ -281,7 +271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_29",
+      "Question ID": "TECHNOLOGY_28",
       "Question Text": "ANSI is the standards institute from which country?",
       "Option A": "Canada",
       "Option B": "United Kingdom",
@@ -291,7 +281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_30",
+      "Question ID": "TECHNOLOGY_29",
       "Question Text": "A url ending with .mx tells you the site is located in which country?",
       "Option A": "Spain",
       "Option B": "Argentina",
@@ -301,7 +291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_31",
+      "Question ID": "TECHNOLOGY_30",
       "Question Text": "An air fryer cooks food without using which item?",
       "Option A": "Water",
       "Option B": "Electricity",
@@ -311,7 +301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_32",
+      "Question ID": "TECHNOLOGY_31",
       "Question Text": "Allo was an instant messaging app made by which company?",
       "Option A": "Facebook",
       "Option B": "Apple",
@@ -321,7 +311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_33",
+      "Question ID": "TECHNOLOGY_32",
       "Question Text": "A hardware device that connects a computer to a broadband network has which name?",
       "Option A": "Router",
       "Option B": "Hub",
@@ -331,7 +321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_34",
+      "Question ID": "TECHNOLOGY_33",
       "Question Text": "A computer designed to stay in a static location has which name?",
       "Option A": "Static",
       "Option B": "Stationary",
@@ -341,7 +331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_35",
+      "Question ID": "TECHNOLOGY_34",
       "Question Text": "A device added to a computer that performs an additional function has which name?",
       "Option A": "Add-on",
       "Option B": "Extra",
@@ -351,7 +341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_36",
+      "Question ID": "TECHNOLOGY_35",
       "Question Text": "An older phone which doesn't offer smartphone features has which name?",
       "Option A": "Simple",
       "Option B": "Basic",
@@ -361,7 +351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_37",
+      "Question ID": "TECHNOLOGY_36",
       "Question Text": "An engineer from which company made the first cellphone call?",
       "Option A": "Nokia",
       "Option B": "Samsung",
@@ -371,7 +361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_38",
+      "Question ID": "TECHNOLOGY_37",
       "Question Text": ".bmp and .gif are file extensions for which content?",
       "Option A": "Sound",
       "Option B": "Video",
@@ -381,7 +371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_39",
+      "Question ID": "TECHNOLOGY_38",
       "Question Text": ".wav and .mp3 are file extensions for which content?",
       "Option A": "Video",
       "Option B": "Pictures",
@@ -391,7 +381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_40",
+      "Question ID": "TECHNOLOGY_39",
       "Question Text": "A list of references at the end of a text document has which name?",
       "Option A": "References",
       "Option B": "Index",
@@ -401,7 +391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_41",
+      "Question ID": "TECHNOLOGY_40",
       "Question Text": "A file labeled as .ppt has been made with which package?",
       "Option A": "Microsoft Word",
       "Option B": "Google Slides",
@@ -411,7 +401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_42",
+      "Question ID": "TECHNOLOGY_41",
       "Question Text": "A file labeled as .zip indicates what has been done to it?",
       "Option A": "Encoded",
       "Option B": "Secured",
@@ -421,7 +411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_43",
+      "Question ID": "TECHNOLOGY_42",
       "Question Text": "A nickname for a user on a website has which other name?",
       "Option A": "Username",
       "Option B": "Pseudonym",
@@ -431,7 +421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_44",
+      "Question ID": "TECHNOLOGY_43",
       "Question Text": "A business which specializes in answering or making phone calls has which name?",
       "Option A": "Call Center",
       "Option B": "Phone Hub",
@@ -441,7 +431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_45",
+      "Question ID": "TECHNOLOGY_44",
       "Question Text": "A call which wasn't answered shows up on your phone as what?",
       "Option A": "Unanswered",
       "Option B": "Missed",
@@ -451,7 +441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_46",
+      "Question ID": "TECHNOLOGY_45",
       "Question Text": "A number given to each computer connected to the internet has which name?",
       "Option A": "Web Address",
       "Option B": "Internet Number",
@@ -461,7 +451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_47",
+      "Question ID": "TECHNOLOGY_46",
       "Question Text": "55% of websites on the internet are in which language?",
       "Option A": "Spanish",
       "Option B": "Chinese",
@@ -471,7 +461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_48",
+      "Question ID": "TECHNOLOGY_47",
       "Question Text": "Ctrl+A does what?",
       "Option A": "Copy",
       "Option B": "Paste",
@@ -481,7 +471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_49",
+      "Question ID": "TECHNOLOGY_48",
       "Question Text": "A picture capturing what is being displayed on your computer has which name?",
       "Option A": "Screen Picture",
       "Option B": "Display Capture",
@@ -491,7 +481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_50",
+      "Question ID": "TECHNOLOGY_49",
       "Question Text": "A large computer where files are stored centrally has which name?",
       "Option A": "Center",
       "Option B": "Hub",
@@ -501,8 +491,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_51",
-      "Question Text": "Core' is a brand made by which technology company?",
+      "Question ID": "TECHNOLOGY_50",
+      "Question Text": "'Core' is a processor brand made by which technology company?",
       "Option A": "AMD",
       "Option B": "Apple",
       "Option C": "Intel",
@@ -511,7 +501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_52",
+      "Question ID": "TECHNOLOGY_51",
       "Question Text": "A central computer with lots of processing power has which name?",
       "Option A": "Super Computer",
       "Option B": "Mega Computer",
@@ -521,7 +511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_53",
+      "Question ID": "TECHNOLOGY_52",
       "Question Text": "A .xls file contains which content?",
       "Option A": "Document",
       "Option B": "Presentation",
@@ -531,8 +521,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_54",
-      "Question Text": "Computer Space was the first example of which item, released in 1970?",
+      "Question ID": "TECHNOLOGY_53",
+      "Question Text": "Computer Space was the first example of which item, released in 1971?",
       "Option A": "Video Game",
       "Option B": "Arcade Game",
       "Option C": "Computer",
@@ -541,7 +531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_55",
+      "Question ID": "TECHNOLOGY_54",
       "Question Text": "Computer software with lots of added extras might be said to have all the what?",
       "Option A": "Whistles and Bells",
       "Option B": "Bells and Whistles",
@@ -551,7 +541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_56",
+      "Question ID": "TECHNOLOGY_55",
       "Question Text": "BSoD is short for which color of error screen?",
       "Option A": "Black",
       "Option B": "Red",
@@ -561,7 +551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_57",
+      "Question ID": "TECHNOLOGY_56",
       "Question Text": "A computer program that runs within a page on the internet has which name?",
       "Option A": "Widget",
       "Option B": "Plugin",
@@ -571,7 +561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_58",
+      "Question ID": "TECHNOLOGY_57",
       "Question Text": "A person making sure that rules are followed in a chat room or forum has which name?",
       "Option A": "Manager",
       "Option B": "Administrator",
@@ -581,7 +571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_59",
+      "Question ID": "TECHNOLOGY_58",
       "Question Text": "A computer which has crashed might also have been said to have done what?",
       "Option A": "Collapsed",
       "Option B": "Broken",
@@ -591,7 +581,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_60",
+      "Question ID": "TECHNOLOGY_59",
       "Question Text": "A malicious program which replicates itself to spread to other computers has which name?",
       "Option A": "Virus",
       "Option B": "Trojan",
@@ -601,7 +591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_61",
+      "Question ID": "TECHNOLOGY_60",
       "Question Text": "An error which causes the computer to shut down has which name?",
       "Option A": "Critical",
       "Option B": "Severe",
@@ -611,7 +601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_62",
+      "Question ID": "TECHNOLOGY_61",
       "Question Text": "A 2012 report found that 83% users of which social media channel were women?",
       "Option A": "Facebook",
       "Option B": "Twitter",
@@ -621,7 +611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_63",
+      "Question ID": "TECHNOLOGY_62",
       "Question Text": "A network of computers limited to one company has which name?",
       "Option A": "Private Network",
       "Option B": "Company Network",
@@ -631,7 +621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_64",
+      "Question ID": "TECHNOLOGY_63",
       "Question Text": "A collection of computers, printers, servers, and other devices all connected together has which name?",
       "Option A": "System",
       "Option B": "Connection",
@@ -641,7 +631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_65",
+      "Question ID": "TECHNOLOGY_64",
       "Question Text": "90.3% of the people living on which continent have access to the internet in 2020?",
       "Option A": "South America",
       "Option B": "Europe",
@@ -651,8 +641,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_66",
-      "Question Text": "Reels', designed to compete with TikTok, was launched on which social media site in August 2020?",
+      "Question ID": "TECHNOLOGY_65",
+      "Question Text": "'Reels,' designed to compete with TikTok, was launched on which social media site in August 2020?",
       "Option A": "Facebook",
       "Option B": "Twitter",
       "Option C": "Instagram",
@@ -661,8 +651,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_67",
-      "Question Text": "Orange Is the New Black' was one of the first series by which streaming company?",
+      "Question ID": "TECHNOLOGY_66",
+      "Question Text": "'Orange Is the New Black' was one of the first original series by which streaming company?",
       "Option A": "Hulu",
       "Option B": "Amazon Prime",
       "Option C": "Netflix",
@@ -671,7 +661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_68",
+      "Question ID": "TECHNOLOGY_67",
       "Question Text": "A program used to access pages online has which name?",
       "Option A": "Searcher",
       "Option B": "Navigator",
@@ -681,7 +671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_69",
+      "Question ID": "TECHNOLOGY_68",
       "Question Text": "A barrier between your computer and the rest of the internet has which name?",
       "Option A": "Blockade",
       "Option B": "Shield",
@@ -691,7 +681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_70",
+      "Question ID": "TECHNOLOGY_69",
       "Question Text": "A company which allows you to store website information on their server is offering which service?",
       "Option A": "Storage",
       "Option B": "Saving",
@@ -701,7 +691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_71",
+      "Question ID": "TECHNOLOGY_70",
       "Question Text": "A list of options available on a website has which name?",
       "Option A": "List",
       "Option B": "Options",
@@ -711,7 +701,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_72",
+      "Question ID": "TECHNOLOGY_71",
       "Question Text": "A location where many people can all talk at the same time online has which name?",
       "Option A": "Group",
       "Option B": "Forum",
@@ -721,7 +711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_73",
+      "Question ID": "TECHNOLOGY_72",
       "Question Text": "A single press of a key on a keyboard has which name?",
       "Option A": "Keypress",
       "Option B": "Keystroke",
@@ -731,7 +721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_74",
+      "Question ID": "TECHNOLOGY_73",
       "Question Text": "Amazon was founded in which US state?",
       "Option A": "Oregon",
       "Option B": "California",
@@ -741,7 +731,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_75",
+      "Question ID": "TECHNOLOGY_74",
       "Question Text": "A wire covered in plastic for transmitting data has which name?",
       "Option A": "Wire",
       "Option B": "Cord",
@@ -751,7 +741,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_76",
+      "Question ID": "TECHNOLOGY_75",
       "Question Text": "An early online phenomenon was about 6 degrees of which actor?",
       "Option A": "Tom Hanks",
       "Option B": "Kevin Bacon",
@@ -761,7 +751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_77",
+      "Question ID": "TECHNOLOGY_76",
       "Question Text": "An installation point for a hardware card to be connected is known as which slot?",
       "Option A": "Insert",
       "Option B": "Connection",
@@ -771,7 +761,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_78",
+      "Question ID": "TECHNOLOGY_77",
       "Question Text": "Americans use 'busy' when referring to a phone line, what is the equivalent term in the UK?",
       "Option A": "Occupied",
       "Option B": "Blocked",
@@ -781,7 +771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_79",
+      "Question ID": "TECHNOLOGY_78",
       "Question Text": "A material which can repair damage to itself has which name?",
       "Option A": "Auto-Repair",
       "Option B": "Self-Fixing",
@@ -791,8 +781,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_80",
-      "Question Text": "A MRI machine would be found in which building?",
+      "Question ID": "TECHNOLOGY_79",
+      "Question Text": "An MRI machine would be found in which building?",
       "Option A": "Clinic",
       "Option B": "Hospital",
       "Option C": "Laboratory",
@@ -801,7 +791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_81",
+      "Question ID": "TECHNOLOGY_80",
       "Question Text": "A location for storing files on your computer has which name?",
       "Option A": "Folder",
       "Option B": "Archive",
@@ -811,7 +801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_82",
+      "Question ID": "TECHNOLOGY_81",
       "Question Text": "A choreographed dance sequence at any random space, filmed for online use, is which mob?",
       "Option A": "Dance",
       "Option B": "Street",
@@ -821,8 +811,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_83",
-      "Question Text": "Life's Good' is the slogan of which tech company?",
+      "Question ID": "TECHNOLOGY_82",
+      "Question Text": "'Life's Good' is the slogan of which tech company?",
       "Option A": "Samsung",
       "Option B": "Sony",
       "Option C": "LG",
@@ -831,7 +821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_84",
+      "Question ID": "TECHNOLOGY_83",
       "Question Text": "Brin and Page founded Google while PhD students in which US state?",
       "Option A": "Washington",
       "Option B": "California",
@@ -841,7 +831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_85",
+      "Question ID": "TECHNOLOGY_84",
       "Question Text": "BBC was the first national TV broadcaster of which country, established in 1928?",
       "Option A": "England",
       "Option B": "United Kingdom",
@@ -851,7 +841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_86",
+      "Question ID": "TECHNOLOGY_85",
       "Question Text": "Biofilter technology is used to process what?",
       "Option A": "Air",
       "Option B": "Water",
@@ -861,7 +851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_87",
+      "Question ID": "TECHNOLOGY_86",
       "Question Text": "A cellphone which doesn't have to be used with a particular SIM is known as what?",
       "Option A": "Free",
       "Option B": "Open",
@@ -871,8 +861,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_88",
-      "Question Text": "Think Different' was the tagline of which tech brand from 1997 to 2002?",
+      "Question ID": "TECHNOLOGY_87",
+      "Question Text": "'Think Different' was the tagline of which tech brand from 1997 to 2002?",
       "Option A": "Microsoft",
       "Option B": "Dell",
       "Option C": "Apple",
@@ -881,7 +871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_89",
+      "Question ID": "TECHNOLOGY_88",
       "Question Text": "A phone which can be opened and closed with a hinge has which name?",
       "Option A": "Flip",
       "Option B": "Clamshell",
@@ -891,7 +881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_90",
+      "Question ID": "TECHNOLOGY_89",
       "Question Text": "A file ending .au features which content?",
       "Option A": "Video",
       "Option B": "Text",
@@ -901,7 +891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_91",
+      "Question ID": "TECHNOLOGY_90",
       "Question Text": "An American scientist was the first to use which climate change phrase in 1975?",
       "Option A": "Climate Crisis",
       "Option B": "Global Warming",
@@ -911,7 +901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_92",
+      "Question ID": "TECHNOLOGY_91",
       "Question Text": "After Effects is visual effects software made by which company?",
       "Option A": "Microsoft",
       "Option B": "Adobe",
@@ -921,7 +911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_93",
+      "Question ID": "TECHNOLOGY_92",
       "Question Text": "What was the most downloaded app of the 2010s?",
       "Option A": "Facebook",
       "Option B": "Instagram",
@@ -931,7 +921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_94",
+      "Question ID": "TECHNOLOGY_93",
       "Question Text": "Which programming language is named after coffee?",
       "Option A": "Python",
       "Option B": "Java",
@@ -941,27 +931,27 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_95",
+      "Question ID": "TECHNOLOGY_94",
       "Question Text": "How many megabytes are in one gigabyte?",
-      "Option A": 100,
-      "Option B": 500,
-      "Option C": 1000,
-      "Option D": 2000,
+      "Option A": "100",
+      "Option B": "500",
+      "Option C": "1000",
+      "Option D": "2000",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_96",
+      "Question ID": "TECHNOLOGY_95",
       "Question Text": "What year was eBay founded?",
-      "Option A": 1993,
-      "Option B": 1994,
-      "Option C": 1996,
-      "Option D": 1995,
+      "Option A": "1993",
+      "Option B": "1994",
+      "Option C": "1996",
+      "Option D": "1995",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_97",
+      "Question ID": "TECHNOLOGY_96",
       "Question Text": "What does GUI stand for?",
       "Option A": "Graphical User Interface",
       "Option B": "General User Input",
@@ -971,7 +961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_98",
+      "Question ID": "TECHNOLOGY_97",
       "Question Text": "What does a blue wavy line indicate in Microsoft Word?",
       "Option A": "Grammar",
       "Option B": "Formatting",
@@ -981,7 +971,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_99",
+      "Question ID": "TECHNOLOGY_98",
       "Question Text": "What type of virus replicates itself and uses up processing space?",
       "Option A": "Trojan",
       "Option B": "Malware",
@@ -991,7 +981,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_100",
+      "Question ID": "TECHNOLOGY_99",
       "Question Text": "Which app features a green owl mascot?",
       "Option A": "Babbel",
       "Option B": "Rosetta Stone",
@@ -1001,7 +991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_101",
+      "Question ID": "TECHNOLOGY_100",
       "Question Text": "What does HTTP stand for?",
       "Option A": "HyperText Transfer Protocol",
       "Option B": "High Tech Transfer Process",
@@ -1011,17 +1001,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_102",
+      "Question ID": "TECHNOLOGY_101",
       "Question Text": "How many bytes are in one kilobyte?",
-      "Option A": 512,
-      "Option B": 1024,
-      "Option C": 2048,
-      "Option D": 4096,
+      "Option A": "512",
+      "Option B": "1024",
+      "Option C": "2048",
+      "Option D": "4096",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_103",
+      "Question ID": "TECHNOLOGY_102",
       "Question Text": "What was Google's retired social media platform?",
       "Option A": "Google Wave",
       "Option B": "Google Buzz",
@@ -1031,7 +1021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_104",
+      "Question ID": "TECHNOLOGY_103",
       "Question Text": "What company makes the iPhone?",
       "Option A": "Samsung",
       "Option B": "Microsoft",
@@ -1041,7 +1031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_105",
+      "Question ID": "TECHNOLOGY_104",
       "Question Text": "What does RAM stand for?",
       "Option A": "Random Access Memory",
       "Option B": "Remote Access Module",
@@ -1051,7 +1041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_106",
+      "Question ID": "TECHNOLOGY_105",
       "Question Text": "Which company owns WhatsApp?",
       "Option A": "Google",
       "Option B": "Meta (Facebook)",
@@ -1061,17 +1051,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_107",
+      "Question ID": "TECHNOLOGY_106",
       "Question Text": "What year was the first iPhone released?",
-      "Option A": 2006,
-      "Option B": 2008,
-      "Option C": 2007,
-      "Option D": 2009,
+      "Option A": "2006",
+      "Option B": "2008",
+      "Option C": "2007",
+      "Option D": "2009",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_108",
+      "Question ID": "TECHNOLOGY_107",
       "Question Text": "What popular game features building and mining blocks?",
       "Option A": "Roblox",
       "Option B": "Terraria",
@@ -1081,7 +1071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_109",
+      "Question ID": "TECHNOLOGY_108",
       "Question Text": "Which company owns YouTube?",
       "Option A": "Google",
       "Option B": "Microsoft",
@@ -1091,17 +1081,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_110",
-      "Question Text": "What 'bird' is Twitter's logo?",
+      "Question ID": "TECHNOLOGY_109",
+      "Question Text": "What bird was featured in Twitter's original logo?",
       "Option A": "Robin",
-      "Option B": "Blue Jay",
+      "Option B": "Bluebird",
       "Option C": "Sparrow",
       "Option D": "Eagle",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_111",
+      "Question ID": "TECHNOLOGY_110",
       "Question Text": "What does CPU stand for?",
       "Option A": "Computer Power Unit",
       "Option B": "Central Program Utility",
@@ -1111,7 +1101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_112",
+      "Question ID": "TECHNOLOGY_111",
       "Question Text": "Which operating system is Linux based on?",
       "Option A": "Windows",
       "Option B": "MacOS",
@@ -1121,7 +1111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_113",
+      "Question ID": "TECHNOLOGY_112",
       "Question Text": "What does USB stand for?",
       "Option A": "Universal Serial Bus",
       "Option B": "Unity System Base",
@@ -1131,7 +1121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_114",
+      "Question ID": "TECHNOLOGY_113",
       "Question Text": "Which company makes Windows?",
       "Option A": "Apple",
       "Option B": "Microsoft",
@@ -1141,7 +1131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_115",
+      "Question ID": "TECHNOLOGY_114",
       "Question Text": "What type of computer storage is an SSD?",
       "Option A": "System Storage Drive",
       "Option B": "Serial Storage Disk",
@@ -1151,7 +1141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_116",
+      "Question ID": "TECHNOLOGY_115",
       "Question Text": "Which video game console came first?",
       "Option A": "PlayStation",
       "Option B": "Xbox",
@@ -1161,7 +1151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_117",
+      "Question ID": "TECHNOLOGY_116",
       "Question Text": "What does PDF stand for?",
       "Option A": "Portable Document Format",
       "Option B": "Personal Data File",
@@ -1171,7 +1161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_118",
+      "Question ID": "TECHNOLOGY_117",
       "Question Text": "What does WiFi stand for?",
       "Option A": "Wireless Fidelity",
       "Option B": "Wide Function",
@@ -1181,7 +1171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_119",
+      "Question ID": "TECHNOLOGY_118",
       "Question Text": "Which tech company has an apple as its logo?",
       "Option A": "Microsoft",
       "Option B": "Apple",
@@ -1191,7 +1181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_120",
+      "Question ID": "TECHNOLOGY_119",
       "Question Text": "What is the main function of a firewall?",
       "Option A": "Speed up internet",
       "Option B": "Block viruses",
@@ -1201,7 +1191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_121",
+      "Question ID": "TECHNOLOGY_120",
       "Question Text": "What social media platform uses a ghost logo?",
       "Option A": "Instagram",
       "Option B": "TikTok",
@@ -1211,7 +1201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_122",
+      "Question ID": "TECHNOLOGY_121",
       "Question Text": "What does URL mean?",
       "Option A": "Uniform Resource Locator",
       "Option B": "Universal Record Link",
@@ -1221,7 +1211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_123",
+      "Question ID": "TECHNOLOGY_122",
       "Question Text": "Which company owns Instagram?",
       "Option A": "Twitter",
       "Option B": "Meta (Facebook)",
@@ -1231,7 +1221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_124",
+      "Question ID": "TECHNOLOGY_123",
       "Question Text": "What's the main purpose of an antivirus program?",
       "Option A": "Speed up PC",
       "Option B": "Save power",
@@ -1241,7 +1231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_125",
+      "Question ID": "TECHNOLOGY_124",
       "Question Text": "What type of device is a mouse?",
       "Option A": "Output",
       "Option B": "Storage",
@@ -1251,7 +1241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_126",
+      "Question ID": "TECHNOLOGY_125",
       "Question Text": "What does Email stand for?",
       "Option A": "Electronic Mail",
       "Option B": "Easy Message",
@@ -1261,7 +1251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_127",
+      "Question ID": "TECHNOLOGY_126",
       "Question Text": "Which website is known for video sharing?",
       "Option A": "Facebook",
       "Option B": "YouTube",
@@ -1271,7 +1261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_128",
+      "Question ID": "TECHNOLOGY_127",
       "Question Text": "What do we call a computer's brain?",
       "Option A": "Hard Drive",
       "Option B": "Memory",
@@ -1281,7 +1271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_129",
+      "Question ID": "TECHNOLOGY_128",
       "Question Text": "Which of these is a web browser?",
       "Option A": "Word",
       "Option B": "Excel",
@@ -1291,7 +1281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_130",
+      "Question ID": "TECHNOLOGY_129",
       "Question Text": "What does LAN stand for?",
       "Option A": "Local Area Network",
       "Option B": "Large Array Network",
@@ -1301,7 +1291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_131",
+      "Question ID": "TECHNOLOGY_130",
       "Question Text": "Which company makes PlayStation?",
       "Option A": "Nintendo",
       "Option B": "Sony",
@@ -1311,7 +1301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_132",
+      "Question ID": "TECHNOLOGY_131",
       "Question Text": "What type of file is .jpg?",
       "Option A": "Text",
       "Option B": "Audio",
@@ -1321,7 +1311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_133",
+      "Question ID": "TECHNOLOGY_132",
       "Question Text": "What powers a laptop?",
       "Option A": "Solar",
       "Option B": "Wind",
@@ -1331,7 +1321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_134",
+      "Question ID": "TECHNOLOGY_133",
       "Question Text": "What is a desktop's main box called?",
       "Option A": "System Unit",
       "Option B": "Hard Drive",
@@ -1341,7 +1331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_135",
+      "Question ID": "TECHNOLOGY_134",
       "Question Text": "Which of these is a search engine?",
       "Option A": "Facebook",
       "Option B": "Google",
@@ -1351,7 +1341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_136",
+      "Question ID": "TECHNOLOGY_135",
       "Question Text": "What type of connection is Bluetooth?",
       "Option A": "Wired",
       "Option B": "Cable",
@@ -1361,7 +1351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_137",
+      "Question ID": "TECHNOLOGY_136",
       "Question Text": "What device converts digital to analog signals?",
       "Option A": "Router",
       "Option B": "Switch",
@@ -1371,7 +1361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_138",
+      "Question ID": "TECHNOLOGY_137",
       "Question Text": "What does SMS stand for?",
       "Option A": "Short Message Service",
       "Option B": "System Message Send",
@@ -1381,7 +1371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_139",
+      "Question ID": "TECHNOLOGY_138",
       "Question Text": "Which company makes Xbox?",
       "Option A": "Sony",
       "Option B": "Microsoft",
@@ -1391,7 +1381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_140",
+      "Question ID": "TECHNOLOGY_139",
       "Question Text": "What's stored in a computer's RAM?",
       "Option A": "Files",
       "Option B": "Programs",
@@ -1401,7 +1391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_141",
+      "Question ID": "TECHNOLOGY_140",
       "Question Text": "What type of port is typically blue on a PC?",
       "Option A": "HDMI",
       "Option B": "Power",
@@ -1411,7 +1401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "TECHNOLOGY_142",
+      "Question ID": "TECHNOLOGY_141",
       "Question Text": "What does HTML create?",
       "Option A": "Web Pages",
       "Option B": "Programs",

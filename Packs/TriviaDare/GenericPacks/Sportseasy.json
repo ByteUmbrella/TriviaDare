@@ -117,7 +117,7 @@
       "Option B": "Pat Riley",
       "Option C": "Gregg Popovich",
       "Option D": "Don Nelson",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
@@ -152,16 +152,6 @@
     },
     {
       "Question ID": "SPORTS_16",
-      "Question Text": "Who was the first player to be drafted directly from high school into the NBA?",
-      "Option A": "Kobe Bryant",
-      "Option B": "Tracy McGrady",
-      "Option C": "Kevin Garnett",
-      "Option D": "LeBron James",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "SPORTS_17",
       "Question Text": "In boxing, what does KO stand for?",
       "Option A": "Knockout",
       "Option B": "Killer Out",
@@ -171,7 +161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_18",
+      "Question ID": "SPORTS_17",
       "Question Text": "In which sport is Anthony Joshua famous?",
       "Option A": "MMA",
       "Option B": "Wrestling",
@@ -181,7 +171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_19",
+      "Question ID": "SPORTS_18",
       "Question Text": "In athletics, what does the abbreviation DQ mean?",
       "Option A": "Disqualified Quickly",
       "Option B": "Directly Qualified",
@@ -191,7 +181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_20",
+      "Question ID": "SPORTS_19",
       "Question Text": "Hermann Maier is a former world champion in which sport?",
       "Option A": "Snowboarding",
       "Option B": "Alpine Skiing",
@@ -201,7 +191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_21",
+      "Question ID": "SPORTS_20",
       "Question Text": "In athletics, what is the term for races before the finals?",
       "Option A": "Preliminaries",
       "Option B": "Qualifiers",
@@ -211,8 +201,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_22",
-      "Question Text": "Hitch-kick' is the most common technique in which athletics event?",
+      "Question ID": "SPORTS_21",
+      "Question Text": "'Hitch-kick' is a common technique in which athletics event?",
       "Option A": "Triple Jump",
       "Option B": "High Jump",
       "Option C": "Long Jump",
@@ -221,7 +211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_23",
+      "Question ID": "SPORTS_22",
       "Question Text": "Let, fault, and serve are terms in which sport?",
       "Option A": "Volleyball",
       "Option B": "Badminton",
@@ -231,7 +221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_24",
+      "Question ID": "SPORTS_23",
       "Question Text": "In which athletics event might you use a technique called the Fosbury Flop?",
       "Option A": "Pole Vault",
       "Option B": "High Jump",
@@ -241,7 +231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_25",
+      "Question ID": "SPORTS_24",
       "Question Text": "Golfer Rory McIlroy is from which country?",
       "Option A": "Republic of Ireland",
       "Option B": "Scotland",
@@ -251,7 +241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_26",
+      "Question ID": "SPORTS_25",
       "Question Text": "Line-backer, cornerback, and rover are terms in which sport?",
       "Option A": "Rugby",
       "Option B": "Soccer",
@@ -261,7 +251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_27",
+      "Question ID": "SPORTS_26",
       "Question Text": "In which sport might you use a discus or a javelin?",
       "Option A": "Track and Field",
       "Option B": "Swimming",
@@ -271,7 +261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_28",
+      "Question ID": "SPORTS_27",
       "Question Text": "Linford Christie and Donovan Bailey are famous names in which sport?",
       "Option A": "Long Distance Running",
       "Option B": "Sprint",
@@ -281,7 +271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_29",
+      "Question ID": "SPORTS_28",
       "Question Text": "In which sport do you try to score a goal with a puck?",
       "Option A": "Ice Hockey",
       "Option B": "Field Hockey",
@@ -291,7 +281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_30",
+      "Question ID": "SPORTS_29",
       "Question Text": "In a relay race, what is passed from runner to runner?",
       "Option A": "Baton",
       "Option B": "Rod",
@@ -301,7 +291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_31",
+      "Question ID": "SPORTS_30",
       "Question Text": "In which sport might you use the beam, uneven bars, or vault?",
       "Option A": "Diving",
       "Option B": "Gymnastics",
@@ -311,7 +301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_32",
+      "Question ID": "SPORTS_31",
       "Question Text": "Legia Warsaw and Lech Poznań are top soccer clubs in which country?",
       "Option A": "Czech Republic",
       "Option B": "Slovakia",
@@ -321,7 +311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_33",
+      "Question ID": "SPORTS_32",
       "Question Text": "Allsvenskan is the top soccer league in which country?",
       "Option A": "Norway",
       "Option B": "Denmark",
@@ -331,7 +321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_34",
+      "Question ID": "SPORTS_33",
       "Question Text": "Which English club won the UEFA Champions League in 2019?",
       "Option A": "Manchester City",
       "Option B": "Chelsea",
@@ -341,7 +331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_35",
+      "Question ID": "SPORTS_34",
       "Question Text": "Heracles Almelo and Sparta Rotterdam are soccer clubs in which country?",
       "Option A": "Belgium",
       "Option B": "Germany",
@@ -351,7 +341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_36",
+      "Question ID": "SPORTS_35",
       "Question Text": "In which city do the Golden State Warriors play their home games?",
       "Option A": "Oakland",
       "Option B": "San Jose",
@@ -361,7 +351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_37",
+      "Question ID": "SPORTS_36",
       "Question Text": "Jose Mourinho is famous as a manager in which sport?",
       "Option A": "Rugby",
       "Option B": "Soccer",
@@ -371,7 +361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_38",
+      "Question ID": "SPORTS_37",
       "Question Text": "In which city is the Camp Nou soccer stadium?",
       "Option A": "Madrid",
       "Option B": "Seville",
@@ -381,7 +371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_39",
+      "Question ID": "SPORTS_38",
       "Question Text": "Ducks play hockey in which city?",
       "Option A": "Los Angeles",
       "Option B": "Anaheim",
@@ -391,7 +381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_40",
+      "Question ID": "SPORTS_39",
       "Question Text": "Broncos and Nuggets are associated with sport in which city?",
       "Option A": "Phoenix",
       "Option B": "Salt Lake City",
@@ -401,7 +391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_41",
+      "Question ID": "SPORTS_40",
       "Question Text": "Penguins play hockey in which US city?",
       "Option A": "Philadelphia",
       "Option B": "New York",
@@ -411,7 +401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_42",
+      "Question ID": "SPORTS_41",
       "Question Text": "Panthers play hockey in which US state?",
       "Option A": "California",
       "Option B": "Florida",
@@ -421,8 +411,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_43",
-      "Question Text": "Coyotes play hockey in which US state?",
+      "Question ID": "SPORTS_42",
+      "Question Text": "The Coyotes played NHL hockey in which US state?",
       "Option A": "New Mexico",
       "Option B": "Nevada",
       "Option C": "Arizona",
@@ -431,7 +421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_44",
+      "Question ID": "SPORTS_43",
       "Question Text": "In which sport might you use a foil, epee, or sabre?",
       "Option A": "Archery",
       "Option B": "Fencing",
@@ -441,7 +431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_45",
+      "Question ID": "SPORTS_44",
       "Question Text": "Jab, hook, and weave are techniques in which sport?",
       "Option A": "Martial Arts",
       "Option B": "Wrestling",
@@ -451,7 +441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_46",
+      "Question ID": "SPORTS_45",
       "Question Text": "Kidney punch, ropes, and ring are terms used in which sport?",
       "Option A": "Wrestling",
       "Option B": "MMA",
@@ -461,7 +451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_47",
+      "Question ID": "SPORTS_46",
       "Question Text": "Conor McGregor is famous in which sport?",
       "Option A": "Boxing",
       "Option B": "Wrestling",
@@ -471,7 +461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_48",
+      "Question ID": "SPORTS_47",
       "Question Text": "Making a pass which leads to a score is known as what?",
       "Option A": "Goal",
       "Option B": "Point",
@@ -481,7 +471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_49",
+      "Question ID": "SPORTS_48",
       "Question Text": "In which sport do you try to hit a small white ball into a hole?",
       "Option A": "Cricket",
       "Option B": "Baseball",
@@ -491,7 +481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_50",
+      "Question ID": "SPORTS_49",
       "Question Text": "In which sport do competitors throw a ball at a hoop 18 inches in diameter?",
       "Option A": "Netball",
       "Option B": "Basketball",
@@ -501,7 +491,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_51",
+      "Question ID": "SPORTS_50",
       "Question Text": "In which sport might you make a chip onto the green?",
       "Option A": "Cricket",
       "Option B": "Golf",
@@ -511,7 +501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_52",
+      "Question ID": "SPORTS_51",
       "Question Text": "End zone, field judge, and fourth down are terms in which sport?",
       "Option A": "Rugby",
       "Option B": "American Football",
@@ -521,7 +511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_53",
+      "Question ID": "SPORTS_52",
       "Question Text": "FC Twente and ADO Den Haag are soccer teams from which country?",
       "Option A": "Belgium",
       "Option B": "Germany",
@@ -531,7 +521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_54",
+      "Question ID": "SPORTS_53",
       "Question Text": "A football team called the 49ers plays in which US city?",
       "Option A": "Los Angeles",
       "Option B": "New York",
@@ -541,7 +531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_55",
+      "Question ID": "SPORTS_54",
       "Question Text": "Argentinian soccer star Maradona has which first name?",
       "Option A": "Carlos",
       "Option B": "Jose",
@@ -551,7 +541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_56",
+      "Question ID": "SPORTS_55",
       "Question Text": "David Beckham played for which soccer club between 1993 and 2003?",
       "Option A": "Liverpool",
       "Option B": "Chelsea",
@@ -561,7 +551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_57",
+      "Question ID": "SPORTS_56",
       "Question Text": "Diego Forlan announced his retirement from which sport in 2019?",
       "Option A": "Football",
       "Option B": "Tennis",
@@ -571,7 +561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_58",
+      "Question ID": "SPORTS_57",
       "Question Text": "Soccer star Neymar plays for which country?",
       "Option A": "Argentina",
       "Option B": "Spain",
@@ -581,7 +571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_59",
+      "Question ID": "SPORTS_58",
       "Question Text": "Serie A is the top league football competition in which country?",
       "Option A": "Spain",
       "Option B": "Germany",
@@ -591,8 +581,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_60",
-      "Question Text": "Canucks' is the nickname for the national soccer team of which country?",
+      "Question ID": "SPORTS_59",
+      "Question Text": "'Canucks' is a nickname associated with which country?",
       "Option A": "United States",
       "Option B": "Canada",
       "Option C": "Mexico",
@@ -601,7 +591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_61",
+      "Question ID": "SPORTS_60",
       "Question Text": "Athletic Bilbao is a soccer team from which country?",
       "Option A": "Portugal",
       "Option B": "Spain",
@@ -611,7 +601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_62",
+      "Question ID": "SPORTS_61",
       "Question Text": "Boca Juniors, River Plate, and Racing Club are soccer teams from which country?",
       "Option A": "Brazil",
       "Option B": "Uruguay",
@@ -621,7 +611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_63",
+      "Question ID": "SPORTS_62",
       "Question Text": "Bologna, Sassuolo, and Lazio are famous soccer clubs from which country?",
       "Option A": "Spain",
       "Option B": "Germany",
@@ -631,7 +621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_64",
+      "Question ID": "SPORTS_63",
       "Question Text": "Benfica and Porto are soccer teams in which country?",
       "Option A": "Spain",
       "Option B": "Portugal",
@@ -641,7 +631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_65",
+      "Question ID": "SPORTS_64",
       "Question Text": "Gareth Bale plays international soccer for which country?",
       "Option A": "England",
       "Option B": "Scotland",
@@ -651,7 +641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_66",
+      "Question ID": "SPORTS_65",
       "Question Text": "Netherlands Football teams typically play in which color?",
       "Option A": "Red",
       "Option B": "Blue",
@@ -661,7 +651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_67",
+      "Question ID": "SPORTS_66",
       "Question Text": "Getafe is a soccer team from which European country?",
       "Option A": "Portugal",
       "Option B": "Italy",
@@ -671,7 +661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_68",
+      "Question ID": "SPORTS_67",
       "Question Text": "Merlene Ottey represented which country internationally for 24 years?",
       "Option A": "Haiti",
       "Option B": "Jamaica",
@@ -681,7 +671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_69",
+      "Question ID": "SPORTS_68",
       "Question Text": "FINA is the international governing body of which sport?",
       "Option A": "Water Polo",
       "Option B": "Diving",
@@ -691,7 +681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_70",
+      "Question ID": "SPORTS_69",
       "Question Text": "Beginners in judo wear a belt of which color?",
       "Option A": "Yellow",
       "Option B": "Green",
@@ -701,7 +691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_71",
+      "Question ID": "SPORTS_70",
       "Question Text": "A competition where each team plays every other team is known as what?",
       "Option A": "League",
       "Option B": "Tournament",
@@ -711,7 +701,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_72",
+      "Question ID": "SPORTS_71",
       "Question Text": "Athletes use which pieces of equipment to place their feet at the start of a race?",
       "Option A": "Blocks",
       "Option B": "Markers",
@@ -721,7 +711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_73",
+      "Question ID": "SPORTS_72",
       "Question Text": "Scoring for which sport is assessed using the degree of difficulty, execution, and entry?",
       "Option A": "Gymnastics",
       "Option B": "Diving",
@@ -731,7 +721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_74",
+      "Question ID": "SPORTS_73",
       "Question Text": "Mark Spitz won 7 golds in which sport at the 1972 Olympics?",
       "Option A": "Swimming",
       "Option B": "Diving",
@@ -741,7 +731,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_75",
+      "Question ID": "SPORTS_74",
       "Question Text": "Badminton was invented by British Army officers serving in which country?",
       "Option A": "Pakistan",
       "Option B": "Bangladesh",
@@ -751,7 +741,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_76",
+      "Question ID": "SPORTS_75",
       "Question Text": "A pommel horse features in which Olympic sport?",
       "Option A": "Wrestling",
       "Option B": "Gymnastics",
@@ -761,7 +751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_77",
+      "Question ID": "SPORTS_76",
       "Question Text": "A Marathon race is named after a place in which country?",
       "Option A": "Italy",
       "Option B": "Greece",
@@ -771,7 +761,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_78",
+      "Question ID": "SPORTS_77",
       "Question Text": "Which teams have won the Super Bowl the most times in NFL history?",
       "Option A": "Green Bay Packers",
       "Option B": "Dallas Cowboys",
@@ -781,7 +771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_79",
+      "Question ID": "SPORTS_78",
       "Question Text": "Where will the 2028 Summer Olympics be held?",
       "Option A": "New York",
       "Option B": "Chicago",
@@ -791,7 +781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_80",
+      "Question ID": "SPORTS_79",
       "Question Text": "An athlete who sets off before the starting gun has committed what?",
       "Option A": "Foul",
       "Option B": "False Start",
@@ -801,7 +791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_81",
+      "Question ID": "SPORTS_80",
       "Question Text": "Figure and Speed are forms of which sport?",
       "Option A": "Ice Skating",
       "Option B": "Roller Skating",
@@ -811,7 +801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_82",
+      "Question ID": "SPORTS_81",
       "Question Text": "Churchill Downs is in which city in Kentucky?",
       "Option A": "Lexington",
       "Option B": "Louisville",
@@ -821,7 +811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_83",
+      "Question ID": "SPORTS_82",
       "Question Text": "Sochi, in which country, hosted the 2014 Winter Olympics?",
       "Option A": "Ukraine",
       "Option B": "Belarus",
@@ -831,7 +821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_84",
+      "Question ID": "SPORTS_83",
       "Question Text": "Sportswear brand Rakuten is from which country?",
       "Option A": "China",
       "Option B": "Japan",
@@ -841,7 +831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_85",
+      "Question ID": "SPORTS_84",
       "Question Text": "Phillies, 76ers, and Flyers are all professional sports teams from which city?",
       "Option A": "Pittsburgh",
       "Option B": "Boston",
@@ -851,7 +841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_86",
+      "Question ID": "SPORTS_85",
       "Question Text": "Oklahoma City Thunder plays which sport?",
       "Option A": "Football",
       "Option B": "Basketball",
@@ -861,17 +851,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_87",
+      "Question ID": "SPORTS_86",
       "Question Text": "Sebastian Vettel is famous in which sport?",
       "Option A": "NASCAR",
       "Option B": "Formula 1",
-      "Option C": "Motor Racing",
+      "Option C": "IndyCar",
       "Option D": "Drag Racing",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_88",
+      "Question ID": "SPORTS_87",
       "Question Text": "NHL star Nicklas Lidström was from which country?",
       "Option A": "Finland",
       "Option B": "Norway",
@@ -881,7 +871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_89",
+      "Question ID": "SPORTS_88",
       "Question Text": "NFL Europa was a 6 team league in which part of the world?",
       "Option A": "North America",
       "Option B": "Europe",
@@ -891,17 +881,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_90",
+      "Question ID": "SPORTS_89",
       "Question Text": "The movie 'Million Dollar Baby' is about which sport?",
       "Option A": "Wrestling",
       "Option B": "MMA",
       "Option C": "Boxing",
-      "Option D": "Wrestling",
+      "Option D": "Kickboxing",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_91",
+      "Question ID": "SPORTS_90",
       "Question Text": "Which MLB baseball team has won the most World Series championships?",
       "Option A": "Boston Red Sox",
       "Option B": "St. Louis Cardinals",
@@ -911,7 +901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_92",
+      "Question ID": "SPORTS_91",
       "Question Text": "Which MLB player holds the record for the most home runs in one season?",
       "Option A": "Hank Aaron",
       "Option B": "Mark McGwire",
@@ -921,7 +911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_93",
+      "Question ID": "SPORTS_92",
       "Question Text": "Disgraced coach Alberto Salazar worked in which sport?",
       "Option A": "Swimming",
       "Option B": "Track and Field",
@@ -931,7 +921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_94",
+      "Question ID": "SPORTS_93",
       "Question Text": "An athlete from which country was killed at the 1972 Olympics?",
       "Option A": "Palestine",
       "Option B": "Israel",
@@ -941,7 +931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_95",
+      "Question ID": "SPORTS_94",
       "Question Text": "Slam magazine features content about which sport?",
       "Option A": "Baseball",
       "Option B": "Football",
@@ -951,7 +941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_96",
+      "Question ID": "SPORTS_95",
       "Question Text": "Chukka is a term associated with which sport?",
       "Option A": "Cricket",
       "Option B": "Polo",
@@ -961,7 +951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_97",
+      "Question ID": "SPORTS_96",
       "Question Text": "Citius – Altius – Fortius is the motto of which event?",
       "Option A": "World Cup",
       "Option B": "Olympic Games",
@@ -971,7 +961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_98",
+      "Question ID": "SPORTS_97",
       "Question Text": "In which sport would you serve an ace or return a volley?",
       "Option A": "Badminton",
       "Option B": "Tennis",
@@ -981,7 +971,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_99",
+      "Question ID": "SPORTS_98",
       "Question Text": "In which sport might you perform a slam dunk?",
       "Option A": "Volleyball",
       "Option B": "Football",
@@ -991,7 +981,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_100",
+      "Question ID": "SPORTS_99",
       "Question Text": "In which sport could you pitch or hit?",
       "Option A": "Cricket",
       "Option B": "Softball",
@@ -1001,7 +991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_101",
+      "Question ID": "SPORTS_100",
       "Question Text": "Test Match Special is a British radio show about which sport?",
       "Option A": "Rugby",
       "Option B": "Cricket",
@@ -1011,7 +1001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_102",
+      "Question ID": "SPORTS_101",
       "Question Text": "What's the diameter of a basketball hoop in inches?",
       "Option A": "16 inches",
       "Option B": "18 inches",
@@ -1021,7 +1011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_103",
+      "Question ID": "SPORTS_102",
       "Question Text": "The Olympics are held every how many years?",
       "Option A": "2 years",
       "Option B": "3 years",
@@ -1031,7 +1021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_104",
+      "Question ID": "SPORTS_103",
       "Question Text": "What sport is best known as the 'king of sports'?",
       "Option A": "Basketball",
       "Option B": "Baseball",
@@ -1041,7 +1031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_105",
+      "Question ID": "SPORTS_104",
       "Question Text": "What do you call it when a bowler makes three strikes in a row?",
       "Option A": "Triple",
       "Option B": "Hat Trick",
@@ -1051,7 +1041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_106",
+      "Question ID": "SPORTS_105",
       "Question Text": "What are the two national sports of Canada?",
       "Option A": "Hockey and Baseball",
       "Option B": "Lacrosse and Ice Hockey",
@@ -1061,7 +1051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_107",
+      "Question ID": "SPORTS_106",
       "Question Text": "How many dimples does an average golf ball have?",
       "Option A": "200-300",
       "Option B": "300-500",
@@ -1071,8 +1061,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_108",
-      "Question Text": "What country has competed most in Summer Olympics without gold?",
+      "Question ID": "SPORTS_107",
+      "Question Text": "Which country competed in the most Summer Olympics before finally winning its first gold medal in 2021?",
       "Option A": "Philippines",
       "Option B": "Malaysia",
       "Option C": "Indonesia",
@@ -1081,7 +1071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_109",
+      "Question ID": "SPORTS_108",
       "Question Text": "The 1980 movie Raging Bull is about which boxer?",
       "Option A": "Jake LaMotta",
       "Option B": "Rocky Marciano",
@@ -1091,7 +1081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_110",
+      "Question ID": "SPORTS_109",
       "Question Text": "Which three races make up the Triple Crown?",
       "Option A": "Kentucky Derby, Preakness, Belmont",
       "Option B": "Preakness, Belmont, Arlington",
@@ -1101,8 +1091,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_111",
-      "Question Text": "What country did Nadia Comaneci represent in 1971 Olympics?",
+      "Question ID": "SPORTS_110",
+      "Question Text": "What country did Nadia Comăneci represent at the 1976 Olympics?",
       "Option A": "Russia",
       "Option B": "Romania",
       "Option C": "Hungary",
@@ -1111,7 +1101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_112",
+      "Question ID": "SPORTS_111",
       "Question Text": "Who has won more tennis grand slam titles?",
       "Option A": "Venus Williams",
       "Option B": "Serena Williams",
@@ -1121,17 +1111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_113",
-      "Question Text": "Where will the 2028 Summer Olympics be held?",
-      "Option A": "Paris",
-      "Option B": "Los Angeles",
-      "Option C": "Tokyo",
-      "Option D": "Melbourne",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "SPORTS_114",
+      "Question ID": "SPORTS_112",
       "Question Text": "Which boxer won against Muhammad Ali?",
       "Option A": "George Foreman",
       "Option B": "Joe Frazier",
@@ -1141,7 +1121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_115",
+      "Question ID": "SPORTS_113",
       "Question Text": "Which tournament did Tiger Woods win by 12 strokes for first major?",
       "Option A": "The Masters",
       "Option B": "US Open",
@@ -1151,17 +1131,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_116",
-      "Question Text": "How many medals did China win at the Beijing Olympics?",
-      "Option A": 75,
-      "Option B": 100,
-      "Option C": 125,
-      "Option D": 150,
+      "Question ID": "SPORTS_114",
+      "Question Text": "How many medals did China win at the 2008 Beijing Olympics?",
+      "Option A": "75",
+      "Option B": "100",
+      "Option C": "125",
+      "Option D": "150",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_117",
+      "Question ID": "SPORTS_115",
       "Question Text": "What does NBA stand for?",
       "Option A": "National Basketball Alliance",
       "Option B": "National Basketball Association",
@@ -1171,7 +1151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_118",
+      "Question ID": "SPORTS_116",
       "Question Text": "What color flag indicates the winner in motor racing?",
       "Option A": "White",
       "Option B": "Green",
@@ -1181,17 +1161,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_119",
+      "Question ID": "SPORTS_117",
       "Question Text": "How many holes are played in an average round of golf?",
-      "Option A": 9,
-      "Option B": 18,
-      "Option C": 27,
-      "Option D": 36,
+      "Option A": "9",
+      "Option B": "18",
+      "Option C": "27",
+      "Option D": "36",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_120",
+      "Question ID": "SPORTS_118",
       "Question Text": "What color are football goalposts?",
       "Option A": "White",
       "Option B": "Yellow",
@@ -1201,7 +1181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_121",
+      "Question ID": "SPORTS_119",
       "Question Text": "How long is a marathon?",
       "Option A": "25.2 miles",
       "Option B": "26.2 miles",
@@ -1211,7 +1191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_122",
+      "Question ID": "SPORTS_120",
       "Question Text": "In what game is 'love' a score?",
       "Option A": "Badminton",
       "Option B": "Tennis",
@@ -1221,7 +1201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_123",
+      "Question ID": "SPORTS_121",
       "Question Text": "What sport is a lot like softball?",
       "Option A": "Cricket",
       "Option B": "Baseball",
@@ -1231,7 +1211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_124",
+      "Question ID": "SPORTS_122",
       "Question Text": "How big is an Olympic swimming pool?",
       "Option A": "25x25 meters",
       "Option B": "50x25 meters",
@@ -1241,7 +1221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_125",
+      "Question ID": "SPORTS_123",
       "Question Text": "How many points is a touchdown worth in football?",
       "Option A": "3 points",
       "Option B": "4 points",
@@ -1251,7 +1231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_126",
+      "Question ID": "SPORTS_124",
       "Question Text": "How many players are on a baseball team?",
       "Option A": "7 players",
       "Option B": "8 players",
@@ -1261,7 +1241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_127",
+      "Question ID": "SPORTS_125",
       "Question Text": "In soccer, what body part can't touch the ball?",
       "Option A": "Head",
       "Option B": "Chest",
@@ -1271,7 +1251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_128",
+      "Question ID": "SPORTS_126",
       "Question Text": "What equipment is used to strike a tennis ball?",
       "Option A": "Paddle",
       "Option B": "Bat",
@@ -1281,7 +1261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_129",
+      "Question ID": "SPORTS_127",
       "Question Text": "Which sport uses a shuttlecock?",
       "Option A": "Table Tennis",
       "Option B": "Badminton",
@@ -1291,7 +1271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_130",
+      "Question ID": "SPORTS_128",
       "Question Text": "Which sport doesn't use a ball?",
       "Option A": "Golf",
       "Option B": "Tennis",
@@ -1301,7 +1281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_131",
+      "Question ID": "SPORTS_129",
       "Question Text": "What type of race is the Tour de France?",
       "Option A": "Car race",
       "Option B": "Motorcycle race",
@@ -1311,17 +1291,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_132",
+      "Question ID": "SPORTS_130",
       "Question Text": "How many sports were in the 2008 Summer Olympics?",
-      "Option A": 24,
-      "Option B": 26,
-      "Option C": 28,
-      "Option D": 30,
+      "Option A": "24",
+      "Option B": "26",
+      "Option C": "28",
+      "Option D": "30",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_133",
+      "Question ID": "SPORTS_131",
       "Question Text": "What sporting event is held on Memorial Day?",
       "Option A": "Kentucky Derby",
       "Option B": "Indianapolis 500",
@@ -1331,17 +1311,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_134",
+      "Question ID": "SPORTS_132",
       "Question Text": "What number is right of '20' on a dartboard?",
-      "Option A": 1,
-      "Option B": 5,
-      "Option C": 10,
-      "Option D": 15,
+      "Option A": "1",
+      "Option B": "5",
+      "Option C": "10",
+      "Option D": "15",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_135",
+      "Question ID": "SPORTS_133",
       "Question Text": "What word is tattooed on Scottie Pippen's forearm?",
       "Option A": "Bulls",
       "Option B": "Pip",
@@ -1351,7 +1331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_136",
+      "Question ID": "SPORTS_134",
       "Question Text": "What sport is Bela Karolyi known for coaching?",
       "Option A": "Swimming",
       "Option B": "Figure Skating",
@@ -1361,7 +1341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_137",
+      "Question ID": "SPORTS_135",
       "Question Text": "What is the only sport played on the moon?",
       "Option A": "Golf",
       "Option B": "Football",
@@ -1371,17 +1351,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_138",
+      "Question ID": "SPORTS_136",
       "Question Text": "How old was Tiger Woods when he won the Masters?",
-      "Option A": 19,
-      "Option B": 21,
-      "Option C": 23,
-      "Option D": 25,
+      "Option A": "19",
+      "Option B": "21",
+      "Option C": "23",
+      "Option D": "25",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_139",
+      "Question ID": "SPORTS_137",
       "Question Text": "Which winter sport uses terms 'stale fish' and 'mule kick'?",
       "Option A": "Skiing",
       "Option B": "Ice Skating",
@@ -1391,7 +1371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_140",
+      "Question ID": "SPORTS_138",
       "Question Text": "How long is women's free skate in figure skating?",
       "Option A": "3 minutes",
       "Option B": "3.5 minutes",
@@ -1401,7 +1381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_141",
+      "Question ID": "SPORTS_139",
       "Question Text": "Who was first president to throw ceremonial first pitch?",
       "Option A": "Theodore Roosevelt",
       "Option B": "William Howard Taft",
@@ -1411,7 +1391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_142",
+      "Question ID": "SPORTS_140",
       "Question Text": "How long was the longest recorded point in tennis history?",
       "Option A": "19 minutes",
       "Option B": "24 minutes",
@@ -1421,7 +1401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_143",
+      "Question ID": "SPORTS_141",
       "Question Text": "What were first place winners given in first modern Olympics?",
       "Option A": "Gold medals",
       "Option B": "Silver medals",
@@ -1431,17 +1411,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_144",
+      "Question ID": "SPORTS_142",
       "Question Text": "How many Olympics were held in countries that no longer exist?",
-      "Option A": 2,
-      "Option B": 3,
-      "Option C": 4,
-      "Option D": 5,
+      "Option A": "2",
+      "Option B": "3",
+      "Option C": "4",
+      "Option D": "5",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_145",
+      "Question ID": "SPORTS_143",
       "Question Text": "What NFL team was originally the 'New York Titans'?",
       "Option A": "Giants",
       "Option B": "Jets",
@@ -1451,7 +1431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_146",
+      "Question ID": "SPORTS_144",
       "Question Text": "What's the only NFL team to never host/play Super Bowl?",
       "Option A": "Detroit Lions",
       "Option B": "Cleveland Browns",
@@ -1461,7 +1441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_147",
+      "Question ID": "SPORTS_145",
       "Question Text": "How much does an NFL football weigh?",
       "Option A": "14 ounces",
       "Option B": "15 ounces",
@@ -1471,7 +1451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_148",
+      "Question ID": "SPORTS_146",
       "Question Text": "Who was first openly gay person drafted by NFL?",
       "Option A": "Michael Sam",
       "Option B": "Carl Nassib",
@@ -1481,7 +1461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_149",
+      "Question ID": "SPORTS_147",
       "Question Text": "What NFL team lost the first Super Bowl in 1970?",
       "Option A": "Kansas City Chiefs",
       "Option B": "Minnesota Vikings",
@@ -1491,7 +1471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_150",
+      "Question ID": "SPORTS_148",
       "Question Text": "Which NFL team has logo on only one side of helmet?",
       "Option A": "Green Bay Packers",
       "Option B": "Pittsburgh Steelers",
@@ -1501,7 +1481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_151",
+      "Question ID": "SPORTS_149",
       "Question Text": "What team is considered oldest in the NFL?",
       "Option A": "Green Bay Packers",
       "Option B": "Chicago Bears",
@@ -1511,7 +1491,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_152",
+      "Question ID": "SPORTS_150",
       "Question Text": "What team won first night football game?",
       "Option A": "Philadelphia Athletics",
       "Option B": "New York Giants",
@@ -1521,7 +1501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_153",
+      "Question ID": "SPORTS_151",
       "Question Text": "Which team scored most points in a single Super Bowl?",
       "Option A": "Dallas Cowboys",
       "Option B": "San Francisco 49ers",
@@ -1531,7 +1511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_154",
+      "Question ID": "SPORTS_152",
       "Question Text": "What team won 3 Super Bowls in the 1990s?",
       "Option A": "San Francisco 49ers",
       "Option B": "Dallas Cowboys",
@@ -1541,7 +1521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_155",
+      "Question ID": "SPORTS_153",
       "Question Text": "Which rookie made famous one-handed catch?",
       "Option A": "Randy Moss",
       "Option B": "Jerry Rice",
@@ -1551,7 +1531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_156",
+      "Question ID": "SPORTS_154",
       "Question Text": "Which player was Michael Jordan nicknamed after in high school?",
       "Option A": "Larry Bird",
       "Option B": "Magic Johnson",
@@ -1561,7 +1541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_157",
+      "Question ID": "SPORTS_155",
       "Question Text": "What team won the first NBA game in 1946?",
       "Option A": "Boston Celtics",
       "Option B": "New York Knicks",
@@ -1571,7 +1551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_158",
+      "Question ID": "SPORTS_156",
       "Question Text": "Who was youngest to score 10,000 points in NBA?",
       "Option A": "Kobe Bryant",
       "Option B": "LeBron James",
@@ -1581,7 +1561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_159",
+      "Question ID": "SPORTS_157",
       "Question Text": "Who was first WNBA player to dunk in playoffs?",
       "Option A": "Lisa Leslie",
       "Option B": "Candace Parker",
@@ -1591,27 +1571,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_160",
-      "Question Text": "What team has longest winning streak in NBA history?",
-      "Option A": "Boston Celtics",
-      "Option B": "Chicago Bulls",
-      "Option C": "Los Angeles Lakers",
-      "Option D": "Golden State Warriors",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "SPORTS_161",
+      "Question ID": "SPORTS_158",
       "Question Text": "What NBA coach appeared on Letterman in eighth grade?",
       "Option A": "Phil Jackson",
       "Option B": "Frank Vogel",
-      "Option C": "Greg Popovich",
+      "Option C": "Gregg Popovich",
       "Option D": "Pat Riley",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_162",
+      "Question ID": "SPORTS_159",
       "Question Text": "Who was first NBA player to test positive for COVID-19?",
       "Option A": "Rudy Gobert",
       "Option B": "Donovan Mitchell",
@@ -1621,7 +1591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_163",
+      "Question ID": "SPORTS_160",
       "Question Text": "Who was first NBA player to shatter a backboard?",
       "Option A": "Chuck Connors",
       "Option B": "Shaquille O'Neal",
@@ -1631,7 +1601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_164",
+      "Question ID": "SPORTS_161",
       "Question Text": "Which two states never sent team to NCAA?",
       "Option A": "Alaska and Hawaii",
       "Option B": "Alaska and Maine",
@@ -1641,7 +1611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_165",
+      "Question ID": "SPORTS_162",
       "Question Text": "Who first scored 2,000 points in single NBA season?",
       "Option A": "Wilt Chamberlain",
       "Option B": "George Yardley",
@@ -1651,7 +1621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_166",
+      "Question ID": "SPORTS_163",
       "Question Text": "What material was first used to cover baseballs?",
       "Option A": "Horsehide",
       "Option B": "Cowhide",
@@ -1661,7 +1631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_167",
+      "Question ID": "SPORTS_164",
       "Question Text": "Who first pitched over 100 mph in MLB?",
       "Option A": "Bob Feller",
       "Option B": "Nolan Ryan",
@@ -1671,7 +1641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_168",
+      "Question ID": "SPORTS_165",
       "Question Text": "What's the fictional baseball team in The Simpsons?",
       "Option A": "Springfield Atoms",
       "Option B": "Springfield Isotopes",
@@ -1681,7 +1651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_169",
+      "Question ID": "SPORTS_166",
       "Question Text": "Which team bats first in baseball?",
       "Option A": "Home team",
       "Option B": "Visiting team",
@@ -1691,7 +1661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_170",
+      "Question ID": "SPORTS_167",
       "Question Text": "What female pitcher struck out Ruth and Gehrig?",
       "Option A": "Jackie Mitchell",
       "Option B": "Alta Weiss",
@@ -1701,7 +1671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_171",
+      "Question ID": "SPORTS_168",
       "Question Text": "Who was first baseball player on Wheaties box?",
       "Option A": "Babe Ruth",
       "Option B": "Lou Gehrig",
@@ -1711,7 +1681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_172",
+      "Question ID": "SPORTS_169",
       "Question Text": "When is 'Take Me Out to the Ballgame' traditionally sung?",
       "Option A": "5th inning",
       "Option B": "6th inning",
@@ -1721,7 +1691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_173",
+      "Question ID": "SPORTS_170",
       "Question Text": "What basketball player tried out for White Sox in 1994?",
       "Option A": "Michael Jordan",
       "Option B": "Charles Barkley",
@@ -1731,7 +1701,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_174",
+      "Question ID": "SPORTS_171",
       "Question Text": "What base is stolen most often in baseball?",
       "Option A": "First base",
       "Option B": "Second base",
@@ -1741,7 +1711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_175",
+      "Question ID": "SPORTS_172",
       "Question Text": "What are the Minnesota Twins named after?",
       "Option A": "Twin Lakes",
       "Option B": "Twin Cities",
@@ -1751,7 +1721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_176",
+      "Question ID": "SPORTS_173",
       "Question Text": "What African country first qualified for World Cup?",
       "Option A": "Nigeria",
       "Option B": "Cameroon",
@@ -1761,17 +1731,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_177",
+      "Question ID": "SPORTS_174",
       "Question Text": "What's the record for red cards in a single soccer game?",
-      "Option A": 24,
-      "Option B": 30,
-      "Option C": 36,
-      "Option D": 42,
+      "Option A": "24",
+      "Option B": "30",
+      "Option C": "36",
+      "Option D": "42",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_178",
+      "Question ID": "SPORTS_175",
       "Question Text": "What is a soccer field called?",
       "Option A": "Court",
       "Option B": "Field",
@@ -1781,17 +1751,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_179",
+      "Question ID": "SPORTS_176",
       "Question Text": "How old was the youngest professional soccer player?",
-      "Option A": 13,
-      "Option B": 14,
-      "Option C": 15,
-      "Option D": 16,
+      "Option A": "13",
+      "Option B": "14",
+      "Option C": "15",
+      "Option D": "16",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_180",
+      "Question ID": "SPORTS_177",
       "Question Text": "Who was first British player to win league titles in four countries?",
       "Option A": "Wayne Rooney",
       "Option B": "David Beckham",
@@ -1801,7 +1771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_181",
+      "Question ID": "SPORTS_178",
       "Question Text": "Which country won the first women's World Cup?",
       "Option A": "Germany",
       "Option B": "Norway",
@@ -1811,7 +1781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_182",
+      "Question ID": "SPORTS_179",
       "Question Text": "What other term is used for soccer?",
       "Option A": "Association football",
       "Option B": "English football",
@@ -1821,7 +1791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_183",
+      "Question ID": "SPORTS_180",
       "Question Text": "Who won first two FIFA Women's World Player of the Year Awards?",
       "Option A": "Mia Hamm",
       "Option B": "Michelle Akers",
@@ -1831,7 +1801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_184",
+      "Question ID": "SPORTS_181",
       "Question Text": "What was the fastest goal in World Cup history?",
       "Option A": "8 seconds",
       "Option B": "11 seconds",
@@ -1841,7 +1811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_185",
+      "Question ID": "SPORTS_182",
       "Question Text": "What country has played in every World Cup?",
       "Option A": "Germany",
       "Option B": "Argentina",
@@ -1851,7 +1821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_186",
+      "Question ID": "SPORTS_183",
       "Question Text": "What do the Olympic rings represent?",
       "Option A": "Sports types",
       "Option B": "Medal colors",
@@ -1861,17 +1831,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_187",
+      "Question ID": "SPORTS_184",
       "Question Text": "What sport is called the 'sport of kings'?",
       "Option A": "Chess",
       "Option B": "Polo",
       "Option C": "Horse Racing",
       "Option D": "Tennis",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_188",
+      "Question ID": "SPORTS_185",
       "Question Text": "What is the center of a target called?",
       "Option A": "Center",
       "Option B": "Bulls eye",
@@ -1881,7 +1851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_189",
+      "Question ID": "SPORTS_186",
       "Question Text": "Which city first hosted Olympics three times?",
       "Option A": "Paris",
       "Option B": "Athens",
@@ -1891,8 +1861,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_190",
-      "Question Text": "What teams share record for most NBA titles?",
+      "Question ID": "SPORTS_187",
+      "Question Text": "Which two franchises have won the most NBA championships in history?",
       "Option A": "Celtics and Lakers",
       "Option B": "Lakers and Bulls",
       "Option C": "Celtics and Warriors",
@@ -1901,7 +1871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_191",
+      "Question ID": "SPORTS_188",
       "Question Text": "What team does LeBron James play for?",
       "Option A": "Cleveland Cavaliers",
       "Option B": "Miami Heat",
@@ -1911,7 +1881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_192",
+      "Question ID": "SPORTS_189",
       "Question Text": "What do the letters BMX stand for?",
       "Option A": "Bicycle Motor Cross",
       "Option B": "Bicycle Moto X",
@@ -1921,17 +1891,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_193",
+      "Question ID": "SPORTS_190",
       "Question Text": "How many strikes before a baseball out?",
-      "Option A": 2,
-      "Option B": 3,
-      "Option C": 4,
-      "Option D": 5,
+      "Option A": "2",
+      "Option B": "3",
+      "Option C": "4",
+      "Option D": "5",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_194",
+      "Question ID": "SPORTS_191",
       "Question Text": "Which MLB player was known as 'The Bambino'?",
       "Option A": "Lou Gehrig",
       "Option B": "Ty Cobb",
@@ -1941,7 +1911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_195",
+      "Question ID": "SPORTS_192",
       "Question Text": "Which NFL team has a lightning bolt on helmet?",
       "Option A": "Los Angeles Chargers",
       "Option B": "Tampa Bay Buccaneers",
@@ -1951,7 +1921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_196",
+      "Question ID": "SPORTS_193",
       "Question Text": "Where must you go to score a touchdown?",
       "Option A": "Red Zone",
       "Option B": "End Zone",
@@ -1961,7 +1931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_197",
+      "Question ID": "SPORTS_194",
       "Question Text": "Where did first ancient Olympic games take place?",
       "Option A": "Rome",
       "Option B": "Egypt",
@@ -1971,7 +1941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_198",
+      "Question ID": "SPORTS_195",
       "Question Text": "What measurement is used for running?",
       "Option A": "Time",
       "Option B": "Speed",
@@ -1981,7 +1951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_199",
+      "Question ID": "SPORTS_196",
       "Question Text": "What color medal is first place in Olympics?",
       "Option A": "Platinum",
       "Option B": "Gold",
@@ -1991,7 +1961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_200",
+      "Question ID": "SPORTS_197",
       "Question Text": "What sport starts with a tip-off?",
       "Option A": "Football",
       "Option B": "Soccer",
@@ -2001,17 +1971,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_201",
+      "Question ID": "SPORTS_198",
       "Question Text": "How many rings are on Olympic flag?",
-      "Option A": 3,
-      "Option B": 4,
-      "Option C": 5,
-      "Option D": 6,
+      "Option A": "3",
+      "Option B": "4",
+      "Option C": "5",
+      "Option D": "6",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_202",
+      "Question ID": "SPORTS_199",
       "Question Text": "Who was first woman to compete in Indianapolis 500?",
       "Option A": "Danica Patrick",
       "Option B": "Janet Guthrie",
@@ -2021,7 +1991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_203",
+      "Question ID": "SPORTS_200",
       "Question Text": "Who is most decorated gymnast of all time?",
       "Option A": "Mary Lou Retton",
       "Option B": "Nadia Comăneci",
@@ -2031,7 +2001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_204",
+      "Question ID": "SPORTS_201",
       "Question Text": "Who holds record for most Grand Slam singles titles?",
       "Option A": "Serena Williams",
       "Option B": "Steffi Graf",
@@ -2041,7 +2011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_205",
+      "Question ID": "SPORTS_202",
       "Question Text": "Who was first woman to officially run Boston Marathon?",
       "Option A": "Roberta Gibb",
       "Option B": "Kathrine Switzer",
@@ -2051,17 +2021,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_206",
+      "Question ID": "SPORTS_203",
       "Question Text": "What year did women's soccer become Olympic sport?",
-      "Option A": 1984,
-      "Option B": 1992,
-      "Option C": 1996,
-      "Option D": 2000,
+      "Option A": "1984",
+      "Option B": "1992",
+      "Option C": "1996",
+      "Option D": "2000",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_207",
+      "Question ID": "SPORTS_204",
       "Question Text": "Who was first Black woman to win Olympic gold?",
       "Option A": "Wilma Rudolph",
       "Option B": "Alice Coachman",
@@ -2071,7 +2041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_208",
+      "Question ID": "SPORTS_205",
       "Question Text": "Who was first woman to climb Mt. Everest?",
       "Option A": "Junko Tabei",
       "Option B": "Wanda Rutkiewicz",
@@ -2081,7 +2051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_209",
+      "Question ID": "SPORTS_206",
       "Question Text": "Which female golfer has most LPGA Tour wins?",
       "Option A": "Annika Sörenstam",
       "Option B": "Mickey Wright",
@@ -2091,7 +2061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_210",
+      "Question ID": "SPORTS_207",
       "Question Text": "Who was first US woman to win World Gymnastics gold?",
       "Option A": "Mary Lou Retton",
       "Option B": "Marcia Frederick",
@@ -2101,7 +2071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_211",
+      "Question ID": "SPORTS_208",
       "Question Text": "Who was first female on Wheaties box?",
       "Option A": "Babe Didrikson",
       "Option B": "Wilma Rudolph",
@@ -2111,7 +2081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_212",
+      "Question ID": "SPORTS_209",
       "Question Text": "Who is most decorated female Winter Olympian?",
       "Option A": "Marit Bjørgen",
       "Option B": "Lyubov Yegorova",
@@ -2121,7 +2091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_213",
+      "Question ID": "SPORTS_210",
       "Question Text": "Who is most decorated female Summer Olympian?",
       "Option A": "Larisa Latynina",
       "Option B": "Allyson Felix",
@@ -2131,7 +2101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_214",
+      "Question ID": "SPORTS_211",
       "Question Text": "Which female player broke Pete Maravich's NCAA scoring record?",
       "Option A": "Kelsey Plum",
       "Option B": "Jackie Stiles",
@@ -2141,7 +2111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_215",
+      "Question ID": "SPORTS_212",
       "Question Text": "Who won first Olympic women's boxing gold in 2012?",
       "Option A": "Katie Taylor",
       "Option B": "Nicola Adams",
@@ -2151,8 +2121,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_216",
-      "Question Text": "Who was first female Nobel Prize winner in Physiology/Medicine?",
+      "Question ID": "SPORTS_213",
+      "Question Text": "Who was the first female Nobel Prize winner in Physiology or Medicine?",
       "Option A": "Marie Curie",
       "Option B": "Gerty Cori",
       "Option C": "Barbara McClintock",
@@ -2161,7 +2131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_217",
+      "Question ID": "SPORTS_214",
       "Question Text": "Who has most World Championships golds in track?",
       "Option A": "Jackie Joyner-Kersee",
       "Option B": "Allyson Felix",
@@ -2171,7 +2141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_218",
+      "Question ID": "SPORTS_215",
       "Question Text": "Who holds record for most Wimbledon singles titles?",
       "Option A": "Steffi Graf",
       "Option B": "Serena Williams",
@@ -2181,7 +2151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_219",
+      "Question ID": "SPORTS_216",
       "Question Text": "Who was first to dunk in NCAA women's game?",
       "Option A": "Georgeann Wells",
       "Option B": "Cheryl Miller",
@@ -2191,7 +2161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_220",
+      "Question ID": "SPORTS_217",
       "Question Text": "Who won gold in both Winter and Summer Paralympics?",
       "Option A": "Alana Nichols",
       "Option B": "Sarah Storey",
@@ -2201,7 +2171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_221",
+      "Question ID": "SPORTS_218",
       "Question Text": "Who was first woman in men's professional baseball?",
       "Option A": "Jackie Mitchell",
       "Option B": "Toni Stone",
@@ -2211,27 +2181,27 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_222",
+      "Question ID": "SPORTS_219",
       "Question Text": "Who has most FIFA Women's World Cup goals?",
       "Option A": "Marta",
       "Option B": "Abby Wambach",
       "Option C": "Michelle Akers",
       "Option D": "Christine Sinclair",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_223",
+      "Question ID": "SPORTS_220",
       "Question Text": "Who is most decorated female Olympic swimmer?",
       "Option A": "Jenny Thompson",
       "Option B": "Dara Torres",
       "Option C": "Kristin Otto",
       "Option D": "Dawn Fraser",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_224",
+      "Question ID": "SPORTS_221",
       "Question Text": "Who was first woman to swim English Channel?",
       "Option A": "Gertrude Ederle",
       "Option B": "Florence Chadwick",
@@ -2241,7 +2211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_225",
+      "Question ID": "SPORTS_222",
       "Question Text": "Who was first full-time female NFL coach?",
       "Option A": "Jennifer King",
       "Option B": "Kathryn Smith",
@@ -2251,17 +2221,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_226",
+      "Question ID": "SPORTS_223",
       "Question Text": "In which year were women first allowed in modern Olympics?",
-      "Option A": 1896,
-      "Option B": 1900,
-      "Option C": 1904,
-      "Option D": 1908,
+      "Option A": "1896",
+      "Option B": "1900",
+      "Option C": "1904",
+      "Option D": "1908",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_227",
+      "Question ID": "SPORTS_224",
       "Question Text": "What was first women's sport in modern Olympics?",
       "Option A": "Tennis",
       "Option B": "Swimming",
@@ -2271,7 +2241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_228",
+      "Question ID": "SPORTS_225",
       "Question Text": "Who was first woman to win Marathon Olympic gold?",
       "Option A": "Joan Benoit",
       "Option B": "Grete Waitz",
@@ -2281,7 +2251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_229",
+      "Question ID": "SPORTS_226",
       "Question Text": "Who was first female Little League Baseball player?",
       "Option A": "Maria Pepe",
       "Option B": "Kay Johnston",
@@ -2291,7 +2261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_230",
+      "Question ID": "SPORTS_227",
       "Question Text": "Who was first woman to referee an NBA game?",
       "Option A": "Violet Palmer",
       "Option B": "Dee Kantner",
@@ -2301,7 +2271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_231",
+      "Question ID": "SPORTS_228",
       "Question Text": "Who was first female NASCAR driver?",
       "Option A": "Janet Guthrie",
       "Option B": "Louise Smith",
@@ -2311,7 +2281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_232",
+      "Question ID": "SPORTS_229",
       "Question Text": "Who was first woman to play in MLB exhibition game?",
       "Option A": "Jackie Mitchell",
       "Option B": "Lizzie Murphy",
@@ -2321,7 +2291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_233",
+      "Question ID": "SPORTS_230",
       "Question Text": "Who was first female Formula One driver?",
       "Option A": "Maria Teresa de Filippis",
       "Option B": "Lella Lombardi",
@@ -2331,7 +2301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_234",
+      "Question ID": "SPORTS_231",
       "Question Text": "Who was first woman to manage men's professional baseball team?",
       "Option A": "Toni Stone",
       "Option B": "Effa Manley",
@@ -2341,7 +2311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_235",
+      "Question ID": "SPORTS_232",
       "Question Text": "Who was first woman to coach Division I men's basketball?",
       "Option A": "Pat Summitt",
       "Option B": "C. Vivian Stringer",
@@ -2351,17 +2321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_236",
-      "Question Text": "Who was first woman to win Olympic marathon?",
-      "Option A": "Joan Benoit",
-      "Option B": "Grete Waitz",
-      "Option C": "Rosa Mota",
-      "Option D": "Lisa Martin",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "SPORTS_237",
+      "Question ID": "SPORTS_233",
       "Question Text": "Who was first woman to dunk in WNBA game?",
       "Option A": "Lisa Leslie",
       "Option B": "Candace Parker",
@@ -2371,7 +2331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_238",
+      "Question ID": "SPORTS_234",
       "Question Text": "Who was first female inducted into Baseball Hall of Fame?",
       "Option A": "Effa Manley",
       "Option B": "Jackie Mitchell",
@@ -2381,7 +2341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_239",
+      "Question ID": "SPORTS_235",
       "Question Text": "Who was first woman to play in NHL exhibition game?",
       "Option A": "Manon Rhéaume",
       "Option B": "Shannon Szabados",
@@ -2391,7 +2351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_240",
+      "Question ID": "SPORTS_236",
       "Question Text": "Who was first female driver to lead Indy 500?",
       "Option A": "Janet Guthrie",
       "Option B": "Lyn St. James",
@@ -2401,7 +2361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_241",
+      "Question ID": "SPORTS_237",
       "Question Text": "Who was first woman to win X Games gold?",
       "Option A": "Elissa Steamer",
       "Option B": "Cara-Beth Burnside",
@@ -2411,7 +2371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_242",
+      "Question ID": "SPORTS_238",
       "Question Text": "Who was first female NBA assistant coach?",
       "Option A": "Becky Hammon",
       "Option B": "Jenny Boucek",
@@ -2421,7 +2381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_243",
+      "Question ID": "SPORTS_239",
       "Question Text": "Who was first woman to compete in men's PGA Tour event?",
       "Option A": "Babe Didrikson",
       "Option B": "Annika Sörenstam",
@@ -2431,7 +2391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_244",
+      "Question ID": "SPORTS_240",
       "Question Text": "Who was first female NFL official?",
       "Option A": "Sarah Thomas",
       "Option B": "Shannon Eastin",
@@ -2441,7 +2401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_245",
+      "Question ID": "SPORTS_241",
       "Question Text": "Who was first woman to call MLB play-by-play?",
       "Option A": "Jessica Mendoza",
       "Option B": "Jenny Cavnar",
@@ -2451,7 +2411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_246",
+      "Question ID": "SPORTS_242",
       "Question Text": "Who was first female Olympic weightlifting champion?",
       "Option A": "Tara Nott",
       "Option B": "Maria Isabel Urrutia",
@@ -2461,7 +2421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_247",
+      "Question ID": "SPORTS_243",
       "Question Text": "Who was first woman to box in Olympic Games?",
       "Option A": "Katie Taylor",
       "Option B": "Mary Kom",
@@ -2471,7 +2431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_248",
+      "Question ID": "SPORTS_244",
       "Question Text": "Who was first woman to win Olympic snowboarding gold?",
       "Option A": "Kelly Clark",
       "Option B": "Shannon Dunn",
@@ -2481,7 +2441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_249",
+      "Question ID": "SPORTS_245",
       "Question Text": "Who was first female Olympic ski jumping champion?",
       "Option A": "Carina Vogt",
       "Option B": "Sara Takanashi",
@@ -2491,23 +2451,23 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_250",
+      "Question ID": "SPORTS_246",
       "Question Text": "Who was first woman to win Olympic wrestling gold?",
       "Option A": "Saori Yoshida",
       "Option B": "Wang Xu",
       "Option C": "Irini Merleni",
       "Option D": "Patricia Miranda",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SPORTS_251",
+      "Question ID": "SPORTS_247",
       "Question Text": "Who was first female Olympic table tennis champion?",
       "Option A": "Deng Yaping",
       "Option B": "Chen Jing",
       "Option C": "Li Huifen",
       "Option D": "Cao Yanhua",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     }
   ]

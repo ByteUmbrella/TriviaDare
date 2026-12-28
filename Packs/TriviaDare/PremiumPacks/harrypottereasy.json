@@ -43,10 +43,10 @@
     {
       "Question ID": "HARRYPOTTER_5",
       "Question Text": "In Fantastic Beasts and Where to Find Them, What Year Is The Film Set?",
-      "Option A": 1924,
-      "Option B": 1925,
-      "Option C": 1926,
-      "Option D": 1927,
+      "Option A": "1924",
+      "Option B": "1925",
+      "Option C": "1926",
+      "Option D": "1927",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -663,10 +663,10 @@
     {
       "Question ID": "HARRYPOTTER_67",
       "Question Text": "In Harry Potter and the Chamber of Secrets, How Many Points Does Myrtle Say You Get For Throwing Something Through Her?",
-      "Option A": 5,
-      "Option B": 15,
-      "Option C": 10,
-      "Option D": 20,
+      "Option A": "5",
+      "Option B": "15",
+      "Option C": "10",
+      "Option D": "20",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -683,10 +683,10 @@
     {
       "Question ID": "HARRYPOTTER_69",
       "Question Text": "In Harry Potter and the Chamber of Secrets, How Many Muggles Saw The Flying Car?",
-      "Option A": 5,
-      "Option B": 6,
-      "Option C": 7,
-      "Option D": 8,
+      "Option A": "5",
+      "Option B": "6",
+      "Option C": "7",
+      "Option D": "8",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
@@ -2992,16 +2992,6 @@
     },
     {
       "Question ID": "HARRYPOTTER_300",
-      "Question Text": "In Harry Potter and the Order of the Phoenix, What Is Dumbledore's Full Name?",
-      "Option A": "Albus Severus Brian Dumbledore",
-      "Option B": "Albus Brian Percival Dumbledore",
-      "Option C": "Albus Percival Wulfric Brian Dumbledore",
-      "Option D": "Albus Wulfric Brian Dumbledore",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "HARRYPOTTER_301",
       "Question Text": "In Harry Potter and the Order of the Phoenix, What Is The Incantation For The Stunning Spell?",
       "Option A": "Expelliarmus",
       "Option B": "Impedimenta",
@@ -3011,7 +3001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_302",
+      "Question ID": "HARRYPOTTER_301",
       "Question Text": "In Harry Potter and the Order of the Phoenix, Who Else Can See The Thestrals Besides Harry?",
       "Option A": "Neville",
       "Option B": "Cho",
@@ -3021,7 +3011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_303",
+      "Question ID": "HARRYPOTTER_302",
       "Question Text": "In Harry Potter and the Order of the Phoenix, What Does Umbridge's Special Quill Use For Ink?",
       "Option A": "Red Ink",
       "Option B": "Invisible Ink",
@@ -3031,7 +3021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_304",
+      "Question ID": "HARRYPOTTER_303",
       "Question Text": "In Harry Potter and the Order of the Phoenix, Which Death Eater Tries To Get The Prophecy From Harry?",
       "Option A": "Bellatrix",
       "Option B": "Dolohov",
@@ -3041,7 +3031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_305",
+      "Question ID": "HARRYPOTTER_304",
       "Question Text": "In Harry Potter and the Order of the Phoenix, Where Is Azkaban Located?",
       "Option A": "The Middle Of The Ocean",
       "Option B": "North Sea",
@@ -3051,7 +3041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_306",
+      "Question ID": "HARRYPOTTER_305",
       "Question Text": "In Harry Potter and the Order of the Phoenix, What Curse Does Harry Use Against Bellatrix?",
       "Option A": "Cruciatus Curse",
       "Option B": "Imperius Curse",
@@ -3061,7 +3051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_307",
+      "Question ID": "HARRYPOTTER_306",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Can't You Do On School Grounds According To Hogwarts: A History?",
       "Option A": "Fly",
       "Option B": "Apparate",
@@ -3071,7 +3061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_308",
+      "Question ID": "HARRYPOTTER_307",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, How Many Hours Do Harry And Hermione Travel Back In Time?",
       "Option A": "Two",
       "Option B": "Three",
@@ -3081,7 +3071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_309",
+      "Question ID": "HARRYPOTTER_308",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Specific Time Do Harry And Hermione Travel Back To?",
       "Option A": "5:30 PM",
       "Option B": "6:30 PM",
@@ -3091,7 +3081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_310",
+      "Question ID": "HARRYPOTTER_309",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Do The Gryffindor Boys' Candies Make Them Do?",
       "Option A": "Animal Noises",
       "Option B": "Dance",
@@ -3101,7 +3091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_311",
+      "Question ID": "HARRYPOTTER_310",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Is Seamus Finnigan's Boggart?",
       "Option A": "Spider",
       "Option B": "Snake",
@@ -3111,7 +3101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_312",
+      "Question ID": "HARRYPOTTER_311",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Is The Name Of The Witch Who Enjoyed Being Burned?",
       "Option A": "Helga The Odd",
       "Option B": "Wendelin The Weird",
@@ -3121,7 +3111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_313",
+      "Question ID": "HARRYPOTTER_312",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Is Hermione's Time-Travel Device Called?",
       "Option A": "Time Turner",
       "Option B": "Time Glass",
@@ -3131,7 +3121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_314",
+      "Question ID": "HARRYPOTTER_313",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Is The Name Of The Pub Where Students Get Butterbeer?",
       "Option A": "The Three Broomsticks",
       "Option B": "The Hog's Head",
@@ -3141,7 +3131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_315",
+      "Question ID": "HARRYPOTTER_314",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Name Does Peter Pettigrew Use As A Rat?",
       "Option A": "Whiskers",
       "Option B": "Ratty",
@@ -3151,7 +3141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_316",
+      "Question ID": "HARRYPOTTER_315",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Where Does Harry First Learn About Sirius Black?",
       "Option A": "Daily Prophet",
       "Option B": "Ministry",
@@ -3161,7 +3151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_317",
+      "Question ID": "HARRYPOTTER_316",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, For Whom Was The Whomping Willow Planted?",
       "Option A": "Remus Lupin",
       "Option B": "Sirius Black",
@@ -3171,7 +3161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_318",
+      "Question ID": "HARRYPOTTER_317",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Who Does Harry Accidentally Inflate At The Dursleys?",
       "Option A": "Aunt Marge",
       "Option B": "Uncle Vernon",
@@ -3181,7 +3171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_319",
+      "Question ID": "HARRYPOTTER_318",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Is The Name Of The Hippogriff In Hagrid's Class?",
       "Option A": "Witherwings",
       "Option B": "Beaky",
@@ -3191,7 +3181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_320",
+      "Question ID": "HARRYPOTTER_319",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Activity Is Dudley Mainly Shown Doing?",
       "Option A": "Watching TV",
       "Option B": "Playing Games",
@@ -3201,7 +3191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_321",
+      "Question ID": "HARRYPOTTER_320",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Is The Name Of The Purple Triple-Decker Bus?",
       "Option A": "Magic Bus",
       "Option B": "Wizard Express",
@@ -3211,7 +3201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_322",
+      "Question ID": "HARRYPOTTER_321",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Anonymous Gift Does Harry Receive At The End?",
       "Option A": "A Nimbus 2001",
       "Option B": "A Cleansweep",
@@ -3221,17 +3211,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_323",
+      "Question ID": "HARRYPOTTER_322",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Is Harry's Quidditch Robe Number?",
-      "Option A": 5,
-      "Option B": 7,
-      "Option C": 9,
-      "Option D": 11,
+      "Option A": "5",
+      "Option B": "7",
+      "Option C": "9",
+      "Option D": "11",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_324",
+      "Question ID": "HARRYPOTTER_323",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Was Included With Harry's New Broomstick?",
       "Option A": "A Phoenix Feather",
       "Option B": "An Owl Feather",
@@ -3241,7 +3231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_325",
+      "Question ID": "HARRYPOTTER_324",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Which Animal Does Seamus Imitate While Eating Candy?",
       "Option A": "A Lion",
       "Option B": "A Monkey",
@@ -3251,7 +3241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_326",
+      "Question ID": "HARRYPOTTER_325",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Who Uses The Time Turner Together?",
       "Option A": "Ron and Harry",
       "Option B": "Ron and Hermione",
@@ -3261,7 +3251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_327",
+      "Question ID": "HARRYPOTTER_326",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, How Many Times Must They Turn The Time Turner?",
       "Option A": "1 Time",
       "Option B": "2 Times",
@@ -3271,17 +3261,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_328",
+      "Question ID": "HARRYPOTTER_327",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Time Do They Return To?",
-      "Option A": "1899-12-30T12:00:00.000Z",
-      "Option B": "1899-12-30T12:15:00.000Z",
-      "Option C": "1899-12-30T12:30:00.000Z",
-      "Option D": "1899-12-30T12:45:00.000Z",
+      "Option A": "7:00 PM",
+      "Option B": "7:15 PM",
+      "Option C": "7:30 PM",
+      "Option D": "7:45 PM",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_329",
+      "Question ID": "HARRYPOTTER_328",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Which Professor Is Revealed To Be A Werewolf?",
       "Option A": "Snape",
       "Option B": "Flitwick",
@@ -3291,7 +3281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_330",
+      "Question ID": "HARRYPOTTER_329",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Image Appears On The Great Hall Ceiling During The Sleepover?",
       "Option A": "A Galaxy",
       "Option B": "A Storm",
@@ -3301,7 +3291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_331",
+      "Question ID": "HARRYPOTTER_330",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What School Do The Dursleys Tell Aunt Marge Harry Attends?",
       "Option A": "St. Mary's",
       "Option B": "St. Brutus's",
@@ -3311,7 +3301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_332",
+      "Question ID": "HARRYPOTTER_331",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Where Does The Knight Bus Take Harry?",
       "Option A": "The Burrow",
       "Option B": "Diagon Alley",
@@ -3321,7 +3311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_333",
+      "Question ID": "HARRYPOTTER_332",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Where Did The Weasleys Vacation During Summer?",
       "Option A": "Egypt",
       "Option B": "Greece",
@@ -3331,7 +3321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_334",
+      "Question ID": "HARRYPOTTER_333",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Does Lupin Give Harry After The Dementor Attack?",
       "Option A": "Chocolate",
       "Option B": "Tea",
@@ -3341,7 +3331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_335",
+      "Question ID": "HARRYPOTTER_334",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Does Hermione Use To Attend Multiple Classes?",
       "Option A": "A Magic Watch",
       "Option B": "A Spell",
@@ -3351,7 +3341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_336",
+      "Question ID": "HARRYPOTTER_335",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Spell Is Harry Practicing In The Opening Scene?",
       "Option A": "Lumos",
       "Option B": "Nox",
@@ -3361,7 +3351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_337",
+      "Question ID": "HARRYPOTTER_336",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Which Team Was Playing When Harry Falls Off His Broom?",
       "Option A": "Slytherin",
       "Option B": "Ravenclaw",
@@ -3371,7 +3361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_338",
+      "Question ID": "HARRYPOTTER_337",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Who Cast The Patronus That Saved Harry?",
       "Option A": "Himself",
       "Option B": "Dumbledore",
@@ -3381,7 +3371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_339",
+      "Question ID": "HARRYPOTTER_338",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Which Professor Does Harry Meet On The Train?",
       "Option A": "McGonagall",
       "Option B": "Snape",
@@ -3391,7 +3381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_340",
+      "Question ID": "HARRYPOTTER_339",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Animals Accompany The Hogwarts Choir?",
       "Option A": "Owls",
       "Option B": "Ravens",
@@ -3401,7 +3391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_341",
+      "Question ID": "HARRYPOTTER_340",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Form Does Harry's Patronus Take?",
       "Option A": "Horse",
       "Option B": "Wolf",
@@ -3411,7 +3401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_342",
+      "Question ID": "HARRYPOTTER_341",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Does Ron's Boggart Transform Into?",
       "Option A": "Snake",
       "Option B": "Rat",
@@ -3421,7 +3411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_343",
+      "Question ID": "HARRYPOTTER_342",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Who Is The Divination Professor?",
       "Option A": "Minerva McGonagall",
       "Option B": "Sybill Trelawney",
@@ -3431,7 +3421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_344",
+      "Question ID": "HARRYPOTTER_343",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Creatures Search The Hogwarts Express?",
       "Option A": "Aurors",
       "Option B": "Guards",
@@ -3441,7 +3431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_345",
+      "Question ID": "HARRYPOTTER_344",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Phrase Activates The Marauder's Map?",
       "Option A": "Reveal Your Secrets",
       "Option B": "I Solemnly Swear That I Am Up To No Good",
@@ -3451,7 +3441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_346",
+      "Question ID": "HARRYPOTTER_345",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Who Gives Harry The Marauder's Map?",
       "Option A": "Lee Jordan",
       "Option B": "Fred and George Weasley",
@@ -3461,7 +3451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_347",
+      "Question ID": "HARRYPOTTER_346",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Was James Potter's School Nickname?",
       "Option A": "Padfoot",
       "Option B": "Moony",
@@ -3471,7 +3461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_348",
+      "Question ID": "HARRYPOTTER_347",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Which Form Does The Boggart Take When Ron Faces It?",
       "Option A": "Spider",
       "Option B": "Snake",
@@ -3481,7 +3471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_349",
+      "Question ID": "HARRYPOTTER_348",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Does Professor Trelawney See In Harry's Tea Leaves?",
       "Option A": "The Grim",
       "Option B": "A Dog",
@@ -3491,7 +3481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_350",
+      "Question ID": "HARRYPOTTER_349",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, Who Was The Secret Keeper For The Potters?",
       "Option A": "Peter Pettigrew",
       "Option B": "Sirius Black",
@@ -3501,7 +3491,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_351",
+      "Question ID": "HARRYPOTTER_350",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Is The Phrase To Deactivate The Marauder's Map?",
       "Option A": "Mischief Managed",
       "Option B": "Task Complete",
@@ -3511,7 +3501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_352",
+      "Question ID": "HARRYPOTTER_351",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Does The Dementor's Kiss Do To A Person?",
       "Option A": "Freezes Them",
       "Option B": "Kills Them",
@@ -3521,7 +3511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_353",
+      "Question ID": "HARRYPOTTER_352",
       "Question Text": "In Harry Potter and the Prisoner of Azkaban, What Animal Is Scabbers Revealed To Be?",
       "Option A": "A Rat",
       "Option B": "Peter Pettigrew",
@@ -3531,7 +3521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_354",
+      "Question ID": "HARRYPOTTER_353",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Where Does The Film Begin?",
       "Option A": "New York",
       "Option B": "London",
@@ -3541,17 +3531,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_355",
+      "Question ID": "HARRYPOTTER_354",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Year Is The Film Set?",
-      "Option A": 1927,
-      "Option B": 1929,
-      "Option C": 1931,
-      "Option D": 1932,
+      "Option A": "1927",
+      "Option B": "1929",
+      "Option C": "1931",
+      "Option D": "1932",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_356",
+      "Question ID": "HARRYPOTTER_355",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Magical Creature Can See Into One's Soul?",
       "Option A": "Phoenix",
       "Option B": "Qilin",
@@ -3561,7 +3551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_357",
+      "Question ID": "HARRYPOTTER_356",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Who Is Credence's Real Father?",
       "Option A": "Albus Dumbledore",
       "Option B": "Aberforth Dumbledore",
@@ -3571,7 +3561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_358",
+      "Question ID": "HARRYPOTTER_357",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Position Is Being Elected?",
       "Option A": "Minister of Magic",
       "Option B": "Head Warlock",
@@ -3581,7 +3571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_359",
+      "Question ID": "HARRYPOTTER_358",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Who Is The Brazilian Candidate?",
       "Option A": "Maria Silva",
       "Option B": "Vicência Santos",
@@ -3591,7 +3581,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_360",
+      "Question ID": "HARRYPOTTER_359",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Where Is The Election Ceremony Held?",
       "Option A": "Tibet",
       "Option B": "Bhutan",
@@ -3601,7 +3591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_361",
+      "Question ID": "HARRYPOTTER_360",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Is The Name Of The German Wizard Prison?",
       "Option A": "Nurmengard",
       "Option B": "Azkaban",
@@ -3611,7 +3601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_362",
+      "Question ID": "HARRYPOTTER_361",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Subject Does Lally Hicks Teach?",
       "Option A": "Charms",
       "Option B": "Transfiguration",
@@ -3621,7 +3611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_363",
+      "Question ID": "HARRYPOTTER_362",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Where Do Jacob And Queenie Get Married?",
       "Option A": "Central Park",
       "Option B": "Manhattan",
@@ -3631,7 +3621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_364",
+      "Question ID": "HARRYPOTTER_363",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Dark Magic Does Grindelwald Use On The Qilin?",
       "Option A": "Necromancy",
       "Option B": "Blood Magic",
@@ -3641,7 +3631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_365",
+      "Question ID": "HARRYPOTTER_364",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Who Has The Real Suitcase In Bhutan?",
       "Option A": "Bunty",
       "Option B": "Newt",
@@ -3651,7 +3641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_366",
+      "Question ID": "HARRYPOTTER_365",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What School Does Lally Teach At?",
       "Option A": "Hogwarts",
       "Option B": "Ilvermorny",
@@ -3661,7 +3651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_367",
+      "Question ID": "HARRYPOTTER_366",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Who Is The Current Supreme Mugwump?",
       "Option A": "Anton Vogel",
       "Option B": "Heinrich Meyer",
@@ -3671,7 +3661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_368",
+      "Question ID": "HARRYPOTTER_367",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Breaks The Blood Pact?",
       "Option A": "Clashing Spells",
       "Option B": "True Love",
@@ -3681,7 +3671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_369",
+      "Question ID": "HARRYPOTTER_368",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Where Do Dumbledore And Grindelwald Meet?",
       "Option A": "Muggle Tea Shop",
       "Option B": "Wizard Pub",
@@ -3691,7 +3681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_370",
+      "Question ID": "HARRYPOTTER_369",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Secret Does The Qilin Have?",
       "Option A": "Hidden Power",
       "Option B": "Special Magic",
@@ -3701,7 +3691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_371",
+      "Question ID": "HARRYPOTTER_370",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Who Is Newt's Assistant?",
       "Option A": "Bunty Broadacre",
       "Option B": "Queenie Goldstein",
@@ -3711,7 +3701,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_372",
+      "Question ID": "HARRYPOTTER_371",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What City Is The Team Sent To?",
       "Option A": "Berlin",
       "Option B": "Paris",
@@ -3721,7 +3711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_373",
+      "Question ID": "HARRYPOTTER_372",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Who Is Planted As A Spy?",
       "Option A": "Yusuf Kama",
       "Option B": "Theseus Scamander",
@@ -3731,7 +3721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_374",
+      "Question ID": "HARRYPOTTER_373",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Is The Election Ceremony Called?",
       "Option A": "Path of Truth",
       "Option B": "Walk of the Qilin",
@@ -3741,7 +3731,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_375",
+      "Question ID": "HARRYPOTTER_374",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Who Does The Living Qilin Bow To?",
       "Option A": "Grindelwald",
       "Option B": "Dumbledore",
@@ -3751,7 +3741,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_376",
+      "Question ID": "HARRYPOTTER_375",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Who Saves Credence From Grindelwald's Killing Curse?",
       "Option A": "Newt and Theseus",
       "Option B": "Tina and Queenie",
@@ -3761,7 +3751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_377",
+      "Question ID": "HARRYPOTTER_376",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Crime Is Jacob Framed For?",
       "Option A": "Murder",
       "Option B": "Theft",
@@ -3771,7 +3761,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_378",
+      "Question ID": "HARRYPOTTER_377",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Who Tests Yusuf's Loyalty?",
       "Option A": "Grindelwald",
       "Option B": "Queenie",
@@ -3781,7 +3771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_379",
+      "Question ID": "HARRYPOTTER_378",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Where Is Aberforth's Inn Located?",
       "Option A": "Diagon Alley",
       "Option B": "London",
@@ -3791,7 +3781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_380",
+      "Question ID": "HARRYPOTTER_379",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Is The Name Of Aberforth's Inn?",
       "Option A": "Three Broomsticks",
       "Option B": "Hog's Head",
@@ -3801,7 +3791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_381",
+      "Question ID": "HARRYPOTTER_380",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Who Attends Jacob's Wedding?",
       "Option A": "Newt Scamander",
       "Option B": "Tina Goldstein",
@@ -3811,7 +3801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_382",
+      "Question ID": "HARRYPOTTER_381",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Does Grindelwald Do To The Dead Qilin?",
       "Option A": "Transforms It",
       "Option B": "Reanimates It",
@@ -3821,7 +3811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_383",
+      "Question ID": "HARRYPOTTER_382",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, Who Becomes The New Supreme Mugwump?",
       "Option A": "Vogel",
       "Option B": "Dumbledore",
@@ -3831,7 +3821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_384",
+      "Question ID": "HARRYPOTTER_383",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Happens When Dumbledore And Grindelwald Duel?",
       "Option A": "Dumbledore Wins",
       "Option B": "Grindelwald Wins",
@@ -3841,7 +3831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_385",
+      "Question ID": "HARRYPOTTER_384",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Organization Acquits Grindelwald?",
       "Option A": "Ministry of Magic",
       "Option B": "Wizengamot",
@@ -3851,7 +3841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_386",
+      "Question ID": "HARRYPOTTER_385",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, How Do Newt And Theseus Return To Hogwarts?",
       "Option A": "Portkey",
       "Option B": "Apparition",
@@ -3861,7 +3851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_387",
+      "Question ID": "HARRYPOTTER_386",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Strategy Does Dumbledore's Team Use With Suitcases?",
       "Option A": "Magical Protection",
       "Option B": "Switching Spells",
@@ -3871,7 +3861,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_388",
+      "Question ID": "HARRYPOTTER_387",
       "Question Text": "In Fantastic Beasts: The Secrets of Dumbledore, What Does Dumbledore Do When Offered Leadership?",
       "Option A": "Declines",
       "Option B": "Accepts",
@@ -3881,7 +3871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_389",
+      "Question ID": "HARRYPOTTER_388",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Was The Final House Score Between Gryffindor And Slytherin?",
       "Option A": "472 To 462",
       "Option B": "475 To 472",
@@ -3891,7 +3881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_390",
+      "Question ID": "HARRYPOTTER_389",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, Who Does Draco Introduce Before Entering The Great Hall?",
       "Option A": "Crabbe And Goyle",
       "Option B": "Zabini And Nott",
@@ -3901,7 +3891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_391",
+      "Question ID": "HARRYPOTTER_390",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, How Does Hagrid Spell 'Happy Birthday' On Harry's Cake?",
       "Option A": "Happee Birthdae",
       "Option B": "Happy Birtday",
@@ -3911,7 +3901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_392",
+      "Question ID": "HARRYPOTTER_391",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Ball Do Chasers Use To Score In Quidditch?",
       "Option A": "Bludger",
       "Option B": "Quaffle",
@@ -3921,7 +3911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_393",
+      "Question ID": "HARRYPOTTER_392",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, In Which Gringotts Vault Was The Philosopher's Stone Hidden?",
       "Option A": "Vault 687",
       "Option B": "Vault 713",
@@ -3931,7 +3921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_394",
+      "Question ID": "HARRYPOTTER_393",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, How Many Players Are On A Standard Quidditch Team?",
       "Option A": "Five",
       "Option B": "Six",
@@ -3941,7 +3931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_395",
+      "Question ID": "HARRYPOTTER_394",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, Who Is Called First During The Sorting Ceremony In The Movie?",
       "Option A": "Hannah Abbott",
       "Option B": "Hermione",
@@ -3951,7 +3941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_396",
+      "Question ID": "HARRYPOTTER_395",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, Who Was The First Student Harry Met In The Book?",
       "Option A": "Draco Malfoy",
       "Option B": "Ron Weasley",
@@ -3961,7 +3951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_397",
+      "Question ID": "HARRYPOTTER_396",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, How Many Birthday Presents Does Dudley Receive?",
       "Option A": "Thirty-Five",
       "Option B": "Thirty-Six",
@@ -3971,7 +3961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_398",
+      "Question ID": "HARRYPOTTER_397",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Animal Appears On Baruffio's Chest After Mispronouncing A Spell?",
       "Option A": "Buffalo",
       "Option B": "Ox",
@@ -3981,7 +3971,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_399",
+      "Question ID": "HARRYPOTTER_398",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Is Harry's Wand Made Of?",
       "Option A": "Oak And Dragon Heartstring",
       "Option B": "Holly And Phoenix Feather",
@@ -3991,7 +3981,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_400",
+      "Question ID": "HARRYPOTTER_399",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Does The Sign Outside The Boa Constrictor's Enclosure Say?",
       "Option A": "Born In Zoo",
       "Option B": "Bred In Captivity",
@@ -4001,7 +3991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_401",
+      "Question ID": "HARRYPOTTER_400",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Is The First Spell Hermione Casts?",
       "Option A": "Alohomora",
       "Option B": "Oculus Reparo",
@@ -4011,7 +4001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_402",
+      "Question ID": "HARRYPOTTER_401",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Is The Name Of The Mirror That Shows One's Desires?",
       "Option A": "Mirror of Truth",
       "Option B": "Mirror of Erised",
@@ -4021,7 +4011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_403",
+      "Question ID": "HARRYPOTTER_402",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, Who Is The Oldest Weasley Child?",
       "Option A": "Charlie",
       "Option B": "Bill",
@@ -4031,7 +4021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_404",
+      "Question ID": "HARRYPOTTER_403",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Is The Name Of The Quidditch Supply Store?",
       "Option A": "Quidditch Emporium",
       "Option B": "Broomstix",
@@ -4041,7 +4031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_405",
+      "Question ID": "HARRYPOTTER_404",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Spell Creates A Portkey?",
       "Option A": "Portus",
       "Option B": "Portkey",
@@ -4051,7 +4041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_406",
+      "Question ID": "HARRYPOTTER_405",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, Which Ghost Does Harry Impersonate To Scare Peeves?",
       "Option A": "The Bloody Baron",
       "Option B": "Nearly Headless Nick",
@@ -4061,17 +4051,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_407",
+      "Question ID": "HARRYPOTTER_406",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Is The Number Of Harry Potter's Family Vault?",
-      "Option A": 687,
-      "Option B": 713,
-      "Option C": 619,
-      "Option D": 711,
+      "Option A": "687",
+      "Option B": "713",
+      "Option C": "619",
+      "Option D": "711",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_408",
+      "Question ID": "HARRYPOTTER_407",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, Who Was Harry's Mother's Sister?",
       "Option A": "Marge Dursley",
       "Option B": "Petunia Dursley",
@@ -4081,7 +4071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_409",
+      "Question ID": "HARRYPOTTER_408",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Was The Gryffindor Password?",
       "Option A": "Lion Heart",
       "Option B": "Fortuna Major",
@@ -4091,7 +4081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_410",
+      "Question ID": "HARRYPOTTER_409",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Type Of Snake Does Harry Talk To At The Zoo?",
       "Option A": "Python Reticulatus",
       "Option B": "Burmese Python",
@@ -4101,7 +4091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_411",
+      "Question ID": "HARRYPOTTER_410",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, On What Day Do The Dursleys Flee From The Hogwarts Letters?",
       "Option A": "Thursday",
       "Option B": "Friday",
@@ -4111,7 +4101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_412",
+      "Question ID": "HARRYPOTTER_411",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, Which Famous Wizard Card Does Harry Get In His Chocolate Frog?",
       "Option A": "Merlin",
       "Option B": "Albus Dumbledore",
@@ -4121,17 +4111,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_413",
+      "Question ID": "HARRYPOTTER_412",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, Which Floor Is Prohibited For Students To Enter?",
       "Option A": "1st Floor",
       "Option B": "2nd Floor",
       "Option C": "3rd Floor",
       "Option D": "4th Floor",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_414",
+      "Question ID": "HARRYPOTTER_413",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Is The Three-Headed Dog's Name?",
       "Option A": "Fang",
       "Option B": "Snuffles",
@@ -4141,7 +4131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_415",
+      "Question ID": "HARRYPOTTER_414",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, On What Holiday Does The Troll Attack Hogwarts?",
       "Option A": "Christmas",
       "Option B": "Easter",
@@ -4151,7 +4141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_416",
+      "Question ID": "HARRYPOTTER_415",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Creature Does Harry Find Dead In The Forest?",
       "Option A": "A Centaur",
       "Option B": "A Dragon",
@@ -4161,7 +4151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_417",
+      "Question ID": "HARRYPOTTER_416",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Chess Piece Does Harry Play As?",
       "Option A": "Bishop",
       "Option B": "Knight",
@@ -4171,7 +4161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_418",
+      "Question ID": "HARRYPOTTER_417",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Chess Piece Does Ron Play As?",
       "Option A": "Bishop",
       "Option B": "Knight",
@@ -4181,7 +4171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_419",
+      "Question ID": "HARRYPOTTER_418",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Chess Piece Does Hermione Play As?",
       "Option A": "Bishop",
       "Option B": "Knight",
@@ -4191,7 +4181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_420",
+      "Question ID": "HARRYPOTTER_419",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Reason Does Dumbledore Give For Harry's Victory Over Quirrell?",
       "Option A": "Love",
       "Option B": "Magic",
@@ -4201,7 +4191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_421",
+      "Question ID": "HARRYPOTTER_420",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Does Harry Catch To Join The Quidditch Team?",
       "Option A": "Golden Snitch",
       "Option B": "Quaffle",
@@ -4211,7 +4201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_422",
+      "Question ID": "HARRYPOTTER_421",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Does The Hogwarts Motto Mean?",
       "Option A": "Never Tickle A Sleeping Dragon",
       "Option B": "Knowledge Is Power",
@@ -4221,7 +4211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "HARRYPOTTER_423",
+      "Question ID": "HARRYPOTTER_422",
       "Question Text": "In Harry Potter and the Sorcerer's Stone, What Is The Name Of Neville's Toad?",
       "Option A": "Terry",
       "Option B": "Trevor",

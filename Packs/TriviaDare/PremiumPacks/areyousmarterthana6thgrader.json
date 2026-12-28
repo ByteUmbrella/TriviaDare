@@ -113,7 +113,7 @@
     {
       "Question ID": "AREYOUSMARTERTHANA6THGRADER12",
       "Question Text": "How many nouns are in the sentence: “The rabbit ran to the cafeteria and ate a big salad”?",
-      "Option A": "Rabbit, Cafeteria, Salad",
+      "Option A": "3 nouns (rabbit, cafeteria, salad)",
       "Option B": "2 nouns",
       "Option C": "4 nouns",
       "Option D": "5 nouns",
@@ -142,7 +142,7 @@
     },
     {
       "Question ID": "AREYOUSMARTERTHANA6THGRADER15",
-      "Question Text": "What are the three states of matter? Bonus point: Can you name the fourth?",
+      "Question Text": "What are the four fundamental states of matter?",
       "Option A": "Solid, Liquid, Gas",
       "Option B": "Solid, Liquid, Air",
       "Option C": "Gas, Liquid, Steam",
@@ -173,10 +173,10 @@
     {
       "Question ID": "AREYOUSMARTERTHANA6THGRADER18",
       "Question Text": "If a cart contains one apple, two bananas, three oranges, and four hot dogs, what percentage of the contents is fruit?",
-      "Option A": "0.5",
-      "Option B": "0.4",
-      "Option C": "0.7",
-      "Option D": "0.6",
+      "Option A": "50%",
+      "Option B": "40%",
+      "Option C": "70%",
+      "Option D": "60%",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
@@ -292,7 +292,7 @@
     },
     {
       "Question ID": "AREYOUSMARTERTHANA6THGRADER30",
-      "Question Text": "Write out how much a googol is.",
+      "Question Text": "How is a googol written in scientific notation?",
       "Option A": "10^100",
       "Option B": "10^1000",
       "Option C": "10^50",
@@ -302,7 +302,7 @@
     },
     {
       "Question ID": "AREYOUSMARTERTHANA6THGRADER31",
-      "Question Text": "hat is the name of a young kangaroo?",
+      "Question Text": "What is the name of a young kangaroo?",
       "Option A": "Kit",
       "Option B": "Joey",
       "Option C": "Cub",
@@ -417,41 +417,21 @@
       "Option B": "10/15 is larger",
       "Option C": "They are different",
       "Option D": "They are equal",
-      "Correct Answer": "Option D",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER43",
-      "Question Text": "How many are in a baker’s dozen?",
-      "Option A": "12",
-      "Option B": "13",
-      "Option C": "14",
-      "Option D": "11",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER44",
-      "Question Text": "True or false: Your small intestine is approximately four times longer than your large intestine.",
-      "Option A": true,
-      "Option B": false,
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER43",
+      "Question Text": "True or false: Your small intestine is approximately four times longer than your large intestine?",
+      "Option A": "True",
+      "Option B": "False",
       "Option C": "Sometimes",
       "Option D": "Only in adults",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER45",
-      "Question Text": "Which U.S. state has the largest area of land?",
-      "Option A": "Texas",
-      "Option B": "California",
-      "Option C": "Alaska",
-      "Option D": "Montana",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER46",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER44",
       "Question Text": "What is Earth’s thinnest layer?",
       "Option A": "Mantle",
       "Option B": "Core",
@@ -461,7 +441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER47",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER45",
       "Question Text": "1.5 hours is equal to how many seconds?",
       "Option A": "3600",
       "Option B": "5400",
@@ -471,7 +451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER48",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER46",
       "Question Text": "How many amendments are in the original Bill of Rights?",
       "Option A": "10 amendments",
       "Option B": "12 amendments",
@@ -481,27 +461,27 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER49",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER47",
       "Question Text": "If an ice cream shop sells 102 cones a day at $3 each, how much money will it make in 5 days?",
-      "Option A": "1500",
-      "Option B": "1503",
-      "Option C": "1530",
-      "Option D": "1560",
-      "Correct Answer": "Option B",
+      "Option A": "$1,500",
+      "Option B": "$1,503",
+      "Option C": "$1,530",
+      "Option D": "$1,560",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER50",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER48",
       "Question Text": "What are the four states of matter?",
       "Option A": "Gas, Liquid, Solid",
       "Option B": "Gas, Liquid, Plasma",
       "Option C": "Solid, Liquid, Ice",
       "Option D": "Gas, Liquid, Solid, and Plasma",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER51",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER49",
       "Question Text": "In which U.S. state is the Liberty Bell located?",
       "Option A": "Pennsylvania",
       "Option B": "New York",
@@ -511,27 +491,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER52",
-      "Question Text": "What kind of animal can survive both on land and in water?",
-      "Option A": "Amphibians",
-      "Option B": "Reptiles",
-      "Option C": "Mammals",
-      "Option D": "Fish",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER53",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER50",
       "Question Text": "What part of speech is the word “very” in the sentence: “Sally is a very good person”?",
       "Option A": "Noun",
       "Option B": "Adjective",
       "Option C": "Verb",
       "Option D": "Adverb",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER54",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER51",
       "Question Text": "How many pounds are in one ton?",
       "Option A": "2000",
       "Option B": "1500",
@@ -541,37 +511,27 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER55",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER52",
       "Question Text": "How many oceans are there in the world?",
-      "Option A": "4 (Atlantic, Pacific, Indian, Arctic)",
-      "Option B": "5",
+      "Option A": "4",
+      "Option B": "5 (Atlantic, Pacific, Indian, Arctic, Southern)",
       "Option C": "3",
       "Option D": "7",
-      "Correct Answer": "Option A",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER56",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER53",
       "Question Text": "What is a scientist who examines rocks called?",
       "Option A": "Archaeologist",
       "Option B": "Biologist",
       "Option C": "Chemist",
       "Option D": "Geologist",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER57",
-      "Question Text": "Which blood type is the universal recipient?",
-      "Option A": "A Positive",
-      "Option B": "B Negative",
-      "Option C": "O Negative",
-      "Option D": "AB Positive",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER58",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER54",
       "Question Text": "How many tablespoons are in 15 teaspoons?",
       "Option A": "4",
       "Option B": "6",
@@ -581,7 +541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER59",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER55",
       "Question Text": "How many years did World War II last?",
       "Option A": "4 years",
       "Option B": "5 years",
@@ -591,7 +551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER60",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER56",
       "Question Text": "What is the area of a right triangle with a height of 4 and width of 4?",
       "Option A": "6",
       "Option B": "10",
@@ -601,7 +561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER61",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER57",
       "Question Text": "Including Y, how many consonants are in the modern English alphabet?",
       "Option A": "19",
       "Option B": "20",
@@ -611,7 +571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER62",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER58",
       "Question Text": "How many months in a calendar year have exactly 30 days?",
       "Option A": "4 months",
       "Option B": "3 months",
@@ -621,7 +581,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER63",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER59",
       "Question Text": "What do you call an extended lack of rain in an area?",
       "Option A": "Famine",
       "Option B": "Drought",
@@ -631,17 +591,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER64",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER60",
       "Question Text": "Which state is Mount Rushmore located in?",
       "Option A": "Colorado",
       "Option B": "Montana",
       "Option C": "South Dakota",
       "Option D": "Wyoming",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER65",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER61",
       "Question Text": "Did the Boston Tea Party take place before or after the signing of the Declaration of Independence?",
       "Option A": "After",
       "Option B": "During",
@@ -651,7 +611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER66",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER62",
       "Question Text": "If an angle measures 45 degrees, what kind of angle is it?",
       "Option A": "Acute angle",
       "Option B": "Right angle",
@@ -661,7 +621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER67",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER63",
       "Question Text": "What is a friend, especially in a time of war, called?",
       "Option A": "Enemy",
       "Option B": "Ally",
@@ -671,7 +631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER68",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER64",
       "Question Text": "What is the largest internal organ in the human body?",
       "Option A": "Heart",
       "Option B": "Brain",
@@ -681,7 +641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER69",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER65",
       "Question Text": "What is an exaggerated statement not meant to be taken literally called?",
       "Option A": "Hyperbole",
       "Option B": "Metaphor",
@@ -691,7 +651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER70",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER66",
       "Question Text": "How many inches are in 2 yards?",
       "Option A": "60 inches",
       "Option B": "72 inches",
@@ -701,7 +661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER71",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER67",
       "Question Text": "Animals without backbones are called?",
       "Option A": "Mammals",
       "Option B": "Invertebrates",
@@ -711,7 +671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER72",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER68",
       "Question Text": "What lasted the least amount of time: World War II or the American Civil War?",
       "Option A": "WWII (6 years)",
       "Option B": "Korean War",
@@ -721,7 +681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER73",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER69",
       "Question Text": "What can be measured by hue, saturation, and brightness?",
       "Option A": "Sound",
       "Option B": "Temperature",
@@ -731,7 +691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER74",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER70",
       "Question Text": "The imaginary line running through the center of the Earth from the North Pole to the South Pole is called what?",
       "Option A": "The axis",
       "Option B": "The equator",
@@ -741,7 +701,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER75",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER71",
       "Question Text": "What is 1/3 of 90?",
       "Option A": "20",
       "Option B": "30",
@@ -751,7 +711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER76",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER72",
       "Question Text": "What whole number is closest to the square root of 65?",
       "Option A": "8",
       "Option B": "7",
@@ -761,17 +721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER77",
-      "Question Text": "What is a group of fish called?",
-      "Option A": "Flock",
-      "Option B": "School",
-      "Option C": "Herd",
-      "Option D": "Pack",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER78",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER73",
       "Question Text": "What continent are the Pyramids of Giza located in?",
       "Option A": "Africa",
       "Option B": "Asia",
@@ -781,27 +731,27 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER79",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER74",
       "Question Text": "What kind of word describes how, where, or when?",
       "Option A": "Noun",
       "Option B": "Verb",
       "Option C": "Adjective",
       "Option D": "Adverb",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER80",
-      "Question Text": "True or False: The sum of two odd numbers will always be an even number.",
-      "Option A": true,
-      "Option B": false,
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER75",
+      "Question Text": "True or False: The sum of two odd numbers will always be an even number?",
+      "Option A": "True",
+      "Option B": "False",
       "Option C": "Sometimes",
       "Option D": "Only for large numbers",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER81",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER76",
       "Question Text": "What color do you get when you mix blue and yellow?",
       "Option A": "Green",
       "Option B": "Purple",
@@ -811,17 +761,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER82",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER77",
       "Question Text": "What’s the main character in a story called?",
       "Option A": "Antagonist",
       "Option B": "Hero",
       "Option C": "Villain",
       "Option D": "Protagonist",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER83",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER78",
       "Question Text": "What is the powerhouse of the cell?",
       "Option A": "Mitochondria",
       "Option B": "Nucleus",
@@ -831,7 +781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER84",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER79",
       "Question Text": "The United States and Mexico are separated by which river?",
       "Option A": "Mississippi River",
       "Option B": "Colorado River",
@@ -841,7 +791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER85",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER80",
       "Question Text": "How many hours and minutes are in 555 minutes?",
       "Option A": "8 Hours & 30 Minutes",
       "Option B": "9 Hours & 20 Minutes",
@@ -851,7 +801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER86",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER81",
       "Question Text": "Who wrote the first draft of the Declaration of Independence?",
       "Option A": "Benjamin Franklin",
       "Option B": "John Adams",
@@ -861,7 +811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER87",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER82",
       "Question Text": "What gas do plants absorb from the atmosphere?",
       "Option A": "Oxygen",
       "Option B": "Nitrogen",
@@ -871,7 +821,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER88",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER83",
       "Question Text": "What is the freezing point of water in degrees Fahrenheit?",
       "Option A": "0 Degrees",
       "Option B": "20 Degrees",
@@ -881,7 +831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER89",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER84",
       "Question Text": "“As pretty as a picture” is an example of what type of figure of speech?",
       "Option A": "Metaphor",
       "Option B": "Simile",
@@ -891,7 +841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER90",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER85",
       "Question Text": "What is the chemical symbol for gold?",
       "Option A": "Ag",
       "Option B": "Au",
@@ -901,7 +851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER91",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER86",
       "Question Text": "What is the study of the weather called?",
       "Option A": "Meteorology",
       "Option B": "Geology",
@@ -911,17 +861,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER92",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER87",
       "Question Text": "What is the name of a book’s introduction?",
       "Option A": "Epilogue",
       "Option B": "Index",
       "Option C": "Bibliography",
       "Option D": "Preface or Prologue",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER93",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER88",
       "Question Text": "What was the name of the war fought between the Allies and Axis Powers?",
       "Option A": "Vietnam War",
       "Option B": "Korean War",
@@ -931,7 +881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER94",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER89",
       "Question Text": "What is the name of the scale used to measure earthquake intensity?",
       "Option A": "Fujita Scale",
       "Option B": "Richter Scale",
@@ -941,7 +891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER95",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER90",
       "Question Text": "In what U.S. state was the Civil War Battle of Gettysburg fought?",
       "Option A": "Virginia",
       "Option B": "Maryland",
@@ -951,7 +901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER96",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER91",
       "Question Text": "Besides pollen, what do bees collect from flowers?",
       "Option A": "Honey",
       "Option B": "Sap",
@@ -961,7 +911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER97",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER92",
       "Question Text": "What is the largest planet in our solar system?",
       "Option A": "Mars",
       "Option B": "Saturn",
@@ -971,7 +921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER98",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER93",
       "Question Text": "Which scientist proposed the three laws of motion?",
       "Option A": "Isaac Newton",
       "Option B": "Albert Einstein",
@@ -981,17 +931,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER99",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER94",
       "Question Text": "Mount Vesuvius destroyed which city in 79 AD when it erupted?",
       "Option A": "Rome",
       "Option B": "Pompeii",
       "Option C": "Naples",
       "Option D": "Florence",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER100",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER95",
       "Question Text": "What war was fought between the U.S. and Britain in 1812?",
       "Option A": "Revolutionary War",
       "Option B": "War of 1812",
@@ -1001,7 +951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER101",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER96",
       "Question Text": "Which amendment of the U.S. Constitution gives us the freedom of religion?",
       "Option A": "2nd Amendment",
       "Option B": "5th Amendment",
@@ -1011,7 +961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER102",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER97",
       "Question Text": "What is the term for the practice of one country taking control of another?",
       "Option A": "Colonialism",
       "Option B": "Imperialism",
@@ -1021,7 +971,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER103",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER98",
       "Question Text": "How many continents are there?",
       "Option A": "5 continents",
       "Option B": "6 continents",
@@ -1031,17 +981,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER104",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER99",
       "Question Text": "How many days are there in a leap year?",
       "Option A": "365",
       "Option B": "367",
       "Option C": "366",
       "Option D": "364",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER105",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER100",
       "Question Text": "What is the hardest natural substance on Earth?",
       "Option A": "Gold",
       "Option B": "Diamond",
@@ -1051,7 +1001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER106",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER101",
       "Question Text": "What is the largest North American country?",
       "Option A": "Canada",
       "Option B": "United States",
@@ -1061,7 +1011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER107",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER102",
       "Question Text": "What is the name of the galaxy we live in?",
       "Option A": "Andromeda",
       "Option B": "The Milky Way",
@@ -1071,37 +1021,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER108",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER103",
       "Question Text": "The words “and,” “but,” “or,” “nor,” “for,” “yet,” and “so” are all examples of what?",
       "Option A": "Preposition",
       "Option B": "Interjection",
       "Option C": "Conjunction",
       "Option D": "Adverb",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER109",
-      "Question Text": "What do you call a baby kangaroo?",
-      "Option A": "Pup",
-      "Option B": "Cub",
-      "Option C": "Kit",
-      "Option D": "Joey",
-      "Correct Answer": "Option D",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER110",
-      "Question Text": "1.5 hours is equal to how many seconds?",
-      "Option A": "3600",
-      "Option B": "4800",
-      "Option C": "5400",
-      "Option D": "7200",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER111",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER104",
       "Question Text": "How many legs does a lobster have?",
       "Option A": "8 legs",
       "Option B": "10 legs",
@@ -1111,37 +1041,37 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER112",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER105",
       "Question Text": "Nouns that you capitalize are known as what?",
       "Option A": "Common nouns",
       "Option B": "Abstract nouns",
       "Option C": "Collective nouns",
       "Option D": "Proper nouns",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER113",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER106",
       "Question Text": "What is 1/8 + 3/4?",
       "Option A": "3/4",
       "Option B": "5/8",
-      "Option C": "7/8",
+      "Option C": "9/8",
       "Option D": "7/8",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER114",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER107",
       "Question Text": "Which Harry Potter character could’ve been the chosen one besides Harry due to the prophecy?",
       "Option A": "Hermione",
       "Option B": "Ron",
       "Option C": "Draco",
       "Option D": "Neville",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER115",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER108",
       "Question Text": "What body part continues to grow throughout a person’s life?",
       "Option A": "Nose",
       "Option B": "Ears",
@@ -1151,7 +1081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER116",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER109",
       "Question Text": "Length × Width is the formula for what?",
       "Option A": "Perimeter",
       "Option B": "Volume",
@@ -1161,7 +1091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER117",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER110",
       "Question Text": "What is the color of a polar bear’s skin?",
       "Option A": "White",
       "Option B": "Brown",
@@ -1171,7 +1101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER118",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER111",
       "Question Text": "What is the only federally observed holiday in June?",
       "Option A": "Independence Day",
       "Option B": "Juneteenth",
@@ -1181,7 +1111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER119",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER112",
       "Question Text": "What is the process of water turning into vapor called?",
       "Option A": "Condensation",
       "Option B": "Precipitation",
@@ -1191,17 +1121,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER120",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER113",
       "Question Text": "What is faster, light or sound?",
       "Option A": "Sound",
       "Option B": "Light",
       "Option C": "Both the same",
       "Option D": "Neither",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER121",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER114",
       "Question Text": "What is the capital of the state of New York?",
       "Option A": "New York City",
       "Option B": "Albany",
@@ -1211,17 +1141,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER122",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER115",
       "Question Text": "Who painted the Mona Lisa?",
       "Option A": "Michelangelo",
       "Option B": "Pablo Picasso",
       "Option C": "Vincent van Gogh",
-      "Option D": "Leonardo Da Vinci",
+      "Option D": "Leonardo da Vinci",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER123",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER116",
       "Question Text": "What is the primary name of what a paleontologist studies?",
       "Option A": "Dinosaurs",
       "Option B": "Fossils",
@@ -1231,7 +1161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER124",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER117",
       "Question Text": "Who was the President of the United States before George W. Bush?",
       "Option A": "Bill Clinton",
       "Option B": "Ronald Reagan",
@@ -1241,7 +1171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER125",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER118",
       "Question Text": "What is the most abundant element in the universe?",
       "Option A": "Hydrogen",
       "Option B": "Helium",
@@ -1251,7 +1181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER126",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER119",
       "Question Text": "What does VHS stand for?",
       "Option A": "Video Home System",
       "Option B": "Video High Speed",
@@ -1261,7 +1191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER127",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER120",
       "Question Text": "What ancient structure has the body of a lion and the head of a man?",
       "Option A": "Colossus of Rhodes",
       "Option B": "Statue of Liberty",
@@ -1271,17 +1201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER128",
-      "Question Text": "In the sentence “is a very good person,” what part of speech is the word “very”?",
-      "Option A": "Noun",
-      "Option B": "Adverb",
-      "Option C": "Adjective",
-      "Option D": "Verb",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER129",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER121",
       "Question Text": "What name does Mulan use while she is in disguise?",
       "Option A": "Ping",
       "Option B": "Li",
@@ -1291,17 +1211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER130",
-      "Question Text": "How many amendments are in the Bill of Rights?",
-      "Option A": "8",
-      "Option B": "12",
-      "Option C": "15",
-      "Option D": "10",
-      "Correct Answer": "Option D",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER131",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER122",
       "Question Text": "What is the process of a caterpillar turning into a butterfly called?",
       "Option A": "Metamorphosis",
       "Option B": "Evolution",
@@ -1311,7 +1221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER132",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER123",
       "Question Text": "What letter is not included in any of the 50 U.S. state names?",
       "Option A": "The letter Q",
       "Option B": "The letter Z",
@@ -1321,17 +1231,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER133",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER124",
       "Question Text": "What is the name of the largest desert in the world?",
       "Option A": "Antarctic Desert",
       "Option B": "Sahara Desert",
       "Option C": "Gobi Desert",
       "Option D": "Kalahari Desert",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER134",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER125",
       "Question Text": "What is the name of the process by which ice turns directly into vapor without becoming liquid?",
       "Option A": "Sublimation",
       "Option B": "Evaporation",
@@ -1341,7 +1251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER135",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER126",
       "Question Text": "What is the name of the imaginary line that divides the Earth into Northern and Southern Hemispheres?",
       "Option A": "Equator",
       "Option B": "Prime Meridian",
@@ -1351,7 +1261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER136",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER127",
       "Question Text": "What is the name of the smallest bird in the world?",
       "Option A": "Ruby-throated Hummingbird",
       "Option B": "Sparrow",
@@ -1361,7 +1271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER137",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER128",
       "Question Text": "What is the name of the instrument used to measure angles?",
       "Option A": "Protractor",
       "Option B": "Compass",
@@ -1371,7 +1281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER138",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER129",
       "Question Text": "What is the name of the first element on the periodic table?",
       "Option A": "Helium",
       "Option B": "Lithium",
@@ -1381,7 +1291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER139",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER130",
       "Question Text": "What is the name of the largest island in the world?",
       "Option A": "Australia",
       "Option B": "Greenland",
@@ -1391,7 +1301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER140",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER131",
       "Question Text": "What is the name of the force that pulls objects toward the Earth?",
       "Option A": "Magnetism",
       "Option B": "Gravity",
@@ -1401,7 +1311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER141",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER132",
       "Question Text": "What is the name of the process by which water moves through plants and evaporates from their leaves?",
       "Option A": "Evaporation",
       "Option B": "Transpiration",
@@ -1411,7 +1321,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER142",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER133",
       "Question Text": "What is the name of the largest ocean on Earth?",
       "Option A": "Atlantic Ocean",
       "Option B": "Pacific Ocean",
@@ -1421,7 +1331,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER143",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER134",
       "Question Text": "What is the name of the tool used to measure weight?",
       "Option A": "Scale",
       "Option B": "Ruler",
@@ -1431,7 +1341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER144",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER135",
       "Question Text": "What is the name of the layer of gases surrounding the Earth?",
       "Option A": "Troposphere",
       "Option B": "Stratosphere",
@@ -1441,7 +1351,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER145",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER136",
       "Question Text": "What is the name of the shape with eight sides?",
       "Option A": "Octagon",
       "Option B": "Hexagon",
@@ -1451,7 +1361,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER146",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER137",
       "Question Text": "What is the name of the largest continent on Earth?",
       "Option A": "North America",
       "Option B": "Asia",
@@ -1461,7 +1371,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER147",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER138",
       "Question Text": "What is the name of the process by which plants release oxygen into the air?",
       "Option A": "Respiration",
       "Option B": "Photosynthesis",
@@ -1471,7 +1381,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER148",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER139",
       "Question Text": "What is the name of the process by which the Moon appears to grow and shrink in size?",
       "Option A": "Solar Eclipse",
       "Option B": "Lunar Phases",
@@ -1481,7 +1391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER149",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER140",
       "Question Text": "What is the name of the smallest country in the world by area?",
       "Option A": "Monaco",
       "Option B": "Vatican City",
@@ -1491,7 +1401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER150",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER141",
       "Question Text": "What is the name of the scientist who proposed the theory of relativity?",
       "Option A": "Isaac Newton",
       "Option B": "Albert Einstein",
@@ -1501,7 +1411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER151",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER142",
       "Question Text": "What is the name of the largest volcano on Earth?",
       "Option A": "Mauna Loa",
       "Option B": "Mount Everest",
@@ -1511,7 +1421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER152",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER143",
       "Question Text": "What is the name of the process by which plants lose water through their leaves?",
       "Option A": "Transpiration",
       "Option B": "Photosynthesis",
@@ -1521,7 +1431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER153",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER144",
       "Question Text": "What is the name of the deepest point in the Earth's oceans?",
       "Option A": "Puerto Rico Trench",
       "Option B": "Mariana Trench",
@@ -1531,7 +1441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER154",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER145",
       "Question Text": "What is the name of the first manned mission to land on the Moon?",
       "Option A": "Apollo 10",
       "Option B": "Apollo 11",
@@ -1541,7 +1451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER155",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER146",
       "Question Text": "What is the name of the largest rainforest in the world?",
       "Option A": "Congo Rainforest",
       "Option B": "Temperate Rainforest",
@@ -1551,17 +1461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER156",
-      "Question Text": "What is the name of the process by which a caterpillar becomes a butterfly?",
-      "Option A": "Metamorphosis",
-      "Option B": "Evolution",
-      "Option C": "Development",
-      "Option D": "Transformation",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER157",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER147",
       "Question Text": "What is the name of the largest star in our solar system?",
       "Option A": "The Sun",
       "Option B": "Proxima Centauri",
@@ -1571,7 +1471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER158",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER148",
       "Question Text": "What is the name of the process by which water cycles through evaporation, condensation, and precipitation?",
       "Option A": "Nitrogen Cycle",
       "Option B": "Carbon Cycle",
@@ -1581,7 +1481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER159",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER149",
       "Question Text": "What is the name of the smallest bone in the human body?",
       "Option A": "Stapes",
       "Option B": "Malleus",
@@ -1591,7 +1491,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER160",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER150",
       "Question Text": "What is the name of the scientist who discovered penicillin?",
       "Option A": "Marie Curie",
       "Option B": "Alexander Fleming",
@@ -1601,7 +1501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER161",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER151",
       "Question Text": "What is the name of the largest moon of Jupiter?",
       "Option A": "Europa",
       "Option B": "Io",
@@ -1611,7 +1511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER162",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER152",
       "Question Text": "What is the name of the process by which glaciers move and shape the land?",
       "Option A": "Weathering",
       "Option B": "Erosion",
@@ -1621,7 +1521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER163",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER153",
       "Question Text": "What is the name of the gas that plants absorb from the atmosphere for photosynthesis?",
       "Option A": "Oxygen",
       "Option B": "Nitrogen",
@@ -1631,7 +1531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER164",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER154",
       "Question Text": "What is the name of the scientist who formulated the laws of motion?",
       "Option A": "Galileo Galilei",
       "Option B": "Albert Einstein",
@@ -1641,7 +1541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER165",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER155",
       "Question Text": "What is the name of the structure that houses genetic material in a cell?",
       "Option A": "Nucleus",
       "Option B": "Mitochondria",
@@ -1651,7 +1551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER166",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER156",
       "Question Text": "What is the name of the continent that is also a country?",
       "Option A": "Antarctica",
       "Option B": "Australia",
@@ -1661,7 +1561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER167",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER157",
       "Question Text": "What is the name of the scale used to measure the magnitude of earthquakes?",
       "Option A": "Fujita Scale",
       "Option B": "Richter Scale",
@@ -1671,7 +1571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER168",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER158",
       "Question Text": "What is the name of the outermost layer of the Earth?",
       "Option A": "Crust",
       "Option B": "Mantle",
@@ -1681,7 +1581,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER169",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER159",
       "Question Text": "What is the name of the smallest ocean in the world?",
       "Option A": "Atlantic Ocean",
       "Option B": "Pacific Ocean",
@@ -1691,7 +1591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER170",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER160",
       "Question Text": "What is the name of the process by which tadpoles turn into frogs?",
       "Option A": "Development",
       "Option B": "Evolution",
@@ -1701,7 +1601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER171",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER161",
       "Question Text": "What is the name of the famous ship that sank in 1912?",
       "Option A": "Lusitania",
       "Option B": "Britannic",
@@ -1711,7 +1611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER172",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER162",
       "Question Text": "What is the name of the protective outer layer of a tree trunk?",
       "Option A": "Leaves",
       "Option B": "Roots",
@@ -1721,7 +1621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER173",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER163",
       "Question Text": "What is the name of the organ that pumps blood throughout the human body?",
       "Option A": "Brain",
       "Option B": "Lungs",
@@ -1731,17 +1631,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER174",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER164",
       "Question Text": "What is the name of the landform created by a volcano?",
       "Option A": "Valley",
       "Option B": "Mountain",
       "Option C": "Hill",
       "Option D": "Plateau",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER175",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER165",
       "Question Text": "What is the name of the layer of Earth beneath the crust?",
       "Option A": "Crust",
       "Option B": "Mantle",
@@ -1751,7 +1651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER176",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER166",
       "Question Text": "What is the name of the chemical that gives plants their green color?",
       "Option A": "Carotene",
       "Option B": "Anthocyanin",
@@ -1761,7 +1661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER177",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER167",
       "Question Text": "What is the name of the body system responsible for breathing?",
       "Option A": "Respiratory System",
       "Option B": "Circulatory System",
@@ -1771,7 +1671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER178",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER168",
       "Question Text": "What is the name of the major language spoken in Brazil?",
       "Option A": "Spanish",
       "Option B": "French",
@@ -1781,7 +1681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER179",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER169",
       "Question Text": "What is the name of the constellation known as “The Hunter”?",
       "Option A": "Orion",
       "Option B": "Ursa Major",
@@ -1791,7 +1691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER180",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER170",
       "Question Text": "What is the name of the structure insects use to sense their environment?",
       "Option A": "Eyes",
       "Option B": "Wings",
@@ -1801,17 +1701,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER181",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER171",
       "Question Text": "What is the name of the imaginary line that runs through Greenwich, England?",
       "Option A": "Equator",
       "Option B": "Prime Meridian",
       "Option C": "Tropic of Capricorn",
       "Option D": "International Date Line",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER182",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER172",
       "Question Text": "What is the name of the storm system with winds rotating around a center of low pressure?",
       "Option A": "Cyclone",
       "Option B": "Hurricane",
@@ -1821,7 +1721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER183",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER173",
       "Question Text": "What is the name of the part of the plant that absorbs water and nutrients from soil?",
       "Option A": "Stem",
       "Option B": "Leaves",
@@ -1831,17 +1731,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER184",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER174",
       "Question Text": "What is the name of the layer of Earth where weather occurs?",
       "Option A": "Stratosphere",
       "Option B": "Troposphere",
       "Option C": "Mesosphere",
       "Option D": "Thermosphere",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER185",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER175",
       "Question Text": "What is the name of the ancient number system developed by the Romans?",
       "Option A": "Arabic Numerals",
       "Option B": "Greek Numerals",
@@ -1851,7 +1751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER186",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER176",
       "Question Text": "What is the name of the natural satellite of Earth?",
       "Option A": "The Moon",
       "Option B": "The Sun",
@@ -1861,17 +1761,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER187",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER177",
       "Question Text": "What is the name of the process of grouping living organisms by their characteristics?",
       "Option A": "Taxonomy",
       "Option B": "Classification",
       "Option C": "Nomenclature",
       "Option D": "Identification",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER188",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER178",
       "Question Text": "What is the name of the process by which stars produce energy?",
       "Option A": "Chemical Fusion",
       "Option B": "Nuclear Fusion",
@@ -1881,7 +1781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER189",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER179",
       "Question Text": "What is the name of the largest desert in Antarctica?",
       "Option A": "Sahara Desert",
       "Option B": "Gobi Desert",
@@ -1891,7 +1791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER190",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER180",
       "Question Text": "What is the name of the organ responsible for filtering blood in the human body?",
       "Option A": "Liver",
       "Option B": "Heart",
@@ -1901,7 +1801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER191",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER181",
       "Question Text": "What is the name of the first artificial satellite launched into space?",
       "Option A": "Explorer 1",
       "Option B": "Luna 1",
@@ -1911,17 +1811,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER192",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER182",
       "Question Text": "What is the name of the process by which plants convert nitrogen into a usable form?",
       "Option A": "Photosynthesis",
       "Option B": "Respiration",
       "Option C": "Nitrogen Fixation",
       "Option D": "Transpiration",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER193",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER183",
       "Question Text": "What is the name of the smallest planet in our solar system?",
       "Option A": "Venus",
       "Option B": "Mercury",
@@ -1931,47 +1831,47 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER194",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER184",
       "Question Text": "What is the name of the scientist who developed the first vaccine?",
       "Option A": "Louis Pasteur",
       "Option B": "Edward Jenner",
       "Option C": "Alexander Fleming",
       "Option D": "Jonas Salk",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER195",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER185",
       "Question Text": "What is the name of the layer of the atmosphere where the ozone layer is located?",
       "Option A": "Troposphere",
       "Option B": "Stratosphere",
       "Option C": "Mesosphere",
       "Option D": "Thermosphere",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER196",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER186",
       "Question Text": "What is the name of the process by which water vapor turns into liquid?",
       "Option A": "Evaporation",
       "Option B": "Condensation",
       "Option C": "Precipitation",
       "Option D": "Sublimation",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER197",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER187",
       "Question Text": "What is the name of the largest coral reef system in the world?",
       "Option A": "Caribbean Reef",
       "Option B": "Red Sea Reef",
       "Option C": "Great Barrier Reef",
       "Option D": "Mesoamerican Reef",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER198",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER188",
       "Question Text": "What is the name of the process by which animals shed their skin or exoskeleton?",
       "Option A": "Shedding",
       "Option B": "Molting",
@@ -1981,7 +1881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER199",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER189",
       "Question Text": "What is the name of the process by which cells divide to produce two identical daughter cells?",
       "Option A": "Mitosis",
       "Option B": "Meiosis",
@@ -1991,7 +1891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER200",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER190",
       "Question Text": "What is the name of the famous scientist who discovered the law of universal gravitation?",
       "Option A": "Isaac Newton",
       "Option B": "Albert Einstein",
@@ -2001,7 +1901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER201",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER191",
       "Question Text": "What is the name of the process by which glaciers form and grow?",
       "Option A": "Glaciation",
       "Option B": "Erosion",
@@ -2011,7 +1911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER202",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER192",
       "Question Text": "What is the name of the process by which animals obtain energy from food?",
       "Option A": "Photosynthesis",
       "Option B": "Respiration",
@@ -2021,17 +1921,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER203",
-      "Question Text": "What is the name of the largest canyon in the world?",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER193",
+      "Question Text": "What is the name of the famous canyon in Arizona carved by the Colorado River?",
       "Option A": "Fish River Canyon",
       "Option B": "Grand Canyon",
       "Option C": "Antelope Canyon",
       "Option D": "Palo Duro Canyon",
-      "Correct Answer": "Option C",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER204",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER194",
       "Question Text": "What is the name of the scientist who discovered the electron?",
       "Option A": "J.J. Thomson",
       "Option B": "Ernest Rutherford",
@@ -2041,7 +1941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER205",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER195",
       "Question Text": "What is the name of the process by which rocks are transformed into new types of rocks?",
       "Option A": "Weathering",
       "Option B": "Erosion",
@@ -2051,7 +1951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER206",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER196",
       "Question Text": "What is the name of the smallest unit of matter?",
       "Option A": "Molecule",
       "Option B": "Element",
@@ -2061,17 +1961,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER207",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER197",
       "Question Text": "What is the name of the process by which the Sun's energy reaches Earth?",
       "Option A": "Convection",
       "Option B": "Conduction",
-      "Option C": "Radiation",
+      "Option C": "Reflection",
       "Option D": "Radiation",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER208",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER198",
       "Question Text": "What is the name of the largest freshwater lake in the world by volume?",
       "Option A": "Lake Superior",
       "Option B": "Caspian Sea",
@@ -2081,7 +1981,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER209",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER199",
       "Question Text": "What is the name of the process by which animals adapt to their environment over time?",
       "Option A": "Adaptation",
       "Option B": "Natural Selection",
@@ -2091,7 +1991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER210",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER200",
       "Question Text": "What is the name of the chemical compound with the formula H2O?",
       "Option A": "H2SO4",
       "Option B": "Water",
@@ -2101,7 +2001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER211",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER201",
       "Question Text": "What is the name of the process by which plants grow toward light?",
       "Option A": "Geotropism",
       "Option B": "Phototropism",
@@ -2111,7 +2011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER212",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER202",
       "Question Text": "What is the name of the scientist who developed the periodic table?",
       "Option A": "Antoine Lavoisier",
       "Option B": "John Dalton",
@@ -2121,7 +2021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER213",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER203",
       "Question Text": "What is the name of the layer of Earth that is liquid and made of iron and nickel?",
       "Option A": "Inner Core",
       "Option B": "Mantle",
@@ -2131,17 +2031,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER214",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER204",
       "Question Text": "What is the name of the process by which heat is transferred through direct contact?",
       "Option A": "Convection",
       "Option B": "Radiation",
-      "Option C": "Conduction",
+      "Option C": "Insulation",
       "Option D": "Conduction",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER215",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER205",
       "Question Text": "What is the name of the largest species of shark?",
       "Option A": "Great White Shark",
       "Option B": "Tiger Shark",
@@ -2151,7 +2051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER216",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER206",
       "Question Text": "What is the name of the process by which a liquid changes into a solid?",
       "Option A": "Melting",
       "Option B": "Freezing",
@@ -2161,17 +2061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER217",
-      "Question Text": "What is the name of the process by which plants release oxygen into the atmosphere?",
-      "Option A": "Photosynthesis",
-      "Option B": "Respiration",
-      "Option C": "Transpiration",
-      "Option D": "Germination",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER218",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER207",
       "Question Text": "What is the name of the scientist who discovered the law of buoyancy?",
       "Option A": "Galileo Galilei",
       "Option B": "Isaac Newton",
@@ -2181,7 +2071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER219",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER208",
       "Question Text": "What is the name of the largest moon in the solar system?",
       "Option A": "Ganymede",
       "Option B": "Europa",
@@ -2191,17 +2081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER220",
-      "Question Text": "What is the name of the process by which ice turns directly into vapor?",
-      "Option A": "Evaporation",
-      "Option B": "Sublimation",
-      "Option C": "Melting",
-      "Option D": "Condensation",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER221",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER209",
       "Question Text": "What is the name of the organ responsible for producing insulin in the human body?",
       "Option A": "Pancreas",
       "Option B": "Liver",
@@ -2211,7 +2091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER222",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER210",
       "Question Text": "What is the name of the smallest continent by land area?",
       "Option A": "Australia",
       "Option B": "Antarctica",
@@ -2221,7 +2101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER223",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER211",
       "Question Text": "What is the name of the process by which stars are born?",
       "Option A": "Star Formation",
       "Option B": "Stellar Nebula",
@@ -2231,8 +2111,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER224",
-      "Question Text": "What is the name of the chemical element with the symbol \\Na \\?",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER212",
+      "Question Text": "What is the name of the chemical element with the symbol Na?",
       "Option A": "Potassium",
       "Option B": "Sodium",
       "Option C": "Chlorine",
@@ -2241,7 +2121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER225",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER213",
       "Question Text": "What is the name of the process by which animals regulate their body temperature?",
       "Option A": "Hibernation",
       "Option B": "Migration",
@@ -2251,17 +2131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER226",
-      "Question Text": "What is the name of the largest island in the world?",
-      "Option A": "Australia",
-      "Option B": "Madagascar",
-      "Option C": "Greenland",
-      "Option D": "Borneo",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER227",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER214",
       "Question Text": "What is the name of the process by which sediment is transported by wind, water, or ice?",
       "Option A": "Weathering",
       "Option B": "Deposition",
@@ -2271,7 +2141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER228",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER215",
       "Question Text": "What is the name of the scientist who proposed the heliocentric model of the solar system?",
       "Option A": "Galileo Galilei",
       "Option B": "Johannes Kepler",
@@ -2281,7 +2151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER229",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER216",
       "Question Text": "What is the name of the process by which a gas turns into a liquid?",
       "Option A": "Evaporation",
       "Option B": "Sublimation",
@@ -2291,7 +2161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER230",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER217",
       "Question Text": "What is the name of the largest land carnivore?",
       "Option A": "Grizzly Bear",
       "Option B": "Polar Bear",
@@ -2301,7 +2171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER231",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER218",
       "Question Text": "What is the name of the process by which plants absorb carbon dioxide and release oxygen?",
       "Option A": "Respiration",
       "Option B": "Photosynthesis",
@@ -2311,7 +2181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER232",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER219",
       "Question Text": "What is the name of the process by which animals break down food to release energy?",
       "Option A": "Digestion",
       "Option B": "Metabolism",
@@ -2321,27 +2191,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER233",
-      "Question Text": "What is the name of the largest volcano on Earth?",
-      "Option A": "Mount Vesuvius",
-      "Option B": "Mount St. Helens",
-      "Option C": "Mauna Loa",
-      "Option D": "Krakatoa",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER234",
-      "Question Text": "What is the name of the scientist who discovered penicillin?",
-      "Option A": "Louis Pasteur",
-      "Option B": "Marie Curie",
-      "Option C": "Jonas Salk",
-      "Option D": "Alexander Fleming",
-      "Correct Answer": "Option D",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER235",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER220",
       "Question Text": "What is the name of the process by which water moves through a plant?",
       "Option A": "Transpiration",
       "Option B": "Photosynthesis",
@@ -2351,7 +2201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER236",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER221",
       "Question Text": "What is the name of the smallest particle of a chemical element?",
       "Option A": "Molecule",
       "Option B": "Element",
@@ -2361,7 +2211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER237",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER222",
       "Question Text": "What is the name of the largest bone in the human body?",
       "Option A": "Humerus",
       "Option B": "Tibia",
@@ -2371,18 +2221,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER238",
-      "Question Text": "What is the name of the process by which a caterpillar becomes a butterfly?",
-      "Option A": "Development",
-      "Option B": "Growth",
-      "Option C": "Metamorphosis",
-      "Option D": "Evolution",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER239",
-      "Question Text": "What is the name of the chemical element with the symbol \\O \\?",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER223",
+      "Question Text": "What is the name of the chemical element with the symbol O?",
       "Option A": "Hydrogen",
       "Option B": "Oxygen",
       "Option C": "Carbon",
@@ -2391,7 +2231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER240",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER224",
       "Question Text": "What is the name of the process by which plants absorb water through their roots?",
       "Option A": "Diffusion",
       "Option B": "Active Transport",
@@ -2401,7 +2241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "AREYOUSMARTERTHANA6THGRADER241",
+      "Question ID": "AREYOUSMARTERTHANA6THGRADER225",
       "Question Text": "What is the name of the largest river in the world by volume?",
       "Option A": "Nile River",
       "Option B": "Mississippi River",

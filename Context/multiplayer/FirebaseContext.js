@@ -28,6 +28,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import XPLevelingService from '../../config/XPLevelingService';
 import { achievementTracker } from '../AchievementTracker';
 import { notificationManager } from '../../config/NotificationManager';
+import revenueCatManager from '../RevenueCatManager';
 
 const FirebaseContext = createContext();
 
@@ -74,6 +75,10 @@ export const FirebaseProvider = ({ children }) => {
   const [friendRequests, setFriendRequests] = useState([]);
   const [friendsLoading, setFriendsLoading] = useState(true);
 
+  // v1.1 Entitlements State
+  const [unlockedPacks, setUnlockedPacks] = useState([]);
+  const [legacyMigratedAt, setLegacyMigratedAt] = useState(null);
+
   useEffect(() => {
     currentRoomRef.current = currentRoom;
   }, [currentRoom]);
@@ -116,6 +121,106 @@ export const FirebaseProvider = ({ children }) => {
     AsyncStorage.setItem(DEVICE_PLAYER_ID_KEY, fresh).catch(() => {});
     return fresh;
   };
+
+  // v1.1 Subscribe to canonical unlockedPacks & run one-time legacy RC migration
+  useEffect(() => {
+    if (!user || user.isAnonymous) {
+      setUnlockedPacks([]);
+      setLegacyMigratedAt(null);
+      return;
+    }
+
+    const uid = user.uid;
+    const unlockedRef = ref(database, `users/${uid}/unlockedPacks`);
+    const migratedRef = ref(database, `users/${uid}/legacyMigratedAt`);
+
+    const unsubUnlocked = onValue(unlockedRef, (snapshot) => {
+      if (snapshot.exists()) {
+        const val = snapshot.val();
+        const list = Array.isArray(val)
+          ? val.filter(Boolean)
+          : Object.keys(val).filter((k) => val[k] === true);
+        setUnlockedPacks(list);
+      } else {
+        setUnlockedPacks([]);
+      }
+    });
+
+    const unsubMigrated = onValue(migratedRef, (snapshot) => {
+      setLegacyMigratedAt(snapshot.exists() ? snapshot.val() : null);
+    });
+
+    const runLegacyMigration = async () => {
+      try {
+        await revenueCatManager.initialize(uid);
+        const snap = await get(migratedRef);
+        if (snap.exists() && snap.val()) return; // Already migrated
+
+        const legacyPackIds = await revenueCatManager.getLegacyEntitlementPackIds();
+        const updates = {
+          [`users/${uid}/legacyMigratedAt`]: new Date().toISOString(),
+        };
+        legacyPackIds.forEach((packId) => {
+          updates[`users/${uid}/unlockedPacks/${packId}`] = true;
+        });
+        await update(ref(database), updates);
+      } catch {
+        // Non-blocking — will retry on next launch
+      }
+    };
+    runLegacyMigration();
+
+    return () => {
+      unsubUnlocked();
+      unsubMigrated();
+    };
+  }, [user]);
+
+  // v1.1 Grant an unlocked pack (direct write in __DEV__ mock mode; Cloud Function in production)
+    // v1.1 Grant an unlocked pack (direct write in __DEV__ mock mode; Cloud Function in production)
+  const grantUnlockedPack = async ({ packId, productId, store, transactionId, verifiedVia }) => {
+    if (!user || user.isAnonymous) {
+      return { success: false, error: 'You must be signed in to unlock packs.' };
+    }
+
+    try {
+      if (__DEV__ && verifiedVia === 'dev_mock') {
+        const updates = {
+          [`users/${user.uid}/unlockedPacks/${packId}`]: true,
+          [`users/${user.uid}/purchases/${transactionId}`]: {
+            packId,
+            productId,
+            store,
+            purchasedAt: new Date().toISOString(),
+            verifiedVia,
+          },
+        };
+        await update(ref(database), updates);
+        return { success: true };
+      }
+
+      // Production: call Firebase Cloud Function to verify against RevenueCat REST API
+      const idToken = await user.getIdToken();
+      const FUNCTION_URL =
+        'https://us-central1-triviadare-92612.cloudfunctions.net/verifyAndGrantPackPurchase';
+      const res = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({ packId, productId, store, transactionId }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        return { success: false, error: data.error || 'Verification failed' };
+      }
+      return { success: true };
+    } catch (err) {
+      return { success: false, error: err.message };
+    }
+  };
+
 
   // Utility Functions
   const getCurrentWeekStart = () => {
@@ -453,6 +558,8 @@ export const FirebaseProvider = ({ children }) => {
       setUser(null);
       setUserProfile(null);
       setIsAuthenticated(false);
+      setUnlockedPacks([]);
+      setLegacyMigratedAt(null);
       currentRoomRef.current = null;
       setCurrentRoom(null);
       setGameState(null);
@@ -865,6 +972,8 @@ export const FirebaseProvider = ({ children }) => {
       await signOut(auth);
       setUserProfile(null);
       setIsAuthenticated(false);
+      setUnlockedPacks([]);
+      setLegacyMigratedAt(null);
       setFriends([]);
       setFriendRequests([]);
       
@@ -3267,45 +3376,77 @@ export const FirebaseProvider = ({ children }) => {
     }
   };
 
-  const startGame = async (gameMode, packName, questions, timeLimit, rounds = 5) => {
+    const startGame = async (gameMode, packName, questions, timeLimit, rounds = 5, packVersion = 1) => {
     const activeRoom = currentRoomRef.current || currentRoom;
     if (!activeRoom || !user) {
       throw new Error('No active room or user not authenticated');
     }
-    
+
     if (!gameMode || !packName || !Array.isArray(questions) || questions.length === 0) {
       throw new Error('Invalid game parameters: missing gameMode, packName, or questions');
     }
-    
+
     try {
+      // v1.1 Server-side host pack authorization (non-blocking in __DEV__ for local mock testing)
+      if (!user.isAnonymous) {
+        try {
+          const idToken = await user.getIdToken();
+          const authRes = await fetch(
+            'https://us-central1-triviadare-92612.cloudfunctions.net/authorizeRoomPack',
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${idToken}`,
+              },
+              body: JSON.stringify({
+                roomCode: activeRoom,
+                packId: packName,
+                packVersion,
+              }),
+            }
+          );
+          const authData = await authRes.json();
+          if (!authRes.ok || !authData.success) {
+            if (!__DEV__) {
+              throw new Error(authData.error || 'Host is not authorized to start this pack');
+            }
+          }
+        } catch (authErr) {
+          if (!__DEV__) throw authErr;
+        }
+      }
+
       const playersCount = Object.keys(players || {}).length || 2;
       const totalQuestionsNeeded = rounds * playersCount;
-      
       const gameQuestions = questions.slice(0, totalQuestionsNeeded);
-      
+
       const gameData = {
         gameMode,
         packName,
         packId: packName,
+        packVersion,
         packDisplayName: packName,
         questions: gameQuestions,
         timeLimit,
         rounds,
         totalQuestions: gameQuestions.length,
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
       };
-      
+
       const roomRef = ref(database, `rooms/${activeRoom}`);
-      
+
       const updateData = {
         gameStatus: 'playing',
+        packId: packName,
+        packVersion,
         currentQuestionIndex: 0,
         gameData,
-        startedAt: serverTimestamp()
+        startedAt: serverTimestamp(),
       };
-      
+
       await update(roomRef, updateData);
-      
+
       return true;
     } catch (error) {
       setError(`Failed to start game: ${error.message}`);
@@ -3630,6 +3771,11 @@ export const FirebaseProvider = ({ children }) => {
     authLoading,
     emailAuthInProgress,
 
+    // v1.1 Entitlements
+    unlockedPacks,
+    legacyMigratedAt,
+    grantUnlockedPack,
+
     signUpWithEmail,
     signInWithUsernameOrEmail,
     signOutUser,
@@ -3684,8 +3830,8 @@ export const FirebaseProvider = ({ children }) => {
 
     sendChallenge,
     respondToChallenge,
-    getChallenges,
     updateChallenge,
+    getChallenges,
     joinChallengeRoom,
     connectToRoom,
     cleanupExpiredChallenges,

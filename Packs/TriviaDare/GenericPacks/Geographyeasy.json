@@ -232,7 +232,7 @@
     },
     {
       "Question ID": "GEOGRAPHY_24",
-      "Question Text": "Penascola and Sarasota are sun-soaked cities in which sunny US state?",
+      "Question Text": "Pensacola and Sarasota are sun-soaked cities in which sunny US state?",
       "Option A": "Alabama",
       "Option B": "Georgia",
       "Option C": "Florida",
@@ -582,16 +582,6 @@
     },
     {
       "Question ID": "GEOGRAPHY_59",
-      "Question Text": "Which US state is the proud home of both Memphis and Nashville?",
-      "Option A": "Arkansas",
-      "Option B": "Kentucky",
-      "Option C": "Missouri",
-      "Option D": "Tennessee",
-      "Correct Answer": "Option D",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "GEOGRAPHY_60",
       "Question Text": "Maasai warriors call which continent home?",
       "Option A": "South America",
       "Option B": "Australia",
@@ -601,7 +591,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_61",
+      "Question ID": "GEOGRAPHY_60",
       "Question Text": "Which city replaced Rio de Janeiro as Brazil's capital?",
       "Option A": "Sao Paulo",
       "Option B": "Salvador",
@@ -611,7 +601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_62",
+      "Question ID": "GEOGRAPHY_61",
       "Question Text": "Edinburgh is the capital of which part of the UK?",
       "Option A": "Wales",
       "Option B": "England",
@@ -621,7 +611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_63",
+      "Question ID": "GEOGRAPHY_62",
       "Question Text": "Which European city is a bike-loving canal paradise with the Van Gogh Museum?",
       "Option A": "Rotterdam",
       "Option B": "The Hague",
@@ -631,7 +621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_64",
+      "Question ID": "GEOGRAPHY_63",
       "Question Text": "Where can you ride the metro to art heaven with stops like Louvre-Rivoli?",
       "Option A": "Lyon",
       "Option B": "Marseille",
@@ -641,7 +631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_65",
+      "Question ID": "GEOGRAPHY_64",
       "Question Text": "Highland Games bring the heat every summer in which country?",
       "Option A": "Ireland",
       "Option B": "England",
@@ -651,7 +641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_66",
+      "Question ID": "GEOGRAPHY_65",
       "Question Text": "Hebrew is the official language of which modern-day nation?",
       "Option A": "Palestine",
       "Option B": "Jordan",
@@ -661,7 +651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_67",
+      "Question ID": "GEOGRAPHY_66",
       "Question Text": "Which dam on the Colorado River shares its name with a U.S. President?",
       "Option A": "Hoover",
       "Option B": "Roosevelt",
@@ -671,7 +661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_68",
+      "Question ID": "GEOGRAPHY_67",
       "Question Text": "What's the classy synonym for a stream?",
       "Option A": "Creek",
       "Option B": "Brook",
@@ -681,7 +671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_69",
+      "Question ID": "GEOGRAPHY_68",
       "Question Text": "What iconic shape do the Hollywood Walk of Fame plaques sport?",
       "Option A": "Circle",
       "Option B": "Square",
@@ -691,7 +681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_70",
+      "Question ID": "GEOGRAPHY_69",
       "Question Text": "What's the fancy term for tiny river particles?",
       "Option A": "Sand",
       "Option B": "Silt",
@@ -701,7 +691,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_71",
+      "Question ID": "GEOGRAPHY_70",
       "Question Text": "On which continent do tornadoes throw the wildest spin moves?",
       "Option A": "South America",
       "Option B": "North America",
@@ -711,17 +701,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_72",
-      "Question Text": "Which chilly desert in northern China proves deserts can be cool?",
-      "Option A": "Taklamakan",
-      "Option B": "Gobi",
-      "Option C": "Badain Jaran",
-      "Option D": "Kumtag",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "GEOGRAPHY_73",
+      "Question ID": "GEOGRAPHY_71",
       "Question Text": "What four-letter word describes a rugged rocky outcrop?",
       "Option A": "Rock",
       "Option B": "Crag",
@@ -731,7 +711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_74",
+      "Question ID": "GEOGRAPHY_72",
       "Question Text": "What's the geography term for man-made waterways?",
       "Option A": "Waterway",
       "Option B": "Channel",
@@ -741,7 +721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_75",
+      "Question ID": "GEOGRAPHY_73",
       "Question Text": "Which word describes sudden and severe flooding?",
       "Option A": "Surge",
       "Option B": "Flood",
@@ -751,17 +731,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_76",
-      "Question Text": "What's the cool alias for NASA's launch headquarters?",
+      "Question ID": "GEOGRAPHY_74",
+      "Question Text": "What is the name of NASA's primary launch center in Florida?",
       "Option A": "Space Center",
       "Option B": "Kennedy Space Center",
       "Option C": "Cape Canaveral",
       "Option D": "Launch Point",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_77",
+      "Question ID": "GEOGRAPHY_75",
       "Question Text": "Which Italian city is home to a legendary relic?",
       "Option A": "Rome",
       "Option B": "Milan",
@@ -771,7 +751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_78",
+      "Question ID": "GEOGRAPHY_76",
       "Question Text": "Which city neighbors the iconic Pyramids of Giza?",
       "Option A": "Alexandria",
       "Option B": "Luxor",
@@ -781,7 +761,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_79",
+      "Question ID": "GEOGRAPHY_77",
       "Question Text": "In which US state lies Arlington National Cemetery?",
       "Option A": "Maryland",
       "Option B": "Washington D.C.",
@@ -791,7 +771,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_80",
+      "Question ID": "GEOGRAPHY_78",
       "Question Text": "Which stops are on the subway of India's capital city?",
       "Option A": "Mumbai",
       "Option B": "Kolkata",
@@ -801,7 +781,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_81",
+      "Question ID": "GEOGRAPHY_79",
       "Question Text": "Which eternal city boasts Piazza Navona and Villa Borghese?",
       "Option A": "Florence",
       "Option B": "Venice",
@@ -811,7 +791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_82",
+      "Question ID": "GEOGRAPHY_80",
       "Question Text": "Piccadilly Circus is the heart of which iconic city?",
       "Option A": "Manchester",
       "Option B": "Birmingham",
@@ -821,7 +801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_83",
+      "Question ID": "GEOGRAPHY_81",
       "Question Text": "If you're at the Sorbonne, which romantic city are you in?",
       "Option A": "Nice",
       "Option B": "Marseille",
@@ -831,17 +811,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_84",
+      "Question ID": "GEOGRAPHY_82",
       "Question Text": "What giant wheel in London offers panoramic views?",
       "Option A": "London Eye",
       "Option B": "Observation Wheel",
       "Option C": "Big Ben",
       "Option D": "London Bridge",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_85",
+      "Question ID": "GEOGRAPHY_83",
       "Question Text": "Which magical city is home to Disney and Universal theme parks?",
       "Option A": "Tampa",
       "Option B": "Miami",
@@ -851,7 +831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_86",
+      "Question ID": "GEOGRAPHY_84",
       "Question Text": "Where can you explore the historic Edinburgh Castle?",
       "Option A": "Ireland",
       "Option B": "England",
@@ -861,7 +841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_87",
+      "Question ID": "GEOGRAPHY_85",
       "Question Text": "Which European country goes by 'Slovenská republika'?",
       "Option A": "Slovenia",
       "Option B": "Slovakia",
@@ -871,8 +851,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_88",
-      "Question Text": "Which US state has a name ending with 'and Providence Plantations'?",
+      "Question ID": "GEOGRAPHY_86",
+      "Question Text": "Which US state's official name formerly ended with 'and Providence Plantations'?",
       "Option A": "Massachusetts",
       "Option B": "Rhode Island",
       "Option C": "Connecticut",
@@ -881,7 +861,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_89",
+      "Question ID": "GEOGRAPHY_87",
       "Question Text": "Marrakesh is the jewel of which North African country?",
       "Option A": "Algeria",
       "Option B": "Tunisia",
@@ -891,7 +871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_90",
+      "Question ID": "GEOGRAPHY_88",
       "Question Text": "Where does the mighty Volga River begin its journey?",
       "Option A": "Ukraine",
       "Option B": "Belarus",
@@ -901,7 +881,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_91",
+      "Question ID": "GEOGRAPHY_89",
       "Question Text": "Fez and Tangier are stars of which North African nation?",
       "Option A": "Algeria",
       "Option B": "Tunisia",
@@ -911,7 +891,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_92",
+      "Question ID": "GEOGRAPHY_90",
       "Question Text": "Which Massachusetts town sounds like it's saying 'Hello' in Hebrew?",
       "Option A": "Boston",
       "Option B": "Salem",
@@ -921,7 +901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_93",
+      "Question ID": "GEOGRAPHY_91",
       "Question Text": "What do Brits wave instead of dollars?",
       "Option A": "Euro",
       "Option B": "Crown",
@@ -931,7 +911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_94",
+      "Question ID": "GEOGRAPHY_92",
       "Question Text": "Which US city is the billionaire playground?",
       "Option A": "San Francisco",
       "Option B": "Los Angeles",
@@ -941,7 +921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_95",
+      "Question ID": "GEOGRAPHY_93",
       "Question Text": "What's the term for goods and services that cross borders?",
       "Option A": "Imports",
       "Option B": "Exports",
@@ -951,7 +931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_96",
+      "Question ID": "GEOGRAPHY_94",
       "Question Text": "Which giant country stirred controversy with its one-child policy?",
       "Option A": "India",
       "Option B": "Japan",
@@ -961,7 +941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_97",
+      "Question ID": "GEOGRAPHY_95",
       "Question Text": "What was the dream language created in 1887 to unite the world?",
       "Option A": "Lingua",
       "Option B": "Esperanto",
@@ -971,7 +951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_98",
+      "Question ID": "GEOGRAPHY_96",
       "Question Text": "What's the English name for Germany's enchanted forest?",
       "Option A": "Dark Forest",
       "Option B": "Black Forest",
@@ -981,7 +961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_99",
+      "Question ID": "GEOGRAPHY_97",
       "Question Text": "The Commonwealth is a family reunion for countries once part of which empire?",
       "Option A": "French Empire",
       "Option B": "Spanish Empire",
@@ -991,7 +971,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_100",
+      "Question ID": "GEOGRAPHY_98",
       "Question Text": "Harrods is found in which glamorous city?",
       "Option A": "Manchester",
       "Option B": "Birmingham",
@@ -1001,7 +981,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_101",
+      "Question ID": "GEOGRAPHY_99",
       "Question Text": "Elephant and Castle is an area in which European capital?",
       "Option A": "Dublin",
       "Option B": "London",
@@ -1011,7 +991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_102",
+      "Question ID": "GEOGRAPHY_100",
       "Question Text": "What adorable nickname do New Zealanders embrace?",
       "Option A": "Kiwi",
       "Option B": "Sheep",
@@ -1021,7 +1001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_103",
+      "Question ID": "GEOGRAPHY_101",
       "Question Text": "España is the local name for which vibrant country?",
       "Option A": "Portugal",
       "Option B": "Brazil",
@@ -1031,7 +1011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_104",
+      "Question ID": "GEOGRAPHY_102",
       "Question Text": "Yoruba people groove from which African region?",
       "Option A": "East Africa",
       "Option B": "West Africa",
@@ -1041,17 +1021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_105",
-      "Question Text": "Maasai warriors call which continent home?",
-      "Option A": "South America",
-      "Option B": "Australia",
-      "Option C": "Africa",
-      "Option D": "Asia",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "GEOGRAPHY_106",
+      "Question ID": "GEOGRAPHY_103",
       "Question Text": "What's the sidekick stream that teams up with a mighty river?",
       "Option A": "Delta",
       "Option B": "Tributary",
@@ -1061,7 +1031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_107",
+      "Question ID": "GEOGRAPHY_104",
       "Question Text": "Which gigantic nation claims the title for the biggest landmass on Earth?",
       "Option A": "Canada",
       "Option B": "China",
@@ -1071,7 +1041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_108",
+      "Question ID": "GEOGRAPHY_105",
       "Question Text": "What's Africa's superstar river that holds the title for the longest?",
       "Option A": "Congo River",
       "Option B": "Zambezi River",
@@ -1081,7 +1051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_109",
+      "Question ID": "GEOGRAPHY_106",
       "Question Text": "At the southernmost tip, the Strait of Magellan is located on which continent?",
       "Option A": "Antarctica",
       "Option B": "South America",
@@ -1091,7 +1061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_110",
+      "Question ID": "GEOGRAPHY_107",
       "Question Text": "Which vibrant city is home to the epic Rijksmuseum and Anne Frank's House?",
       "Option A": "Rotterdam",
       "Option B": "The Hague",
@@ -1101,7 +1071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_111",
+      "Question ID": "GEOGRAPHY_108",
       "Question Text": "What majestic mountain keeps a watchful eye over Cape Town?",
       "Option A": "Lion's Head",
       "Option B": "Table Mountain",
@@ -1111,7 +1081,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_112",
+      "Question ID": "GEOGRAPHY_109",
       "Question Text": "Which country is bustling with the most people on the planet?",
       "Option A": "China",
       "Option B": "India",
@@ -1121,7 +1091,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_113",
+      "Question ID": "GEOGRAPHY_110",
       "Question Text": "What's the tallest mountain on Earth?",
       "Option A": "K2",
       "Option B": "Kangchenjunga",
@@ -1131,7 +1101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_114",
+      "Question ID": "GEOGRAPHY_111",
       "Question Text": "Standing tall as the second highest peak in the world?",
       "Option A": "K2",
       "Option B": "Kangchenjunga",
@@ -1141,7 +1111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_115",
+      "Question ID": "GEOGRAPHY_112",
       "Question Text": "In which body of water do the Dodecanese islands party under the sun?",
       "Option A": "Ionian Sea",
       "Option B": "Adriatic Sea",
@@ -1151,7 +1121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_116",
+      "Question ID": "GEOGRAPHY_113",
       "Question Text": "How many time zones does Russia cover?",
       "Option A": "Nine",
       "Option B": "Ten",
@@ -1161,7 +1131,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_117",
+      "Question ID": "GEOGRAPHY_114",
       "Question Text": "What's the largest island on the planet?",
       "Option A": "Borneo",
       "Option B": "Madagascar",
@@ -1171,7 +1141,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_118",
+      "Question ID": "GEOGRAPHY_115",
       "Question Text": "Which fiery mountain is an active volcano in its homeland?",
       "Option A": "Mount Fuji",
       "Option B": "Mount Aso",
@@ -1181,7 +1151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_119",
+      "Question ID": "GEOGRAPHY_116",
       "Question Text": "In which US city can you find the Solomon R. Guggenheim Museum?",
       "Option A": "Chicago",
       "Option B": "San Francisco",
@@ -1191,7 +1161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_120",
+      "Question ID": "GEOGRAPHY_117",
       "Question Text": "Dorset, Cheshire, and Kent are regions of which country?",
       "Option A": "Wales",
       "Option B": "Scotland",
@@ -1201,37 +1171,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_121",
-      "Question Text": "What is the tallest mountain in the world?",
-      "Option A": "Mount Everest",
-      "Option B": "K2",
-      "Option C": "Kangchenjunga",
-      "Option D": "Lhotse",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "GEOGRAPHY_122",
-      "Question Text": "Which country has the largest population?",
-      "Option A": "India",
-      "Option B": "China",
-      "Option C": "USA",
-      "Option D": "Indonesia",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "GEOGRAPHY_123",
-      "Question Text": "What is the longest river in Africa?",
-      "Option A": "Congo",
-      "Option B": "Niger",
-      "Option C": "Nile",
-      "Option D": "Zambezi",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "GEOGRAPHY_124",
+      "Question ID": "GEOGRAPHY_118",
       "Question Text": "In which city is the Golden Gate Bridge?",
       "Option A": "Los Angeles",
       "Option B": "Seattle",
@@ -1241,7 +1181,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_125",
+      "Question ID": "GEOGRAPHY_119",
       "Question Text": "What is the capital of Mexico?",
       "Option A": "Mexico City",
       "Option B": "Guadalajara",
@@ -1251,19 +1191,9 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_126",
-      "Question Text": "What's the largest country in the world?",
-      "Option A": "Canada",
-      "Option B": "Russia",
-      "Option C": "China",
-      "Option D": "USA",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "GEOGRAPHY_127",
-      "Question Text": "Which U.S. state has no poisonous snakes?",
-      "Option A": "Hawaii",
+      "Question ID": "GEOGRAPHY_120",
+      "Question Text": "Which U.S. state has no native venomous snakes?",
+      "Option A": "Florida",
       "Option B": "Maine",
       "Option C": "Alaska",
       "Option D": "Montana",
@@ -1271,7 +1201,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_128",
+      "Question ID": "GEOGRAPHY_121",
       "Question Text": "In which city is the Eiffel Tower located?",
       "Option A": "Lyon",
       "Option B": "Marseille",
@@ -1281,7 +1211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_129",
+      "Question ID": "GEOGRAPHY_122",
       "Question Text": "What is Canada's capital city?",
       "Option A": "Ottawa",
       "Option B": "Toronto",
@@ -1291,7 +1221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_130",
+      "Question ID": "GEOGRAPHY_123",
       "Question Text": "What's the largest ocean in the world?",
       "Option A": "Atlantic",
       "Option B": "Pacific",
@@ -1301,7 +1231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_131",
+      "Question ID": "GEOGRAPHY_124",
       "Question Text": "Which Italian city does Mt. Vesuvius overlook?",
       "Option A": "Rome",
       "Option B": "Milan",
@@ -1311,7 +1241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_132",
+      "Question ID": "GEOGRAPHY_125",
       "Question Text": "What is the smallest country in the world?",
       "Option A": "Monaco",
       "Option B": "San Marino",
@@ -1321,7 +1251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_133",
+      "Question ID": "GEOGRAPHY_126",
       "Question Text": "What's California's capital city?",
       "Option A": "Sacramento",
       "Option B": "Los Angeles",
@@ -1331,7 +1261,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_134",
+      "Question ID": "GEOGRAPHY_127",
       "Question Text": "Which country has the most natural lakes?",
       "Option A": "USA",
       "Option B": "Canada",
@@ -1341,7 +1271,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_135",
+      "Question ID": "GEOGRAPHY_128",
       "Question Text": "Which planet is closest to Earth?",
       "Option A": "Mars",
       "Option B": "Mercury",
@@ -1351,7 +1281,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_136",
+      "Question ID": "GEOGRAPHY_129",
       "Question Text": "What river flows through the Brazilian rainforest?",
       "Option A": "Orinoco",
       "Option B": "Paraguay",
@@ -1361,7 +1291,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_137",
+      "Question ID": "GEOGRAPHY_130",
       "Question Text": "What's the coldest place on Earth?",
       "Option A": "Antarctica",
       "Option B": "Siberia",
@@ -1371,7 +1301,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_138",
+      "Question ID": "GEOGRAPHY_131",
       "Question Text": "What's the UK's official currency?",
       "Option A": "Euro",
       "Option B": "Pound sterling",
@@ -1381,7 +1311,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_139",
+      "Question ID": "GEOGRAPHY_132",
       "Question Text": "Where are the Spanish Steps located?",
       "Option A": "Madrid",
       "Option B": "Barcelona",
@@ -1391,17 +1321,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_140",
+      "Question ID": "GEOGRAPHY_133",
       "Question Text": "How many countries are in the United Kingdom?",
-      "Option A": 3,
-      "Option B": 5,
-      "Option C": 2,
-      "Option D": 4,
+      "Option A": "3",
+      "Option B": "5",
+      "Option C": "2",
+      "Option D": "4",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_141",
+      "Question ID": "GEOGRAPHY_134",
       "Question Text": "What's Senegal's capital city?",
       "Option A": "Dakar",
       "Option B": "Abidjan",
@@ -1411,17 +1341,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_142",
-      "Question Text": "How many time zones does Russia have?",
-      "Option A": 9,
-      "Option B": 11,
-      "Option C": 13,
-      "Option D": 15,
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "GEOGRAPHY_143",
+      "Question ID": "GEOGRAPHY_135",
       "Question Text": "What's the tallest mountain in Canada?",
       "Option A": "Mont Jacques",
       "Option B": "Mont Logan",
@@ -1431,17 +1351,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_144",
+      "Question ID": "GEOGRAPHY_136",
       "Question Text": "What's Australia's largest city?",
       "Option A": "Sydney",
-      "Option B": "Melbourne",
+      "Option B": "Adelaide",
       "Option C": "Perth",
       "Option D": "Brisbane",
-      "Correct Answer": "Option D",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_145",
+      "Question ID": "GEOGRAPHY_137",
       "Question Text": "What type of leaf is on Canada's flag?",
       "Option A": "Maple",
       "Option B": "Oak",
@@ -1451,27 +1371,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_146",
-      "Question Text": "What's the second tallest mountain in the world?",
-      "Option A": "K2",
-      "Option B": "Kangchenjunga",
-      "Option C": "Mount Everest",
-      "Option D": "Lhotse",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "GEOGRAPHY_147",
-      "Question Text": "What Cape sits at Africa's tip?",
+      "Question ID": "GEOGRAPHY_138",
+      "Question Text": "Which cape is the southernmost tip of Africa?",
       "Option A": "Cape Town",
       "Option B": "Cape of Good Hope",
       "Option C": "Cape Point",
       "Option D": "Cape Agulhas",
-      "Correct Answer": "Option B",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_148",
+      "Question ID": "GEOGRAPHY_139",
       "Question Text": "Which country first used tinsel on holiday trees?",
       "Option A": "Austria",
       "Option B": "France",
@@ -1481,7 +1391,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_149",
+      "Question ID": "GEOGRAPHY_140",
       "Question Text": "What's the only US tropical rainforest?",
       "Option A": "Hawaii Volcanoes",
       "Option B": "Olympic",
@@ -1491,7 +1401,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_150",
+      "Question ID": "GEOGRAPHY_141",
       "Question Text": "What's the driest continent on Earth?",
       "Option A": "Antarctica",
       "Option B": "Australia",
@@ -1501,7 +1411,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_151",
+      "Question ID": "GEOGRAPHY_142",
       "Question Text": "Which European city held the first organized marathon?",
       "Option A": "Rome",
       "Option B": "Athens",
@@ -1511,7 +1421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_152",
+      "Question ID": "GEOGRAPHY_143",
       "Question Text": "Which continent is Cambodia located in?",
       "Option A": "Africa",
       "Option B": "Europe",
@@ -1521,17 +1431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_153",
-      "Question Text": "Which ocean contains the Bermuda Triangle?",
-      "Option A": "Pacific",
-      "Option B": "Indian",
-      "Option C": "Arctic",
-      "Option D": "Atlantic",
-      "Correct Answer": "Option D",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "GEOGRAPHY_154",
+      "Question ID": "GEOGRAPHY_144",
       "Question Text": "What's South Dakota's capital?",
       "Option A": "Pierre",
       "Option B": "Sioux Falls",
@@ -1541,7 +1441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_155",
+      "Question ID": "GEOGRAPHY_145",
       "Question Text": "What's the smallest US state?",
       "Option A": "Delaware",
       "Option B": "Rhode Island",
@@ -1551,7 +1451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_156",
+      "Question ID": "GEOGRAPHY_146",
       "Question Text": "What's the longest river in the US?",
       "Option A": "Mississippi",
       "Option B": "Colorado",
@@ -1561,17 +1461,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_157",
+      "Question ID": "GEOGRAPHY_147",
       "Question Text": "What's the lowest point in the US?",
       "Option A": "Great Basin",
       "Option B": "Salton Sea",
-      "Option C": "Badwater Basin",
+      "Option C": "Mojave Desert",
       "Option D": "Death Valley",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_158",
+      "Question ID": "GEOGRAPHY_148",
       "Question Text": "What's the flattest US state?",
       "Option A": "Florida",
       "Option B": "Kansas",
@@ -1581,7 +1481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_159",
+      "Question ID": "GEOGRAPHY_149",
       "Question Text": "What state houses Mount Rushmore?",
       "Option A": "North Dakota",
       "Option B": "South Dakota",
@@ -1591,7 +1491,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_160",
+      "Question ID": "GEOGRAPHY_150",
       "Question Text": "What's the largest US lake?",
       "Option A": "Michigan",
       "Option B": "Erie",
@@ -1601,7 +1501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_161",
+      "Question ID": "GEOGRAPHY_151",
       "Question Text": "What's the coldest US state?",
       "Option A": "Montana",
       "Option B": "Minnesota",
@@ -1611,7 +1511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_162",
+      "Question ID": "GEOGRAPHY_152",
       "Question Text": "What's the largest US bay?",
       "Option A": "Chesapeake Bay",
       "Option B": "San Francisco Bay",
@@ -1621,7 +1521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_163",
+      "Question ID": "GEOGRAPHY_153",
       "Question Text": "Which state is The Garden State?",
       "Option A": "Vermont",
       "Option B": "New Jersey",
@@ -1631,7 +1531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_164",
+      "Question ID": "GEOGRAPHY_154",
       "Question Text": "Which state was bought from Russia?",
       "Option A": "Hawaii",
       "Option B": "Oregon",
@@ -1641,17 +1541,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_165",
+      "Question ID": "GEOGRAPHY_155",
       "Question Text": "How many total islands does Hawaii have?",
-      "Option A": 98,
-      "Option B": 112,
-      "Option C": 124,
-      "Option D": 132,
+      "Option A": "98",
+      "Option B": "112",
+      "Option C": "124",
+      "Option D": "132",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_166",
+      "Question ID": "GEOGRAPHY_156",
       "Question Text": "What's Jamaica's capital?",
       "Option A": "Kingston",
       "Option B": "Montego Bay",
@@ -1661,7 +1561,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_167",
+      "Question ID": "GEOGRAPHY_157",
       "Question Text": "What's Europe named after?",
       "Option A": "A goddess",
       "Option B": "A princess",
@@ -1671,7 +1571,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_168",
+      "Question ID": "GEOGRAPHY_158",
       "Question Text": "What country wasn't part of Soviet Union?",
       "Option A": "Ukraine",
       "Option B": "Belarus",
@@ -1681,7 +1581,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_169",
+      "Question ID": "GEOGRAPHY_159",
       "Question Text": "What's the deepest ocean point?",
       "Option A": "Puerto Rico Trench",
       "Option B": "Tonga Trench",
@@ -1691,27 +1591,27 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_170",
+      "Question ID": "GEOGRAPHY_160",
       "Question Text": "How many time zones does Australia have?",
-      "Option A": 3,
-      "Option B": 4,
-      "Option C": 5,
-      "Option D": 6,
+      "Option A": "3",
+      "Option B": "4",
+      "Option C": "5",
+      "Option D": "6",
       "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_171",
+      "Question ID": "GEOGRAPHY_161",
       "Question Text": "Which direction do latitude lines run?",
-      "Option A": "Right to left",
-      "Option B": "Left to right",
+      "Option A": "East to West",
+      "Option B": "North to South",
       "Option C": "Diagonal",
-      "Option D": "Curved",
-      "Correct Answer": "Option B",
+      "Option D": "Northeast to Southwest",
+      "Correct Answer": "Option A",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_172",
+      "Question ID": "GEOGRAPHY_162",
       "Question Text": "What's the third-longest river globally?",
       "Option A": "Mississippi",
       "Option B": "Nile",
@@ -1721,7 +1621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_173",
+      "Question ID": "GEOGRAPHY_163",
       "Question Text": "What river flows through Grand Canyon?",
       "Option A": "Rio Grande",
       "Option B": "Snake River",
@@ -1731,17 +1631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_174",
-      "Question Text": "What's the world's largest island?",
-      "Option A": "Greenland",
-      "Option B": "Australia",
-      "Option C": "Madagascar",
-      "Option D": "New Guinea",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "GEOGRAPHY_175",
+      "Question ID": "GEOGRAPHY_164",
       "Question Text": "What country ends with Q?",
       "Option A": "Kuwait",
       "Option B": "Iraq",
@@ -1751,17 +1641,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_176",
+      "Question ID": "GEOGRAPHY_165",
       "Question Text": "How many African countries are there?",
-      "Option A": 48,
-      "Option B": 51,
-      "Option C": 54,
-      "Option D": 57,
+      "Option A": "48",
+      "Option B": "51",
+      "Option C": "54",
+      "Option D": "57",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_177",
+      "Question ID": "GEOGRAPHY_166",
       "Question Text": "What's the largest waterfall worldwide?",
       "Option A": "Niagara",
       "Option B": "Iguazu",
@@ -1771,7 +1661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_178",
+      "Question ID": "GEOGRAPHY_167",
       "Question Text": "Where is the Leaning Tower of Pisa?",
       "Option A": "Italy",
       "Option B": "France",
@@ -1781,7 +1671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_179",
+      "Question ID": "GEOGRAPHY_168",
       "Question Text": "What's Belgium's nickname?",
       "Option A": "The Heart of Europe",
       "Option B": "The Cockpit of Europe",
@@ -1791,7 +1681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "GEOGRAPHY_180",
+      "Question ID": "GEOGRAPHY_169",
       "Question Text": "Which country has older pyramids than Egypt?",
       "Option A": "Libya",
       "Option B": "Ethiopia",

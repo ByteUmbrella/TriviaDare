@@ -72,8 +72,8 @@
     },
     {
       "Question ID": "SCIENCE_8",
-      "Question Text": "Which theory says that the most simplest explanation is properly the right one?",
-      "Option A": "Ockham's Razor",
+      "Question Text": "Which principle says that the simplest explanation is usually the right one?",
+      "Option A": "Murphy's Law",
       "Option B": "Occam's Razor",
       "Option C": "Einstein's Principle",
       "Option D": "Newton's Simplification",
@@ -122,7 +122,7 @@
     },
     {
       "Question ID": "SCIENCE_13",
-      "Question Text": "Johann Schroter spotted 20km Mountains on which planet in 1800?",
+      "Question Text": "Johann Schröter spotted 20km mountains on which planet in 1800?",
       "Option A": "Venus",
       "Option B": "Mars",
       "Option C": "Mercury",
@@ -163,10 +163,10 @@
     {
       "Question ID": "SCIENCE_17",
       "Question Text": "How many pairs of chromosomes do most people have?",
-      "Option A": 22,
-      "Option B": 23,
-      "Option C": 24,
-      "Option D": 25,
+      "Option A": "22",
+      "Option B": "23",
+      "Option C": "24",
+      "Option D": "25",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
@@ -212,7 +212,7 @@
     },
     {
       "Question ID": "SCIENCE_22",
-      "Question Text": "In 1693 Giovanni Zupi observed that which planet actually orbited the Sun?",
+      "Question Text": "In 1639, Giovanni Zupi observed that which planet orbited the Sun?",
       "Option A": "Venus",
       "Option B": "Mercury",
       "Option C": "Mars",
@@ -292,7 +292,7 @@
     },
     {
       "Question ID": "SCIENCE_30",
-      "Question Text": "Which planet takes around 668 days to orbit the Sun?",
+      "Question Text": "Which planet takes around 687 Earth days to orbit the Sun?",
       "Option A": "Venus",
       "Option B": "Mars",
       "Option C": "Jupiter",
@@ -372,7 +372,7 @@
     },
     {
       "Question ID": "SCIENCE_38",
-      "Question Text": "Which space probe landed on Mars in December 1999?",
+      "Question Text": "Which space probe landed on Mars in July 1997?",
       "Option A": "Mars Pathfinder",
       "Option B": "Spirit",
       "Option C": "Opportunity",
@@ -402,26 +402,16 @@
     },
     {
       "Question ID": "SCIENCE_41",
-      "Question Text": "Who made the first spacewalk ever?",
-      "Option A": "Yuri Gagarin",
-      "Option B": "Valentina Tereshkova",
-      "Option C": "Alexei Leonov",
-      "Option D": "Gherman Titov",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "SCIENCE_42",
       "Question Text": "In which year did man last land on the moon?",
-      "Option A": 1969,
-      "Option B": 1970,
-      "Option C": 1971,
-      "Option D": 1972,
+      "Option A": "1969",
+      "Option B": "1970",
+      "Option C": "1971",
+      "Option D": "1972",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_43",
+      "Question ID": "SCIENCE_42",
       "Question Text": "What is the name of the yellow-green digestive fluid produced by your liver?",
       "Option A": "Bile",
       "Option B": "Saliva",
@@ -431,7 +421,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_44",
+      "Question ID": "SCIENCE_43",
       "Question Text": "Which animal has the longest gestation period?",
       "Option A": "Whale",
       "Option B": "Rhinoceros",
@@ -441,7 +431,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_45",
+      "Question ID": "SCIENCE_44",
       "Question Text": "What word means the wearing away of land by water or wind?",
       "Option A": "Weathering",
       "Option B": "Erosion",
@@ -451,7 +441,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_46",
+      "Question ID": "SCIENCE_45",
       "Question Text": "What type of rock is formed under huge amounts of heat or pressure?",
       "Option A": "Igneous",
       "Option B": "Sedimentary",
@@ -461,7 +451,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_47",
+      "Question ID": "SCIENCE_46",
       "Question Text": "Where in the body would you find alveoli?",
       "Option A": "Heart",
       "Option B": "Brain",
@@ -471,7 +461,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_48",
+      "Question ID": "SCIENCE_47",
       "Question Text": "Which science term means the rate of change of velocity?",
       "Option A": "Speed",
       "Option B": "Velocity",
@@ -481,7 +471,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_49",
+      "Question ID": "SCIENCE_48",
       "Question Text": "What is haematology the study of?",
       "Option A": "Bones",
       "Option B": "Blood",
@@ -491,7 +481,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_50",
+      "Question ID": "SCIENCE_49",
       "Question Text": "Which term in math means without end or limits?",
       "Option A": "Eternal",
       "Option B": "Unlimited",
@@ -501,7 +491,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_51",
+      "Question ID": "SCIENCE_50",
       "Question Text": "What is the name for the product of a combustion reaction?",
       "Option A": "Carbonate",
       "Option B": "Oxide",
@@ -511,7 +501,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_52",
+      "Question ID": "SCIENCE_51",
       "Question Text": "How is hydropower generated?",
       "Option A": "Wind",
       "Option B": "Water",
@@ -521,7 +511,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_53",
+      "Question ID": "SCIENCE_52",
       "Question Text": "What is measured with a Geiger counter?",
       "Option A": "Magnetism",
       "Option B": "Radioactivity",
@@ -531,7 +521,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_54",
+      "Question ID": "SCIENCE_53",
       "Question Text": "Which word means how heavy something is, given its volume?",
       "Option A": "Weight",
       "Option B": "Mass",
@@ -541,7 +531,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_55",
+      "Question ID": "SCIENCE_54",
       "Question Text": "What type of energy is possessed by a body in motion?",
       "Option A": "Potential",
       "Option B": "Static",
@@ -551,7 +541,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_56",
+      "Question ID": "SCIENCE_55",
       "Question Text": "Capillary action refers to the movement of which substance?",
       "Option A": "Gases",
       "Option B": "Solids",
@@ -561,7 +551,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_57",
+      "Question ID": "SCIENCE_56",
       "Question Text": "What does the P stand for in the chemical PVC?",
       "Option A": "Poly",
       "Option B": "Potassium",
@@ -571,17 +561,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_58",
+      "Question ID": "SCIENCE_57",
       "Question Text": "How many officially recognized constellations are there?",
-      "Option A": 86,
-      "Option B": 87,
-      "Option C": 88,
-      "Option D": 89,
+      "Option A": "86",
+      "Option B": "87",
+      "Option C": "88",
+      "Option D": "89",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_59",
+      "Question ID": "SCIENCE_58",
       "Question Text": "Lobate Scarps are a feature of which planet?",
       "Option A": "Venus",
       "Option B": "Mars",
@@ -591,17 +581,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_60",
+      "Question ID": "SCIENCE_59",
       "Question Text": "How many years is it said to take Jupiter to orbit the Sun?",
-      "Option A": 9,
-      "Option B": 10,
-      "Option C": 11,
-      "Option D": 12,
-      "Correct Answer": "Option C",
+      "Option A": "9",
+      "Option B": "10",
+      "Option C": "11",
+      "Option D": "12",
+      "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_61",
+      "Question ID": "SCIENCE_60",
       "Question Text": "The Cassini-Huygens probe was sent to visit which planet?",
       "Option A": "Jupiter",
       "Option B": "Mars",
@@ -611,7 +601,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_62",
+      "Question ID": "SCIENCE_61",
       "Question Text": "Who wrote the science law 'for every action there is an equal and opposite reaction'?",
       "Option A": "Galileo",
       "Option B": "Einstein",
@@ -621,7 +611,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_63",
+      "Question ID": "SCIENCE_62",
       "Question Text": "Which mathematician first said the world wasn't flat, but a sphere?",
       "Option A": "Aristotle",
       "Option B": "Euclid",
@@ -631,7 +621,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_64",
+      "Question ID": "SCIENCE_63",
       "Question Text": "What is the name for a pivot on which a lever turns?",
       "Option A": "Axis",
       "Option B": "Fulcrum",
@@ -641,7 +631,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_65",
+      "Question ID": "SCIENCE_64",
       "Question Text": "What is the name of the change of state from solid to liquid?",
       "Option A": "Freezing",
       "Option B": "Boiling",
@@ -651,7 +641,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_66",
+      "Question ID": "SCIENCE_65",
       "Question Text": "Which science term means an observation which differs from expectations?",
       "Option A": "Variance",
       "Option B": "Anomaly",
@@ -661,7 +651,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_67",
+      "Question ID": "SCIENCE_66",
       "Question Text": "What is the name of the fundamental unit of temperature?",
       "Option A": "Celsius",
       "Option B": "Fahrenheit",
@@ -671,7 +661,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_68",
+      "Question ID": "SCIENCE_67",
       "Question Text": "What is the name for the bones which make up the spine?",
       "Option A": "Cranium",
       "Option B": "Ribs",
@@ -681,7 +671,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_69",
+      "Question ID": "SCIENCE_68",
       "Question Text": "Which biological term means without a spine?",
       "Option A": "Boneless",
       "Option B": "Spineless",
@@ -691,7 +681,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_70",
+      "Question ID": "SCIENCE_69",
       "Question Text": "What does the Beaufort Scale measure?",
       "Option A": "Water Depth",
       "Option B": "Wind Speed",
@@ -701,17 +691,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_71",
+      "Question ID": "SCIENCE_70",
       "Question Text": "How many Laws of Thermodynamics are there?",
-      "Option A": 2,
-      "Option B": 3,
-      "Option C": 4,
-      "Option D": 5,
+      "Option A": "2",
+      "Option B": "3",
+      "Option C": "4",
+      "Option D": "5",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_72",
+      "Question ID": "SCIENCE_71",
       "Question Text": "Which is the lightest of all the metallic elements?",
       "Option A": "Sodium",
       "Option B": "Potassium",
@@ -721,7 +711,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_73",
+      "Question ID": "SCIENCE_72",
       "Question Text": "What is the chemical symbol Na, from the Latin Natrium, for which element?",
       "Option A": "Nickel",
       "Option B": "Nitrogen",
@@ -731,7 +721,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_74",
+      "Question ID": "SCIENCE_73",
       "Question Text": "Aqua Regia is used to dissolve which metal?",
       "Option A": "Silver",
       "Option B": "Copper",
@@ -741,7 +731,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_75",
+      "Question ID": "SCIENCE_74",
       "Question Text": "Which element is also known as quicksilver?",
       "Option A": "Platinum",
       "Option B": "Silver",
@@ -751,7 +741,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_76",
+      "Question ID": "SCIENCE_75",
       "Question Text": "What is the addictive chemical in tobacco?",
       "Option A": "Caffeine",
       "Option B": "Nicotine",
@@ -761,7 +751,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_77",
+      "Question ID": "SCIENCE_76",
       "Question Text": "What substance are nails made from?",
       "Option A": "Collagen",
       "Option B": "Keratin",
@@ -771,7 +761,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_78",
+      "Question ID": "SCIENCE_77",
       "Question Text": "Waxing Gibbous refers to which celestial body?",
       "Option A": "Sun",
       "Option B": "Mars",
@@ -781,17 +771,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_79",
+      "Question ID": "SCIENCE_78",
       "Question Text": "How many fundamental states of matter are there?",
-      "Option A": 3,
-      "Option B": 4,
-      "Option C": 5,
-      "Option D": 6,
+      "Option A": "3",
+      "Option B": "4",
+      "Option C": "5",
+      "Option D": "6",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_80",
+      "Question ID": "SCIENCE_79",
       "Question Text": "Isaac Newton was born in which century?",
       "Option A": "16th",
       "Option B": "17th",
@@ -801,7 +791,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_81",
+      "Question ID": "SCIENCE_80",
       "Question Text": "Which layer of the earth is under the crust but above the core?",
       "Option A": "Outer Core",
       "Option B": "Inner Core",
@@ -811,7 +801,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_82",
+      "Question ID": "SCIENCE_81",
       "Question Text": "At what temperature are Celsius and Fahrenheit equal?",
       "Option A": "-40 degrees",
       "Option B": "-32 degrees",
@@ -821,7 +811,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_83",
+      "Question ID": "SCIENCE_82",
       "Question Text": "How long does sunlight take to reach Earth?",
       "Option A": "6 minutes",
       "Option B": "8 minutes",
@@ -831,9 +821,9 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_84",
+      "Question ID": "SCIENCE_83",
       "Question Text": "What are the four states of matter?",
-      "Option A": "Liquid, Gas, Plasma, air",
+      "Option A": "Liquid, Gas, Plasma, Air",
       "Option B": "Gas, Liquid, Ice, Steam",
       "Option C": "Solid, Liquid, Gas, Plasma",
       "Option D": "Matter, Energy, Mass, Volume",
@@ -841,7 +831,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_85",
+      "Question ID": "SCIENCE_84",
       "Question Text": "What metal is liquid at room temperature?",
       "Option A": "Gallium",
       "Option B": "Lead",
@@ -851,17 +841,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_86",
-      "Question Text": "What does a Geiger counter measure?",
-      "Option A": "Radiation",
-      "Option B": "Temperature",
-      "Option C": "Pressure",
-      "Option D": "Humidity",
-      "Correct Answer": "Option A",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "SCIENCE_87",
+      "Question ID": "SCIENCE_85",
       "Question Text": "What's the largest desert on Earth?",
       "Option A": "Sahara",
       "Option B": "Antarctica",
@@ -871,7 +851,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_88",
+      "Question ID": "SCIENCE_86",
       "Question Text": "Who was the first human in space?",
       "Option A": "Neil Armstrong",
       "Option B": "John Glenn",
@@ -881,7 +861,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_89",
+      "Question ID": "SCIENCE_87",
       "Question Text": "What two elements make bronze?",
       "Option A": "Iron and Carbon",
       "Option B": "Gold and Silver",
@@ -891,7 +871,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_90",
+      "Question ID": "SCIENCE_88",
       "Question Text": "What is the tallest type of grass?",
       "Option A": "Bamboo",
       "Option B": "Wheat",
@@ -901,17 +881,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_91",
+      "Question ID": "SCIENCE_89",
       "Question Text": "How many bones do sharks have?",
-      "Option A": 206,
+      "Option A": "206",
       "Option B": "Zero",
-      "Option C": 100,
-      "Option D": 150,
+      "Option C": "100",
+      "Option D": "150",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_92",
+      "Question ID": "SCIENCE_90",
       "Question Text": "What is the largest mammal in the world?",
       "Option A": "African Elephant",
       "Option B": "Sperm Whale",
@@ -921,7 +901,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_93",
+      "Question ID": "SCIENCE_91",
       "Question Text": "Which ocean is Earth's largest?",
       "Option A": "Atlantic",
       "Option B": "Indian",
@@ -931,7 +911,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_94",
+      "Question ID": "SCIENCE_92",
       "Question Text": "Which fruit is associated with gravity and Newton?",
       "Option A": "Apple",
       "Option B": "Pear",
@@ -941,7 +921,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_95",
+      "Question ID": "SCIENCE_93",
       "Question Text": "What's the hardest natural substance on Earth?",
       "Option A": "Titanium",
       "Option B": "Diamond",
@@ -951,7 +931,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_96",
+      "Question ID": "SCIENCE_94",
       "Question Text": "What gas do plants absorb from the air?",
       "Option A": "Oxygen",
       "Option B": "Nitrogen",
@@ -961,7 +941,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_97",
+      "Question ID": "SCIENCE_95",
       "Question Text": "What is the process of liquid becoming gas called?",
       "Option A": "Condensation",
       "Option B": "Sublimation",
@@ -971,7 +951,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_98",
+      "Question ID": "SCIENCE_96",
       "Question Text": "What is the center of an atom called?",
       "Option A": "Nucleus",
       "Option B": "Core",
@@ -981,7 +961,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_99",
+      "Question ID": "SCIENCE_97",
       "Question Text": "What's the largest land animal?",
       "Option A": "Giraffe",
       "Option B": "African Elephant",
@@ -991,7 +971,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_100",
+      "Question ID": "SCIENCE_98",
       "Question Text": "What do you call a baby frog?",
       "Option A": "Pollywog",
       "Option B": "Froglet",
@@ -1001,8 +981,8 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_101",
-      "Question Text": "What do bees collect from flowers?",
+      "Question ID": "SCIENCE_99",
+      "Question Text": "What sweet liquid do bees collect from flowers to make honey?",
       "Option A": "Pollen",
       "Option B": "Honey",
       "Option C": "Wax",
@@ -1011,7 +991,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_102",
+      "Question ID": "SCIENCE_100",
       "Question Text": "What process turns solid directly to gas?",
       "Option A": "Sublimation",
       "Option B": "Evaporation",
@@ -1021,7 +1001,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_103",
+      "Question ID": "SCIENCE_101",
       "Question Text": "Which enzyme unwinds DNA during replication?",
       "Option A": "Polymerase",
       "Option B": "Helicase",
@@ -1031,7 +1011,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_104",
+      "Question ID": "SCIENCE_102",
       "Question Text": "What protein carries oxygen in blood?",
       "Option A": "Albumin",
       "Option B": "Fibrinogen",
@@ -1041,7 +1021,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_105",
+      "Question ID": "SCIENCE_103",
       "Question Text": "What's the chemical name for rust?",
       "Option A": "Ferric Chloride",
       "Option B": "Ferrous Oxide",
@@ -1051,7 +1031,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_106",
+      "Question ID": "SCIENCE_104",
       "Question Text": "What's the most electronegative element?",
       "Option A": "Fluorine",
       "Option B": "Chlorine",
@@ -1061,7 +1041,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_107",
+      "Question ID": "SCIENCE_105",
       "Question Text": "What cloud type brings thunderstorms?",
       "Option A": "Cumulonimbus",
       "Option B": "Stratus",
@@ -1071,7 +1051,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_108",
+      "Question ID": "SCIENCE_106",
       "Question Text": "What's the boundary between tectonic plates called?",
       "Option A": "Ridge",
       "Option B": "Fault Line",
@@ -1081,17 +1061,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_109",
-      "Question Text": "Which animal has the longest pregnancy?",
-      "Option A": "Giraffe",
-      "Option B": "Whale",
-      "Option C": "African Elephant",
-      "Option D": "Rhinoceros",
-      "Correct Answer": "Option C",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "SCIENCE_110",
+      "Question ID": "SCIENCE_107",
       "Question Text": "What's the largest species of bear?",
       "Option A": "Grizzly Bear",
       "Option B": "Kodiak Bear",
@@ -1101,7 +1071,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_111",
+      "Question ID": "SCIENCE_108",
       "Question Text": "What color is a polar bear's skin?",
       "Option A": "Black",
       "Option B": "Pink",
@@ -1111,17 +1081,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_112",
+      "Question ID": "SCIENCE_109",
       "Question Text": "How many legs do lobsters have?",
-      "Option A": 8,
-      "Option B": 10,
-      "Option C": 12,
-      "Option D": 14,
+      "Option A": "8",
+      "Option B": "10",
+      "Option C": "12",
+      "Option D": "14",
       "Correct Answer": "Option B",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_113",
+      "Question ID": "SCIENCE_110",
       "Question Text": "What's the only big cat that doesn't roar?",
       "Option A": "Lynx",
       "Option B": "Ocelot",
@@ -1131,7 +1101,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_114",
+      "Question ID": "SCIENCE_111",
       "Question Text": "Which mammal has the thickest fur?",
       "Option A": "Arctic Fox",
       "Option B": "Polar Bear",
@@ -1141,7 +1111,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_115",
+      "Question ID": "SCIENCE_112",
       "Question Text": "What's the fastest bird?",
       "Option A": "Peregrine Falcon",
       "Option B": "Golden Eagle",
@@ -1151,17 +1121,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_116",
-      "Question Text": "What process breaks down rocks by wind and water?",
-      "Option A": "Weathering",
-      "Option B": "Erosion",
-      "Option C": "Deposition",
-      "Option D": "Sedimentation",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "SCIENCE_117",
+      "Question ID": "SCIENCE_113",
       "Question Text": "What's the study of fungi called?",
       "Option A": "Botany",
       "Option B": "Biology",
@@ -1171,17 +1131,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_118",
+      "Question ID": "SCIENCE_114",
       "Question Text": "How many bones are in a giraffe's neck?",
-      "Option A": 5,
-      "Option B": 6,
-      "Option C": 8,
-      "Option D": 7,
+      "Option A": "5",
+      "Option B": "6",
+      "Option C": "8",
+      "Option D": "7",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_119",
+      "Question ID": "SCIENCE_115",
       "Question Text": "What's the smallest mammal in the world?",
       "Option A": "Bumblebee Bat",
       "Option B": "Pygmy Shrew",
@@ -1191,7 +1151,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_120",
+      "Question ID": "SCIENCE_116",
       "Question Text": "What's the deadliest animal to humans?",
       "Option A": "Snake",
       "Option B": "Mosquito",
@@ -1201,7 +1161,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_121",
+      "Question ID": "SCIENCE_117",
       "Question Text": "What's the rarest blood type?",
       "Option A": "O-",
       "Option B": "B-",
@@ -1211,17 +1171,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_122",
+      "Question ID": "SCIENCE_118",
       "Question Text": "How many pairs of ribs does a human have?",
-      "Option A": 10,
-      "Option B": 11,
-      "Option C": 13,
-      "Option D": 12,
+      "Option A": "10",
+      "Option B": "11",
+      "Option C": "13",
+      "Option D": "12",
       "Correct Answer": "Option D",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_123",
+      "Question ID": "SCIENCE_119",
       "Question Text": "What's the largest artery in the body?",
       "Option A": "Aorta",
       "Option B": "Carotid",
@@ -1231,27 +1191,17 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_124",
-      "Question Text": "What are hair and nails made of?",
-      "Option A": "Collagen",
-      "Option B": "Keratin",
-      "Option C": "Elastin",
-      "Option D": "Chitin",
-      "Correct Answer": "Option B",
-      "Difficulty": "Easy"
-    },
-    {
-      "Question ID": "SCIENCE_125",
+      "Question ID": "SCIENCE_120",
       "Question Text": "How many vertebrae are in the human spine?",
-      "Option A": 31,
-      "Option B": 32,
-      "Option C": 33,
-      "Option D": 34,
+      "Option A": "31",
+      "Option B": "32",
+      "Option C": "33",
+      "Option D": "34",
       "Correct Answer": "Option C",
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_126",
+      "Question ID": "SCIENCE_121",
       "Question Text": "What's the largest muscle in the human body?",
       "Option A": "Quadriceps",
       "Option B": "Latissimus Dorsi",
@@ -1261,7 +1211,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_127",
+      "Question ID": "SCIENCE_122",
       "Question Text": "What's the sun primarily made of?",
       "Option A": "Hydrogen",
       "Option B": "Helium",
@@ -1271,7 +1221,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_128",
+      "Question ID": "SCIENCE_123",
       "Question Text": "What makes the moon shine?",
       "Option A": "Internal Heat",
       "Option B": "Reflected Sunlight",
@@ -1281,7 +1231,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_129",
+      "Question ID": "SCIENCE_124",
       "Question Text": "Which planet rotates on its side?",
       "Option A": "Neptune",
       "Option B": "Saturn",
@@ -1291,7 +1241,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_130",
+      "Question ID": "SCIENCE_125",
       "Question Text": "What's the nearest star system to ours?",
       "Option A": "Sirius",
       "Option B": "Proxima Centauri",
@@ -1301,7 +1251,7 @@
       "Difficulty": "Easy"
     },
     {
-      "Question ID": "SCIENCE_131",
+      "Question ID": "SCIENCE_126",
       "Question Text": "What's the most abundant gas in Earth's atmosphere?",
       "Option A": "Nitrogen",
       "Option B": "Oxygen",
