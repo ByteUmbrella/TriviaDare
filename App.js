@@ -30,6 +30,8 @@ import PendingDaresScreen from './screens/PendingDaresScreen';
 import ConnectionScreen from './screens/multiplayer/ConnectionScreen';
 import LobbyScreen from './screens/multiplayer/LobbyScreen';
 import MultiplayerQuestionScreen from './screens/multiplayer/MultiplayerQuestionScreen';
+import SoloBlitzScreen from './screens/SoloBlitzScreen';
+
 import VideoSplashScreen from './VideoSplashScreen';
 
 import revenueCatManager from './Context/RevenueCatManager';
@@ -88,6 +90,8 @@ const AppContent = () => {
       <Stack.Screen name="MultiplayerConnection" component={ConnectionScreen} />
       <Stack.Screen name="LobbyScreen" component={LobbyScreen} />
       <Stack.Screen name="MultiplayerQuestionScreen" component={MultiplayerQuestionScreen} />
+      <Stack.Screen name="SoloBlitzScreen" component={SoloBlitzScreen} />
+
     </Stack.Navigator>
   );
 };
@@ -265,22 +269,23 @@ const App = () => {
               backgroundColor: '#1a1a2e',
             }}
           >
-            <ThemeProvider>
+                        <ThemeProvider>
               <SettingsProvider>
                 <CustomDaresProvider>
-                  <GameProvider>
-                    <PowerUpProvider>
-                      <NavigationContainer ref={navigationRef} onReady={handleNavigationReady}>
-                        <FirebaseProvider>
+                  <FirebaseProvider>
+                    <GameProvider>
+                      <PowerUpProvider>
+                        <NavigationContainer ref={navigationRef} onReady={handleNavigationReady}>
                           <AppContent />
                           <MultiplayerGameFlow />
-                        </FirebaseProvider>
-                      </NavigationContainer>
-                    </PowerUpProvider>
-                  </GameProvider>
+                        </NavigationContainer>
+                      </PowerUpProvider>
+                    </GameProvider>
+                  </FirebaseProvider>
                 </CustomDaresProvider>
               </SettingsProvider>
             </ThemeProvider>
+
           </View>
 
           {!showMainApp && (

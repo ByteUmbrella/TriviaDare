@@ -402,6 +402,7 @@
             <button class="nav-tab" id="nav-users" onclick="switchTab('users', this)">Users</button>
             <button class="nav-tab" id="nav-rooms" onclick="switchTab('rooms', this)">Live Rooms</button>
             <button class="nav-tab" id="nav-releases" onclick="switchTab('releases', this)">Releases</button>
+            <button class="nav-tab" id="nav-system" onclick="switchTab('system', this)">System</button>
         </nav>
 
         <div class="topbar-right">
@@ -542,10 +543,21 @@
                                 </select>
                             </div>
                             <div class="field">
+                                <label>Featured Spotlight</label>
+                                <select id="pkFeatured">
+                                    <option value="false">No</option>
+                                    <option value="true">Yes (Pin to Featured)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Sort Order (lower = first)</label>
+                                <input type="number" id="pkSortOrder" value="100" min="0">
+                            </div>
+                            <div class="field">
                                 <label>Tags (comma-separated)</label>
                                 <input type="text" id="pkTags" placeholder="movies, party">
                             </div>
-                            <div class="field">
+                            <div class="field span-2">
                                 <label>Release Notes</label>
                                 <input type="text" id="pkNotes" placeholder="What changed in this update?">
                             </div>
@@ -740,6 +752,61 @@
                             <tr><td colspan="9" style="text-align:center; padding:28px; color:var(--text-muted);">No releases logged yet.</td></tr>
                         </tbody>
                     </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 5: SYSTEM CONFIG & HOME BANNER                              -->
+        <!-- =============================================================== -->
+        <section id="tab-system" class="tab-panel">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">System &amp; Home Banner</h1>
+                    <p class="page-sub">Push a dismissible Neon Arcade announcement banner to the Home Screen without an App Store review.</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="loadSystemConfig()">Refresh</button>
+            </div>
+
+            <div class="surface">
+                <div class="surface-head">
+                    <div class="surface-title">Home Screen Banner (RTDB: system/config)</div>
+                    <span id="sysBannerStatus" class="badge badge-muted">Loading...</span>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Banner Active</label>
+                        <select id="sysBannerEnabled">
+                            <option value="false">Off (Hidden)</option>
+                            <option value="true">On (Live)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Accent Style</label>
+                        <select id="sysBannerStyle">
+                            <option value="gold">Gold (Promo / Drop)</option>
+                            <option value="cyan">Cyan (Info / Update)</option>
+                            <option value="magenta">Magenta (Alert / 18+)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Min Client Version</label>
+                        <input type="text" id="sysMinVersion" placeholder="e.g. 1.1.0">
+                    </div>
+                    <div class="field span-3">
+                        <label>Banner Title</label>
+                        <input type="text" id="sysBannerTitle" placeholder="e.g. NEW PACK DROP: 60s Solo Blitz is LIVE!">
+                    </div>
+                    <div class="field span-3">
+                        <label>Banner Message</label>
+                        <input type="text" id="sysBannerBody" placeholder="Short 1-line announcement shown on the Home Screen...">
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:16px;">
+                    <button class="btn btn-primary" onclick="saveSystemConfig()">Save &amp; Push Live</button>
+                    <button class="btn btn-danger" onclick="clearHomeBanner()">Disable Banner</button>
                 </div>
             </div>
         </section>
@@ -956,6 +1023,7 @@
             if (tabId === 'users') fetchRealUserData();
             if (tabId === 'rooms') fetchLiveRooms();
             if (tabId === 'releases') loadReleaseHistory();
+            if (tabId === 'system') loadSystemConfig();
         }
 
         function switchPackSection(section, btn) {
@@ -1088,7 +1156,7 @@
                 const imgSrc = p.coverUrl || p.localCover || '';
                 const needsSync = p.isOTA && !p.inLocalFolder;
                 const tierBadge = p.isPaid === false ? `<span class="badge badge-dark">Free</span>` : `<span class="badge badge-gold">Premium</span>`;
-                const otaBadge = p.isOTA ? `<span class="badge badge-green">OTA v${p.version || 1}</span>` : `<span></span>`;
+                const otaBadge = p.isOTA ? `<span class="badge badge-green">OTA v${p.version || 1}${p.featured ? ' ★' : ''}</span>` : `<span></span>`;
                 return `
                     <div class="pack-card ${needsSync ? 'needs-local-sync' : ''}" onclick="openPackWorkspace('${escapeHtml(p.id)}')">
                         <div class="pack-card-img-wrap">
@@ -1131,7 +1199,9 @@
                 id: p.id, title: p.title, desc: p.description || '', category: wsSection,
                 genre: p.storeCategory || 'General', isPaid: p.isPaid !== false,
                 isAdult: Boolean(p.isAdult || p.ageRestricted), status: p.status || 'live',
-                version: p.isOTA ? (p.version || 1) + 1 : 1, tags: (p.tags || []).join(', '),
+                version: p.isOTA ? (p.version || 1) + 1 : 1,
+                featured: Boolean(p.featured), sortOrder: p.sortOrder ?? 100,
+                tags: (p.tags || []).join(', '),
                 notes: '', coverSrc: p.coverUrl || p.localCover || ''
             });
 
@@ -1175,7 +1245,8 @@
                 id: '', title: '', desc: '', category: wsSection,
                 genre: wsSection === 'trivia' ? 'Movies' : wsSection === 'triviadare_dare' ? 'TriviaDARE' : 'Party',
                 isPaid: wsSection !== 'triviadare_dare', isAdult: wsSection === 'dare',
-                status: 'live', version: 1, tags: '', notes: 'Initial OTA release', coverSrc: ''
+                status: 'live', version: 1, featured: false, sortOrder: 100,
+                tags: '', notes: 'Initial OTA release', coverSrc: ''
             });
             document.getElementById('wsHeading').textContent = 'New Pack';
             document.getElementById('wsSourceBadge').className = 'badge badge-muted';
@@ -1194,7 +1265,8 @@
                 id: 'ota_smoke_test', title: 'OTA Smoke Test Pack',
                 desc: 'Auto-generated test deck to verify simulator OTA sync, mock unlock, and offline play.',
                 category: 'trivia', genre: 'General', isPaid: true, isAdult: false,
-                status: 'live', version: nextVer, tags: 'test, ota, simulator', notes: 'Simulator smoke test', coverSrc: ''
+                status: 'live', version: nextVer, featured: false, sortOrder: 100,
+                tags: 'test, ota, simulator', notes: 'Simulator smoke test', coverSrc: ''
             });
             wsItems = [
                 { 'Question ID': 'TEST-1', 'Question Text': 'If you see this question in the simulator, what just worked?', 'Option A': 'OTA Pack Sync', 'Option B': 'Time Travel', 'Option C': 'Fax Machine', 'Option D': 'Carrier Pigeon', 'Correct Answer': 'Option A' },
@@ -1231,6 +1303,8 @@
             document.getElementById('pkGenre').value = d.genre;
             document.getElementById('pkIsPaid').value = String(d.isPaid);
             document.getElementById('pkIsAdult').value = String(d.isAdult);
+            document.getElementById('pkFeatured').value = String(Boolean(d.featured));
+            document.getElementById('pkSortOrder').value = d.sortOrder ?? 100;
             document.getElementById('pkStatus').value = d.status;
             document.getElementById('pkVersion').value = d.version;
             document.getElementById('pkTags').value = d.tags;
@@ -1320,7 +1394,6 @@
                     showToast(`Imported ${imported.length} dares from CSV`);
                 } else {
                     const imported = dataRows.map((r, idx) => {
-                        // Support 6-col (Question, A, B, C, D, Correct) or 7-col (ID, Question, A, B, C, D, Correct)
                         const hasIdCol = r.length >= 7;
                         const qId = hasIdCol ? (r[0] || `${prefix}-${idx + 1}`) : `${prefix}-${wsItems.length + idx + 1}`;
                         const qText = hasIdCol ? r[1] : r[0];
@@ -1607,6 +1680,8 @@
                 const status = document.getElementById('pkStatus').value;
                 const isPaid = document.getElementById('pkIsPaid').value === 'true';
                 const isAdult = document.getElementById('pkIsAdult').value === 'true';
+                const featured = document.getElementById('pkFeatured').value === 'true';
+                const sortOrder = parseInt(document.getElementById('pkSortOrder').value, 10) || 100;
                 const notes = document.getElementById('pkNotes').value.trim() || 'OTA update';
 
                 const rawText = JSON.stringify(buildPayload(), null, 2);
@@ -1640,6 +1715,7 @@
                     category, packType: category === 'dare' ? 'dares' : category === 'triviadare_dare' ? 'triviadare_dares' : 'trivia',
                     storeCategory: document.getElementById('pkGenre').value.trim() || 'General',
                     tier: isPaid ? 'Premium' : 'Basic', isPaid, isAdult, ageRestricted: isAdult,
+                    featured, sortOrder,
                     enabled: status === 'live', status, minClientVersion: '1.1.0', version,
                     defaultPrice: isPaid ? '$3.99' : null,
                     tags: document.getElementById('pkTags').value.split(',').map(t => t.trim()).filter(Boolean),
@@ -2040,6 +2116,61 @@
                 loadReleaseHistory();
             } catch (err) {
                 alert('Rollback failed: ' + err.message);
+            }
+        }
+
+        // =====================================================================
+        // TAB 5: SYSTEM CONFIG & HOME BANNER
+        // =====================================================================
+        async function loadSystemConfig() {
+            try {
+                const snap = await database.ref('system/config').once('value');
+                const cfg = snap.val() || {};
+                const b = cfg.banner || {};
+                document.getElementById('sysBannerEnabled').value = String(Boolean(b.enabled));
+                document.getElementById('sysBannerStyle').value = b.style || 'gold';
+                document.getElementById('sysBannerTitle').value = b.title || '';
+                document.getElementById('sysBannerBody').value = b.body || '';
+                document.getElementById('sysMinVersion').value = cfg.minClientVersion || '1.1.0';
+                const badge = document.getElementById('sysBannerStatus');
+                badge.className = b.enabled ? 'badge badge-green' : 'badge badge-muted';
+                badge.textContent = b.enabled ? 'Banner Live' : 'Banner Off';
+            } catch {
+                showToast('Could not load system/config');
+            }
+        }
+
+        async function saveSystemConfig() {
+            if (!requireAdmin('update system config')) return;
+            const enabled = document.getElementById('sysBannerEnabled').value === 'true';
+            const payload = {
+                minClientVersion: document.getElementById('sysMinVersion').value.trim() || '1.1.0',
+                updatedAt: new Date().toISOString(),
+                banner: {
+                    id: `banner_${Date.now()}`,
+                    enabled,
+                    style: document.getElementById('sysBannerStyle').value,
+                    title: document.getElementById('sysBannerTitle').value.trim(),
+                    body: document.getElementById('sysBannerBody').value.trim(),
+                }
+            };
+            try {
+                await database.ref('system/config').set(payload);
+                showToast(enabled ? 'Home Banner is now LIVE!' : 'System config saved');
+                loadSystemConfig();
+            } catch (err) {
+                alert('Save failed (check RTDB rules): ' + err.message);
+            }
+        }
+
+        async function clearHomeBanner() {
+            if (!requireAdmin('disable banner')) return;
+            try {
+                await database.ref('system/config/banner/enabled').set(false);
+                showToast('Home Banner disabled');
+                loadSystemConfig();
+            } catch (err) {
+                alert('Failed: ' + err.message);
             }
         }
 

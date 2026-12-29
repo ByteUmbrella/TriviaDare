@@ -151,7 +151,7 @@ export class NotificationManager {
 
       await Notifications.scheduleNotificationAsync({
         content: {
-          title: '👥 New Friend Request',
+          title: '👋 New Friend Request',
           body: `${requestData.fromUsername} wants to be your friend`,
           data: {
             type: this.notificationTypes.FRIEND_REQUEST,
@@ -333,7 +333,7 @@ export class NotificationManager {
       const content =
         type === this.notificationTypes.FRIEND_REQUEST
           ? {
-              title: '👥 New Friend Request',
+              title: '👋 New Friend Request',
               body: `${data.fromUsername} wants to be your friend`,
               data: {
                 type: this.notificationTypes.FRIEND_REQUEST,

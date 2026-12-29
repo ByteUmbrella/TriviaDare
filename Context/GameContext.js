@@ -180,7 +180,8 @@ export const GameProvider = ({ children }) => {
       }
       
       if (firebase.gameState.currentPlayerId) {
-        const isMyTurn = firebase.gameState.currentPlayerId === firebase.user?.uid;
+        const myPlayerId = firebase.playerId || firebase.user?.uid;
+        const isMyTurn = firebase.gameState.currentPlayerId === myPlayerId;
         setSpectatorMode(!isMyTurn);
       }
     }
@@ -192,10 +193,11 @@ export const GameProvider = ({ children }) => {
     if (!isMultiplayer || !firebase) return false;
     
     try {
-      if (firebase.user) {
+      const myPlayerId = firebase.playerId || firebase.user?.uid;
+      if (myPlayerId) {
         setDareVotes(prev => ({
           ...prev,
-          [firebase.user.uid]: completed
+          [myPlayerId]: completed
         }));
       }
       
@@ -499,7 +501,8 @@ export const GameProvider = ({ children }) => {
     setCurrentQuestion(questions[0] || null);
     
     if (isMultiplayer) {
-      const isMyTurn = firebase?.user?.uid === firebase?.gameState?.currentPlayerId;
+      const myPlayerId = firebase?.playerId || firebase?.user?.uid;
+      const isMyTurn = myPlayerId === firebase?.gameState?.currentPlayerId;
       setSpectatorMode(!isMyTurn);
       setDareVotes({});
       setDareProcessingComplete(false);

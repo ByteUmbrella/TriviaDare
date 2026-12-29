@@ -45,6 +45,7 @@ import StoreScreen from '../Context/StoreScreen';
 import { useFirebase } from '../Context/multiplayer/FirebaseContext';
 import { auth } from '../config/firebaseConfig';
 import { LeaderboardRewards } from '../config/LeaderboardRewards';
+import HomeBanner from '../components/HomeBanner';
 
 import { useTheme } from '../Context/Holiday/ThemeContext';
 import { HalloweenDecorations } from '../Context/Holiday/HalloweenComponents';
@@ -1329,6 +1330,11 @@ const HomeScreen = ({ navigation }) => {
             'Skip trivia and jump straight to spine-chilling scares!'
           ),
         };
+      case 'soloBlitz':
+        return {
+          title: '60-Second Solo Blitz',
+          body: 'Race the clock! Answer as many trivia questions as you can in 60 seconds with streak multipliers up to 3x and personal best tracking.',
+        };
       default:
         return null;
     }
@@ -1518,6 +1524,8 @@ const HomeScreen = ({ navigation }) => {
                   s={s}
                 />
               </View>
+
+              {!isKeyboardVisible && <HomeBanner />}
 
               <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -2570,6 +2578,51 @@ const HomeScreen = ({ navigation }) => {
                       style={styles.modeInfoBtn}
                     >
                       <Icon name="info-circle" size={f(19)} color={ARCADE.cyan} />
+                    </TouchableOpacity>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    activeOpacity={0.85}
+                    style={[
+                      styles.modeCard,
+                      getStyle(null, 'halloweenGameShowButton'),
+                      { borderRadius: s(16), paddingVertical: s(13), paddingHorizontal: s(14), borderColor: ARCADE.mint },
+                    ]}
+                    onPress={() => handleGameModeSelection('SoloBlitz', 1)}
+                  >
+                    <View style={[styles.modeIconCircle, { borderColor: ARCADE.mint, backgroundColor: 'rgba(52, 211, 153, 0.16)' }]}>
+                      <Icon name="bolt" size={f(25)} color={ARCADE.mint} />
+                    </View>
+                    <View style={{ flex: 1, marginLeft: s(12), marginRight: s(10) }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(7), flexWrap: 'wrap' }}>
+                        <Text style={{ fontSize: f(17), fontWeight: '800', color: ARCADE.mint }}>
+                          60s Solo Blitz
+                        </Text>
+                        <View
+                          style={{
+                            backgroundColor: 'rgba(52, 211, 153, 0.22)',
+                            borderColor: ARCADE.mint,
+                            borderWidth: 1,
+                            paddingHorizontal: s(7),
+                            paddingVertical: s(2),
+                            borderRadius: s(8),
+                          }}
+                        >
+                          <Text style={{ color: ARCADE.mint, fontSize: f(9), fontWeight: '900', letterSpacing: 0.4 }}>
+                            NEW
+                          </Text>
+                        </View>
+                      </View>
+                      <Text style={{ fontSize: f(12), color: '#FFFFFF', opacity: 0.9, marginTop: s(3) }}>
+                        Rapid-fire 60s trivia with 3x streak multipliers!
+                      </Text>
+                    </View>
+                    <TouchableOpacity
+                      onPress={() => setModeInfoModal('soloBlitz')}
+                      hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                      style={styles.modeInfoBtn}
+                    >
+                      <Icon name="info-circle" size={f(19)} color={ARCADE.mint} />
                     </TouchableOpacity>
                   </TouchableOpacity>
 

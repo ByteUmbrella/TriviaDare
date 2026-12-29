@@ -72,6 +72,7 @@ const CorrectAnswerPopUp = ({
   isMultiplayer = false,
   isActivePlayer = true,
   onShowDare = null,
+  wagerLost = 0,
 }) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const [isReportModalVisible, setIsReportModalVisible] = useState(false);
@@ -155,7 +156,7 @@ const CorrectAnswerPopUp = ({
   }, [fadeAnim, onContinue]);
 
   const handleModalRequestClose = useCallback(() => {
-    if (!Platform.OS === 'android' && typeof onContinue === 'function') {
+    if (Platform.OS !== 'android' && typeof onContinue === 'function') {
       onContinue();
     }
   }, [onContinue]);
@@ -164,6 +165,8 @@ const CorrectAnswerPopUp = ({
 
   const correctAnswerKey = question['Correct Answer'];
   const correctAnswer = question[correctAnswerKey];
+  const explanationText =
+    question?.explanation || question?.Explanation || question?.['Did You Know'] || null;
   const shouldShowDares = gameMode !== 'TriviaONLY';
 
   const getButtonConfig = () => {
@@ -343,6 +346,22 @@ const CorrectAnswerPopUp = ({
                 </Text>
               </View>
             </View>
+
+            {wagerLost > 0 && (
+              <View style={styles.wagerLostBanner}>
+                <Ionicons name="flame" size={16} color="#FF2E93" />
+                <Text style={styles.wagerLostText}>
+                  HIGH-STAKES WAGER LOST: -{wagerLost} PTS
+                </Text>
+              </View>
+            )}
+
+            {Boolean(explanationText) && (
+              <View style={styles.didYouKnowBox}>
+                <Text style={styles.didYouKnowLabel}>💡 DID YOU KNOW?</Text>
+                <Text style={styles.didYouKnowText}>{explanationText}</Text>
+              </View>
+            )}
 
             {isMultiplayer && !isActivePlayer && (
               <View style={styles.spectatorContainer}>
@@ -584,6 +603,47 @@ const styles = StyleSheet.create({
   },
   correctAnswerTextAndroid: {
     fontSize: responsiveFont(16),
+  },
+  wagerLostBanner: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    backgroundColor: 'rgba(255, 46, 147, 0.16)',
+    borderWidth: 1.5,
+    borderColor: '#FF2E93',
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    marginBottom: responsiveSpacing(14),
+  },
+  wagerLostText: {
+    color: '#FF2E93',
+    fontSize: responsiveFont(13),
+    fontWeight: '900',
+    letterSpacing: 0.4,
+  },
+  didYouKnowBox: {
+    width: '100%',
+    backgroundColor: 'rgba(0, 229, 255, 0.1)',
+    borderWidth: 1,
+    borderColor: 'rgba(0, 229, 255, 0.45)',
+    borderRadius: 10,
+    padding: responsiveSpacing(12),
+    marginBottom: responsiveSpacing(16),
+  },
+  didYouKnowLabel: {
+    color: '#00E5FF',
+    fontSize: responsiveFont(11),
+    fontWeight: '900',
+    letterSpacing: 0.8,
+    marginBottom: 4,
+  },
+  didYouKnowText: {
+    color: '#E2E8F0',
+    fontSize: responsiveFont(13.5),
+    lineHeight: responsiveFont(19),
   },
   encouragementContainer: {
     marginBottom: responsiveSpacing(20),

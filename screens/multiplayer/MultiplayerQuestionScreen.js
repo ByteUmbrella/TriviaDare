@@ -26,6 +26,7 @@ import ScoreBanner from '../ScoreBanner';
 import ScoringInfoModal from '../../Context/ScoringInfoModal';
 import DarePopup from '../DarePopup.js';
 import CorrectAnswerPopUp from '../CorrectAnswerPopUp.js';
+import FinalWagerModal from '../../components/FinalWagerModal';
 import { markQuestionAsUsed, getPackStatistics } from '../../Context/triviaPacks';
 import { achievementTracker } from '../../Context/AchievementTracker';
 import { useWeeklyChallenge } from '../../hooks/useWeeklyChallenge';
@@ -213,6 +214,11 @@ const MultiplayerQuestionScreen = () => {
     hasVoted: false,
     darePerformerId: null,
   });
+
+  const [wagerModalVisible, setWagerModalVisible] = useState(false);
+  const [lastWagerLost, setLastWagerLost] = useState(0);
+  const activeWagerRef = useRef(0);
+  const wagerPromptedIndexRef = useRef(null);
 
   const [isTimerPaused, setIsTimerPaused] = useState(false);
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
@@ -546,6 +552,14 @@ const MultiplayerQuestionScreen = () => {
       currentGameWrongAnswers: prev.currentGameWrongAnswers + 1,
     }));
 
+    if (activeWagerRef.current > 0 && firebase?.updatePlayerData && myPlayerId) {
+      const lost = activeWagerRef.current;
+      activeWagerRef.current = 0;
+      setLastWagerLost(lost);
+      const prevScore = Number(playersData[myPlayerId]?.score) || 0;
+      await firebase.updatePlayerData({ score: Math.max(0, prevScore - lost) }, myPlayerId);
+    }
+
     if (Platform.OS === 'android') {
       try {
         Vibration.vibrate([0, 100, 100, 100, 100, 100]);
@@ -561,7 +575,18 @@ const MultiplayerQuestionScreen = () => {
     if (currentQuestion && selectedPack) {
       await StatsTracker.updatePackStats(selectedPack, currentQuestion['Question ID']);
     }
-  }, [clearGameInterval, currentQuestion, gameState.isMyTurn, playSound, selectedPack, stopBackgroundMusic, trackAction]);
+  }, [
+    clearGameInterval,
+    currentQuestion,
+    firebase,
+    gameState.isMyTurn,
+    myPlayerId,
+    playersData,
+    playSound,
+    selectedPack,
+    stopBackgroundMusic,
+    trackAction,
+  ]);
 
   const startTimer = useCallback(() => {
     if (!gameState.isMyTurn) return;
@@ -597,11 +622,37 @@ const MultiplayerQuestionScreen = () => {
   }, [clearGameInterval, gameState.isMyTurn, getActiveTimeLimit, getTimerConfig, handleTimesUp, playSound, setCurrentScore]);
 
   useEffect(() => {
+    const qIdx = firebase?.gameState?.currentQuestionIndex ?? 0;
+    const activeRound = Math.floor((qIdx + Math.max(players.length, 1)) / Math.max(players.length, 1));
+    const isFinalRound = numberOfQuestions >= 2 && activeRound === numberOfQuestions;
+    const myScore = Number(playersData[myPlayerId]?.score) || 0;
+
     if (gameState.isMyTurn && uiState.showQuestion && !uiState.answerSubmitted) {
-      startTimer();
+      if (isFinalRound && Math.floor(myScore * 0.5) > 0 && wagerPromptedIndexRef.current !== qIdx) {
+        wagerPromptedIndexRef.current = qIdx;
+        activeWagerRef.current = 0;
+        setLastWagerLost(0);
+        setWagerModalVisible(true);
+        return () => clearGameInterval();
+      }
+      if (!wagerModalVisible) {
+        startTimer();
+      }
     }
     return () => clearGameInterval();
-  }, [gameState.isMyTurn, uiState.showQuestion, uiState.answerSubmitted, startTimer, clearGameInterval]);
+  }, [
+    gameState.isMyTurn,
+    uiState.showQuestion,
+    uiState.answerSubmitted,
+    wagerModalVisible,
+    firebase?.gameState?.currentQuestionIndex,
+    players.length,
+    numberOfQuestions,
+    myPlayerId,
+    playersData,
+    startTimer,
+    clearGameInterval,
+  ]);
 
   const handleOptionSelect = useCallback(
     (option) => {
@@ -630,6 +681,14 @@ const MultiplayerQuestionScreen = () => {
       currentGameWrongAnswers: prev.currentGameWrongAnswers + 1,
     }));
 
+    if (activeWagerRef.current > 0 && firebase?.updatePlayerData && myPlayerId) {
+      const lost = activeWagerRef.current;
+      activeWagerRef.current = 0;
+      setLastWagerLost(lost);
+      const prevScore = Number(playersData[myPlayerId]?.score) || 0;
+      await firebase.updatePlayerData({ score: Math.max(0, prevScore - lost) }, myPlayerId);
+    }
+
     if (Platform.OS === 'android') {
       try {
         Vibration.vibrate(300);
@@ -650,7 +709,7 @@ const MultiplayerQuestionScreen = () => {
         showQuestion: false,
       }));
     }, 900);
-  }, [playSound, stopBackgroundMusic, trackAction]);
+  }, [firebase, myPlayerId, playersData, playSound, stopBackgroundMusic, trackAction]);
 
   const handleAnswerConfirmation = useCallback(async () => {
     if (!gameState.isMyTurn || !currentQuestion || !state.selectedOption) return;
@@ -680,7 +739,10 @@ const MultiplayerQuestionScreen = () => {
         const cfg = getTimerConfig(getActiveTimeLimit());
         const basePoints = cfg.baseScore;
         const timeBonus = Math.floor(timeLeftRef.current * 2);
-        const totalPoints = basePoints + timeBonus;
+        const wagerBonus = activeWagerRef.current || 0;
+        const totalPoints = basePoints + timeBonus + wagerBonus;
+
+        activeWagerRef.current = 0;
 
         if (firebase?.updatePlayerData && myPlayerId) {
           const prevScore = playersData[myPlayerId]?.score || 0;
@@ -691,7 +753,10 @@ const MultiplayerQuestionScreen = () => {
           if (!isMountedRef.current) return;
           showCustomAlert({
             title: 'Correct!',
-            message: `Base Score: ${basePoints}\nTime Bonus: ${timeBonus}\nTotal Points: ${totalPoints}`,
+            message:
+              wagerBonus > 0
+                ? `Base Score: ${basePoints}\nTime Bonus: ${timeBonus}\nFinal Wager Won: +${wagerBonus}\nTotal Points: ${totalPoints}`
+                : `Base Score: ${basePoints}\nTime Bonus: ${timeBonus}\nTotal Points: ${totalPoints}`,
             confirmText: 'OK',
             showCancel: false,
             onConfirm: () => {
@@ -1000,6 +1065,7 @@ const MultiplayerQuestionScreen = () => {
             currentPlayer={gameState.activePlayerName}
             question={currentQuestion}
             gameMode={gameMode}
+            wagerLost={lastWagerLost}
             onReportModalOpen={() => setIsReportModalOpen(true)}
             onReportModalClose={() => setIsReportModalOpen(false)}
             isMultiplayer
@@ -1007,6 +1073,16 @@ const MultiplayerQuestionScreen = () => {
             userId={myPlayerId}
             activePlayerId={firebase?.gameState?.currentPlayerId}
             onShowDare={handleShowDareToAll}
+          />
+
+          <FinalWagerModal
+            visible={wagerModalVisible}
+            playerName={gameState.activePlayerName}
+            currentScore={Number(playersData[myPlayerId]?.score) || 0}
+            onConfirmWager={(amount) => {
+              activeWagerRef.current = amount;
+              setWagerModalVisible(false);
+            }}
           />
 
           {shouldShowDares() && (

@@ -10,6 +10,7 @@ import {
   Platform,
   BackHandler,
   StatusBar,
+  Alert,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,6 +21,7 @@ import { GameContext } from '../Context/GameContext';
 import accoladesData from '../assets/accolades.json';
 import { achievementTracker } from '../Context/AchievementTracker';
 import { useFirebase } from '../Context/multiplayer/FirebaseContext';
+import ShareableScorecard, { shareScorecardImage } from '../components/ShareableScorecard';
 
 const ARCADE = {
   bgDeep: '#12082E',
@@ -405,6 +407,7 @@ const EndGameScreen = ({ navigation, route }) => {
   const [accolades, setAccolades] = useState([]);
   const [cardAnims, setCardAnims] = useState([]);
   const spotlightAnim = useRef(new Animated.Value(0.4)).current;
+  const scorecardRef = useRef(null);
   const achievementsSyncedRef = useRef(false);
 
   const handleReset = useCallback(() => {
@@ -508,6 +511,30 @@ const EndGameScreen = ({ navigation, route }) => {
     };
   }, [completedDares, effectivePlayers, packName]);
 
+  const scorecardPlayers = useMemo(
+    () =>
+      accolades.map((entry) => ({
+        name: entry.player,
+        score: entry.totalCompleted,
+        accolade: entry.accolade,
+      })),
+    [accolades]
+  );
+
+  const handleShareScorecard = useCallback(async () => {
+    try {
+      const winner = accolades[0];
+      if (!winner) return;
+      const fallbackMessage = `TriviaDARE — ${packName || 'DaresOnly'} Finale\n\n${accolades
+        .map((p, i) => `${i + 1}. ${p.player}: ${p.totalCompleted} dares (${p.accolade})`)
+        .join('\n')}\n\niOS: https://apps.apple.com/us/app/triviadare/id6741808172 | Android: https://bit.ly/triviadare-android`;
+
+      await shareScorecardImage(scorecardRef, fallbackMessage);
+    } catch {
+      Alert.alert('Error', 'Could not share scorecard. Please try again.');
+    }
+  }, [accolades, packName]);
+
   const getAnimatedCardStyle = (index) => {
     const anim = cardAnims[index];
     if (!anim) return null;
@@ -536,6 +563,15 @@ const EndGameScreen = ({ navigation, route }) => {
       style={styles.container}
     >
       <StatusBar barStyle="light-content" backgroundColor={ARCADE.bgDeep} hidden={false} />
+
+      <ShareableScorecard
+        ref={scorecardRef}
+        title={isMaturePack ? '18+ AFTER HOURS • FINALE' : 'DARES ONLY • FINALE'}
+        packName={packName || 'DaresOnly'}
+        players={scorecardPlayers}
+        scoreUnit="dares"
+        isMature={isMaturePack}
+      />
 
       <Animated.View
         pointerEvents="none"
@@ -683,27 +719,58 @@ const EndGameScreen = ({ navigation, route }) => {
           )}
         </ScrollView>
 
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity
-            style={[styles.button, styles.playAgainButton]}
-            onPress={handleReset}
-            activeOpacity={0.82}
-          >
-            <Ionicons name="refresh" size={20} color={ARCADE.bgDeep} />
-            <Text style={styles.playAgainText}>Play Again</Text>
-          </TouchableOpacity>
+        <View style={styles.footerActionsWrap}>
+          {leader && (
+            <TouchableOpacity
+              style={styles.shareButton}
+              onPress={handleShareScorecard}
+              activeOpacity={0.85}
+            >
+              <LinearGradient
+                colors={isMaturePack ? [ARCADE.magenta, '#A21CAF'] : [ARCADE.cyan, '#0284C7']}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={styles.shareGradient}
+              >
+                <Ionicons
+                  name="share-social"
+                  size={20}
+                  color={isMaturePack ? '#FFFFFF' : ARCADE.bgDeep}
+                />
+                <Text
+                  style={[
+                    styles.shareButtonText,
+                    isMaturePack && { color: '#FFFFFF' },
+                  ]}
+                >
+                  Share Scorecard
+                </Text>
+              </LinearGradient>
+            </TouchableOpacity>
+          )}
 
-          <TouchableOpacity
-            style={[styles.button, styles.homeButton]}
-            onPress={() => {
-              resetGame();
-              navigation.navigate('Home');
-            }}
-            activeOpacity={0.82}
-          >
-            <Ionicons name="home" size={20} color={ARCADE.cyan} />
-            <Text style={styles.homeText}>Back to Home</Text>
-          </TouchableOpacity>
+          <View style={styles.buttonContainer}>
+            <TouchableOpacity
+              style={[styles.button, styles.playAgainButton]}
+              onPress={handleReset}
+              activeOpacity={0.82}
+            >
+              <Ionicons name="refresh" size={20} color={ARCADE.bgDeep} />
+              <Text style={styles.playAgainText}>Play Again</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.button, styles.homeButton]}
+              onPress={() => {
+                resetGame();
+                navigation.navigate('Home');
+              }}
+              activeOpacity={0.82}
+            >
+              <Ionicons name="home" size={20} color={ARCADE.cyan} />
+              <Text style={styles.homeText}>Back to Home</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
     </LinearGradient>
@@ -959,11 +1026,36 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '800',
   },
+  footerActionsWrap: {
+    width: '100%',
+    paddingTop: 6,
+    gap: 10,
+  },
+  shareButton: {
+    width: '100%',
+    borderRadius: 16,
+    overflow: 'hidden',
+    borderWidth: 1.5,
+    borderColor: ARCADE.gold,
+  },
+  shareGradient: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+  },
+  shareButtonText: {
+    color: ARCADE.bgDeep,
+    fontSize: 15,
+    fontWeight: '900',
+    letterSpacing: 0.4,
+  },
   buttonContainer: {
     flexDirection: 'row',
     gap: 10,
     width: '100%',
-    paddingTop: 6,
   },
   button: {
     flex: 1,

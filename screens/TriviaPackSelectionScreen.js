@@ -780,6 +780,13 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
             } else {
               navigateToLobbyWithPack(pack);
             }
+          } else if (gameMode === 'SoloBlitz') {
+            navigation.navigate('SoloBlitzScreen', {
+              selectedPack: pack.id,
+              packName: pack.displayName || pack.name,
+              players,
+              gameMode,
+            });
           } else {
             const navigationConfig =
               Platform.OS === 'android'
@@ -1484,6 +1491,9 @@ const TriviaPackSelectionScreen = ({ navigation, route }) => {
                 {betaMode && <Text style={styles.betaBadgeText}>BETA MODE</Text>}
                 {gameMode === 'TriviaONLY' && (
                   <Text style={styles.gameModeSubtitle}>KNOWLEDGE ONLY</Text>
+                )}
+                {gameMode === 'SoloBlitz' && (
+                  <Text style={styles.gameModeSubtitle}>60s SOLO BLITZ</Text>
                 )}
               </TouchableOpacity>
             </View>

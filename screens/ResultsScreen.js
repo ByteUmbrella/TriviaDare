@@ -12,7 +12,6 @@ import {
   Vibration,
   TouchableNativeFeedback,
   Alert,
-  Share,
   ToastAndroid,
 } from 'react-native';
 import { useNavigation, useRoute, useFocusEffect } from '@react-navigation/native';
@@ -27,6 +26,7 @@ import { useSettings } from '../Context/Settings';
 import XPLevelingService from '../config/XPLevelingService';
 import { achievementTracker } from '../Context/AchievementTracker';
 import { useWeeklyChallenge } from '../hooks/useWeeklyChallenge';
+import ShareableScorecard, { shareScorecardImage } from '../components/ShareableScorecard';
 
 const ARCADE = {
   bgDeep: '#12082E',
@@ -458,6 +458,7 @@ const ResultsScreen = () => {
   } = route.params || {};
 
   const scaleAnim = useRef(new Animated.Value(0)).current;
+  const scorecardRef = useRef(null);
   const hasSavedGameRef = useRef(false);
   const resultsMusicRef = useRef(null);
   const isMountedRef = useRef(true);
@@ -673,7 +674,7 @@ const ResultsScreen = () => {
         });
 
         const modeForAchievements =
-          gameMode && ['TriviaDare', 'TriviaONLY', 'DaresONLY'].includes(gameMode)
+          gameMode && ['TriviaDare', 'TriviaONLY', 'DaresONLY', 'SoloBlitz'].includes(gameMode)
             ? gameMode
             : route.params?.gameType || 'TriviaDare';
 
@@ -833,13 +834,13 @@ const ResultsScreen = () => {
       const packLabel = getPackName(packStats, route.params);
       const storeLinks = getAppStoreLinks();
 
-      const shareMessage = isMultiplayer
+      const fallbackMessage = isMultiplayer
         ? `TriviaDare Multiplayer Results\n\n${sortedPlayers
             .map((p, i) => `${i + 1}. ${p.player || p.name}: ${formatNumber(p.score)} pts`)
             .join('\n')}\n\nPack: "${packLabel}"\n${storeLinks.both}`
         : `${winnerName} led a ${sortedPlayers.length}-player TriviaDare match on "${packLabel}"! Total group score: ${formatNumber(calculateTotalScore(playerData))} pts.\n${storeLinks.both}`;
 
-      await Share.share({ message: shareMessage, title: 'Share TriviaDare Results' });
+      await shareScorecardImage(scorecardRef, fallbackMessage);
       vibrateSafely(50);
     } catch {
       Alert.alert('Error', 'Could not share results. Please try again.');
@@ -858,6 +859,20 @@ const ResultsScreen = () => {
   }, [scaleAnim]);
 
   const { yesVotes, requiredPlayers } = rematchStats;
+  const headerTitle = isMultiplayer
+    ? 'MULTIPLAYER FINALE'
+    : gameMode === 'SoloBlitz'
+      ? '60s SOLO BLITZ'
+      : 'FINAL STANDINGS';
+
+  const scorecardPlayers = useMemo(
+    () =>
+      sortedPlayers.map((p) => ({
+        name: p.player || p.name || 'Player',
+        score: Number(p.score) || 0,
+      })),
+    [sortedPlayers]
+  );
 
   const renderShareButton = () => (
     <Animatable.View animation="pulse" iterationCount={3} duration={2200}>
@@ -865,7 +880,7 @@ const ResultsScreen = () => {
         <LinearGradient colors={[ARCADE.cyan, '#0284C7']} style={styles.shareGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
           <View style={styles.shareContent}>
             <Ionicons name="share-social" size={22} color={ARCADE.bgDeep} />
-            <Text style={styles.shareButtonText}>Share Results</Text>
+            <Text style={styles.shareButtonText}>Share Scorecard</Text>
           </View>
         </LinearGradient>
       </TouchableOpacity>
@@ -901,10 +916,18 @@ const ResultsScreen = () => {
     >
       <View style={styles.stageScrim} pointerEvents="none" />
 
+      <ShareableScorecard
+        ref={scorecardRef}
+        title={headerTitle}
+        packName={getPackName(packStats, route.params)}
+        players={scorecardPlayers}
+        scoreUnit="pts"
+      />
+
       <View style={styles.container}>
         <MarqueeRail />
         <View style={styles.headerPill}>
-          <Text style={styles.headerPillText}>{isMultiplayer ? 'MULTIPLAYER FINALE' : 'FINAL STANDINGS'}</Text>
+          <Text style={styles.headerPillText}>{headerTitle}</Text>
         </View>
 
         {__DEV__ && <AuthDebugInfo firebase={firebase} />}

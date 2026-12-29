@@ -24,6 +24,7 @@ import ScoreBanner from './ScoreBanner';
 import ScoringInfoModal from '../Context/ScoringInfoModal';
 import DarePopup from './DarePopup.js';
 import CorrectAnswerPopUp from './CorrectAnswerPopUp.js';
+import FinalWagerModal from '../components/FinalWagerModal';
 import {
   loadPackQuestions,
   markQuestionAsUsed,
@@ -263,6 +264,14 @@ const QuestionScreen = () => {
   const [questionStartTime, setQuestionStartTime] = useState(null);
   const [, setCurrentGameWrongAnswers] = useState(0);
   const [gameStartTracked, setGameStartTracked] = useState(false);
+
+  const [wagerState, setWagerState] = useState({
+    modalVisible: false,
+    pendingPlayerIndex: null,
+    activeWager: 0,
+    lastWagerLost: 0,
+  });
+  const activeWagerRef = useRef(0);
 
   const [dareState, setDareState] = useState({
     calculatedDarePoints: null,
@@ -709,6 +718,16 @@ const QuestionScreen = () => {
 
     setCurrentGameWrongAnswers((prev) => prev + 1);
 
+    if (activeWagerRef.current > 0) {
+      const lost = activeWagerRef.current;
+      activeWagerRef.current = 0;
+      const nextScores = [...scoresRef.current];
+      const idx = currentPlayerIndexRef.current;
+      nextScores[idx] = Math.max(0, (Number(nextScores[idx]) || 0) - lost);
+      setScores(nextScores);
+      setWagerState((prev) => ({ ...prev, activeWager: 0, lastWagerLost: lost }));
+    }
+
     if (Platform.OS === 'android') {
       try {
         Vibration.vibrate([0, 100, 100, 100, 100, 100]);
@@ -730,7 +749,7 @@ const QuestionScreen = () => {
     if (activeQ) {
       await StatsTracker.updatePackStats(selectedPack, activeQ['Question ID']);
     }
-  }, [selectedPack, soundPlayers, trackAction]);
+  }, [selectedPack, setScores, soundPlayers, trackAction]);
 
   const startTimer = useCallback(
     (playerIndex) => {
@@ -949,23 +968,42 @@ const QuestionScreen = () => {
         clearInterval(timerRef.current);
       }
 
-      showCustomAlert({
-        title: 'Ready to Play?',
-        message: `${activePlayers[index]}, are you ready to start your turn?`,
-        confirmText: 'Start',
-        showCancel: false,
-        onConfirm: () => {
-          setQuestionStartTime(Date.now());
-          startTimer(index);
-          setUiState((prev) => ({
-            ...prev,
-            showQuestion: true,
-          }));
-          setTimeout(() => {
-            soundPlayers.playBackgroundMusic?.();
-          }, 100);
-        },
-      });
+      const activeRound = Math.ceil(
+        globalQuestionIndexRef.current / Math.max(activePlayers.length, 1)
+      );
+      const isFinalRound = numberOfQuestions >= 2 && activeRound === numberOfQuestions;
+      const currentPlayerScore = Number(scoresRef.current[index]) || 0;
+      const canWager = isFinalRound && Math.floor(currentPlayerScore * 0.5) > 0;
+
+      activeWagerRef.current = 0;
+      setWagerState((prev) => ({ ...prev, activeWager: 0, lastWagerLost: 0 }));
+
+      if (canWager) {
+        setWagerState({
+          modalVisible: true,
+          pendingPlayerIndex: index,
+          activeWager: 0,
+          lastWagerLost: 0,
+        });
+      } else {
+        showCustomAlert({
+          title: 'Ready to Play?',
+          message: `${activePlayers[index]}, are you ready to start your turn?`,
+          confirmText: 'Start',
+          showCancel: false,
+          onConfirm: () => {
+            setQuestionStartTime(Date.now());
+            startTimer(index);
+            setUiState((prev) => ({
+              ...prev,
+              showQuestion: true,
+            }));
+            setTimeout(() => {
+              soundPlayers.playBackgroundMusic?.();
+            }, 100);
+          },
+        });
+      }
     },
     [
       TIMER_CONFIGS,
@@ -980,6 +1018,26 @@ const QuestionScreen = () => {
       soundPlayers,
       startTimer,
     ]
+  );
+
+  const handleConfirmFinalWager = useCallback(
+    (amount) => {
+      const targetIndex = wagerState.pendingPlayerIndex ?? currentPlayerIndexRef.current;
+      activeWagerRef.current = amount;
+      setWagerState((prev) => ({
+        ...prev,
+        modalVisible: false,
+        pendingPlayerIndex: null,
+        activeWager: amount,
+      }));
+      setQuestionStartTime(Date.now());
+      startTimer(targetIndex);
+      setUiState((prev) => ({ ...prev, showQuestion: true }));
+      setTimeout(() => {
+        soundPlayers.playBackgroundMusic?.();
+      }, 100);
+    },
+    [soundPlayers, startTimer, wagerState.pendingPlayerIndex]
   );
 
   useEffect(() => {
@@ -1021,6 +1079,16 @@ const QuestionScreen = () => {
     }
     setCurrentGameWrongAnswers((prev) => prev + 1);
 
+    if (activeWagerRef.current > 0) {
+      const lost = activeWagerRef.current;
+      activeWagerRef.current = 0;
+      const nextScores = [...scoresRef.current];
+      const idx = currentPlayerIndexRef.current;
+      nextScores[idx] = Math.max(0, (Number(nextScores[idx]) || 0) - lost);
+      setScores(nextScores);
+      setWagerState((prev) => ({ ...prev, activeWager: 0, lastWagerLost: lost }));
+    }
+
     if (Platform.OS === 'android') {
       try {
         Vibration.vibrate(300);
@@ -1041,7 +1109,7 @@ const QuestionScreen = () => {
         showQuestion: false,
       }));
     }, 800);
-  }, [soundPlayers, trackAction]);
+  }, [setScores, soundPlayers, trackAction]);
 
   const handleCorrectAnswerContinue = useCallback(() => {
     setUiState((prev) => ({ ...prev, isCorrectAnswerVisible: false }));
@@ -1141,7 +1209,11 @@ const QuestionScreen = () => {
         const timerConfig = TIMER_CONFIGS[activeTimeLimit] || TIMER_CONFIGS[30];
         const basePoints = timerConfig.baseScore;
         const timeBonus = Math.floor(timeLeftRef.current * 2);
-        const totalPoints = basePoints + timeBonus;
+        const wagerBonus = activeWagerRef.current || 0;
+        const totalPoints = basePoints + timeBonus + wagerBonus;
+
+        activeWagerRef.current = 0;
+        setWagerState((prev) => ({ ...prev, activeWager: 0 }));
 
         const nextScores = [...scoresRef.current];
         nextScores[currentPlayerIndex] = (Number(nextScores[currentPlayerIndex]) || 0) + totalPoints;
@@ -1162,7 +1234,10 @@ const QuestionScreen = () => {
 
           showCustomAlert({
             title: 'Correct!',
-            message: `Base Score: ${basePoints}\nTime Bonus: ${timeBonus}\nTotal Points: ${totalPoints}`,
+            message:
+              wagerBonus > 0
+                ? `Base Score: ${basePoints}\nTime Bonus: ${timeBonus}\nFinal Wager Won: +${wagerBonus}\nTotal Points: ${totalPoints}`
+                : `Base Score: ${basePoints}\nTime Bonus: ${timeBonus}\nTotal Points: ${totalPoints}`,
             confirmText: 'OK',
             showCancel: false,
             onConfirm: () => {
@@ -1429,8 +1504,16 @@ const QuestionScreen = () => {
             currentPlayer={players[currentPlayerIndex]}
             question={activeQuestion}
             gameMode={gameMode}
+            wagerLost={wagerState.lastWagerLost}
             onReportModalOpen={handleReportModalOpen}
             onReportModalClose={handleReportModalClose}
+          />
+
+          <FinalWagerModal
+            visible={wagerState.modalVisible}
+            playerName={players[wagerState.pendingPlayerIndex ?? currentPlayerIndex]}
+            currentScore={Number(scores[wagerState.pendingPlayerIndex ?? currentPlayerIndex]) || 0}
+            onConfirmWager={handleConfirmFinalWager}
           />
 
           {shouldShowDares() && (

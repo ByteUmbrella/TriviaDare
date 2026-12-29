@@ -177,7 +177,6 @@ export const FirebaseProvider = ({ children }) => {
   }, [user]);
 
   // v1.1 Grant an unlocked pack (direct write in __DEV__ mock mode; Cloud Function in production)
-    // v1.1 Grant an unlocked pack (direct write in __DEV__ mock mode; Cloud Function in production)
   const grantUnlockedPack = async ({ packId, productId, store, transactionId, verifiedVia }) => {
     if (!user || user.isAnonymous) {
       return { success: false, error: 'You must be signed in to unlock packs.' };
@@ -220,7 +219,6 @@ export const FirebaseProvider = ({ children }) => {
       return { success: false, error: err.message };
     }
   };
-
 
   // Utility Functions
   const getCurrentWeekStart = () => {
@@ -589,35 +587,6 @@ export const FirebaseProvider = ({ children }) => {
     }
   };
 
-  const getUserEmailByUsername = async (username) => {
-    try {
-      let tempUser = auth.currentUser;
-      if (!tempUser) {
-        const userCredential = await signInAnonymously(auth);
-        tempUser = userCredential.user;
-      }
-
-      const usersRef = ref(database, 'users');
-      const snapshot = await get(usersRef);
-      
-      if (snapshot.exists()) {
-        const users = snapshot.val();
-        const userEntry = Object.entries(users).find(([userId, userData]) => 
-          userData.username && userData.username.toLowerCase() === username.toLowerCase()
-        );
-        
-        if (userEntry) {
-          const [userId, userData] = userEntry;
-          return userData.email;
-        }
-      }
-      
-      return null;
-    } catch (error) {
-      throw error;
-    }
-  };
-
   const isValidEmail = (input) => {
     const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
     return emailRegex.test(input);
@@ -692,29 +661,12 @@ export const FirebaseProvider = ({ children }) => {
       
       if (snapshot.exists()) {
         const users = snapshot.val();
-        const existingUser = Object.values(users).find(user => 
-          user.username && user.username.toLowerCase() === username.toLowerCase()
+        const existingUser = Object.values(users).find(
+          (u) => u.username && u.username.toLowerCase() === username.toLowerCase()
         );
         return !existingUser;
       }
 
-      try {
-        const usersRef = ref(database, 'users');
-        const usersSnapshot = await get(usersRef);
-        
-        if (usersSnapshot.exists()) {
-          const usersData = usersSnapshot.val();
-
-          for (const [userId, userData] of Object.entries(usersData)) {
-            if (userData && userData.username && userData.username.toLowerCase() === username.toLowerCase()) {
-              return false;
-            }
-          }
-        }
-      } catch (fallbackError) {
-        return true;
-      }
-      
       return true;
     } catch (error) {
       return true;
@@ -924,16 +876,10 @@ export const FirebaseProvider = ({ children }) => {
     try {
       setEmailAuthInProgress(true);
       
-      let email = usernameOrEmail;
+      const email = (usernameOrEmail || '').trim();
       
-      if (!isValidEmail(usernameOrEmail)) {
-        const foundEmail = await getUserEmailByUsername(usernameOrEmail);
-        
-        if (!foundEmail) {
-          throw new Error('Username not found. Please check your username or create an account.');
-        }
-        
-        email = foundEmail;
+      if (!isValidEmail(email)) {
+        throw new Error('Please enter a valid email address to sign in.');
       }
       
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
@@ -948,15 +894,13 @@ export const FirebaseProvider = ({ children }) => {
       if (error.code === 'auth/network-request-failed') {
         errorMessage = 'Network connection failed. Please check your internet connection and try again.';
       } else if (error.code === 'auth/user-not-found') {
-        errorMessage = 'Account not found. Please check your username/email or create an account.';
-      } else if (error.code === 'auth/wrong-password') {
-        errorMessage = 'Incorrect password. Please try again.';
+        errorMessage = 'Account not found. Please check your email or create an account.';
+      } else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        errorMessage = 'Incorrect email or password. Please try again.';
       } else if (error.code === 'auth/invalid-email') {
         errorMessage = 'Invalid email format.';
       } else if (error.code === 'auth/user-disabled') {
         errorMessage = 'This account has been disabled.';
-      } else if (error.message.includes('Username not found')) {
-        errorMessage = error.message;
       }
       
       return { success: false, error: errorMessage };
@@ -1002,16 +946,10 @@ export const FirebaseProvider = ({ children }) => {
 
   const resetPasswordByUsername = async (usernameOrEmail) => {
     try {
-      let email = usernameOrEmail;
+      const email = (usernameOrEmail || '').trim();
       
-      if (!isValidEmail(usernameOrEmail)) {
-        const foundEmail = await getUserEmailByUsername(usernameOrEmail);
-        
-        if (!foundEmail) {
-          throw new Error('Username not found. Please check your username or contact support.');
-        }
-        
-        email = foundEmail;
+      if (!isValidEmail(email)) {
+        throw new Error('Please enter the email address associated with your account.');
       }
       
       await sendPasswordResetEmail(auth, email);
@@ -1024,11 +962,9 @@ export const FirebaseProvider = ({ children }) => {
       if (error.code === 'auth/network-request-failed') {
         errorMessage = 'Network connection failed. Please check your internet connection and try again.';
       } else if (error.code === 'auth/user-not-found') {
-        errorMessage = 'No account found with this username/email.';
+        errorMessage = 'No account found with this email address.';
       } else if (error.code === 'auth/invalid-email') {
         errorMessage = 'Invalid email format.';
-      } else if (error.message.includes('Username not found')) {
-        errorMessage = error.message;
       }
       
       return { success: false, error: errorMessage };
@@ -1561,58 +1497,25 @@ export const FirebaseProvider = ({ children }) => {
       const searchRef = ref(database, 'userSearch');
       const snapshot = await get(searchRef);
       
-      let results = [];
-      
-      if (snapshot.exists()) {
-        const users = snapshot.val();
-        results = Object.entries(users)
-          .filter(([userId, userData]) => {
-            if (userId === user?.uid) return false;
-            
-            const searchLower = query.toLowerCase();
-            return (
-              userData.username?.toLowerCase().includes(searchLower) ||
-              userData.displayName?.toLowerCase().includes(searchLower) ||
-              userData.searchableEmail?.toLowerCase().includes(searchLower)
-            );
-          })
-          .map(([userId, userData]) => ({
-            id: userId,
-            ...userData
-          }))
-          .slice(0, 20);
-      }
-      
-      if (results.length === 0) {
-        const usersRef = ref(database, 'users');
-        const usersSnapshot = await get(usersRef);
-        
-        if (usersSnapshot.exists()) {
-          const users = usersSnapshot.val();
-          const searchLower = query.toLowerCase();
-          
-          results = Object.entries(users)
-            .filter(([userId, userData]) => {
-              if (userId === user?.uid) return false;
-              
-              return (
-                userData.username?.toLowerCase().includes(searchLower) ||
-                userData.profile?.nickname?.toLowerCase().includes(searchLower) ||
-                userData.email?.toLowerCase().includes(searchLower)
-              );
-            })
-            .map(([userId, userData]) => ({
-              id: userId,
-              username: userData.username,
-              displayName: userData.profile?.nickname || userData.username,
-              level: userData.profile?.currentLevel || 1,
-              isPublic: true
-            }))
-            .slice(0, 20);
-        }
-      }
-      
-      return results;
+      if (!snapshot.exists()) return [];
+
+      const users = snapshot.val();
+      const searchLower = query.toLowerCase();
+
+      return Object.entries(users)
+        .filter(([userId, userData]) => {
+          if (userId === user?.uid) return false;
+          return (
+            userData.username?.toLowerCase().includes(searchLower) ||
+            userData.displayName?.toLowerCase().includes(searchLower) ||
+            userData.searchableEmail?.toLowerCase().includes(searchLower)
+          );
+        })
+        .map(([userId, userData]) => ({
+          id: userId,
+          ...userData
+        }))
+        .slice(0, 20);
     } catch (error) {
       return [];
     }
@@ -3376,7 +3279,7 @@ export const FirebaseProvider = ({ children }) => {
     }
   };
 
-    const startGame = async (gameMode, packName, questions, timeLimit, rounds = 5, packVersion = 1) => {
+  const startGame = async (gameMode, packName, questions, timeLimit, rounds = 5, packVersion = 1) => {
     const activeRoom = currentRoomRef.current || currentRoom;
     if (!activeRoom || !user) {
       throw new Error('No active room or user not authenticated');
