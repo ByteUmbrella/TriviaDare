@@ -3,54 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TriviaDARE — Admin Dashboard</title>
+    <title>TriviaDARE — Admin &amp; MC Studio</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg-body: #0B0D14;
-            --bg-surface: #121520;
-            --bg-card: #181C2A;
-            --bg-elevated: #202638;
-            --bg-input: #0F121C;
-            --border: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(255, 255, 255, 0.16);
-            --text: #F3F4F6;
-            --text-muted: #9CA3AF;
-            --text-dim: #6B7280;
-            --accent: #6366F1;
-            --accent-hover: #4F46E5;
-            --gold: #F59E0B;
-            --gold-bg: rgba(245, 158, 11, 0.14);
-            --green: #10B981;
-            --green-bg: rgba(16, 185, 129, 0.14);
-            --red: #EF4444;
-            --red-bg: rgba(239, 68, 68, 0.14);
-            --blue: #3B82F6;
-            --radius: 12px;
+            --bg-body: #0E0624;
+            --bg-surface: rgba(27, 13, 66, 0.88);
+            --bg-card: #231154;
+            --bg-elevated: #2D176B;
+            --bg-input: #0B041E;
+            --border: rgba(196, 181, 253, 0.18);
+            --border-strong: rgba(196, 181, 253, 0.34);
+            --text: #FFFFFF;
+            --text-muted: #C4B5FD;
+            --text-dim: #8B7EC8;
+            --accent: #00E5FF;
+            --accent-hover: #3DF0FF;
+            --magenta: #FF2E93;
+            --gold: #FFD700;
+            --gold-bg: rgba(255, 215, 0, 0.14);
+            --green: #00F5A0;
+            --green-bg: rgba(0, 245, 160, 0.15);
+            --red: #FF2E93;
+            --red-bg: rgba(255, 46, 147, 0.16);
+            --blue: #00E5FF;
+            --radius: 14px;
+            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Chakra Petch', 'Outfit', sans-serif;
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-body);
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            background-image:
+                radial-gradient(ellipse at 50% -10%, rgba(98, 40, 224, 0.45) 0%, transparent 55%),
+                radial-gradient(circle at 8% 20%, rgba(0, 229, 255, 0.12), transparent 38%),
+                radial-gradient(circle at 92% 22%, rgba(255, 46, 147, 0.14), transparent 38%);
+            background-attachment: fixed;
             color: var(--text);
             min-height: 100vh;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Top Navigation */
         .topbar {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(18, 21, 32, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
+            background: rgba(18, 8, 46, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.35);
+            box-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
             padding: 0 24px;
-            min-height: 62px;
+            min-height: 66px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -62,345 +70,358 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-weight: 800;
-            font-size: 1.05rem;
-            letter-spacing: -0.02em;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1.45rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            line-height: 1;
         }
+        .logo-trivia { color: var(--accent); text-shadow: 0 0 18px rgba(0, 229, 255, 0.75); }
+        .logo-dare { color: var(--magenta); text-shadow: 0 0 18px rgba(255, 46, 147, 0.8); }
         .brand-badge {
+            font-family: var(--font-display);
+            font-style: normal;
             font-size: 0.7rem;
-            font-weight: 600;
-            padding: 2px 8px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 3px 10px;
             border-radius: 999px;
-            background: var(--bg-elevated);
-            color: var(--text-muted);
-            border: 1px solid var(--border);
+            background: rgba(255, 46, 147, 0.18);
+            color: #FFFFFF;
+            border: 1px solid var(--magenta);
+            box-shadow: 0 0 12px rgba(255, 46, 147, 0.3);
         }
 
         .nav-tabs {
             display: flex;
             gap: 4px;
-            background: var(--bg-input);
+            background: rgba(11, 4, 30, 0.85);
             padding: 4px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
+            border-radius: 12px;
+            border: 1px solid var(--border-strong);
         }
         .nav-tab {
             background: transparent;
-            border: none;
+            border: 1px solid transparent;
             color: var(--text-muted);
-            font-family: inherit;
+            font-family: var(--font-display);
             font-size: 0.85rem;
-            font-weight: 600;
-            padding: 6px 14px;
-            border-radius: 7px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 7px 14px;
+            border-radius: 8px;
             cursor: pointer;
             transition: all 0.15s ease;
         }
         .nav-tab:hover { color: var(--text); }
         .nav-tab.active {
-            background: var(--bg-elevated);
-            color: var(--text);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(180deg, #351C7E, #231154);
+            color: var(--gold);
+            border-color: rgba(255, 215, 0, 0.5);
+            box-shadow: 0 0 14px rgba(255, 215, 0, 0.18);
         }
 
         .topbar-right { display: flex; align-items: center; gap: 10px; }
-        .status-indicator {
-            display: flex; align-items: center; gap: 6px;
-            font-size: 0.78rem; color: var(--text-muted);
-        }
-        .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+        .status-indicator { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
 
-        /* Sub-Navigation Tabs inside Packs */
-        .sub-tabs {
-            display: flex;
-            gap: 24px;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 18px;
-        }
+        .sub-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
         .sub-tab {
-            background: transparent;
-            border: none;
-            border-bottom: 2px solid transparent;
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 600;
-            padding: 10px 2px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            margin-bottom: -1px;
+            background: transparent; border: none; border-bottom: 2px solid transparent;
+            color: var(--text-muted); font-family: var(--font-display); font-size: 0.92rem;
+            font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+            padding: 10px 2px; cursor: pointer; transition: all 0.15s ease; margin-bottom: -1px;
         }
         .sub-tab:hover { color: var(--text); }
-        .sub-tab.active {
-            color: var(--text);
-            border-bottom-color: var(--accent);
-        }
+        .sub-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-        /* Buttons */
         .btn {
-            font-family: inherit; font-weight: 600; font-size: 0.83rem;
-            padding: 8px 14px; border-radius: 8px; border: 1px solid transparent;
-            cursor: pointer; transition: all 0.15s ease;
+            font-family: var(--font-display); font-weight: 700; font-size: 0.82rem;
+            letter-spacing: 0.05em; text-transform: uppercase;
+            padding: 8px 15px; border-radius: 10px; border: 1.5px solid transparent;
+            cursor: pointer; transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
             display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
         }
-        .btn-primary { background: var(--accent); color: #fff; }
-        .btn-primary:hover { background: var(--accent-hover); }
-        .btn-success { background: var(--green); color: #052e16; font-weight: 700; }
-        .btn-success:hover { filter: brightness(1.08); }
-        .btn-amber { background: var(--gold); color: #1c1917; font-weight: 700; }
-        .btn-amber:hover { filter: brightness(1.08); }
-        .btn-secondary { background: var(--bg-elevated); color: var(--text); border-color: var(--border-strong); }
-        .btn-secondary:hover { background: #293046; }
-        .btn-ghost { background: transparent; color: var(--text-muted); border-color: var(--border); }
-        .btn-ghost:hover { color: var(--text); border-color: var(--border-strong); }
-        .btn-danger { background: var(--red-bg); color: var(--red); border-color: rgba(239, 68, 68, 0.35); }
-        .btn-danger:hover { background: rgba(239, 68, 68, 0.24); }
-        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-        .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+        .btn:active:not(:disabled) { transform: translateY(2px); }
+        .btn-primary {
+            background: linear-gradient(180deg, #3DF0FF 0%, #00B8E6 100%);
+            color: #09031C; border-color: rgba(255,255,255,0.35);
+            box-shadow: 0 3px 0 #006B8F, 0 6px 16px rgba(0, 229, 255, 0.28);
+        }
+        .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+        .btn-success {
+            background: linear-gradient(180deg, #2BFFB5 0%, #00C982 100%);
+            color: #061E14; border-color: rgba(255,255,255,0.35);
+            box-shadow: 0 3px 0 #007A4F, 0 6px 16px rgba(0, 245, 160, 0.28);
+        }
+        .btn-success:hover:not(:disabled) { filter: brightness(1.08); }
+        .btn-amber {
+            background: linear-gradient(180deg, #FFE44D 0%, #E6A800 100%);
+            color: #12082E; border-color: rgba(255,255,255,0.35);
+            box-shadow: 0 3px 0 #8A6200, 0 6px 16px rgba(255, 215, 0, 0.28);
+        }
+        .btn-amber:hover:not(:disabled) { filter: brightness(1.08); }
+        .btn-secondary {
+            background: linear-gradient(180deg, #361C82, #231154);
+            color: var(--text); border-color: var(--border-strong);
+            box-shadow: 0 3px 0 #10062B;
+        }
+        .btn-secondary:hover:not(:disabled) { border-color: var(--accent); box-shadow: 0 3px 0 #10062B, 0 0 12px rgba(0, 229, 255, 0.25); }
+        .btn-ghost { background: rgba(11, 4, 30, 0.55); color: var(--text-muted); border-color: var(--border); }
+        .btn-ghost:hover:not(:disabled) { color: var(--text); border-color: var(--border-strong); }
+        .btn-danger {
+            background: linear-gradient(180deg, rgba(255, 46, 147, 0.28), rgba(180, 16, 94, 0.32));
+            color: #FF8EC6; border-color: rgba(255, 46, 147, 0.65);
+            box-shadow: 0 3px 0 rgba(105, 8, 56, 0.8);
+        }
+        .btn-danger:hover:not(:disabled) { background: rgba(255, 46, 147, 0.4); color: #FFF; }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+        .btn-sm { padding: 6px 11px; font-size: 0.74rem; }
 
-        /* Layout */
-        .container { max-width: 1400px; margin: 0 auto; padding: 28px 28px 80px; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 26px 28px 80px; }
         .tab-panel { display: none; }
         .tab-panel.active { display: block; }
 
-        .page-header {
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 16px; margin-bottom: 18px; flex-wrap: wrap;
+        .page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+        .page-title {
+            font-family: var(--font-display); font-size: 1.65rem; font-weight: 700;
+            letter-spacing: 0.04em; text-transform: uppercase;
+            color: var(--gold); text-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
         }
-        .page-title { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
-        .page-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+        .page-sub { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
 
-        .toolbar {
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
-        }
+        .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
         .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
         .filter-pill {
             background: var(--bg-surface); border: 1px solid var(--border);
-            color: var(--text-muted); font-family: inherit; font-size: 0.8rem;
-            font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+            color: var(--text-muted); font-family: var(--font-display); font-size: 0.78rem;
+            font-weight: 700; text-transform: uppercase; padding: 6px 13px; border-radius: 999px; cursor: pointer;
         }
-        .filter-pill:hover { color: var(--text); border-color: var(--border-strong); }
-        .filter-pill.active { background: var(--text); color: var(--bg-body); border-color: var(--text); }
+        .filter-pill:hover { color: var(--text); border-color: var(--accent); }
+        .filter-pill.active { background: var(--accent); color: #09031C; border-color: var(--accent); }
 
-        /* Inputs */
         input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
-            background: var(--bg-input); border: 1px solid var(--border-strong);
-            border-radius: 8px; padding: 8px 12px; color: var(--text);
-            font-family: inherit; font-size: 0.86rem; outline: none;
+            background: var(--bg-input); border: 1.5px solid var(--border-strong);
+            border-radius: 10px; padding: 8px 12px; color: var(--text);
+            font-family: inherit; font-size: 0.88rem; outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
-        input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 14px rgba(0, 229, 255, 0.22); }
 
-        /* Pack Grid */
-        .pack-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 16px;
-        }
+        .pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
         .pack-card {
-            background: var(--bg-card); border: 1px solid var(--border);
+            background: var(--bg-card); border: 1.5px solid var(--border);
             border-radius: var(--radius); overflow: hidden; cursor: pointer;
             transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
             display: flex; flex-direction: column;
         }
-        .pack-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-
-        .pack-card.needs-local-sync {
-            border: 1.5px solid var(--gold);
-            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25), 0 8px 24px rgba(245, 158, 11, 0.12);
-        }
-        .pack-card.needs-local-sync:hover {
-            border-color: #FBBF24;
-            box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.4), 0 10px 28px rgba(245, 158, 11, 0.18);
-        }
-
-        .pack-card-img-wrap {
-            position: relative; width: 100%; aspect-ratio: 16 / 10;
-            background: var(--bg-elevated); overflow: hidden;
-            display: flex; align-items: center; justify-content: center;
-        }
+        .pack-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 229, 255, 0.18); }
+        .pack-card.needs-local-sync { border: 2px solid var(--gold); box-shadow: 0 0 22px rgba(255, 215, 0, 0.2); }
+        .pack-card-img-wrap { position: relative; width: 100%; aspect-ratio: 16 / 10; background: var(--bg-elevated); overflow: hidden; display: flex; align-items: center; justify-content: center; }
         .pack-card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .pack-card-placeholder { font-size: 0.8rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
-        .pack-card-badges {
-            position: absolute; top: 8px; left: 8px; right: 8px;
-            display: flex; justify-content: space-between; gap: 6px; pointer-events: none;
-        }
+        .pack-card-placeholder { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+        .pack-card-badges { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 6px; pointer-events: none; }
         .pack-card-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-        .pack-card-title { font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pack-card-title { font-weight: 800; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .pack-card-meta { font-size: 0.76rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+        .pack-card-sync-bar { margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(255, 215, 0, 0.25); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-        .pack-card-sync-bar {
-            margin-top: 6px; padding-top: 8px;
-            border-top: 1px solid rgba(245, 158, 11, 0.2);
-            display: flex; align-items: center; justify-content: space-between; gap: 8px;
-        }
-
-        /* Badges */
         .badge {
-            display: inline-flex; align-items: center; gap: 5px; font-size: 0.68rem; font-weight: 700;
-            padding: 2px 8px; border-radius: 999px; letter-spacing: 0.02em; backdrop-filter: blur(6px);
+            display: inline-flex; align-items: center; gap: 5px;
+            font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            padding: 3px 9px; border-radius: 999px; backdrop-filter: blur(6px);
         }
-        .badge-green { background: rgba(16, 185, 129, 0.9); color: #022c22; }
-        .badge-blue { background: rgba(59, 130, 246, 0.9); color: #fff; }
-        .badge-gold { background: rgba(245, 158, 11, 0.92); color: #1c1917; }
-        .badge-dark { background: rgba(11, 13, 20, 0.8); color: var(--text); border: 1px solid rgba(255,255,255,0.15); }
+        .badge-green { background: rgba(0, 245, 160, 0.22); color: var(--green); border: 1px solid var(--green); }
+        .badge-blue { background: rgba(0, 229, 255, 0.2); color: var(--accent); border: 1px solid var(--accent); }
+        .badge-gold { background: rgba(255, 215, 0, 0.2); color: var(--gold); border: 1px solid var(--gold); }
+        .badge-dark { background: rgba(11, 4, 30, 0.85); color: var(--text); border: 1px solid var(--border-strong); }
         .badge-muted { background: var(--bg-elevated); color: var(--text-muted); border: 1px solid var(--border); }
-        .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+        .badge-red { background: rgba(255, 46, 147, 0.22); color: #FF7BC0; border: 1px solid var(--magenta); }
+        .badge-revoke { background: rgba(0, 0, 0, 0.25); border: none; color: inherit; width: 15px; height: 15px; border-radius: 50%; cursor: pointer; font-size: 0.7rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
 
-        .badge-revoke {
-            background: rgba(0, 0, 0, 0.22); border: none; color: inherit;
-            width: 15px; height: 15px; border-radius: 50%; cursor: pointer;
-            font-size: 0.7rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
-        }
-        .badge-revoke:hover { background: rgba(0, 0, 0, 0.45); }
-
-        /* Surface Cards */
         .surface {
-            background: var(--bg-surface); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 20px; margin-bottom: 20px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
         }
-        .surface-head {
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
-        }
-        .surface-title { font-size: 1rem; font-weight: 700; }
+        .surface-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+        .surface-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 
-        /* Workspace */
-        .workspace-bar {
+        .venue-remote-bar {
             display: flex; align-items: center; justify-content: space-between;
-            gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
-            padding-bottom: 16px; border-bottom: 1px solid var(--border);
+            gap: 14px; flex-wrap: wrap;
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.16), rgba(35, 17, 84, 0.92), rgba(255, 46, 147, 0.14));
+            border: 2px solid rgba(0, 229, 255, 0.55);
+            border-radius: var(--radius); padding: 14px 20px; margin-bottom: 18px;
+            box-shadow: 0 0 24px rgba(0, 229, 255, 0.14);
         }
+        #roomControlPanel {
+            border: 2px solid rgba(255, 215, 0, 0.55) !important;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.12);
+        }
+        .mc-builder-card {
+            background: linear-gradient(160deg, rgba(45, 23, 107, 0.96), rgba(22, 10, 56, 0.98));
+            border: 2px solid var(--gold);
+            border-radius: var(--radius); padding: 20px; margin-bottom: 20px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
+        }
+        .override-controls {
+            display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 16px;
+            padding-bottom: 16px; border-bottom: 1px dashed var(--border-strong);
+        }
+        .live-settings-box {
+            background: rgba(11, 4, 30, 0.68);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+        .live-settings-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.2fr 1fr auto;
+            gap: 10px;
+            align-items: end;
+        }
+        @media (max-width: 960px) { .live-settings-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .live-settings-grid { grid-template-columns: 1fr; } }
+
+        .mc-teleprompter {
+            background: linear-gradient(160deg, #1E0E4A, #130833);
+            border: 2px solid rgba(0, 229, 255, 0.45);
+            border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
+            box-shadow: inset 0 0 24px rgba(0, 229, 255, 0.08);
+        }
+        .mc-q-text { font-size: 1.18rem; font-weight: 800; margin-bottom: 12px; line-height: 1.35; }
+        .mc-opts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        @media (max-width: 720px) { .mc-opts-grid { grid-template-columns: 1fr; } }
+        .mc-opt {
+            padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; font-weight: 600;
+            background: rgba(11, 4, 30, 0.78); border: 1.5px solid var(--border); color: var(--text-muted);
+        }
+        .mc-opt.correct {
+            background: rgba(0, 245, 160, 0.18); border-color: var(--green); color: #FFFFFF; font-weight: 800;
+            box-shadow: 0 0 16px rgba(0, 245, 160, 0.22);
+        }
+        .mc-answer-vault {
+            margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+            background: rgba(11, 4, 30, 0.85); border: 1.5px solid rgba(255, 215, 0, 0.38);
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        }
+        .mc-dyk {
+            margin-top: 10px; padding: 10px 14px; border-radius: 10px;
+            background: var(--gold-bg); border: 1.5px solid rgba(255, 215, 0, 0.45);
+            font-size: 0.86rem; color: var(--text);
+        }
+        .dare-bar {
+            display: flex; flex-direction: column; gap: 10px;
+            padding: 14px 16px; border-radius: 12px;
+            background: linear-gradient(90deg, rgba(255, 46, 147, 0.14), rgba(35, 17, 84, 0.9));
+            border: 1.5px solid rgba(255, 46, 147, 0.5); margin-bottom: 16px;
+        }
+        .dare-bar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .add-team-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+        .player-score-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            padding: 11px 16px; border-radius: 12px;
+            background: linear-gradient(90deg, rgba(45, 23, 107, 0.78), rgba(27, 13, 66, 0.9));
+            border: 1.5px solid var(--border); margin-bottom: 8px;
+        }
+
+        .workspace-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
         .workspace-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         .workspace-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
         .meta-layout { display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: start; }
         @media (max-width: 820px) { .meta-layout { grid-template-columns: 1fr; } }
-
         .cover-box { display: flex; flex-direction: column; gap: 10px; }
-        .cover-preview {
-            width: 100%; aspect-ratio: 1 / 1; border-radius: 10px;
-            object-fit: cover; background: var(--bg-card); border: 1px solid var(--border-strong);
-        }
+        .cover-preview { width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; object-fit: cover; background: var(--bg-card); border: 2px solid var(--border-strong); }
 
         .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
         @media (max-width: 960px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
-
         .field { display: flex; flex-direction: column; gap: 5px; }
         .field.span-2 { grid-column: span 2; }
         .field.span-3 { grid-column: 1 / -1; }
-        .field label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .field label { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
-        /* Lint Report Box */
-        .lint-box {
-            background: var(--bg-card); border: 1px solid var(--border-strong);
-            border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; display: none;
-        }
-        .lint-box.ok { border-color: var(--green); background: rgba(16, 185, 129, 0.08); }
-        .lint-box.warn { border-color: var(--gold); background: rgba(245, 158, 11, 0.08); }
+        .lint-box { background: var(--bg-card); border: 1.5px solid var(--border-strong); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; display: none; }
+        .lint-box.ok { border-color: var(--green); background: rgba(0, 245, 160, 0.08); }
+        .lint-box.warn { border-color: var(--gold); background: rgba(255, 215, 0, 0.08); }
         .lint-list { margin-top: 8px; padding-left: 18px; font-size: 0.82rem; color: var(--text-muted); max-height: 180px; overflow-y: auto; }
         .lint-list li { margin-bottom: 4px; }
 
-        /* Question Editor */
-        .add-box { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+        .add-box { background: var(--bg-card); border: 1.5px solid var(--border-strong); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
         .q-list { display: flex; flex-direction: column; gap: 12px; }
-        .q-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+        .q-card { background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px; }
         .q-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-        .q-num { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); background: var(--bg-elevated); padding: 3px 8px; border-radius: 6px; }
+        .q-num { font-family: var(--font-display); font-size: 0.76rem; font-weight: 700; color: var(--gold); background: var(--bg-elevated); padding: 3px 9px; border-radius: 6px; }
         .q-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
         @media (max-width: 720px) { .q-opts { grid-template-columns: 1fr; } }
-
-        .opt-row {
-            display: flex; align-items: center; gap: 8px; padding: 6px 10px;
-            border-radius: 8px; background: var(--bg-input); border: 1px solid var(--border);
-        }
+        .opt-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border); }
         .opt-row.is-correct { background: var(--green-bg); border-color: var(--green); }
-        .opt-letter {
-            width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border-strong);
-            background: var(--bg-elevated); color: var(--text-muted); font-weight: 700;
-            font-size: 0.76rem; cursor: pointer; flex-shrink: 0;
-        }
-        .opt-row.is-correct .opt-letter { background: var(--green); color: #022c22; border-color: var(--green); }
-        .opt-input { flex: 1; background: transparent !important; border: none !important; padding: 4px !important; font-size: 0.85rem; }
-        .correct-label { font-size: 0.68rem; font-weight: 700; color: var(--green); letter-spacing: 0.03em; }
+        .opt-letter { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-muted); font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; cursor: pointer; flex-shrink: 0; }
+        .opt-row.is-correct .opt-letter { background: var(--green); color: #052e16; border-color: var(--green); }
+        .opt-input { flex: 1; background: transparent !important; border: none !important; padding: 4px !important; font-size: 0.86rem; }
+        .correct-label { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; color: var(--green); letter-spacing: 0.05em; }
 
-        /* Users, Rooms & Releases */
         .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
         @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-        .kpi { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
-        .kpi-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
-        .kpi-val { font-size: 1.75rem; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+        .kpi {
+            background: linear-gradient(160deg, rgba(45, 23, 107, 0.85), rgba(22, 10, 56, 0.92));
+            border: 1.5px solid var(--border); border-radius: var(--radius); padding: 16px 18px;
+        }
+        .kpi-label { font-family: var(--font-display); font-size: 0.74rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+        .kpi-val { font-family: var(--font-display); font-size: 2rem; font-weight: 700; margin-top: 4px; color: var(--accent); text-shadow: 0 0 14px rgba(0, 229, 255, 0.35); }
 
         .split-2 { display: grid; grid-template-columns: 360px 1fr; gap: 18px; align-items: start; }
         @media (max-width: 960px) { .split-2 { grid-template-columns: 1fr; } }
-
         .user-list { max-height: 540px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-        .user-row {
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
-            padding: 11px 13px; cursor: pointer; display: flex; align-items: center;
-            justify-content: space-between; gap: 10px;
-        }
-        .user-row:hover { border-color: var(--border-strong); }
-        .user-row.selected { border-color: var(--accent); background: var(--bg-elevated); }
-
-        .grant-bar {
-            display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
-            margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
-        }
+        .user-row { background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 13px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .user-row:hover { border-color: var(--accent); }
+        .user-row.selected { border-color: var(--gold); background: var(--bg-elevated); }
+        .grant-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 
         .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-        th { text-align: left; padding: 10px 12px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); border-bottom: 1px solid var(--border); }
-        td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
-        tr:hover td { background: rgba(255, 255, 255, 0.02); }
-        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th { text-align: left; padding: 10px 12px; font-family: var(--font-display); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); border-bottom: 1.5px solid var(--border-strong); }
+        td { padding: 12px; border-bottom: 1px solid var(--border); }
+        tr:hover td { background: rgba(0, 229, 255, 0.05); }
+        tr.selected-row td { background: rgba(255, 215, 0, 0.1); }
+        .mono { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.08em; }
 
-        .info-banner {
-            background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3);
-            border-radius: 10px; padding: 12px 16px; font-size: 0.82rem; color: var(--text-muted);
-            margin-bottom: 18px;
-        }
+        .info-banner { background: rgba(0, 229, 255, 0.1); border: 1.5px solid rgba(0, 229, 255, 0.35); border-radius: 12px; padding: 12px 16px; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 18px; }
 
-        /* Modal & Toast */
-        .modal-backdrop {
-            position: fixed; inset: 0; z-index: 200; background: rgba(5, 7, 12, 0.75);
-            backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
-        }
+        .modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(7, 2, 22, 0.8); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; }
         .modal-backdrop.open { display: flex; }
-        .modal-box {
-            width: 100%; max-width: 390px; background: var(--bg-surface);
-            border: 1px solid var(--border-strong); border-radius: 14px; padding: 22px;
-            display: flex; flex-direction: column; gap: 14px;
-        }
+        .modal-box { width: 100%; max-width: 390px; background: #1B0D42; border: 2px solid var(--gold); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 0 40px rgba(255, 215, 0, 0.2); }
 
-        .toast {
-            position: fixed; bottom: 22px; right: 22px; z-index: 300;
-            background: var(--bg-elevated); border: 1px solid var(--border-strong);
-            color: var(--text); padding: 11px 16px; border-radius: 10px;
-            font-size: 0.84rem; font-weight: 600; display: none;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-        }
+        .toast { position: fixed; bottom: 22px; right: 22px; z-index: 300; background: #2D176B; border: 2px solid var(--gold); color: var(--text); padding: 12px 18px; border-radius: 12px; font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; display: none; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(255, 215, 0, 0.25); }
     </style>
 
-    <!-- Firebase Compat SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
 </head>
 <body>
-    <!-- Top Bar -->
     <header class="topbar">
         <div class="brand">
-            <span>TriviaDARE</span>
-            <span class="brand-badge">Admin v1.1</span>
+            <span><span class="logo-trivia">TRIVIA</span><span class="logo-dare">DARE</span></span>
+            <span class="brand-badge">Admin &amp; MC Studio</span>
         </div>
 
         <nav class="nav-tabs">
             <button class="nav-tab active" id="nav-packs" onclick="switchTab('packs', this)">Packs</button>
             <button class="nav-tab" id="nav-users" onclick="switchTab('users', this)">Users</button>
-            <button class="nav-tab" id="nav-rooms" onclick="switchTab('rooms', this)">Live Rooms</button>
+            <button class="nav-tab" id="nav-rooms" onclick="switchTab('rooms', this)">Live Stage &amp; MC</button>
             <button class="nav-tab" id="nav-releases" onclick="switchTab('releases', this)">Releases</button>
             <button class="nav-tab" id="nav-system" onclick="switchTab('system', this)">System</button>
         </nav>
@@ -416,12 +437,8 @@
     </header>
 
     <main class="container">
-        <!-- =============================================================== -->
-        <!-- TAB 1: PACKS (WITH 3-TAB SUB-MENU)                              -->
-        <!-- =============================================================== -->
+        <!-- TAB 1: PACKS -->
         <section id="tab-packs" class="tab-panel active">
-
-            <!-- VIEW A: PACK GRID -->
             <div id="packsGridView">
                 <div class="page-header">
                     <div>
@@ -436,7 +453,6 @@
                     </div>
                 </div>
 
-                <!-- 3-Tab Sub-Menu -->
                 <div class="sub-tabs">
                     <button class="sub-tab active" id="sub-trivia" onclick="switchPackSection('trivia', this)">Trivia</button>
                     <button class="sub-tab" id="sub-triviadare_dare" onclick="switchPackSection('triviadare_dare', this)">TriviaDARE Dares</button>
@@ -457,7 +473,6 @@
                 </div>
             </div>
 
-            <!-- VIEW B: UNIFIED PACK WORKSPACE -->
             <div id="packWorkspaceView" style="display:none;">
                 <div class="workspace-bar">
                     <div class="workspace-left">
@@ -475,7 +490,6 @@
                     </div>
                 </div>
 
-                <!-- Metadata & Cover -->
                 <div class="surface">
                     <div class="surface-head">
                         <div class="surface-title">Pack Details &amp; Cover Art</div>
@@ -492,14 +506,8 @@
                         </div>
 
                         <div class="form-grid">
-                            <div class="field">
-                                <label>Pack ID (slug)</label>
-                                <input type="text" id="pkId" placeholder="e.g. kpop_demon_hunters">
-                            </div>
-                            <div class="field">
-                                <label>Display Title</label>
-                                <input type="text" id="pkTitle" placeholder="Pack title">
-                            </div>
+                            <div class="field"><label>Pack ID (slug)</label><input type="text" id="pkId" placeholder="e.g. kpop_demon_hunters"></div>
+                            <div class="field"><label>Display Title</label><input type="text" id="pkTitle" placeholder="Pack title"></div>
                             <div class="field">
                                 <label>Pack Section</label>
                                 <select id="pkCategory" onchange="handleWorkspaceTypeChange()">
@@ -508,64 +516,32 @@
                                     <option value="dare">DaresONLY (String Array)</option>
                                 </select>
                             </div>
-                            <div class="field span-2">
-                                <label>Description</label>
-                                <input type="text" id="pkDesc" placeholder="Short description shown in the store">
-                            </div>
-                            <div class="field">
-                                <label>Store Genre</label>
-                                <input type="text" id="pkGenre" placeholder="Movies, TV, General...">
-                            </div>
+                            <div class="field span-2"><label>Description</label><input type="text" id="pkDesc" placeholder="Short description shown in the store"></div>
+                            <div class="field"><label>Store Genre</label><input type="text" id="pkGenre" placeholder="Movies, TV, General..."></div>
                             <div class="field">
                                 <label>Pricing Tier</label>
-                                <select id="pkIsPaid">
-                                    <option value="true">Premium ($3.99)</option>
-                                    <option value="false">Basic (Free)</option>
-                                </select>
+                                <select id="pkIsPaid"><option value="true">Premium ($3.99)</option><option value="false">Basic (Free)</option></select>
                             </div>
                             <div class="field">
                                 <label>Status</label>
-                                <select id="pkStatus">
-                                    <option value="live">live</option>
-                                    <option value="staging">staging</option>
-                                    <option value="draft">draft</option>
-                                </select>
+                                <select id="pkStatus"><option value="live">live</option><option value="staging">staging</option><option value="draft">draft</option></select>
                             </div>
-                            <div class="field">
-                                <label>Version</label>
-                                <input type="number" id="pkVersion" value="1" min="1">
-                            </div>
+                            <div class="field"><label>Version</label><input type="number" id="pkVersion" value="1" min="1"></div>
                             <div class="field">
                                 <label>18+ Adult</label>
-                                <select id="pkIsAdult">
-                                    <option value="false">No</option>
-                                    <option value="true">Yes (18+)</option>
-                                </select>
+                                <select id="pkIsAdult"><option value="false">No</option><option value="true">Yes (18+)</option></select>
                             </div>
                             <div class="field">
                                 <label>Featured Spotlight</label>
-                                <select id="pkFeatured">
-                                    <option value="false">No</option>
-                                    <option value="true">Yes (Pin to Featured)</option>
-                                </select>
+                                <select id="pkFeatured"><option value="false">No</option><option value="true">Yes (Pin to Featured)</option></select>
                             </div>
-                            <div class="field">
-                                <label>Sort Order (lower = first)</label>
-                                <input type="number" id="pkSortOrder" value="100" min="0">
-                            </div>
-                            <div class="field">
-                                <label>Tags (comma-separated)</label>
-                                <input type="text" id="pkTags" placeholder="movies, party">
-                            </div>
-                            <div class="field span-2">
-                                <label>Release Notes</label>
-                                <input type="text" id="pkNotes" placeholder="What changed in this update?">
-                            </div>
+                            <div class="field"><label>Sort Order (lower = first)</label><input type="number" id="pkSortOrder" value="100" min="0"></div>
+                            <div class="field"><label>Tags (comma-separated)</label><input type="text" id="pkTags" placeholder="movies, party"></div>
+                            <div class="field span-2"><label>Release Notes</label><input type="text" id="pkNotes" placeholder="What changed in this update?"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Deck Content Editor -->
                 <div class="surface">
                     <div class="surface-head">
                         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -588,7 +564,6 @@
                         </div>
                     </div>
 
-                    <!-- Deck Linter Report -->
                     <div id="wsLintBox" class="lint-box">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
                             <strong id="wsLintTitle" style="font-size:0.86rem;">Deck Check</strong>
@@ -597,13 +572,10 @@
                         <ul id="wsLintList" class="lint-list"></ul>
                     </div>
 
-                    <!-- Add Trivia Question -->
                     <div id="wsAddTrivia" class="add-box">
                         <div style="font-size:0.82rem; font-weight:700; margin-bottom:10px; color:var(--text-muted);">Add New Question</div>
                         <div class="form-grid">
-                            <div class="field span-3">
-                                <input type="text" id="newQText" placeholder="Question text...">
-                            </div>
+                            <div class="field span-3"><input type="text" id="newQText" placeholder="Question text..."></div>
                             <div class="field"><input type="text" id="newOptA" placeholder="Option A"></div>
                             <div class="field"><input type="text" id="newOptB" placeholder="Option B"></div>
                             <div class="field"><input type="text" id="newOptC" placeholder="Option C"></div>
@@ -616,13 +588,10 @@
                                     <option value="Option D">Correct: Option D</option>
                                 </select>
                             </div>
-                            <div class="field">
-                                <button class="btn btn-success" style="justify-content:center;" onclick="addNewTriviaQuestion()">+ Add Question</button>
-                            </div>
+                            <div class="field"><button class="btn btn-success" style="justify-content:center;" onclick="addNewTriviaQuestion()">+ Add Question</button></div>
                         </div>
                     </div>
 
-                    <!-- Add Dare -->
                     <div id="wsAddDare" class="add-box" style="display:none;">
                         <div style="font-size:0.82rem; font-weight:700; margin-bottom:10px; color:var(--text-muted);">Add New Dare</div>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -636,9 +605,7 @@
             </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- TAB 2: USERS & MANUAL PACK GRANTS                               -->
-        <!-- =============================================================== -->
+        <!-- TAB 2: USERS -->
         <section id="tab-users" class="tab-panel">
             <div class="page-header">
                 <div>
@@ -673,19 +640,190 @@
             </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- TAB 3: LIVE ROOMS MONITOR & CLEANUP                             -->
-        <!-- =============================================================== -->
+        <!-- TAB 3: LIVE STAGE & LAPTOP MC STUDIO -->
         <section id="tab-rooms" class="tab-panel">
             <div class="page-header">
                 <div>
-                    <h1 class="page-title">Live Multiplayer Rooms</h1>
-                    <p class="page-sub">Monitor active lobbies/games and clear out abandoned rooms older than 24 hours.</p>
+                    <h1 class="page-title">Live Stage &amp; Laptop MC Studio</h1>
+                    <p class="page-sub">Host games from your laptop, take over venue TVs, monitor player disconnects, and edit room settings live.</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <span class="badge badge-green" id="roomsLiveBadge">LIVE SYNC</span>
+                    <button class="btn btn-amber btn-sm" onclick="toggleHostBuilder()">+ Host New Game</button>
+                    <button class="btn btn-danger btn-sm" id="cleanStaleBtn" onclick="cleanStaleRooms()">Clean Stale (&gt;24h)</button>
+                </div>
+            </div>
+
+            <div class="venue-remote-bar">
+                <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <strong style="font-size:0.9rem;">Venue TV Remote</strong>
+                    <input type="text" id="venueIdInput" value="VENUE_01" style="width:140px; font-weight:700;" onchange="subscribeVenueRemote()">
+                    <span class="badge badge-muted" id="venueTvStatus">TV: Attract Mode</span>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button class="btn btn-danger btn-sm" id="cleanStaleBtn" onclick="cleanStaleRooms()">Clean Stale (&gt;24h)</button>
-                    <button class="btn btn-secondary btn-sm" onclick="fetchLiveRooms()">Refresh Rooms</button>
+                    <button class="btn btn-amber btn-sm" onclick="returnVenueToAttract()">Return TV to Attract Mode</button>
+                    <button class="btn btn-secondary btn-sm" onclick="reloadAllVenueTvs()">Reload All TVs</button>
                 </div>
+            </div>
+
+            <div class="mc-builder-card" id="mcHostBuilder" style="display:none;">
+                <div class="surface-head" style="margin-bottom:14px;">
+                    <div>
+                        <div class="surface-title" style="color:var(--gold);">Host New Game From Laptop</div>
+                        <div class="page-sub">Creates a live TV room with a shuffled deck and opens the Lobby first.</div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" onclick="toggleHostBuilder(false)">Close</button>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label>4-Letter Room Code</label>
+                        <div style="display:flex; gap:6px;">
+                            <input type="text" id="mcRoomCode" maxlength="4" style="flex:1; text-transform:uppercase; font-weight:800; letter-spacing:0.15em;">
+                            <button class="btn btn-secondary btn-sm" type="button" onclick="randomizeMcCode()">Random</button>
+                        </div>
+                    </div>
+                    <div class="field span-2">
+                        <label>Trivia Pack</label>
+                        <select id="mcPackSelect"></select>
+                    </div>
+                    <div class="field">
+                        <label>Rounds (Questions)</label>
+                        <select id="mcRoundCount">
+                            <option value="5">5 Rounds (Quick)</option>
+                            <option value="10" selected>10 Rounds (Standard)</option>
+                            <option value="15">15 Rounds (Bar Night)</option>
+                            <option value="20">20 Rounds (Marathon)</option>
+                            <option value="999">All Questions</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Game Mode</label>
+                        <select id="mcGameMode">
+                            <option value="TriviaDare">TriviaDare (Trivia + Dares)</option>
+                            <option value="TriviaONLY">TriviaONLY</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Question Timer</label>
+                        <select id="mcTimeLimit">
+                            <option value="15">15 Seconds</option>
+                            <option value="30" selected>30 Seconds</option>
+                            <option value="45">45 Seconds</option>
+                            <option value="60">60 Seconds</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
+                        <input type="checkbox" id="mcAutoSendTv" checked>
+                        Automatically take over <strong id="mcAutoVenueLbl">VENUE_01</strong> TV
+                    </label>
+                    <button class="btn btn-success" id="mcCreateBtn" onclick="createHostedRoom()">Create &amp; Take Over TV</button>
+                </div>
+            </div>
+
+            <div class="surface" id="roomControlPanel" style="display:none;">
+                <div class="surface-head">
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <div class="surface-title">MC Control Desk: <span class="mono" id="ctrlRoomCode" style="color:var(--gold); font-size:1.1rem;">----</span></div>
+                        <span class="badge badge-blue" id="ctrlRoomStatus">waiting</span>
+                        <span class="badge badge-muted" id="ctrlRoomRound">Lobby</span>
+                        <span class="badge badge-gold" id="ctrlStageBadge" style="display:none;">STANDBY</span>
+                        <span class="badge badge-red" id="ctrlDareBadge" style="display:none;">DARE ACTIVE</span>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" onclick="closeRoomControl()">Close Desk</button>
+                </div>
+
+                <!-- Show Controls: Lobby-first vs Active Game -->
+                <div class="override-controls">
+                    <button class="btn btn-success btn-sm" id="ctrlStartBtn" onclick="overrideStartGame()">&#9654; Start Game</button>
+                    <span id="ctrlGameStepButtons" style="display:none; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <button class="btn btn-success btn-sm" id="ctrlLaunchQBtn" onclick="overrideStartQuestion()">&#9654; Start Question</button>
+                        <button class="btn btn-secondary btn-sm" onclick="overrideRoomQuestion(-1)">&larr; Prev Q (Standby)</button>
+                        <button class="btn btn-primary btn-sm" onclick="overrideRoomQuestion(1)">Next Q (Standby) &rarr;</button>
+                        <button class="btn btn-danger btn-sm" onclick="overrideEndMatch()">Finish &amp; Podium</button>
+                    </span>
+                    <button class="btn btn-secondary btn-sm" onclick="sendRoomToVenueTv(selectedRoomCode)">Take Over TV</button>
+                    <button class="btn btn-secondary btn-sm" onclick="overrideRematch()">Reset / Rematch</button>
+                </div>
+
+                <!-- Editable Room Settings (Editable Anytime Even After Room Creation) -->
+                <div class="live-settings-box">
+                    <div style="font-size:0.74rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;">
+                        Room Settings (Editable Anytime)
+                    </div>
+                    <div class="live-settings-grid">
+                        <div class="field">
+                            <label>Trivia Pack</label>
+                            <select id="editRoomPack"></select>
+                        </div>
+                        <div class="field">
+                            <label>Rounds</label>
+                            <select id="editRoomRounds">
+                                <option value="5">5 Rounds</option>
+                                <option value="10">10 Rounds</option>
+                                <option value="15">15 Rounds</option>
+                                <option value="20">20 Rounds</option>
+                                <option value="999">All Questions</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Game Mode</label>
+                            <select id="editRoomMode">
+                                <option value="TriviaDare">TriviaDare</option>
+                                <option value="TriviaONLY">TriviaONLY</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Timer</label>
+                            <select id="editRoomTimer">
+                                <option value="15">15 Seconds</option>
+                                <option value="30">30 Seconds</option>
+                                <option value="45">45 Seconds</option>
+                                <option value="60">60 Seconds</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-amber btn-sm" id="applyRoomSettingsBtn" onclick="applyRoomSettings()" style="height:38px;">Apply Settings</button>
+                    </div>
+                </div>
+
+                <!-- Lobby Banner OR Question Teleprompter (Hidden in Lobby) -->
+                <div class="mc-teleprompter" id="mcTeleprompter"></div>
+
+                <!-- Queued Dare Preview & Overrides (Hidden in Lobby) -->
+                <div class="dare-bar" id="mcDareControls" style="display:none;">
+                    <div class="dare-bar-row" style="justify-content:space-between;">
+                        <div style="font-size:0.74rem; font-weight:700; color:var(--red); text-transform:uppercase; letter-spacing:0.08em;">
+                            Queued Dare For Spotlight Player (Miss / Timeout)
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button class="btn btn-secondary btn-sm" onclick="rerollQueuedDare()">&#8635; Re-Roll Dare</button>
+                            <button class="btn btn-danger btn-sm" onclick="issueQueuedDare()">&#9889; Issue Dare</button>
+                            <button class="btn btn-ghost btn-sm" onclick="overrideClearDare()">End Dare</button>
+                            <button class="btn btn-ghost btn-sm" onclick="overrideClearDareVotes()">Reset Votes</button>
+                        </div>
+                    </div>
+                    <div id="mcQueuedDarePreview" style="font-size:0.96rem; font-weight:700; color:#FFFFFF; padding:8px 12px; border-radius:8px; background:rgba(11,4,30,0.72); border:1px solid rgba(255,46,147,0.35);">
+                        Loading dare...
+                    </div>
+                    <div class="dare-bar-row">
+                        <input type="text" id="mcCustomDareInput" placeholder="Override dare with custom text..." style="flex:1; min-width:220px;" onkeydown="if(event.key==='Enter') applyCustomDareOverride(true)">
+                        <button class="btn btn-amber btn-sm" onclick="applyCustomDareOverride(false)">Set Custom Dare</button>
+                        <button class="btn btn-danger btn-sm" onclick="applyCustomDareOverride(true)">Set &amp; Issue Now</button>
+                    </div>
+                </div>
+
+                <!-- Contestants & Manual Team Management -->
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                    <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em;">Contestants / Teams (Phone Joiners + Manual)</div>
+                </div>
+                <div class="add-team-bar">
+                    <input type="text" id="mcNewTeamName" placeholder="Add manual team or player (e.g. Table 4)..." style="flex:1; min-width:220px;" onkeydown="if(event.key==='Enter') addManualTeam()">
+                    <button class="btn btn-success btn-sm" onclick="addManualTeam()">+ Add Team</button>
+                </div>
+                <div id="ctrlPlayersList"></div>
             </div>
 
             <div class="kpi-grid">
@@ -704,9 +842,9 @@
                                 <th>Status</th>
                                 <th>Host</th>
                                 <th>Players</th>
-                                <th>Pack / Mode</th>
+                                <th>Pack / Round</th>
                                 <th>Last Updated</th>
-                                <th></th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody id="roomsTableBody">
@@ -717,9 +855,7 @@
             </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- TAB 4: RELEASES                                                 -->
-        <!-- =============================================================== -->
+        <!-- TAB 4: RELEASES -->
         <section id="tab-releases" class="tab-panel">
             <div class="page-header">
                 <div>
@@ -756,9 +892,7 @@
             </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- TAB 5: SYSTEM CONFIG & HOME BANNER                              -->
-        <!-- =============================================================== -->
+        <!-- TAB 5: SYSTEM CONFIG -->
         <section id="tab-system" class="tab-panel">
             <div class="page-header">
                 <div>
@@ -777,10 +911,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label>Banner Active</label>
-                        <select id="sysBannerEnabled">
-                            <option value="false">Off (Hidden)</option>
-                            <option value="true">On (Live)</option>
-                        </select>
+                        <select id="sysBannerEnabled"><option value="false">Off (Hidden)</option><option value="true">On (Live)</option></select>
                     </div>
                     <div class="field">
                         <label>Accent Style</label>
@@ -790,18 +921,9 @@
                             <option value="magenta">Magenta (Alert / 18+)</option>
                         </select>
                     </div>
-                    <div class="field">
-                        <label>Min Client Version</label>
-                        <input type="text" id="sysMinVersion" placeholder="e.g. 1.1.0">
-                    </div>
-                    <div class="field span-3">
-                        <label>Banner Title</label>
-                        <input type="text" id="sysBannerTitle" placeholder="e.g. NEW PACK DROP: 60s Solo Blitz is LIVE!">
-                    </div>
-                    <div class="field span-3">
-                        <label>Banner Message</label>
-                        <input type="text" id="sysBannerBody" placeholder="Short 1-line announcement shown on the Home Screen...">
-                    </div>
+                    <div class="field"><label>Min Client Version</label><input type="text" id="sysMinVersion" placeholder="e.g. 1.1.0"></div>
+                    <div class="field span-3"><label>Banner Title</label><input type="text" id="sysBannerTitle" placeholder="e.g. NEW PACK DROP: 60s Solo Blitz is LIVE!"></div>
+                    <div class="field span-3"><label>Banner Message</label><input type="text" id="sysBannerBody" placeholder="Short 1-line announcement shown on the Home Screen..."></div>
                 </div>
 
                 <div style="display:flex; gap:10px; margin-top:16px;">
@@ -819,15 +941,9 @@
                 <h3 style="font-size:1rem; font-weight:700;">Admin Sign In</h3>
                 <button class="btn btn-ghost btn-sm" onclick="closeAuthModal()">Close</button>
             </div>
-            <p class="page-sub">Sign in with your Firebase Admin account to publish, delete, grant packs, or clean rooms.</p>
-            <div class="field">
-                <label>Email</label>
-                <input type="email" id="adminEmail" placeholder="triviadare@gmail.com">
-            </div>
-            <div class="field">
-                <label>Password</label>
-                <input type="password" id="adminPassword" placeholder="Password" onkeydown="if(event.key==='Enter') handleAdminSignIn()">
-            </div>
+            <p class="page-sub">Sign in with your Firebase Admin account to publish, delete, grant packs, or host live rooms.</p>
+            <div class="field"><label>Email</label><input type="email" id="adminEmail" placeholder="triviadare@gmail.com"></div>
+            <div class="field"><label>Password</label><input type="password" id="adminPassword" placeholder="Password" onkeydown="if(event.key==='Enter') handleAdminSignIn()"></div>
             <button class="btn btn-primary" style="justify-content:center;" onclick="handleAdminSignIn()">Sign In</button>
         </div>
     </div>
@@ -850,8 +966,18 @@
         const database = firebase.database();
         const storage = firebase.storage();
 
+        const FALLBACK_BAR_DARES = [
+            "Deliver a 15-second dramatic movie trailer voiceover for the drink in your hand!",
+            "Speak in a terrible British accent until your next turn.",
+            "Give a 10-second Oscar acceptance speech thanking the bartender.",
+            "Do your best air-guitar solo for 10 seconds while standing up.",
+            "Name 5 things in the room without using the letter 'E' in 10 seconds.",
+            "Serenade the person to your left with the chorus of any pop song.",
+            "Hold an invisible tray like a fancy waiter and take everyone's drink order.",
+            "Do your best impression of another player at the table until someone guesses who."
+        ];
+
         const LOCAL_BUNDLED_PACKS = [
-            // --- Trivia (Basic) ---
             { id: 'entertainment', title: 'Entertainment', category: 'trivia', isPaid: false, storeCategory: 'General', description: 'Questions about movies, TV shows, and more.', tags: ['general', 'entertainment'], localCover: 'assets/TriviaPackSelection/entertainment.jpeg', localJson: 'Packs/TriviaDare/GenericPacks/Entertainmenteasy.json' },
             { id: 'science', title: 'Science', category: 'trivia', isPaid: false, storeCategory: 'General', description: 'Explore the wonders of science.', tags: ['general', 'science'], localCover: 'assets/TriviaPackSelection/science.jpeg', localJson: 'Packs/TriviaDare/GenericPacks/Scienceeasy.json' },
             { id: 'history', title: 'History', category: 'trivia', isPaid: false, storeCategory: 'General', description: 'Dive into historical events and figures.', tags: ['general', 'history'], localCover: 'assets/TriviaPackSelection/history.png', localJson: 'Packs/TriviaDare/GenericPacks/Historyeasy.json' },
@@ -860,7 +986,6 @@
             { id: 'geography', title: 'Geography', category: 'trivia', isPaid: false, storeCategory: 'General', description: 'Test your knowledge of the world.', tags: ['general', 'geography'], localCover: 'assets/TriviaPackSelection/geography.jpeg', localJson: 'Packs/TriviaDare/GenericPacks/Geographyeasy.json' },
             { id: 'music', title: 'Music', category: 'trivia', isPaid: false, storeCategory: 'General', description: 'Questions about music and artists.', tags: ['general', 'music'], localCover: 'assets/TriviaPackSelection/music.jpeg', localJson: 'Packs/TriviaDare/GenericPacks/Musiceasy.json' },
             { id: 'technology', title: 'Technology', category: 'trivia', isPaid: false, storeCategory: 'General', description: 'Explore the world of technology.', tags: ['general', 'technology'], localCover: 'assets/TriviaPackSelection/tech.jpeg', localJson: 'Packs/TriviaDare/GenericPacks/Technologyeasy.json' },
-            // --- Trivia (Premium) ---
             { id: 'harrypotter', title: 'Harry Potter Movies', category: 'trivia', isPaid: true, storeCategory: 'Movies', description: 'Questions about the Harry Potter movie series.', tags: ['movies', 'fantasy', 'harry potter'], localCover: 'assets/TriviaPackSelection/hogwarts.jpg', localJson: 'Packs/TriviaDare/PremiumPacks/harrypottereasy.json' },
             { id: 'marvelcinamaticuniverse', title: 'Marvel Cinematic Universe', category: 'trivia', isPaid: true, storeCategory: 'Movies', description: 'Assemble your knowledge of the MCU!', tags: ['movies', 'marvel'], localCover: 'assets/TriviaPackSelection/mcu.jpg', localJson: 'Packs/TriviaDare/PremiumPacks/marvelcinamaticuniverseeasy.json' },
             { id: 'starwars', title: 'Star Wars', category: 'trivia', isPaid: true, storeCategory: 'Movies', description: 'Queue the John Williams Score... All Movies!', tags: ['movies', 'sci-fi', 'star wars'], localCover: 'assets/TriviaPackSelection/starwars.webp', localJson: 'Packs/TriviaDare/PremiumPacks/starwarseasy.json' },
@@ -877,9 +1002,7 @@
             { id: 'hhnorlando', title: 'Halloween Horror Nights Orlando', category: 'trivia', isPaid: true, storeCategory: 'Theme Parks', description: "Spine-chilling trivia about Universal's premier Halloween event!", tags: ['halloween', 'orlando'], localCover: 'assets/TriviaPackSelection/halloweenhorror.jpeg', localJson: 'Packs/TriviaDare/PremiumPacks/hhnorlando.json' },
             { id: 'taylorswift', title: 'Taylor Swift', category: 'trivia', isPaid: true, storeCategory: 'Music', description: "Trivia about Taylor Swift's music, career, and life!", tags: ['music', 'pop'], status: 'draft', localCover: 'assets/TriviaPackSelection/taylorswift.jpg', localJson: 'Packs/TriviaDare/PremiumPacks/taylorswift.json' },
             { id: 'studioghibli', title: 'Studio Ghibli', category: 'trivia', isPaid: true, storeCategory: 'Movies', description: 'Journey into the magical world of Studio Ghibli films!', tags: ['movies', 'ghibli', 'anime'], status: 'draft', localCover: 'assets/TriviaPackSelection/studioghibli.jpg', localJson: 'Packs/TriviaDare/PremiumPacks/studioghibli.json' },
-            // --- TriviaDARE Dares ---
             { id: 'triviadare_default_dares', title: 'Core TriviaDARE Pool', category: 'triviadare_dare', isPaid: false, storeCategory: 'TriviaDARE', description: 'Default dare pool triggered when a player misses a TriviaDARE question (dares/dare.json).', tags: ['triviadare', 'core', 'dares'], localCover: '', localJson: 'dares/dare.json' },
-            // --- DaresONLY ---
             { id: 'couples', title: 'Couples', category: 'dare', isPaid: true, isAdult: true, storeCategory: 'Couples', description: 'Strengthen your bond with fun and romantic dares.', tags: ['couples', 'romantic'], localCover: 'assets/DaresOnly/couples.jpg', localJson: 'Packs/DaresOnly/couples.json' },
             { id: 'bar', title: 'Bar', category: 'dare', isPaid: true, isAdult: true, storeCategory: 'Nightlife', description: 'Night out? Spice it up with these bar-themed dares. 18+ only.', tags: ['bar', 'nightlife'], localCover: 'assets/DaresOnly/bar.jpg', localJson: 'Packs/DaresOnly/bar.json' },
             { id: 'houseparty', title: 'House Party', category: 'dare', isPaid: true, isAdult: true, storeCategory: 'Party', description: 'Make the house party even crazier with these dares.', tags: ['party', 'group'], localCover: 'assets/DaresOnly/houseparty.jpg', localJson: 'Packs/DaresOnly/house_party.json' },
@@ -892,16 +1015,24 @@
         let activeSubFilter = 'all';
         let localDirHandle = null;
 
-        // Workspace state
         let wsPack = null;
         let wsSection = 'trivia';
         let wsItems = [];
         let wsCoverFile = null;
 
-        // Users, Rooms & Releases state
         let realUsers = [];
         let selectedUserId = null;
         let liveRooms = [];
+        let rawRoomsMap = {};
+        let prevPlayerConn = {};
+        let selectedRoomCode = null;
+        let hydratedSettingsRoom = null;
+        let roomsListenerRef = null;
+        let venueRemoteRef = null;
+        let currentVenueRoom = null;
+        let mcDarePool = null;
+        let queuedDaresByRoom = {};
+        let revealedAnswersByRoom = {};
         let releaseHistory = [];
 
         function showToast(msg) {
@@ -909,13 +1040,22 @@
             el.textContent = msg;
             el.style.display = 'block';
             clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
+            window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 4000);
         }
 
         function escapeHtml(str) {
             return String(str ?? '')
                 .replace(/&/g, '&amp;').replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
         }
 
         function getExpectedLocalPaths(pack) {
@@ -949,9 +1089,7 @@
             const parts = relPath.split('/').filter(Boolean);
             const filename = parts.pop();
             let currentDir = dirHandle;
-            for (const part of parts) {
-                currentDir = await currentDir.getDirectoryHandle(part, { create: true });
-            }
+            for (const part of parts) currentDir = await currentDir.getDirectoryHandle(part, { create: true });
             const fileHandle = await currentDir.getFileHandle(filename, { create: true });
             const writable = await fileHandle.createWritable();
             await writable.write(blobOrText);
@@ -962,10 +1100,7 @@
             if (event) event.stopPropagation();
             const pack = mergedPacks.find(p => p.id === packId);
             if (!pack) return;
-            if (!localDirHandle) {
-                const linked = await linkLocalProjectFolder();
-                if (!linked) return;
-            }
+            if (!localDirHandle && !(await linkLocalProjectFolder())) return;
             try {
                 const { jsonPath, coverPath } = getExpectedLocalPaths(pack);
                 let jsonText = null;
@@ -995,9 +1130,7 @@
             }
         }
 
-        async function saveCurrentWorkspaceToLocal() {
-            if (wsPack) await savePackToLocalFolder(wsPack.id);
-        }
+        async function saveCurrentWorkspaceToLocal() { if (wsPack) await savePackToLocalFolder(wsPack.id); }
 
         async function syncAllUnsyncedToLocal() {
             const unsynced = mergedPacks.filter(p => p.isOTA && !p.inLocalFolder);
@@ -1021,7 +1154,7 @@
             if (btn) btn.classList.add('active');
             if (tabId === 'packs') { closePackWorkspace(); renderPackGrid(); }
             if (tabId === 'users') fetchRealUserData();
-            if (tabId === 'rooms') fetchLiveRooms();
+            if (tabId === 'rooms') { subscribeLiveRooms(); subscribeVenueRemote(); populateHostPackDropdown(); }
             if (tabId === 'releases') loadReleaseHistory();
             if (tabId === 'system') loadSystemConfig();
         }
@@ -1039,14 +1172,15 @@
             renderPackGrid();
         }
 
-        // =====================================================================
-        // AUTH
-        // =====================================================================
         auth.onAuthStateChanged((user) => {
             const btn = document.getElementById('authBtn');
             if (user) {
                 btn.textContent = `${user.email.split('@')[0]} (Sign Out)`;
                 btn.onclick = () => auth.signOut().then(() => showToast('Signed out'));
+                if (document.getElementById('tab-rooms').classList.contains('active')) {
+                    subscribeLiveRooms();
+                    subscribeVenueRemote();
+                }
             } else {
                 btn.textContent = 'Admin Sign In';
                 btn.onclick = openAuthModal;
@@ -1077,15 +1211,10 @@
             return true;
         }
 
-        // =====================================================================
-        // PACK GRID
-        // =====================================================================
         async function checkLocalFileExists(path) {
             if (!path) return false;
-            try {
-                const res = await fetch(path, { method: 'HEAD', cache: 'no-store' });
-                return res.ok;
-            } catch { return false; }
+            try { const res = await fetch(path, { method: 'HEAD', cache: 'no-store' }); return res.ok; }
+            catch { return false; }
         }
 
         async function refreshAllPacks() {
@@ -1127,6 +1256,7 @@
 
             updateSyncAllButton();
             renderPackGrid();
+            populateHostPackDropdown();
         }
 
         function setSubFilter(filter, btn) {
@@ -1168,14 +1298,10 @@
                             <div class="pack-card-meta"><span>${escapeHtml(p.storeCategory || 'General')}</span><span class="mono">${escapeHtml(p.id)}</span></div>
                             ${needsSync ? `<div class="pack-card-sync-bar"><span style="font-size:0.72rem; font-weight:600; color:var(--gold);">Not in local folder</span><button class="btn btn-amber btn-sm" style="padding:3px 9px; font-size:0.72rem;" onclick="savePackToLocalFolder('${escapeHtml(p.id)}', event)">+ Save Local</button></div>` : ''}
                         </div>
-                    </div>
-                `;
+                    </div>`;
             }).join('');
         }
 
-        // =====================================================================
-        // UNIFIED PACK WORKSPACE (CSV IMPORT + LINTER + VISUAL EDITOR)
-        // =====================================================================
         function showWorkspaceView() {
             document.getElementById('packsGridView').style.display = 'none';
             document.getElementById('packWorkspaceView').style.display = 'block';
@@ -1201,8 +1327,7 @@
                 isAdult: Boolean(p.isAdult || p.ageRestricted), status: p.status || 'live',
                 version: p.isOTA ? (p.version || 1) + 1 : 1,
                 featured: Boolean(p.featured), sortOrder: p.sortOrder ?? 100,
-                tags: (p.tags || []).join(', '),
-                notes: '', coverSrc: p.coverUrl || p.localCover || ''
+                tags: (p.tags || []).join(', '), notes: '', coverSrc: p.coverUrl || p.localCover || ''
             });
 
             document.getElementById('wsHeading').textContent = p.title;
@@ -1330,7 +1455,6 @@
             document.getElementById('wsCoverPreview').src = URL.createObjectURL(file);
         }
 
-        // --- CSV Parser (handles quoted fields & commas inside quotes) ---
         function parseCsvText(text) {
             const rows = [];
             let row = [], cell = '', inQuotes = false;
@@ -1379,7 +1503,6 @@
             try {
                 const rows = parseCsvText(await file.text());
                 if (rows.length === 0) return alert('CSV file is empty.');
-
                 const header = rows[0].map(h => h.toLowerCase());
                 const hasHeader = header.some(h => h.includes('question') || h.includes('dare') || h.includes('option'));
                 const dataRows = hasHeader ? rows.slice(1) : rows;
@@ -1403,17 +1526,12 @@
                         const optD = hasIdCol ? r[5] : r[4];
                         const correctRaw = hasIdCol ? r[6] : r[5];
                         return {
-                            'Question ID': qId,
-                            'Question Text': qText || '',
-                            'Option A': optA || '',
-                            'Option B': optB || '',
-                            'Option C': optC || '',
-                            'Option D': optD || '',
+                            'Question ID': qId, 'Question Text': qText || '',
+                            'Option A': optA || '', 'Option B': optB || '', 'Option C': optC || '', 'Option D': optD || '',
                             'Correct Answer': normalizeCorrectAnswer(correctRaw, optA, optB, optC, optD)
                         };
                     }).filter(q => q['Question Text']);
-
-                    if (imported.length === 0) return alert('No valid trivia rows found. Expected columns: Question Text, Option A, Option B, Option C, Option D, Correct Answer.');
+                    if (imported.length === 0) return alert('No valid trivia rows found.');
                     const replace = wsItems.length === 0 || confirm(`Replace existing ${wsItems.length} questions with ${imported.length} from CSV? (Cancel to append)`);
                     wsItems = replace ? imported : [...imported, ...wsItems];
                     renderWorkspaceItems();
@@ -1431,12 +1549,10 @@
                 : 'Question ID,Question Text,Option A,Option B,Option C,Option D,Correct Answer\nPACK-1,"What is the capital of France?",London,Paris,Rome,Berlin,Option B\nPACK-2,"Which planet is closest to the Sun?",Mercury,Venus,Earth,Mars,Option A';
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = `triviadare_${wsSection}_template.csv`; a.click();
+            const a = document.createElement('a'); a.href = url; a.download = `triviadare_${wsSection}_template.csv`; a.click();
             URL.revokeObjectURL(url);
         }
 
-        // --- Deck Linter & Duplicate Checker ---
         function runDeckLinter() {
             const box = document.getElementById('wsLintBox');
             const title = document.getElementById('wsLintTitle');
@@ -1452,38 +1568,28 @@
                     if (!norm) issues.push(`Dare #${idx + 1}: Empty dare text.`);
                     else if (seen.has(norm)) issues.push(`Dare #${idx + 1}: Duplicate of Dare #${seen.get(norm)}.`);
                     else seen.set(norm, idx + 1);
-                    if (norm.length > 220) issues.push(`Dare #${idx + 1}: Very long (${norm.length} chars) — may clip on small screens.`);
+                    if (norm.length > 220) issues.push(`Dare #${idx + 1}: Very long (${norm.length} chars).`);
                 });
             } else {
-                const seenQ = new Map();
-                const seenIds = new Map();
+                const seenQ = new Map(), seenIds = new Map();
                 wsItems.forEach((q, idx) => {
                     const num = idx + 1;
                     const qText = String(q['Question Text'] || '').trim();
                     const qId = String(q['Question ID'] || '').trim();
                     const opts = ['Option A', 'Option B', 'Option C', 'Option D'].map(k => String(q[k] || '').trim());
-
                     if (!qText) issues.push(`Q#${num}: Missing Question Text.`);
                     else {
                         const norm = qText.toLowerCase();
                         if (seenQ.has(norm)) issues.push(`Q#${num}: Duplicate question of Q#${seenQ.get(norm)}.`);
                         else seenQ.set(norm, num);
-                        if (qText.length > 180) issues.push(`Q#${num}: Question is long (${qText.length} chars).`);
                     }
-
                     if (qId) {
-                        if (seenIds.has(qId)) issues.push(`Q#${num}: Duplicate Question ID "${qId}" (same as Q#${seenIds.get(qId)}).`);
+                        if (seenIds.has(qId)) issues.push(`Q#${num}: Duplicate Question ID "${qId}".`);
                         else seenIds.set(qId, num);
                     }
-
-                    if (opts.some(o => !o)) issues.push(`Q#${num}: One or more answer options are blank.`);
+                    if (opts.some(o => !o)) issues.push(`Q#${num}: Blank answer option.`);
                     const optNorms = opts.filter(Boolean).map(o => o.toLowerCase());
-                    if (new Set(optNorms).size !== optNorms.length) {
-                        issues.push(`Q#${num}: Contains duplicate answer options.`);
-                    }
-                    opts.forEach((o, oi) => {
-                        if (o.length > 75) issues.push(`Q#${num} (Option ${'ABCD'[oi]}): Long option (${o.length} chars) may wrap tightly.`);
-                    });
+                    if (new Set(optNorms).size !== optNorms.length) issues.push(`Q#${num}: Duplicate answer options.`);
                 });
             }
 
@@ -1523,11 +1629,10 @@
                 wsItems = parsed.Sheet1.map((q, idx) => ({
                     'Question ID': q['Question ID'] ?? `${idPrefix.toUpperCase()}-${idx + 1}`,
                     'Question Text': q['Question Text'] || '',
-                    'Option A': q['Option A'] || '',
-                    'Option B': q['Option B'] || '',
-                    'Option C': q['Option C'] || '',
-                    'Option D': q['Option D'] || '',
-                    'Correct Answer': ['Option A', 'Option B', 'Option C', 'Option D'].includes(q['Correct Answer']) ? q['Correct Answer'] : 'Option A'
+                    'Option A': q['Option A'] || '', 'Option B': q['Option B'] || '',
+                    'Option C': q['Option C'] || '', 'Option D': q['Option D'] || '',
+                    'Correct Answer': ['Option A', 'Option B', 'Option C', 'Option D'].includes(q['Correct Answer']) ? q['Correct Answer'] : 'Option A',
+                    ...(q.explanation ? { explanation: q.explanation } : {})
                 }));
             } else {
                 alert('Expected {"Sheet1": [...]} for Trivia or ["dare1", ...] for Dares.');
@@ -1548,10 +1653,7 @@
             const correct = document.getElementById('newCorrect').value;
             if (!qText || !a || !b || !c || !d) return alert('Fill in the question and all four options.');
             const prefix = (document.getElementById('pkId').value.trim() || 'Q').toUpperCase();
-            wsItems.unshift({
-                'Question ID': `${prefix}-${wsItems.length + 1}`,
-                'Question Text': qText, 'Option A': a, 'Option B': b, 'Option C': c, 'Option D': d, 'Correct Answer': correct
-            });
+            wsItems.unshift({ 'Question ID': `${prefix}-${wsItems.length + 1}`, 'Question Text': qText, 'Option A': a, 'Option B': b, 'Option C': c, 'Option D': d, 'Correct Answer': correct });
             ['newQText', 'newOptA', 'newOptB', 'newOptC', 'newOptD'].forEach(id => document.getElementById(id).value = '');
             renderWorkspaceItems();
             showToast('Question added');
@@ -1596,21 +1698,14 @@
                 const rows = wsItems.map((text, idx) => ({ text, idx })).filter(x => !q || x.text.toLowerCase().includes(q));
                 container.innerHTML = rows.map(({ text, idx }) => `
                     <div class="q-card">
-                        <div class="q-card-top">
-                            <span class="q-num">Dare #${idx + 1}</span>
-                            <button class="btn btn-danger btn-sm" onclick="deleteItem(${idx})">Delete</button>
-                        </div>
+                        <div class="q-card-top"><span class="q-num">Dare #${idx + 1}</span><button class="btn btn-danger btn-sm" onclick="deleteItem(${idx})">Delete</button></div>
                         <input type="text" value="${escapeHtml(text)}" style="width:100%;" oninput="updateDare(${idx}, this.value)">
-                    </div>
-                `).join('');
+                    </div>`).join('');
                 return;
             }
 
             const opts = [{ key: 'Option A', letter: 'A' }, { key: 'Option B', letter: 'B' }, { key: 'Option C', letter: 'C' }, { key: 'Option D', letter: 'D' }];
-            const rows = wsItems.map((item, idx) => ({ item, idx })).filter(({ item }) => {
-                if (!q) return true;
-                return [item['Question Text'], item['Option A'], item['Option B'], item['Option C'], item['Option D']].some(v => String(v || '').toLowerCase().includes(q));
-            });
+            const rows = wsItems.map((item, idx) => ({ item, idx })).filter(({ item }) => !q || [item['Question Text'], item['Option A'], item['Option B'], item['Option C'], item['Option D']].some(v => String(v || '').toLowerCase().includes(q)));
 
             container.innerHTML = rows.map(({ item, idx }) => `
                 <div class="q-card">
@@ -1630,12 +1725,10 @@
                                     <button type="button" class="opt-letter" onclick="setCorrect(${idx}, '${key}')" title="Set as correct answer">${letter}</button>
                                     <input type="text" class="opt-input" value="${escapeHtml(item[key])}" oninput="updateTrivia(${idx}, '${key}', this.value)">
                                     ${isCorrect ? '<span class="correct-label">CORRECT</span>' : ''}
-                                </div>
-                            `;
+                                </div>`;
                         }).join('')}
                     </div>
-                </div>
-            `).join('');
+                </div>`).join('');
         }
 
         function buildPayload() { return isDareMode() ? wsItems.map(s => String(s).trim()).filter(Boolean) : { Sheet1: wsItems }; }
@@ -1715,8 +1808,7 @@
                     category, packType: category === 'dare' ? 'dares' : category === 'triviadare_dare' ? 'triviadare_dares' : 'trivia',
                     storeCategory: document.getElementById('pkGenre').value.trim() || 'General',
                     tier: isPaid ? 'Premium' : 'Basic', isPaid, isAdult, ageRestricted: isAdult,
-                    featured, sortOrder,
-                    enabled: status === 'live', status, minClientVersion: '1.1.0', version,
+                    featured, sortOrder, enabled: status === 'live', status, minClientVersion: '1.1.0', version,
                     defaultPrice: isPaid ? '$3.99' : null,
                     tags: document.getElementById('pkTags').value.split(',').map(t => t.trim()).filter(Boolean),
                     jsonUrl, coverUrl, sha256, itemCount: wsItems.length, updatedAt: new Date().toISOString()
@@ -1797,9 +1889,6 @@
             }
         }
 
-        // =====================================================================
-        // TAB 2: USERS & MANUAL PACK GRANTS
-        // =====================================================================
         async function fetchRealUserData() {
             try {
                 const snap = await database.ref('users').once('value');
@@ -1851,8 +1940,7 @@
                             <div class="page-sub" style="font-size:0.76rem;">@${escapeHtml(u.username)} &bull; Lvl ${u.level}</div>
                         </div>
                         ${badgeHtml}
-                    </div>
-                `;
+                    </div>`;
             }).join('');
         }
 
@@ -1862,10 +1950,7 @@
             const u = realUsers.find(x => x.id === uid);
             if (!u) return;
 
-            const paidPacks = mergedPacks
-                .filter(p => p.isPaid !== false && !u.unlockedPacks.includes(p.id))
-                .sort((a, b) => a.title.localeCompare(b.title));
-
+            const paidPacks = mergedPacks.filter(p => p.isPaid !== false && !u.unlockedPacks.includes(p.id)).sort((a, b) => a.title.localeCompare(b.title));
             const grantOptions = paidPacks.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} (${escapeHtml(p.id)})</option>`).join('');
 
             document.getElementById('userDetailsContent').innerHTML = `
@@ -1893,7 +1978,6 @@
                             ? u.unlockedPacks.map(p => `<span class="badge badge-green">${escapeHtml(p)} <button class="badge-revoke" title="Revoke ${escapeHtml(p)}" onclick="revokeUserPack('${u.id}', '${escapeHtml(p)}')">&times;</button></span>`).join('')
                             : `<span class="page-sub">${u.legacyMigratedAt ? 'No packs unlocked' : 'Legacy RevenueCat purchases will appear here once this user opens v1.1.'}</span>`}
                     </div>
-
                     <div class="grant-bar">
                         <select id="grantPackSelect" style="flex:1; min-width:200px;">
                             <option value="">Select a pack to grant...</option>
@@ -1901,50 +1985,292 @@
                         </select>
                         <button class="btn btn-primary btn-sm" onclick="grantUserPack('${u.id}')">+ Grant Pack</button>
                     </div>
-                </div>
-            `;
+                </div>`;
         }
 
         async function grantUserPack(uid) {
             if (!requireAdmin('grant a pack')) return;
             const packId = document.getElementById('grantPackSelect')?.value;
             if (!packId) return alert('Select a pack first.');
-            try {
-                await database.ref(`users/${uid}/unlockedPacks/${packId}`).set(true);
-                showToast(`Granted "${packId}"`);
-                await fetchRealUserData();
-            } catch (err) {
-                alert('Grant failed (check RTDB rules): ' + err.message);
-            }
+            try { await database.ref(`users/${uid}/unlockedPacks/${packId}`).set(true); showToast(`Granted "${packId}"`); await fetchRealUserData(); }
+            catch (err) { alert('Grant failed: ' + err.message); }
         }
 
         async function revokeUserPack(uid, packId) {
             if (!requireAdmin('revoke a pack')) return;
             if (!confirm(`Revoke "${packId}" from this user?`)) return;
-            try {
-                await database.ref(`users/${uid}/unlockedPacks/${packId}`).remove();
-                showToast(`Revoked "${packId}"`);
-                await fetchRealUserData();
-            } catch (err) {
-                alert('Revoke failed (check RTDB rules): ' + err.message);
-            }
+            try { await database.ref(`users/${uid}/unlockedPacks/${packId}`).remove(); showToast(`Revoked "${packId}"`); await fetchRealUserData(); }
+            catch (err) { alert('Revoke failed: ' + err.message); }
         }
 
         async function resetUserMigration(uid) {
             if (!requireAdmin('reset migration')) return;
             if (!confirm('Clear legacyMigratedAt so this user re-runs RevenueCat migration on next app launch?')) return;
-            try {
-                await database.ref(`users/${uid}/legacyMigratedAt`).remove();
-                showToast('Reset legacy migration flag');
-                await fetchRealUserData();
-            } catch (err) {
-                alert('Reset failed: ' + err.message);
+            try { await database.ref(`users/${uid}/legacyMigratedAt`).remove(); showToast('Reset legacy migration flag'); await fetchRealUserData(); }
+            catch (err) { alert('Reset failed: ' + err.message); }
+        }
+
+        function getVenueId() {
+            const val = (document.getElementById('venueIdInput')?.value || 'VENUE_01').trim() || 'VENUE_01';
+            const lbl = document.getElementById('mcAutoVenueLbl');
+            if (lbl) lbl.textContent = val;
+            return val;
+        }
+
+        function randomizeMcCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+            document.getElementById('mcRoomCode').value = code;
+        }
+
+        function toggleHostBuilder(force) {
+            const el = document.getElementById('mcHostBuilder');
+            const show = typeof force === 'boolean' ? force : el.style.display === 'none';
+            el.style.display = show ? 'block' : 'none';
+            if (show) {
+                populateHostPackDropdown();
+                if (!document.getElementById('mcRoomCode').value) randomizeMcCode();
+                getVenueId();
             }
         }
 
-        // =====================================================================
-        // TAB 3: LIVE ROOMS MONITOR & CLEANUP
-        // =====================================================================
+        function getTriviaOptionsHtml() {
+            return mergedPacks
+                .filter(p => p.category === 'trivia')
+                .sort((a, b) => a.title.localeCompare(b.title))
+                .map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} ${p.isOTA ? '(OTA)' : '(Local)'}</option>`)
+                .join('');
+        }
+
+        function populateHostPackDropdown() {
+            const optsHtml = getTriviaOptionsHtml();
+            ['mcPackSelect', 'editRoomPack'].forEach(id => {
+                const sel = document.getElementById(id);
+                if (!sel) return;
+                const prev = sel.value;
+                sel.innerHTML = optsHtml;
+                if (prev) sel.value = prev;
+            });
+            if (selectedRoomCode && rawRoomsMap[selectedRoomCode]) {
+                hydratedSettingsRoom = null;
+                hydrateRoomSettingsForm(selectedRoomCode, rawRoomsMap[selectedRoomCode]);
+            }
+        }
+
+        async function loadShuffledDeckForPack(packId, roundCount) {
+            const pack = mergedPacks.find(p => p.id === packId);
+            if (!pack) throw new Error('Trivia pack not found.');
+
+            let parsed = null;
+            if (pack.isOTA && pack.jsonUrl) {
+                const res = await fetch(pack.jsonUrl, { cache: 'no-store' });
+                if (res.ok) parsed = await res.json();
+            }
+            if (!parsed && pack.localJson) {
+                const res = await fetch(pack.localJson, { cache: 'no-store' });
+                if (res.ok) parsed = await res.json();
+            }
+            if (!parsed || !Array.isArray(parsed.Sheet1) || parsed.Sheet1.length === 0) {
+                throw new Error(`Could not load questions for "${pack.title}". Choose an OTA-published pack or check local pack JSON.`);
+            }
+
+            const questions = shuffleArray(parsed.Sheet1).slice(0, roundCount).map((q, idx) => ({
+                'Question ID': q['Question ID'] || `${pack.id.toUpperCase()}-${idx + 1}`,
+                'Question Text': q['Question Text'] || '',
+                'Option A': q['Option A'] || '',
+                'Option B': q['Option B'] || '',
+                'Option C': q['Option C'] || '',
+                'Option D': q['Option D'] || '',
+                'Correct Answer': q['Correct Answer'] || 'Option A',
+                ...(q.explanation ? { explanation: q.explanation } : {})
+            }));
+
+            return { pack, questions };
+        }
+
+        async function createHostedRoom() {
+            if (!requireAdmin('host a new game')) return;
+            const code = (document.getElementById('mcRoomCode').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+            if (code.length !== 4) return alert('Enter a 4-character Room Code.');
+
+            const packId = document.getElementById('mcPackSelect').value;
+            const btn = document.getElementById('mcCreateBtn');
+            btn.disabled = true; btn.textContent = 'Loading Deck...';
+
+            try {
+                const roundCount = parseInt(document.getElementById('mcRoundCount').value, 10) || 10;
+                const gameMode = document.getElementById('mcGameMode').value;
+                const timeLimit = parseInt(document.getElementById('mcTimeLimit').value, 10) || 30;
+                const autoSendTv = document.getElementById('mcAutoSendTv').checked;
+
+                const { pack, questions } = await loadShuffledDeckForPack(packId, roundCount);
+
+                const now = Date.now();
+                const roomPayload = {
+                    roomCode: code,
+                    roomType: 'live_tv',
+                    isLiveTvRoom: true,
+                    gameStatus: 'waiting',
+                    questionStage: 'standby',
+                    revealCurrentAnswer: false,
+                    hostId: 'mc_laptop_host',
+                    hostName: 'Live Host (MC)',
+                    currentPlayerId: null,
+                    currentQuestionIndex: 0,
+                    performingDare: false,
+                    currentDarePlayerId: null,
+                    currentDare: null,
+                    dareVotes: null,
+                    createdAt: now,
+                    lastUpdated: now,
+                    gameData: {
+                        packId: pack.id,
+                        packName: pack.title,
+                        packDisplayName: pack.title,
+                        roundCount,
+                        gameMode,
+                        timeLimit,
+                        questions
+                    },
+                    players: {}
+                };
+
+                await database.ref(`rooms/${code}`).set(roomPayload);
+                if (autoSendTv) {
+                    await database.ref(`venues/${getVenueId()}/activeRoomCode`).set(code);
+                }
+
+                queuedDaresByRoom[code] = await pickRandomDareText();
+                delete revealedAnswersByRoom[code];
+                hydratedSettingsRoom = null;
+                toggleHostBuilder(false);
+                randomizeMcCode();
+                openRoomControl(code);
+                showToast(`Room ${code} is LIVE in Lobby with ${questions.length} questions!`);
+            } catch (err) {
+                alert('Could not create room: ' + err.message);
+            } finally {
+                btn.disabled = false; btn.textContent = 'Create & Take Over TV';
+            }
+        }
+
+        function hydrateRoomSettingsForm(code, room) {
+            if (hydratedSettingsRoom === code) return;
+            const gd = room.gameData || {};
+            const packSel = document.getElementById('editRoomPack');
+            if (!packSel.options.length) packSel.innerHTML = getTriviaOptionsHtml();
+            if (gd.packId) packSel.value = gd.packId;
+
+            const qLen = Array.isArray(gd.questions) ? gd.questions.length : 10;
+            const savedRounds = gd.roundCount || ([5, 10, 15, 20].includes(qLen) ? qLen : (qLen > 20 ? 999 : 10));
+            document.getElementById('editRoomRounds').value = String(savedRounds);
+            document.getElementById('editRoomMode').value = gd.gameMode || 'TriviaDare';
+            document.getElementById('editRoomTimer').value = String(gd.timeLimit || 30);
+            hydratedSettingsRoom = code;
+        }
+
+        async function applyRoomSettings() {
+            if (!requireAdmin('modify room settings') || !selectedRoomCode) return;
+            const room = rawRoomsMap[selectedRoomCode];
+            if (!room) return;
+
+            const gd = room.gameData || {};
+            const nextPackId = document.getElementById('editRoomPack').value;
+            const nextRounds = parseInt(document.getElementById('editRoomRounds').value, 10) || 10;
+            const nextMode = document.getElementById('editRoomMode').value;
+            const nextTimer = parseInt(document.getElementById('editRoomTimer').value, 10) || 30;
+
+            const currentPackId = gd.packId || '';
+            const currentQCount = Array.isArray(gd.questions) ? gd.questions.length : 0;
+            const currentSavedRounds = gd.roundCount || ([5, 10, 15, 20].includes(currentQCount) ? currentQCount : (currentQCount > 20 ? 999 : 10));
+            const deckChanged = nextPackId !== currentPackId || nextRounds !== currentSavedRounds;
+
+            const btn = document.getElementById('applyRoomSettingsBtn');
+            btn.disabled = true; btn.textContent = 'Saving...';
+
+            try {
+                const updates = {
+                    'gameData/gameMode': nextMode,
+                    'gameData/timeLimit': nextTimer,
+                    'gameData/roundCount': nextRounds,
+                    lastUpdated: Date.now()
+                };
+
+                if (deckChanged) {
+                    const { pack, questions } = await loadShuffledDeckForPack(nextPackId, nextRounds);
+                    const curIdx = Number(room.currentQuestionIndex) || 0;
+                    const safeIdx = Math.min(curIdx, Math.max(0, questions.length - 1));
+                    updates['gameData/packId'] = pack.id;
+                    updates['gameData/packName'] = pack.title;
+                    updates['gameData/packDisplayName'] = pack.title;
+                    updates['gameData/questions'] = questions;
+                    updates['currentQuestionIndex'] = safeIdx;
+                    if ((room.gameStatus || 'waiting') === 'playing') {
+                        updates['questionStage'] = 'standby';
+                        updates['revealCurrentAnswer'] = false;
+                    }
+                    Object.keys(revealedAnswersByRoom).forEach(k => {
+                        if (k.startsWith(`${selectedRoomCode}:`)) delete revealedAnswersByRoom[k];
+                    });
+                }
+
+                await database.ref(`rooms/${selectedRoomCode}`).update(updates);
+                showToast(deckChanged
+                    ? `Updated deck & settings for ${selectedRoomCode}!`
+                    : `Updated mode/timer for ${selectedRoomCode}!`);
+            } catch (err) {
+                alert('Failed to update settings: ' + err.message);
+            } finally {
+                btn.disabled = false; btn.textContent = 'Apply Settings';
+            }
+        }
+
+        function subscribeVenueRemote() {
+            if (venueRemoteRef) venueRemoteRef.off();
+            const vid = getVenueId();
+            venueRemoteRef = database.ref(`venues/${vid}/activeRoomCode`);
+            venueRemoteRef.on('value', (snap) => {
+                currentVenueRoom = snap.val() || null;
+                const badge = document.getElementById('venueTvStatus');
+                if (currentVenueRoom) {
+                    badge.className = 'badge badge-green';
+                    badge.textContent = `TV Showing: ${currentVenueRoom}`;
+                } else {
+                    badge.className = 'badge badge-gold';
+                    badge.textContent = 'TV: Attract Mode';
+                }
+                renderRoomsTable();
+            }, () => {});
+        }
+
+        async function sendRoomToVenueTv(code) {
+            if (!requireAdmin('take over the Venue TV')) return;
+            if (!code) return;
+            const vid = getVenueId();
+            try {
+                await database.ref(`venues/${vid}/activeRoomCode`).set(code);
+                showToast(`Took over ${vid} TV with room ${code}!`);
+            } catch (err) { alert('Failed: ' + err.message); }
+        }
+
+        async function returnVenueToAttract() {
+            if (!requireAdmin('switch the Venue TV to Attract Mode')) return;
+            const vid = getVenueId();
+            try {
+                await database.ref(`venues/${vid}/activeRoomCode`).set(null);
+                showToast(`${vid} TV returned to Attract Mode`);
+            } catch (err) { alert('Failed: ' + err.message); }
+        }
+
+        async function reloadAllVenueTvs() {
+            if (!requireAdmin('reload all Venue TVs')) return;
+            try {
+                await database.ref('system/config/stageVersion').set(String(Date.now()));
+                showToast('Broadcasted remote reload signal to all Venue TVs');
+            } catch (err) { alert('Failed: ' + err.message); }
+        }
+
         function parseRoomTimestamp(r) {
             const raw = r.lastUpdated || r.updatedAt || r.createdAt || r.timestamp || 0;
             if (typeof raw === 'number') return raw;
@@ -1963,12 +2289,25 @@
             return `${Math.floor(hrs / 24)}d ago`;
         }
 
-        async function fetchLiveRooms() {
-            const tbody = document.getElementById('roomsTableBody');
-            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">Loading rooms...</td></tr>`;
-            try {
-                const snap = await database.ref('rooms').once('value');
+        function subscribeLiveRooms() {
+            if (roomsListenerRef) return;
+            roomsListenerRef = database.ref('rooms');
+            roomsListenerRef.on('value', (snap) => {
                 const data = snap.val() || {};
+                rawRoomsMap = data;
+
+                Object.keys(data).forEach(code => {
+                    const playersObj = data[code]?.players || {};
+                    if (!prevPlayerConn[code]) prevPlayerConn[code] = {};
+                    Object.entries(playersObj).forEach(([pid, p]) => {
+                        const isOnline = p?.isConnected !== false;
+                        if (prevPlayerConn[code][pid] === true && !isOnline) {
+                            showToast(`${p?.name || 'A player'} disconnected from room ${code}!`);
+                        }
+                        prevPlayerConn[code][pid] = isOnline;
+                    });
+                });
+
                 const cutoff = Date.now() - 24 * 60 * 60 * 1000;
 
                 liveRooms = Object.keys(data).map(code => {
@@ -1977,13 +2316,16 @@
                     const playerList = Object.values(playersObj);
                     const hostPlayer = playerList.find(p => p && p.isHost) || playerList[0];
                     const ts = parseRoomTimestamp(r);
+                    const qList = Array.isArray(r.gameData?.questions) ? r.gameData.questions : [];
+                    const qIdx = Number(r.currentQuestionIndex) || 0;
                     return {
                         code,
-                        status: r.gameState || r.status || 'lobby',
+                        status: r.gameStatus || r.gameState || r.status || 'waiting',
                         host: r.hostName || hostPlayer?.name || hostPlayer?.username || r.hostId || 'Unknown',
                         playerCount: playerList.length,
-                        pack: r.settings?.selectedPack || r.selectedPack || r.packId || 'Default',
-                        mode: r.settings?.gameMode || r.gameMode || '',
+                        pack: r.gameData?.packDisplayName || r.gameData?.packName || r.settings?.selectedPack || r.packId || 'Default',
+                        roundText: qList.length ? `Q${qIdx + 1}/${qList.length}` : '',
+                        performingDare: Boolean(r.performingDare),
                         ts,
                         isStale: !ts || ts < cutoff
                     };
@@ -2003,40 +2345,441 @@
                 cleanBtn.textContent = `Clean Stale (${staleCount})`;
 
                 renderRoomsTable();
-            } catch (err) {
-                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--red);">Could not load rooms (sign in as Admin or check RTDB rules).</td></tr>`;
-            }
+                if (selectedRoomCode && rawRoomsMap[selectedRoomCode]) renderRoomControlPanel(selectedRoomCode);
+                else if (selectedRoomCode) closeRoomControl();
+            }, () => {
+                document.getElementById('roomsTableBody').innerHTML =
+                    `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--red);">Sign in as Admin to host, monitor, and control live rooms.</td></tr>`;
+                roomsListenerRef = null;
+            });
         }
 
         function renderRoomsTable() {
             const tbody = document.getElementById('roomsTableBody');
             if (liveRooms.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:28px; color:var(--text-muted);">No rooms currently in Realtime Database.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:28px; color:var(--text-muted);">No rooms currently in Realtime Database. Click "+ Host New Game" above to start one.</td></tr>`;
                 return;
             }
-            tbody.innerHTML = liveRooms.map(r => `
-                <tr>
-                    <td class="mono" style="font-weight:700;">${escapeHtml(r.code)}</td>
-                    <td><span class="badge ${r.isStale ? 'badge-gold' : r.status === 'playing' ? 'badge-green' : 'badge-blue'}">${r.isStale ? 'stale' : escapeHtml(r.status)}</span></td>
-                    <td>${escapeHtml(r.host)}</td>
-                    <td>${r.playerCount}</td>
-                    <td>${escapeHtml(r.pack)}${r.mode ? ` <span class="page-sub">(${escapeHtml(r.mode)})</span>` : ''}</td>
-                    <td class="page-sub">${formatTimeAgo(r.ts)}</td>
-                    <td><button class="btn btn-danger btn-sm" onclick="deleteRoom('${escapeHtml(r.code)}')">Delete</button></td>
-                </tr>
-            `).join('');
+            tbody.innerHTML = liveRooms.map(r => {
+                const isOnTv = currentVenueRoom === r.code;
+                return `
+                    <tr class="${selectedRoomCode === r.code ? 'selected-row' : ''}">
+                        <td class="mono" style="font-weight:700;">
+                            ${escapeHtml(r.code)}
+                            ${isOnTv ? '<span class="badge badge-green" style="margin-left:6px;">ON TV</span>' : ''}
+                        </td>
+                        <td>
+                            <span class="badge ${r.isStale ? 'badge-gold' : r.status === 'playing' ? 'badge-green' : 'badge-blue'}">${r.isStale ? 'stale' : escapeHtml(r.status)}</span>
+                            ${r.performingDare ? '<span class="badge badge-red" style="margin-left:4px;">DARE</span>' : ''}
+                        </td>
+                        <td>${escapeHtml(r.host)}</td>
+                        <td>${r.playerCount}</td>
+                        <td>${escapeHtml(r.pack)} ${r.roundText ? `<span class="page-sub">(${escapeHtml(r.roundText)})</span>` : ''}</td>
+                        <td class="page-sub">${formatTimeAgo(r.ts)}</td>
+                        <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button class="btn btn-success btn-sm" onclick="sendRoomToVenueTv('${escapeHtml(r.code)}')">Take Over TV</button>
+                            <button class="btn btn-primary btn-sm" onclick="openRoomControl('${escapeHtml(r.code)}')">MC Desk</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteRoom('${escapeHtml(r.code)}')">Delete</button>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        async function openRoomControl(code) {
+            selectedRoomCode = code;
+            hydratedSettingsRoom = null;
+            if (!queuedDaresByRoom[code]) queuedDaresByRoom[code] = await pickRandomDareText();
+            renderRoomsTable();
+            renderRoomControlPanel(code);
+            document.getElementById('roomControlPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeRoomControl() {
+            selectedRoomCode = null;
+            hydratedSettingsRoom = null;
+            document.getElementById('roomControlPanel').style.display = 'none';
+            renderRoomsTable();
+        }
+
+        function isOptionCorrect(q, optKey, letter) {
+            const raw = String(q['Correct Answer'] || '').trim();
+            return raw === optKey || raw.toUpperCase() === letter || (raw && raw === q[optKey]);
+        }
+
+        function toggleHostAnswerReveal(code, qIdx) {
+            const key = `${code}:${qIdx}`;
+            revealedAnswersByRoom[key] = !revealedAnswersByRoom[key];
+            renderRoomControlPanel(code);
+        }
+
+        function renderRoomControlPanel(code) {
+            const room = rawRoomsMap[code];
+            if (!room) return;
+            document.getElementById('roomControlPanel').style.display = 'block';
+            document.getElementById('ctrlRoomCode').textContent = code;
+            hydrateRoomSettingsForm(code, room);
+
+            const status = room.gameStatus || room.status || room.gameState || 'waiting';
+            const isLobby = status === 'waiting';
+            const statusBadge = document.getElementById('ctrlRoomStatus');
+            statusBadge.textContent = status;
+            statusBadge.className = `badge ${status === 'playing' ? 'badge-green' : status === 'finished' ? 'badge-gold' : 'badge-blue'}`;
+
+            const qList = Array.isArray(room.gameData?.questions) ? room.gameData.questions : [];
+            const qIdx = Number(room.currentQuestionIndex) || 0;
+            const stageMode = room.questionStage || 'active';
+
+            document.getElementById('ctrlRoomRound').textContent = isLobby ? 'Lobby' : (qList.length ? `Round ${qIdx + 1} / ${qList.length}` : 'Playing');
+            document.getElementById('ctrlStageBadge').style.display = (!isLobby && !room.performingDare && stageMode === 'standby') ? 'inline-flex' : 'none';
+            document.getElementById('ctrlDareBadge').style.display = room.performingDare ? 'inline-flex' : 'none';
+
+            document.getElementById('ctrlStartBtn').style.display = isLobby ? 'inline-flex' : 'none';
+            document.getElementById('ctrlGameStepButtons').style.display = isLobby ? 'none' : 'inline-flex';
+            document.getElementById('mcDareControls').style.display = isLobby ? 'none' : 'flex';
+
+            const playersObj = room.players || {};
+            const players = Object.entries(playersObj)
+                .map(([id, p]) => ({
+                    id, name: p?.name || 'Player', score: Number(p?.score) || 0,
+                    ready: Boolean(p?.ready), isHost: Boolean(p?.isHost), isConnected: p?.isConnected !== false
+                }))
+                .sort((a, b) => (isLobby ? Number(b.ready) - Number(a.ready) : b.score - a.score));
+
+            const readyCount = players.filter(p => p.ready || p.isHost).length;
+            const spotlightPlayer = players.find(p => p.id === room.currentPlayerId) || players[0] || null;
+
+            const tele = document.getElementById('mcTeleprompter');
+            if (isLobby) {
+                const allReady = players.length > 0 && readyCount === players.length;
+                tele.innerHTML = `
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+                        <div>
+                            <div style="font-size:0.74rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">LIVE TV LOBBY — WAITING FOR PLAYERS</div>
+                            <div class="mc-q-text" style="margin-bottom:4px;">Room Code: <span class="mono" style="color:var(--gold); font-size:1.3rem;">${escapeHtml(code)}</span> &nbsp;&bull;&nbsp; ${readyCount} / ${players.length} Ready</div>
+                            <div class="page-sub">${allReady ? 'Everyone is locked in! Hit Start Game to bring up the questions and dare deck.' : 'Players join via Connect to TV Game on their phones and tap Ready. Questions & dares stay hidden until Start Game.'}</div>
+                        </div>
+                        <button class="btn btn-success" onclick="overrideStartGame()">&#9654; Start Game (${players.length} Players)</button>
+                    </div>
+                `;
+            } else if (room.performingDare) {
+                const votes = room.dareVotes || {};
+                const pass = Object.values(votes).filter(v => v === true).length;
+                const fail = Object.values(votes).filter(v => v === false).length;
+                const dareText = typeof room.currentDare === 'string' ? room.currentDare : (room.currentDare?.text || 'Dare Active');
+                const performer = players.find(p => p.id === (room.currentDarePlayerId || room.currentPlayerId));
+                tele.innerHTML = `
+                    <div style="font-size:0.74rem; font-weight:700; color:var(--red); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Active Dare On TV &bull; ${escapeHtml(performer?.name || 'Contestant')}</div>
+                    <div class="mc-q-text">${escapeHtml(dareText)}</div>
+                    <div class="page-sub">Live Crowd Votes — <strong style="color:var(--green);">PASS: ${pass}</strong> &nbsp;|&nbsp; <strong style="color:var(--red);">FAIL: ${fail}</strong></div>
+                `;
+            } else if (qList[qIdx]) {
+                const curQ = qList[qIdx];
+                const opts = [
+                    { k: 'Option A', l: 'A' }, { k: 'Option B', l: 'B' },
+                    { k: 'Option C', l: 'C' }, { k: 'Option D', l: 'D' }
+                ];
+                const answerRevealed = Boolean(revealedAnswersByRoom[`${code}:${qIdx}`]);
+                const correctOpt = opts.find(o => isOptionCorrect(curQ, o.k, o.l));
+                const answerLabel = correctOpt ? `${correctOpt.l}: ${curQ[correctOpt.k] || ''}` : (curQ['Correct Answer'] || 'Answer');
+                const stateHint = stageMode === 'standby'
+                    ? 'STANDBY — Click "▶ Start Question" to push live'
+                    : 'LIVE ON TV';
+
+                tele.innerHTML = `
+                    <div style="font-size:0.74rem; font-weight:700; color:${stageMode === 'standby' ? 'var(--gold)' : 'var(--green)'}; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">
+                        MC Teleprompter &bull; Q${qIdx + 1} of ${qList.length} &bull; Spotlight: ${escapeHtml(spotlightPlayer?.name || 'None')} &bull; ${stateHint}
+                    </div>
+                    <div class="mc-q-text">${escapeHtml(curQ['Question Text'] || '')}</div>
+                    <div class="mc-opts-grid">
+                        ${opts.map(({ k, l }) => `<div class="mc-opt"><strong>${l}:</strong> ${escapeHtml(curQ[k] || '—')}</div>`).join('')}
+                    </div>
+                    <div class="mc-answer-vault">
+                        <div style="font-size:0.86rem;">
+                            <span style="color:var(--text-muted); text-transform:uppercase; font-family:var(--font-display); font-size:0.74rem; letter-spacing:0.08em; margin-right:8px;">Answer Key:</span>
+                            ${answerRevealed
+                                ? `<strong style="color:var(--green);">${escapeHtml(answerLabel)}</strong>`
+                                : `<span style="color:var(--gold); letter-spacing:0.14em;">HIDDEN (Peek Protection)</span>`}
+                        </div>
+                        <button class="btn btn-amber btn-sm" onclick="toggleHostAnswerReveal('${escapeHtml(code)}', ${qIdx})">
+                            ${answerRevealed ? 'Hide Answer' : 'Reveal Answer'}
+                        </button>
+                    </div>
+                    ${(answerRevealed && curQ.explanation) ? `<div class="mc-dyk"><strong>Did You Know?</strong> ${escapeHtml(curQ.explanation)}</div>` : ''}
+                `;
+            } else {
+                tele.innerHTML = `<div class="page-sub">No questions loaded in this room.</div>`;
+            }
+
+            const queuedDare = queuedDaresByRoom[code] || FALLBACK_BAR_DARES[0];
+            document.getElementById('mcQueuedDarePreview').innerHTML =
+                `<span style="color:var(--gold); font-family:var(--font-display); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; margin-right:8px;">${escapeHtml(spotlightPlayer?.name || 'Next Player')}:</span>${escapeHtml(queuedDare)}`;
+
+            document.getElementById('ctrlPlayersList').innerHTML = players.length
+                ? players.map(p => {
+                    const isActive = room.currentPlayerId === p.id;
+                    const isReady = p.ready || p.isHost;
+                    return `
+                        <div class="player-score-row" style="${isActive ? 'border-color: var(--accent);' : ''} ${!p.isConnected ? 'opacity:0.65; border-color:rgba(255,46,147,0.45);' : ''}">
+                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <strong>${escapeHtml(p.name)}</strong>
+                                ${isLobby ? (isReady ? '<span class="badge badge-green">READY</span>' : '<span class="badge badge-gold">NOT READY</span>') : ''}
+                                ${p.isConnected ? '<span class="badge badge-green">ONLINE</span>' : '<span class="badge badge-red">OFFLINE</span>'}
+                                ${p.isHost ? '<span class="badge badge-gold">HOST</span>' : ''}
+                                ${isActive ? '<span class="badge badge-blue">ON SPOTLIGHT</span>' : ''}
+                            </div>
+                            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <span class="mono" style="font-size:0.95rem; font-weight:700; color:var(--gold); min-width:72px; text-align:right; margin-right:4px;">${p.score.toLocaleString()} pts</span>
+                                <button class="btn btn-secondary btn-sm" onclick="spotlightPlayer('${escapeHtml(code)}', '${escapeHtml(p.id)}')" title="Put on TV Spotlight">Spotlight</button>
+                                ${!isLobby ? `
+                                    <button class="btn btn-success btn-sm" onclick="overrideContestRight('${escapeHtml(code)}', '${escapeHtml(p.id)}', 250)" title="Override contested answer and award points">Override Right (+250)</button>
+                                    <button class="btn btn-danger btn-sm" onclick="issueDareToPlayer('${escapeHtml(code)}', '${escapeHtml(p.id)}')" title="Issue queued dare after miss or timeout">Issue Dare</button>
+                                ` : ''}
+                                <button class="btn btn-ghost btn-sm" onclick="overridePlayerScore('${escapeHtml(code)}', '${escapeHtml(p.id)}', -100)">-100</button>
+                                <button class="btn btn-success btn-sm" onclick="overridePlayerScore('${escapeHtml(code)}', '${escapeHtml(p.id)}', 100)">+100</button>
+                                <button class="btn btn-danger btn-sm" onclick="kickPlayer('${escapeHtml(code)}', '${escapeHtml(p.id)}')" title="Remove team/player">&times;</button>
+                            </div>
+                        </div>`;
+                }).join('')
+                : `<div class="page-sub">No contestants yet — add manual teams above or join via <strong>Connect to TV Game</strong> with code <strong>${escapeHtml(code)}</strong>.</div>`;
+        }
+
+        async function addManualTeam() {
+            if (!requireAdmin('add a team') || !selectedRoomCode) return;
+            const input = document.getElementById('mcNewTeamName');
+            const name = input.value.trim();
+            if (!name) return;
+            const pid = `plr_mc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+            await database.ref(`rooms/${selectedRoomCode}/players/${pid}`).set({
+                name, score: 0, ready: true, isHost: false, isConnected: true, rematchVote: false
+            });
+            await database.ref(`rooms/${selectedRoomCode}/lastUpdated`).set(Date.now());
+            input.value = '';
+            showToast(`Added "${name}" to ${selectedRoomCode}`);
+        }
+
+        async function spotlightPlayer(code, playerId) {
+            if (!requireAdmin('spotlight a player')) return;
+            await database.ref(`rooms/${code}`).update({ currentPlayerId: playerId, lastUpdated: Date.now() });
+        }
+
+        async function kickPlayer(code, playerId) {
+            if (!requireAdmin('remove a player')) return;
+            const name = rawRoomsMap[code]?.players?.[playerId]?.name || 'this player';
+            if (!confirm(`Remove "${name}" from room ${code}?`)) return;
+            await database.ref(`rooms/${code}/players/${playerId}`).remove();
+        }
+
+        async function overrideStartGame() {
+            if (!requireAdmin('start game') || !selectedRoomCode) return;
+            const room = rawRoomsMap[selectedRoomCode];
+            if (!room) return;
+            const playerIds = Object.keys(room.players || {});
+            if (!queuedDaresByRoom[selectedRoomCode]) queuedDaresByRoom[selectedRoomCode] = await pickRandomDareText();
+            await database.ref(`rooms/${selectedRoomCode}`).update({
+                gameStatus: 'playing',
+                questionStage: 'standby',
+                revealCurrentAnswer: false,
+                currentQuestionIndex: 0,
+                currentPlayerId: room.currentPlayerId || playerIds[0] || null,
+                performingDare: false,
+                lastUpdated: Date.now()
+            });
+            showToast(`Game started! Room ${selectedRoomCode} is in Q1 Standby.`);
+        }
+
+        async function overrideStartQuestion() {
+            if (!requireAdmin('start question') || !selectedRoomCode) return;
+            await database.ref(`rooms/${selectedRoomCode}`).update({
+                gameStatus: 'playing',
+                questionStage: 'active',
+                revealCurrentAnswer: false,
+                performingDare: false,
+                lastUpdated: Date.now()
+            });
+            showToast('Question is LIVE on TV!');
+        }
+
+        async function overrideRoomQuestion(delta) {
+            if (!requireAdmin('change question') || !selectedRoomCode) return;
+            const room = rawRoomsMap[selectedRoomCode];
+            if (!room) return;
+            const qList = Array.isArray(room.gameData?.questions) ? room.gameData.questions : [];
+            const nextIdx = Math.max(0, Math.min(Math.max(0, qList.length - 1), (Number(room.currentQuestionIndex) || 0) + delta));
+
+            const updates = {
+                gameStatus: 'playing',
+                questionStage: 'standby',
+                revealCurrentAnswer: false,
+                currentQuestionIndex: nextIdx,
+                performingDare: false,
+                lastUpdated: Date.now()
+            };
+
+            const playerIds = Object.keys(room.players || {});
+            if (delta > 0 && playerIds.length > 0) {
+                const curPos = playerIds.indexOf(room.currentPlayerId);
+                updates.currentPlayerId = playerIds[(curPos + 1) % playerIds.length];
+            }
+
+            queuedDaresByRoom[selectedRoomCode] = await pickRandomDareText();
+            await database.ref(`rooms/${selectedRoomCode}`).update(updates);
+            showToast(`Queued Q${nextIdx + 1} in Standby with a fresh dare preview.`);
+        }
+
+        async function loadDarePool() {
+            if (mcDarePool && mcDarePool.length > 0) return mcDarePool;
+            const poolPack = mergedPacks.find(p => p.id === 'triviadare_default_dares');
+            try {
+                if (poolPack?.isOTA && poolPack.jsonUrl) {
+                    const res = await fetch(poolPack.jsonUrl, { cache: 'no-store' });
+                    if (res.ok) { const arr = await res.json(); if (Array.isArray(arr) && arr.length) { mcDarePool = arr; return mcDarePool; } }
+                }
+                if (poolPack?.localJson) {
+                    const res = await fetch(poolPack.localJson, { cache: 'no-store' });
+                    if (res.ok) { const arr = await res.json(); if (Array.isArray(arr) && arr.length) { mcDarePool = arr; return mcDarePool; } }
+                }
+            } catch {}
+            mcDarePool = FALLBACK_BAR_DARES;
+            return mcDarePool;
+        }
+
+        async function pickRandomDareText() {
+            const pool = await loadDarePool();
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        async function rerollQueuedDare() {
+            if (!selectedRoomCode) return;
+            queuedDaresByRoom[selectedRoomCode] = await pickRandomDareText();
+            renderRoomControlPanel(selectedRoomCode);
+            showToast('Re-rolled queued dare');
+        }
+
+        async function issueQueuedDare() {
+            if (!requireAdmin('issue dare') || !selectedRoomCode) return;
+            const room = rawRoomsMap[selectedRoomCode];
+            if (!room) return;
+            const playerIds = Object.keys(room.players || {});
+            const targetId = room.currentPlayerId || playerIds[0] || null;
+            const dare = queuedDaresByRoom[selectedRoomCode] || (await pickRandomDareText());
+            await database.ref(`rooms/${selectedRoomCode}`).update({
+                gameStatus: 'playing',
+                performingDare: true,
+                currentDare: dare,
+                currentDarePlayerId: targetId,
+                dareVotes: null,
+                lastUpdated: Date.now()
+            });
+            showToast('Issued queued Dare to TV!');
+        }
+
+        async function issueDareToPlayer(code, playerId) {
+            if (!requireAdmin('issue dare') || !code) return;
+            const dare = queuedDaresByRoom[code] || (await pickRandomDareText());
+            await database.ref(`rooms/${code}`).update({
+                gameStatus: 'playing',
+                performingDare: true,
+                currentDare: dare,
+                currentDarePlayerId: playerId,
+                dareVotes: null,
+                lastUpdated: Date.now()
+            });
+            showToast('Issued dare to contestant!');
+        }
+
+        async function applyCustomDareOverride(issueNow) {
+            if (!requireAdmin('override dare') || !selectedRoomCode) return;
+            const input = document.getElementById('mcCustomDareInput');
+            const dare = input.value.trim();
+            if (!dare) return alert('Type a custom dare first.');
+            queuedDaresByRoom[selectedRoomCode] = dare;
+            input.value = '';
+            if (issueNow) {
+                const room = rawRoomsMap[selectedRoomCode];
+                const playerIds = Object.keys(room?.players || {});
+                await database.ref(`rooms/${selectedRoomCode}`).update({
+                    gameStatus: 'playing',
+                    performingDare: true,
+                    currentDare: dare,
+                    currentDarePlayerId: room?.currentPlayerId || playerIds[0] || null,
+                    dareVotes: null,
+                    lastUpdated: Date.now()
+                });
+                showToast('Set & issued custom Dare to TV!');
+            } else {
+                renderRoomControlPanel(selectedRoomCode);
+                showToast('Queued custom Dare override');
+            }
+        }
+
+        async function overrideContestRight(code, playerId, delta) {
+            if (!requireAdmin('override answer') || !code) return;
+            const cur = Number(rawRoomsMap[code]?.players?.[playerId]?.score) || 0;
+            await database.ref(`rooms/${code}`).update({
+                [`players/${playerId}/score`]: Math.max(0, cur + delta),
+                performingDare: false,
+                dareVotes: null,
+                lastUpdated: Date.now()
+            });
+            showToast(`Overrode answer right (+${delta} pts)`);
+        }
+
+        async function overrideClearDare() {
+            if (!requireAdmin('end dare') || !selectedRoomCode) return;
+            await database.ref(`rooms/${selectedRoomCode}`).update({ performingDare: false, questionStage: 'standby', lastUpdated: Date.now() });
+            showToast('Ended Dare — TV in Standby');
+        }
+
+        async function overrideClearDareVotes() {
+            if (!requireAdmin('clear dare votes') || !selectedRoomCode) return;
+            await database.ref(`rooms/${selectedRoomCode}/dareVotes`).remove();
+            showToast('Cleared dare votes');
+        }
+
+        async function overrideRematch() {
+            if (!requireAdmin('reset room') || !selectedRoomCode) return;
+            if (!confirm(`Reset scores to 0 and return room ${selectedRoomCode} to the Lobby?`)) return;
+            const room = rawRoomsMap[selectedRoomCode];
+            if (!room) return;
+            const updates = {
+                gameStatus: 'waiting',
+                questionStage: 'standby',
+                revealCurrentAnswer: false,
+                currentQuestionIndex: 0,
+                performingDare: false,
+                dareVotes: null,
+                lastUpdated: Date.now()
+            };
+            Object.keys(room.players || {}).forEach(pid => {
+                updates[`players/${pid}/score`] = 0;
+                updates[`players/${pid}/rematchVote`] = false;
+            });
+            Object.keys(revealedAnswersByRoom).forEach(k => {
+                if (k.startsWith(`${selectedRoomCode}:`)) delete revealedAnswersByRoom[k];
+            });
+            await database.ref(`rooms/${selectedRoomCode}`).update(updates);
+            showToast(`Room ${selectedRoomCode} reset to Lobby!`);
+        }
+
+        async function overrideEndMatch() {
+            if (!requireAdmin('end match') || !selectedRoomCode) return;
+            if (!confirm(`Finish match in room ${selectedRoomCode} and show the Champions Podium?`)) return;
+            await database.ref(`rooms/${selectedRoomCode}`).update({ gameStatus: 'finished', performingDare: false, lastUpdated: Date.now() });
+            showToast(`Champions Podium live in ${selectedRoomCode}!`);
+        }
+
+        async function overridePlayerScore(code, playerId, delta) {
+            if (!requireAdmin('adjust score')) return;
+            const cur = Number(rawRoomsMap[code]?.players?.[playerId]?.score) || 0;
+            await database.ref(`rooms/${code}/players/${playerId}/score`).set(Math.max(0, cur + delta));
+            await database.ref(`rooms/${code}/lastUpdated`).set(Date.now());
         }
 
         async function deleteRoom(code) {
             if (!requireAdmin('delete a room')) return;
             if (!confirm(`Delete room "${code}"?`)) return;
-            try {
-                await database.ref(`rooms/${code}`).remove();
-                showToast(`Deleted room ${code}`);
-                await fetchLiveRooms();
-            } catch (err) {
-                alert('Delete failed (check RTDB rules): ' + err.message);
-            }
+            try { await database.ref(`rooms/${code}`).remove(); showToast(`Deleted room ${code}`); }
+            catch (err) { alert('Delete failed: ' + err.message); }
         }
 
         async function cleanStaleRooms() {
@@ -2049,15 +2792,9 @@
                 stale.forEach(r => { updates[`rooms/${r.code}`] = null; });
                 await database.ref().update(updates);
                 showToast(`Cleaned ${stale.length} stale room(s)`);
-                await fetchLiveRooms();
-            } catch (err) {
-                alert('Cleanup failed (check RTDB rules): ' + err.message);
-            }
+            } catch (err) { alert('Cleanup failed: ' + err.message); }
         }
 
-        // =====================================================================
-        // TAB 4: RELEASES
-        // =====================================================================
         async function loadReleaseHistory() {
             try {
                 const snap = await database.ref('ota_releases').once('value');
@@ -2087,8 +2824,7 @@
                     <td class="page-sub">${new Date(r.pushedAt).toLocaleString()}</td>
                     <td>${escapeHtml(r.releaseNotes || '')}</td>
                     <td>${r.jsonUrl ? `<button class="btn btn-ghost btn-sm" onclick="rollbackRelease('${r.releaseId}')">Rollback</button>` : ''}</td>
-                </tr>
-            `).join('');
+                </tr>`).join('');
         }
 
         async function rollbackRelease(releaseId) {
@@ -2114,14 +2850,9 @@
                 });
                 showToast(`Rolled back ${target.packTitle} to v${target.packVersion}`);
                 loadReleaseHistory();
-            } catch (err) {
-                alert('Rollback failed: ' + err.message);
-            }
+            } catch (err) { alert('Rollback failed: ' + err.message); }
         }
 
-        // =====================================================================
-        // TAB 5: SYSTEM CONFIG & HOME BANNER
-        // =====================================================================
         async function loadSystemConfig() {
             try {
                 const snap = await database.ref('system/config').once('value');
@@ -2155,26 +2886,18 @@
                 }
             };
             try {
-                await database.ref('system/config').set(payload);
+                await database.ref('system/config').update(payload);
                 showToast(enabled ? 'Home Banner is now LIVE!' : 'System config saved');
                 loadSystemConfig();
-            } catch (err) {
-                alert('Save failed (check RTDB rules): ' + err.message);
-            }
+            } catch (err) { alert('Save failed: ' + err.message); }
         }
 
         async function clearHomeBanner() {
             if (!requireAdmin('disable banner')) return;
-            try {
-                await database.ref('system/config/banner/enabled').set(false);
-                showToast('Home Banner disabled');
-                loadSystemConfig();
-            } catch (err) {
-                alert('Failed: ' + err.message);
-            }
+            try { await database.ref('system/config/banner/enabled').set(false); showToast('Home Banner disabled'); loadSystemConfig(); }
+            catch (err) { alert('Failed: ' + err.message); }
         }
 
-        // Init
         refreshAllPacks();
     </script>
 </body>

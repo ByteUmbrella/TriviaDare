@@ -70,8 +70,9 @@ class AchievementTracker {
     }
   }
 
-  async syncNewAchievementToFirebase(achievementId) {
+    async syncNewAchievementToFirebase(achievementId) {
     if (!this.canTrackAchievements()) return;
+    if (!achievementId || typeof achievementId !== 'string' || /^\d+$/.test(achievementId)) return;
 
     try {
       if (this.firebaseContext.syncAchievementToFirebase) {
@@ -89,6 +90,7 @@ class AchievementTracker {
       console.error('[AchievementTracker] Failed to sync achievement to Firebase:', error);
     }
   }
+
 
   async loadStatsFromFirebase() {
     if (!this.canTrackAchievements()) return null;

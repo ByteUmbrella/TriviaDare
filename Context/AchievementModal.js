@@ -134,6 +134,11 @@ export const ACHIEVEMENTS_DATA = [
   { id: 'pack_explorer', title: 'Pack Explorer', description: 'Use 3 different trivia packs', icon: '🗺️', unlocked: false, unlockedDate: null, acknowledged: false, category: 'Exploration', rarity: 'uncommon', progressType: 'incremental', target: 3, statKey: 'usedPacks', show: true },
 ];
 
+const VALID_ACHIEVEMENT_IDS = new Set(ACHIEVEMENTS_DATA.map((a) => a.id));
+
+const isValidAchievementId = (id) =>
+  typeof id === 'string' && id.length > 0 && !/^\d+$/.test(id) && VALID_ACHIEVEMENT_IDS.has(id);
+
 const applyAckedSet = (list, ackedSet) => {
   if (!ackedSet || ackedSet.size === 0) return list;
   return list.map((item) => (ackedSet.has(item.id) ? { ...item, acknowledged: true } : item));
@@ -333,7 +338,20 @@ const loadFromFirebase = async (firebaseContext) => {
     const database = firebaseContext.database;
     if (!database) return null;
     const snap = await get(ref(database, `users/${firebaseContext.user.uid}/achievements`));
-    return snap.exists() ? snap.val() : null;
+    if (!snap.exists()) return null;
+
+    const raw = snap.val();
+    const cleaned = {};
+    if (raw && typeof raw === 'object') {
+      Object.entries(raw).forEach(([key, val]) => {
+        if (isValidAchievementId(key) && val && typeof val === 'object') {
+          cleaned[key] = {
+            unlockedDate: typeof val.unlockedDate === 'string' ? val.unlockedDate : new Date().toISOString(),
+          };
+        }
+      });
+    }
+    return cleaned;
   } catch (error) {
     console.error('Error loading from Firebase:', error);
     return null;
@@ -348,8 +366,18 @@ const saveToFirebase = async (achievements, firebaseContext) => {
     if (!database) return false;
 
     const payload = {};
-    achievements.forEach((a) => {
-      if (a.unlocked) payload[a.id] = { unlockedDate: a.unlockedDate || new Date().toISOString() };
+    const items = Array.isArray(achievements)
+      ? achievements
+      : achievements && typeof achievements === 'object'
+        ? Object.entries(achievements).map(([id, val]) => ({ id, ...(val || {}) }))
+        : [];
+
+    items.forEach((a) => {
+      if (a && a.unlocked && isValidAchievementId(a.id)) {
+        payload[a.id] = {
+          unlockedDate: typeof a.unlockedDate === 'string' ? a.unlockedDate : new Date().toISOString(),
+        };
+      }
     });
 
     await set(ref(database, `users/${firebaseContext.user.uid}/achievements`), payload);
@@ -388,9 +416,22 @@ export const loadAchievements = async (firebaseContext = null) => {
     const saved = await AsyncStorage.getItem('achievements');
     if (saved) {
       const parsed = JSON.parse(saved);
+      const parsedList = Array.isArray(parsed)
+        ? parsed
+        : parsed && typeof parsed === 'object'
+          ? Object.entries(parsed).map(([id, val]) => ({ id, ...(val || {}) }))
+          : [];
+
+      const byId = new Map();
+      parsedList.forEach((entry) => {
+        if (entry && isValidAchievementId(entry.id)) {
+          byId.set(entry.id, entry);
+        }
+      });
+
       localAchievements = ACHIEVEMENTS_DATA.map((def) => {
-        const found = parsed.find((a) => a.id === def.id);
-        const item = found ? { ...def, ...found } : def;
+        const found = byId.get(def.id);
+        const item = found ? { ...def, ...found, id: def.id } : def;
         return ackedSet.has(item.id) ? { ...item, acknowledged: true } : item;
       });
     } else {
@@ -404,6 +445,7 @@ export const loadAchievements = async (firebaseContext = null) => {
       return merged;
     }
 
+    await AsyncStorage.setItem('achievements', JSON.stringify(localAchievements));
     return localAchievements;
   } catch (error) {
     console.error('Error loading achievements:', error);
@@ -414,8 +456,11 @@ export const loadAchievements = async (firebaseContext = null) => {
 export const saveAchievements = async (achievements, firebaseContext = null) => {
   if (!isSignedInAccount(firebaseContext)) return false;
   try {
-    await AsyncStorage.setItem('achievements', JSON.stringify(achievements));
-    await saveToFirebase(achievements, firebaseContext);
+    const sanitized = Array.isArray(achievements)
+      ? achievements.filter((a) => a && isValidAchievementId(a.id))
+      : ACHIEVEMENTS_DATA;
+    await AsyncStorage.setItem('achievements', JSON.stringify(sanitized));
+    await saveToFirebase(sanitized, firebaseContext);
     return true;
   } catch (error) {
     console.error('Error saving achievements:', error);
@@ -424,7 +469,7 @@ export const saveAchievements = async (achievements, firebaseContext = null) => 
 };
 
 export const unlockAchievementHelper = async (achievementId, firebaseContext = null) => {
-  if (!isSignedInAccount(firebaseContext)) return null;
+  if (!isSignedInAccount(firebaseContext) || !isValidAchievementId(achievementId)) return null;
   try {
     const current = await loadAchievements(firebaseContext);
     const existing = current.find((a) => a.id === achievementId);
@@ -445,7 +490,7 @@ export const unlockAchievementHelper = async (achievementId, firebaseContext = n
 };
 
 export const acknowledgeAchievement = async (achievementId, firebaseContext = null) => {
-  if (!isSignedInAccount(firebaseContext)) return null;
+  if (!isSignedInAccount(firebaseContext) || !isValidAchievementId(achievementId)) return null;
   try {
     await saveAckedId(achievementId);
     const current = await loadAchievements(firebaseContext);
@@ -473,7 +518,7 @@ export const getUnacknowledgedCountByCategory = (achievements) => {
 };
 
 export const toggleAchievementVisibility = async (achievementId, show, firebaseContext = null) => {
-  if (!isSignedInAccount(firebaseContext)) return null;
+  if (!isSignedInAccount(firebaseContext) || !isValidAchievementId(achievementId)) return null;
   const current = await loadAchievements(firebaseContext);
   const updated = current.map((a) => (a.id === achievementId ? { ...a, show } : a));
   return (await saveAchievements(updated, firebaseContext)) ? updated : null;

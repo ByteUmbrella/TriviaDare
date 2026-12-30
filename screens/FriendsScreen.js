@@ -393,7 +393,7 @@ const AuthModal = ({ visible, onClose, mode, onSwitchMode }) => {
         return;
       }
     } else if (!usernameOrEmail.trim() || !password) {
-      setFormError('Enter your username or email and password.');
+      setFormError('Enter your username or email address and password.');
       return;
     }
 
@@ -410,7 +410,7 @@ const AuthModal = ({ visible, onClose, mode, onSwitchMode }) => {
       Alert.alert(
         mode === 'signup' ? 'Account Created' : 'Welcome Back',
         mode === 'signup'
-          ? 'Your TriviaDARE profile is ready and achievements are now enabled.'
+          ? 'Your TriviaDARE profile is ready. You can sign in anytime with your username or email.'
           : 'Signed in successfully.'
       );
     } else {
@@ -420,7 +420,7 @@ const AuthModal = ({ visible, onClose, mode, onSwitchMode }) => {
 
   const handleReset = async () => {
     if (!usernameOrEmail.trim()) {
-      setFormError('Enter your username or email first.');
+      setFormError('Enter your username or email address first.');
       return;
     }
     setFormError('');

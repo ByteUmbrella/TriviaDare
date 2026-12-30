@@ -28,6 +28,7 @@ import { useFirebase } from '../../Context/multiplayer/FirebaseContext';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 const LAST_ROOM_STORAGE_KEY = '@triviadare_last_room_code_v1';
+const LAST_TV_ROOM_STORAGE_KEY = '@triviadare_last_tv_room_code_v1';
 
 const ARCADE = {
   bgDeep: '#12082E',
@@ -196,7 +197,7 @@ const SpectacularErrorModal = ({ visible, errorType, errorMessage, onRetry, onCa
           subtitle: 'Signal dropped or room code not found.',
           icon: 'signal-off',
           color: ARCADE.gold,
-          suggestions: ['Double-check the 4-letter room code', 'Verify network connectivity', 'Ask the host if the lobby is still open'],
+          suggestions: ['Double-check the 4-letter room code', 'Verify TV vs. remote join mode', 'Ask the host if the lobby is still open'],
         };
       case 'server':
         return {
@@ -358,6 +359,7 @@ const ConnectionScreen = ({ navigation }) => {
   const hasShownModalRef = useRef(false);
   const hostPlayerNameInputRef = useRef(null);
   const joinRoomCodeInputRef = useRef(null);
+  const tvRoomCodeInputRef = useRef(null);
 
   const [errorState, setErrorState] = useState(null);
   const [errorType, setErrorType] = useState(null);
@@ -371,8 +373,15 @@ const ConnectionScreen = ({ navigation }) => {
   const [roomCode, setRoomCode] = useState('');
   const [quickCode, setQuickCode] = useState('');
   const [lastRoomCode, setLastRoomCode] = useState('');
+
+  const [tvPlayerName, setTvPlayerName] = useState('');
+  const [tvRoomCode, setTvRoomCode] = useState('');
+  const [lastTvRoomCode, setLastTvRoomCode] = useState('');
+  const [tvConnectModalVisible, setTvConnectModalVisible] = useState(false);
+
   const [isCreatingGame, setIsCreatingGame] = useState(false);
   const [isJoiningGame, setIsJoiningGame] = useState(false);
+  const [loadingLabel, setLoadingLabel] = useState('Joining Room...');
 
   const [showGameInfoModal, setShowGameInfoModal] = useState(false);
   const [gameCreationInfo, setGameCreationInfo] = useState({ name: '', roomCode: '', hostName: '' });
@@ -382,7 +391,7 @@ const ConnectionScreen = ({ navigation }) => {
 
   const [isWarmingUp, setIsWarmingUp] = useState(true);
   const [authPreloadComplete, setAuthPreloadComplete] = useState(false);
-  const [buttonStates, setButtonStates] = useState({ host: 'ready', join: 'ready' });
+  const [buttonStates, setButtonStates] = useState({ host: 'ready', join: 'ready', tv: 'ready' });
 
   const spotlightRotate = useRef(new Animated.Value(0)).current;
   const titlePulse = useRef(new Animated.Value(1)).current;
@@ -406,18 +415,28 @@ const ConnectionScreen = ({ navigation }) => {
   }, []);
 
   useEffect(() => {
-    AsyncStorage.getItem(LAST_ROOM_STORAGE_KEY)
-      .then((saved) => {
-        if (saved && isMountedRef.current) setLastRoomCode(saved.toUpperCase());
+    Promise.all([
+      AsyncStorage.getItem(LAST_ROOM_STORAGE_KEY),
+      AsyncStorage.getItem(LAST_TV_ROOM_STORAGE_KEY),
+    ])
+      .then(([savedRemote, savedTv]) => {
+        if (!isMountedRef.current) return;
+        if (savedRemote) setLastRoomCode(savedRemote.toUpperCase());
+        if (savedTv) setLastTvRoomCode(savedTv.toUpperCase());
       })
       .catch(() => {});
   }, []);
 
-  const persistLastRoom = useCallback((code) => {
+  const persistLastRoom = useCallback((code, isTv = false) => {
     const clean = (code || '').trim().toUpperCase();
     if (clean.length === 4) {
-      setLastRoomCode(clean);
-      AsyncStorage.setItem(LAST_ROOM_STORAGE_KEY, clean).catch(() => {});
+      if (isTv) {
+        setLastTvRoomCode(clean);
+        AsyncStorage.setItem(LAST_TV_ROOM_STORAGE_KEY, clean).catch(() => {});
+      } else {
+        setLastRoomCode(clean);
+        AsyncStorage.setItem(LAST_ROOM_STORAGE_KEY, clean).catch(() => {});
+      }
     }
   }, []);
 
@@ -470,9 +489,18 @@ const ConnectionScreen = ({ navigation }) => {
     const msg = error instanceof Error ? error.message : String(error || 'Unknown error occurred');
     let detectedType = type;
     if (msg.toLowerCase().includes('auth')) detectedType = 'authentication';
-    else if (msg.toLowerCase().includes('network') || msg.toLowerCase().includes('not found')) detectedType = 'network';
-    else if (msg.toLowerCase().includes('server')) detectedType = 'server';
-    else if (msg.toLowerCase().includes('room')) detectedType = 'room_creation';
+    else if (
+      msg.toLowerCase().includes('network') ||
+      msg.toLowerCase().includes('not found') ||
+      msg.toLowerCase().includes('live tv stage') ||
+      msg.toLowerCase().includes('remote multiplayer')
+    ) {
+      detectedType = 'network';
+    } else if (msg.toLowerCase().includes('server')) {
+      detectedType = 'server';
+    } else if (msg.toLowerCase().includes('room')) {
+      detectedType = 'room_creation';
+    }
 
     setErrorType(detectedType);
     setErrorState(msg);
@@ -571,6 +599,20 @@ const ConnectionScreen = ({ navigation }) => {
     ensureFirebaseReady();
   };
 
+  const handleTVConnection = (prefillCode = '') => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+    setButtonStates((prev) => ({ ...prev, tv: 'pressed' }));
+    setTvPlayerName(defaultDisplayName);
+    setTvRoomCode(prefillCode || lastTvRoomCode || '');
+
+    scheduleTimer(() => {
+      setTvConnectModalVisible(true);
+      setButtonStates((prev) => ({ ...prev, tv: 'ready' }));
+    }, 100);
+
+    ensureFirebaseReady();
+  };
+
   const executeJoinRoom = async (targetCode, playerNameToUse) => {
     const cleanedRoomCode = targetCode.trim().toUpperCase();
     if (cleanedRoomCode.length !== 4) {
@@ -585,6 +627,7 @@ const ConnectionScreen = ({ navigation }) => {
     }
 
     setJoinGameModalVisible(false);
+    setLoadingLabel('Joining Room...');
     setIsJoiningGame(true);
     Keyboard.dismiss();
 
@@ -593,18 +636,61 @@ const ConnectionScreen = ({ navigation }) => {
       if (!ready) throw new Error('Unable to connect to game servers');
 
       await firebase.joinRoom(cleanedRoomCode, trimmedPlayerName);
-      persistLastRoom(cleanedRoomCode);
+      persistLastRoom(cleanedRoomCode, false);
       setIsJoiningGame(false);
       setQuickCode('');
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       navigation.navigate('LobbyScreen', {
         isHost: false,
+        isLiveTv: false,
         roomCode: cleanedRoomCode,
         playerName: trimmedPlayerName,
       });
     } catch (error) {
       setIsJoiningGame(false);
       handleError(error, 'network', 'joinRoom');
+    }
+  };
+
+  const executeJoinLiveTvRoom = async (targetCode, playerNameToUse) => {
+    const cleanedRoomCode = targetCode.trim().toUpperCase();
+    if (cleanedRoomCode.length !== 4) {
+      Alert.alert('Invalid Code', 'Please enter the 4-character TV room code.');
+      return;
+    }
+
+    const trimmedPlayerName = playerNameToUse.trim();
+    if (!trimmedPlayerName) {
+      Alert.alert('Invalid Name', 'Please enter your name.');
+      return;
+    }
+
+    setTvConnectModalVisible(false);
+    setLoadingLabel('Connecting to Live TV Stage...');
+    setIsJoiningGame(true);
+    Keyboard.dismiss();
+
+    try {
+      const ready = await ensureFirebaseReady();
+      if (!ready) throw new Error('Unable to connect to game servers');
+
+      if (typeof firebase?.joinLiveTvRoom !== 'function') {
+        throw new Error('Live TV room connection is not available.');
+      }
+
+      await firebase.joinLiveTvRoom(cleanedRoomCode, trimmedPlayerName);
+      persistLastRoom(cleanedRoomCode, true);
+      setIsJoiningGame(false);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      navigation.navigate('LobbyScreen', {
+        isHost: false,
+        isLiveTv: true,
+        roomCode: cleanedRoomCode,
+        playerName: trimmedPlayerName,
+      });
+    } catch (error) {
+      setIsJoiningGame(false);
+      handleError(error, 'network', 'joinLiveTvRoom');
     }
   };
 
@@ -642,7 +728,7 @@ const ConnectionScreen = ({ navigation }) => {
         rounds: 5,
       });
 
-      persistLastRoom(realRoomCode);
+      persistLastRoom(realRoomCode, false);
       setIsCreatingGame(false);
       setMode(null);
       setGameCreationInfo({
@@ -671,6 +757,10 @@ const ConnectionScreen = ({ navigation }) => {
     executeJoinRoom(roomCode, joinPlayerName);
   };
 
+  const handleTvConnectSubmit = () => {
+    executeJoinLiveTvRoom(tvRoomCode, tvPlayerName);
+  };
+
   const handleRetry = async () => {
     setShowErrorModal(false);
     setErrorState(null);
@@ -682,8 +772,10 @@ const ConnectionScreen = ({ navigation }) => {
 
     if (lastAttemptedAction === 'createRoom') handleCreateRoomSubmit();
     else if (lastAttemptedAction === 'joinRoom') setJoinGameModalVisible(true);
+    else if (lastAttemptedAction === 'joinLiveTvRoom') setTvConnectModalVisible(true);
     else if (lastAttemptedAction === 'host') handleHostGamePress();
     else if (lastAttemptedAction === 'join') handleJoinGamePress();
+    else if (lastAttemptedAction === 'tv') handleTVConnection();
   };
 
   const handleErrorCancel = () => {
@@ -698,13 +790,13 @@ const ConnectionScreen = ({ navigation }) => {
     setServerStatusModalVisible(true);
   };
 
-  // Safe hardware back handler cleanup across iOS & Android React Navigation builds
   useFocusEffect(
     useCallback(() => {
       if (Platform.OS !== 'android') return undefined;
 
       const onBackPress = () => {
         if (showErrorModal) { setShowErrorModal(false); return true; }
+        if (tvConnectModalVisible) { setTvConnectModalVisible(false); return true; }
         if (joinGameModalVisible) { setJoinGameModalVisible(false); return true; }
         if (hostSetupModalVisible) { setHostSetupModalVisible(false); return true; }
         if (serverStatusModalVisible) { setServerStatusModalVisible(false); return true; }
@@ -720,7 +812,14 @@ const ConnectionScreen = ({ navigation }) => {
           BackHandler.removeEventListener('hardwareBackPress', onBackPress);
         }
       };
-    }, [showErrorModal, joinGameModalVisible, hostSetupModalVisible, serverStatusModalVisible, showGameInfoModal])
+    }, [
+      showErrorModal,
+      tvConnectModalVisible,
+      joinGameModalVisible,
+      hostSetupModalVisible,
+      serverStatusModalVisible,
+      showGameInfoModal,
+    ])
   );
 
   useEffect(() => {
@@ -733,12 +832,6 @@ const ConnectionScreen = ({ navigation }) => {
       if (typeof unsubscribe === 'function') unsubscribe();
     };
   }, [navigation]);
-
-  const handleTVConnection = () => {
-    Alert.alert('Coming Soon', 'Connection to TV devices will be available in a future update.', [
-      { text: 'OK' },
-    ]);
-  };
 
   const spotlightInterpolation = spotlightRotate.interpolate({
     inputRange: [0, 1],
@@ -835,7 +928,7 @@ const ConnectionScreen = ({ navigation }) => {
               <MaterialCommunityIcons name="access-point" size={responsiveSize(26)} color={ARCADE.gold} />
             ),
             'Host a Game',
-            'Create a live room & invite up to 4 players.',
+            'Create a remote room (no dares) & invite friends.',
             ARCADE.gold,
             handleHostGamePress
           )}
@@ -848,14 +941,14 @@ const ConnectionScreen = ({ navigation }) => {
               <MaterialCommunityIcons name="account-multiple-plus" size={responsiveSize(26)} color={ARCADE.cyan} />
             ),
             'Join a Game',
-            'Enter a 4-letter room code to jump in.',
+            'Enter a 4-letter code for remote friend rooms.',
             ARCADE.cyan,
             () => handleJoinGamePress('')
           )}
 
           <View style={styles.quickJoinBox}>
             <View style={styles.quickJoinTopRow}>
-              <Text style={styles.quickJoinLabel}>QUICK ROOM CODE</Text>
+              <Text style={styles.quickJoinLabel}>QUICK REMOTE CODE</Text>
               {lastRoomCode.length === 4 && (
                 <TouchableOpacity
                   style={styles.lastRoomChip}
@@ -910,9 +1003,11 @@ const ConnectionScreen = ({ navigation }) => {
             'tv',
             <Ionicons name="tv" size={responsiveSize(25)} color={ARCADE.magenta} />,
             'Connect to TV Game',
-            'Apple TV & Roku support coming soon.',
+            lastTvRoomCode
+              ? `Join venue stage with dares • Last: ${lastTvRoomCode}`
+              : 'Join an in-person Live TV Stage room with dares.',
             ARCADE.magenta,
-            handleTVConnection
+            () => handleTVConnection(lastTvRoomCode)
           )}
         </View>
 
@@ -929,7 +1024,7 @@ const ConnectionScreen = ({ navigation }) => {
             ))}
           </View>
           <Text style={styles.stageFooterNote}>
-            Host sets pack, rounds & timer in Lobby • TriviaONLY default
+            Remote games: TriviaONLY • Live TV Stage: local-style Trivia + Dares
           </Text>
         </View>
       </View>
@@ -1063,7 +1158,7 @@ const ConnectionScreen = ({ navigation }) => {
                   <Text style={[styles.gameInfoLabel, { marginTop: 14 }]}>Room Code</Text>
                   <Text style={styles.spectacularRoomCode}>{gameCreationInfo.roomCode}</Text>
                   <Text style={styles.gameInfoInstructions}>
-                    Share this code with players to join your lobby.
+                    Share this code with friends for remote TriviaONLY play.
                   </Text>
                 </View>
                 <TouchableOpacity
@@ -1075,6 +1170,7 @@ const ConnectionScreen = ({ navigation }) => {
                     scheduleTimer(() => {
                       navigation.navigate('LobbyScreen', {
                         isHost: true,
+                        isLiveTv: false,
                         roomCode: targetCode,
                         playerName: targetHostName,
                       });
@@ -1190,6 +1286,62 @@ const ConnectionScreen = ({ navigation }) => {
         <Modal
           animationType="fade"
           transparent
+          visible={tvConnectModalVisible}
+          onRequestClose={() => setTvConnectModalVisible(false)}
+        >
+          <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+            <View style={styles.spectacularModalOverlay}>
+              <View style={styles.spectacularGameInfoModal}>
+                <Text style={styles.spectacularModalTitle}>Connect to TV Game</Text>
+                <View style={styles.spectacularModalContent}>
+                  <Text style={styles.gameInfoLabel}>Your Name</Text>
+                  <TextInput
+                    style={styles.spectacularInput}
+                    value={tvPlayerName}
+                    onChangeText={setTvPlayerName}
+                    placeholder="Your Name"
+                    placeholderTextColor="rgba(255,255,255,0.45)"
+                    maxLength={20}
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onSubmitEditing={() => tvRoomCodeInputRef.current?.focus()}
+                  />
+                  <Text style={styles.gameInfoLabel}>TV Room Code</Text>
+                  <TextInput
+                    ref={tvRoomCodeInputRef}
+                    style={styles.spectacularRoomCodeInput}
+                    value={tvRoomCode}
+                    onChangeText={(text) => {
+                      if (/^[A-Za-z0-9]*$/.test(text) && text.length <= 4) {
+                        setTvRoomCode(text.toUpperCase());
+                      }
+                    }}
+                    placeholder="MPV4"
+                    placeholderTextColor="rgba(255,255,255,0.45)"
+                    autoCapitalize="characters"
+                    maxLength={4}
+                    returnKeyType="done"
+                    textAlign="center"
+                    onSubmitEditing={handleTvConnectSubmit}
+                  />
+                  <Text style={styles.gameInfoInstructions}>
+                    In-person stage mode: includes Trivia, Dares &amp; crowd voting.
+                  </Text>
+                </View>
+                {renderModalButtons(
+                  () => setTvConnectModalVisible(false),
+                  handleTvConnectSubmit,
+                  'Connect',
+                  !tvPlayerName.trim() || tvRoomCode.length !== 4
+                )}
+              </View>
+            </View>
+          </TouchableWithoutFeedback>
+        </Modal>
+
+        <Modal
+          animationType="fade"
+          transparent
           visible={serverStatusModalVisible}
           onRequestClose={() => setServerStatusModalVisible(false)}
         >
@@ -1235,7 +1387,7 @@ const ConnectionScreen = ({ navigation }) => {
             <View style={styles.spectacularLoadingContainer}>
               <ActivityIndicator size="large" color={ARCADE.gold} />
               <Text style={styles.spectacularLoadingText}>
-                {isCreatingGame ? 'Creating Your Game...' : 'Joining Room...'}
+                {isCreatingGame ? 'Creating Your Game...' : loadingLabel}
               </Text>
             </View>
           </View>

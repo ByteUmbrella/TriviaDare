@@ -4,6 +4,14 @@ import { Alert, Platform, ToastAndroid, BackHandler } from 'react-native';
 import { useFirebase } from './FirebaseContext';
 import { useGame } from '../GameContext';
 
+const isLiveTvRoomData = (gameState, firebase) =>
+  Boolean(
+    firebase?.isLiveTvRoom ||
+      gameState?.roomType === 'live_tv' ||
+      gameState?.isLiveTvRoom === true ||
+      gameState?.hostId === 'mc_laptop_host'
+  );
+
 const MultiplayerGameFlow = () => {
   const navigation = useNavigation();
   const firebase = useFirebase();
@@ -26,16 +34,20 @@ const MultiplayerGameFlow = () => {
   const gameState = firebase?.gameState;
   const currentQuestionIndex = gameContext?.currentQuestionIndex || 0;
 
+  const isLiveTvRoom = isLiveTvRoomData(gameState, firebase);
+
   const isHost = Boolean(
-    gameState?.hostId && myPlayerId
-      ? gameState.hostId === myPlayerId
-      : firebase?.isHost
+    !isLiveTvRoom &&
+      (gameState?.hostId && myPlayerId
+        ? gameState.hostId === myPlayerId
+        : firebase?.isHost)
   );
 
   const playersRef = useRef(players);
   const gameStateRef = useRef(gameState);
   const firebaseRef = useRef(firebase);
   const myPlayerIdRef = useRef(myPlayerId);
+  const isLiveTvRoomRef = useRef(isLiveTvRoom);
 
   useEffect(() => {
     playersRef.current = players;
@@ -52,6 +64,10 @@ const MultiplayerGameFlow = () => {
   useEffect(() => {
     myPlayerIdRef.current = myPlayerId;
   }, [myPlayerId]);
+
+  useEffect(() => {
+    isLiveTvRoomRef.current = isLiveTvRoom;
+  }, [isLiveTvRoom]);
 
   const resetFlowState = useCallback(() => {
     if (gameEndTimerRef.current) {
@@ -154,7 +170,7 @@ const MultiplayerGameFlow = () => {
   }, []);
 
   const handleTurnTransition = useCallback(async (nextPlayerId) => {
-    if (!isHost || !firebaseRef.current?.updateGameState || !nextPlayerId) return;
+    if (!isHost || isLiveTvRoomRef.current || !firebaseRef.current?.updateGameState || !nextPlayerId) return;
     if (turnTransitionInProgressRef.current) return;
 
     turnTransitionInProgressRef.current = true;
@@ -173,7 +189,7 @@ const MultiplayerGameFlow = () => {
   const advanceToNextPlayer = useCallback(() => {
     const currentState = gameStateRef.current;
     const activePlayerId = myPlayerIdRef.current;
-    if (!firebaseRef.current?.updateGameState || !currentState) return;
+    if (!firebaseRef.current?.updateGameState || !currentState || isLiveTvRoomRef.current) return;
 
     const isCurrentPlayer = Boolean(activePlayerId && activePlayerId === currentState.currentPlayerId);
     if (!isHost && !isCurrentPlayer) return;
@@ -194,7 +210,7 @@ const MultiplayerGameFlow = () => {
   const advanceToNextQuestion = useCallback(() => {
     const currentState = gameStateRef.current;
     const activePlayerId = myPlayerIdRef.current;
-    if (!firebaseRef.current?.updateGameState || !currentState) return;
+    if (!firebaseRef.current?.updateGameState || !currentState || isLiveTvRoomRef.current) return;
 
     const isCurrentPlayer = Boolean(activePlayerId && activePlayerId === currentState.currentPlayerId);
     if (!isHost && !isCurrentPlayer) return;
@@ -232,7 +248,7 @@ const MultiplayerGameFlow = () => {
 
   const handlePlayerAnswer = useCallback(() => {
     const currentState = gameStateRef.current;
-    if (!currentState) return;
+    if (!currentState || isLiveTvRoomRef.current) return;
 
     const playerIds = Object.keys(playersRef.current || {});
     const currentPlayerIndex = playerIds.indexOf(currentState.currentPlayerId);
@@ -258,6 +274,7 @@ const MultiplayerGameFlow = () => {
     try {
       const latestPlayers = playersRef.current || {};
       const latestState = gameStateRef.current || {};
+      const liveTv = isLiveTvRoomRef.current;
 
       const playerData = Object.entries(latestPlayers).map(([id, player]) => ({
         player: player.name,
@@ -297,12 +314,14 @@ const MultiplayerGameFlow = () => {
             packName,
             selectedPack: packName,
             isMultiplayer: true,
+            isLiveTv: liveTv,
             timestamp: Date.now(),
-            gameMode: latestState?.gameData?.gameMode || 'TriviaDare',
+            gameMode: latestState?.gameData?.gameMode || (liveTv ? 'TriviaDARE' : 'TriviaONLY'),
             trackingData: {
-              gameMode: latestState?.gameData?.gameMode || 'TriviaDare',
+              gameMode: latestState?.gameData?.gameMode || (liveTv ? 'TriviaDARE' : 'TriviaONLY'),
               packName,
               isMultiplayer: true,
+              isLiveTv: liveTv,
               playersCount: playerData.length,
               questionsCompleted: latestState?.currentQuestionIndex || 0,
             },
@@ -330,6 +349,7 @@ const MultiplayerGameFlow = () => {
       darePlayer: gameState.currentDarePlayerId,
       pack: gameState.gameData?.packName,
       finishing: gameState.gameFinishing,
+      roomType: gameState.roomType || null,
     });
 
     if (lastProcessedGameStateRef.current === gameStateSignature) {
@@ -393,7 +413,7 @@ const MultiplayerGameFlow = () => {
   ]);
 
   useEffect(() => {
-    if (!gameState?.countdown || !firebase?.currentRoom) return;
+    if (!gameState?.countdown || !firebase?.currentRoom || isLiveTvRoom) return;
 
     const countdownSignature = JSON.stringify({
       value: gameState.countdown.value,
@@ -420,19 +440,27 @@ const MultiplayerGameFlow = () => {
         }
       }
     }
-  }, [gameState?.countdown, firebase?.currentRoom, isHost, players]);
+  }, [gameState?.countdown, firebase?.currentRoom, isLiveTvRoom, isHost, players]);
 
   const handleDareCompletion = useCallback(() => {
+    if (isLiveTvRoomRef.current) return;
     advanceToNextQuestion();
   }, [advanceToNextQuestion]);
 
   const handleShowDareToAll = useCallback(async () => {
     const currentState = gameStateRef.current;
     const activePlayerId = myPlayerIdRef.current;
+    const liveTv = isLiveTvRoomRef.current;
+
+    // Remote multiplayer rooms are TriviaONLY (no dares)
+    if (!liveTv && currentState?.gameData?.gameMode !== 'TriviaDARE') {
+      return;
+    }
+
     const isCurrentPlayer = Boolean(
       activePlayerId && currentState?.currentPlayerId === activePlayerId
     );
-    if (!isHost && !isCurrentPlayer) return;
+    if (!liveTv && !isHost && !isCurrentPlayer) return;
 
     try {
       if (firebaseRef.current?.generateAndSetDare) {
@@ -483,7 +511,7 @@ const MultiplayerGameFlow = () => {
   ]);
 
   useEffect(() => {
-    if (!isHost || !firebaseRef.current || !players) return;
+    if (!isHost || isLiveTvRoom || !firebaseRef.current || !players) return;
 
     const disconnectedPlayers = Object.entries(players)
       .filter(([, player]) => player.isConnected === false)
@@ -501,10 +529,10 @@ const MultiplayerGameFlow = () => {
         }
       }
     }
-  }, [players, isHost, gameState?.currentPlayerId, determineNextPlayer, handleTurnTransition]);
+  }, [players, isHost, isLiveTvRoom, gameState?.currentPlayerId, determineNextPlayer, handleTurnTransition]);
 
   useEffect(() => {
-    if (!isHost || !firebaseRef.current || !gameState || gameState.gameStatus !== 'playing') {
+    if (!isHost || isLiveTvRoom || !firebaseRef.current || !gameState || gameState.gameStatus !== 'playing') {
       return;
     }
 
@@ -533,6 +561,7 @@ const MultiplayerGameFlow = () => {
     gameState?.gameStatus,
     gameState?.gameFinishing,
     isHost,
+    isLiveTvRoom,
   ]);
 
   return null;

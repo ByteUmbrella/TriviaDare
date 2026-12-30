@@ -89,6 +89,7 @@ const LobbyScreen = ({ navigation, route }) => {
 
   const {
     isHost = false,
+    isLiveTv: routeIsLiveTv = false,
     roomCode,
     playerName: routePlayerName,
     selectedPack: routeSelectedPack,
@@ -97,7 +98,6 @@ const LobbyScreen = ({ navigation, route }) => {
     autoJoin = false,
   } = route.params || {};
 
-  // Lifecycle & cleanup refs
   const isMountedRef = useRef(true);
   const timersRef = useRef([]);
   const pressTimerRef = useRef(null);
@@ -130,7 +130,6 @@ const LobbyScreen = ({ navigation, route }) => {
   const [countdown, setCountdown] = useState(null);
   const [removedByHost, setRemovedByHost] = useState(false);
 
-  // Ready-up reminder state
   const [reminderCooldown, setReminderCooldown] = useState(0);
   const [isSendingReminder, setIsSendingReminder] = useState(false);
   const [incomingReminderBanner, setIncomingReminderBanner] = useState(null);
@@ -140,8 +139,16 @@ const LobbyScreen = ({ navigation, route }) => {
   const myPlayerId = firebase?.playerId || user?.uid;
   const gameState = firebase?.gameState || {};
 
-  // Strict host check using per-device playerId
+  const isLiveTvRoom = Boolean(
+    routeIsLiveTv ||
+    firebase?.isLiveTvRoom ||
+    gameState?.roomType === 'live_tv' ||
+    gameState?.isLiveTvRoom === true ||
+    gameState?.hostId === 'mc_laptop_host'
+  );
+
   const currentUserIsHost = Boolean(
+    !isLiveTvRoom &&
     gameState?.hostId &&
     myPlayerId &&
     gameState.hostId === myPlayerId &&
@@ -198,7 +205,7 @@ const LobbyScreen = ({ navigation, route }) => {
     hostHealAttemptedRef.current = false;
   }, [firebase?.currentRoom]);
 
-  // Self-heal host entry ONLY when authoritative hostId matches myPlayerId and a real display name exists
+  // Self-heal host entry ONLY for phone-hosted remote rooms (never MC-hosted TV rooms)
   useEffect(() => {
     const knownName =
       firebase?.userProfile?.profile?.nickname ||
@@ -206,6 +213,7 @@ const LobbyScreen = ({ navigation, route }) => {
       routePlayerName;
 
     if (
+      isLiveTvRoom ||
       !gameState?.hostId ||
       !myPlayerId ||
       gameState.hostId !== myPlayerId ||
@@ -236,7 +244,7 @@ const LobbyScreen = ({ navigation, route }) => {
       .catch(() => {
         hostHealAttemptedRef.current = false;
       });
-  }, [gameState?.hostId, myPlayerId, user?.uid, firebase, players, routePlayerName]);
+  }, [isLiveTvRoom, gameState?.hostId, myPlayerId, user?.uid, firebase, players, routePlayerName]);
 
   // Auto-join effect for challenges
   useEffect(() => {
@@ -253,7 +261,7 @@ const LobbyScreen = ({ navigation, route }) => {
         if (!result?.success) {
           throw new Error(result?.error || 'Failed to join challenge room');
         }
-      } catch (error) {
+      } catch {
         if (!isMountedRef.current) return;
         Alert.alert(
           'Connection Error',
@@ -269,7 +277,7 @@ const LobbyScreen = ({ navigation, route }) => {
     };
   }, [autoJoin, roomCode, firebase, isHost, navigation]);
 
-  // Initialize default game settings (host only)
+  // Initialize default game settings (phone host only; MC sets gameData on live_tv rooms)
   useEffect(() => {
     if (!currentUserIsHost || !firebase?.updateGameState || gameState?.gameSettings) {
       return;
@@ -286,7 +294,7 @@ const LobbyScreen = ({ navigation, route }) => {
       .catch(() => {});
   }, [currentUserIsHost, gameState?.gameSettings, isChallenge, firebase]);
 
-  // Room code 5s hold to unlock TriviaDARE (host only)
+  // Room code 5s hold to unlock TriviaDARE (phone host only)
   const handleRoomCodePressIn = () => {
     if (!currentUserIsHost) return;
     if (pressTimerRef.current) clearTimeout(pressTimerRef.current);
@@ -329,7 +337,7 @@ const LobbyScreen = ({ navigation, route }) => {
     firebase?.gameState?.gameData?.packDisplayName,
   ]);
 
-  // Sync pack info from route params (host only)
+  // Sync pack info from route params (phone host only)
   useEffect(() => {
     if (!route.params?.selectedPack) return;
     setSelectedPack(route.params.selectedPack);
@@ -365,34 +373,38 @@ const LobbyScreen = ({ navigation, route }) => {
     return Object.entries(players).map(([id, player], index) => ({
       id,
       name: player.name,
-      isHost: Boolean(player.isHost || id === gameState?.hostId),
+      isHost: Boolean(player.isHost || (!isLiveTvRoom && id === gameState?.hostId)),
       ready: Boolean(player.ready),
       isConnected: player.isConnected !== false,
       platform: player.platform || Platform.OS,
       color: PLAYER_COLORS[index % PLAYER_COLORS.length],
     }));
-  }, [players, gameState?.hostId]);
+  }, [players, gameState?.hostId, isLiveTvRoom]);
 
   const unreadyPlayers = useMemo(() => {
     return playerArray.filter((p) => !p.isHost && p.id !== gameState?.hostId && !p.ready);
   }, [playerArray, gameState?.hostId]);
 
   const maxPlayersForMode = isChallenge ? MAX_CHALLENGE_PLAYERS : MAX_PLAYERS;
-  const isPlayerLimitReached = playerArray.length >= maxPlayersForMode;
+  const isPlayerLimitReached = !isLiveTvRoom && playerArray.length >= maxPlayersForMode;
 
   const gameSettings = useMemo(() => {
     const settings = gameState?.gameSettings || {};
+    const gameData = gameState?.gameData || {};
+    const defaultMode = isLiveTvRoom ? 'TriviaDARE' : 'TriviaONLY';
     return {
-      timeLimit: settings.timeLimit || (isChallenge ? 15 : 30),
-      rounds: settings.rounds || 5,
-      gameMode: settings.gameMode || 'TriviaONLY',
+      timeLimit: settings.timeLimit || gameData.timeLimit || (isChallenge ? 15 : 30),
+      rounds: settings.rounds || gameData.rounds || 5,
+      gameMode: settings.gameMode || gameData.gameMode || defaultMode,
     };
-  }, [gameState?.gameSettings, isChallenge]);
+  }, [gameState?.gameSettings, gameState?.gameData, isChallenge, isLiveTvRoom]);
 
   const availableGameModes = useMemo(() => {
-    if (triviaDareVisible || gameSettings.gameMode === 'TriviaDARE') return GAME_MODES;
+    if (isLiveTvRoom || triviaDareVisible || gameSettings.gameMode === 'TriviaDARE') {
+      return GAME_MODES;
+    }
     return { TriviaONLY: GAME_MODES.TriviaONLY };
-  }, [triviaDareVisible, gameSettings.gameMode]);
+  }, [isLiveTvRoom, triviaDareVisible, gameSettings.gameMode]);
 
   const spin = spinAnim.interpolate({
     inputRange: [0, 1],
@@ -412,7 +424,6 @@ const LobbyScreen = ({ navigation, route }) => {
     return () => spinLoopRef.current?.stop();
   }, [spinAnim]);
 
-  // Pre-allocate and animate newly joined players
   useEffect(() => {
     let addedNew = false;
     playerArray.forEach((player) => {
@@ -450,7 +461,6 @@ const LobbyScreen = ({ navigation, route }) => {
     }
   }, [playerArray]);
 
-  // Removed-by-host listener
   useEffect(() => {
     if (myPlayerId && gameState?.removedPlayers?.[myPlayerId]) {
       setRemovedByHost(true);
@@ -463,7 +473,6 @@ const LobbyScreen = ({ navigation, route }) => {
     }
   }, [gameState?.removedPlayers, myPlayerId, navigation]);
 
-  // Incoming ready-up reminder listener for unready non-host players
   useEffect(() => {
     const reminder = gameState?.readyReminder;
     if (!reminder?.id || currentUserIsHost || isReady) return;
@@ -531,7 +540,6 @@ const LobbyScreen = ({ navigation, route }) => {
     }
   }, [isReady, reminderPulseAnim]);
 
-  // Sync player names to GameContext once
   useEffect(() => {
     if (gameContext?.setPlayers && !syncPerformedRef.current && playerArray.length > 0) {
       gameContext.setPlayers(playerArray.map((p) => p.name));
@@ -556,7 +564,6 @@ const LobbyScreen = ({ navigation, route }) => {
     checkAllPlayersReady();
   }, [checkAllPlayersReady]);
 
-  // Player limit warning (lobby mode only)
   useEffect(() => {
     if (isPlayerLimitReached && currentUserIsHost && !showPlayerLimitWarning && !isChallenge) {
       setShowPlayerLimitWarning(true);
@@ -626,7 +633,6 @@ const LobbyScreen = ({ navigation, route }) => {
   const navigateToGame = useCallback(() => {
     if (hasNavigatedRef.current) return;
 
-    // Non-host clients must wait until the host commits gameStatus === 'playing'
     if (!currentUserIsHost && gameState?.gameStatus !== 'playing') {
       return;
     }
@@ -653,7 +659,8 @@ const LobbyScreen = ({ navigation, route }) => {
       packName: activePackName,
       numberOfQuestions: gameSettings.rounds || 5,
       timeLimit: gameSettings.timeLimit || 30,
-      gameMode: gameSettings.gameMode || 'TriviaONLY',
+      gameMode: gameSettings.gameMode || (isLiveTvRoom ? 'TriviaDARE' : 'TriviaONLY'),
+      isLiveTv: isLiveTvRoom,
     };
 
     if (currentUserIsHost && firebase?.updateGameState) {
@@ -693,6 +700,7 @@ const LobbyScreen = ({ navigation, route }) => {
     selectedPack,
     selectedPackName,
     gameSettings,
+    isLiveTvRoom,
     currentUserIsHost,
     gameState?.gameStatus,
     firebase,
@@ -722,7 +730,6 @@ const LobbyScreen = ({ navigation, route }) => {
     setCountdown(5);
   }, [countdown, currentUserIsHost, firebase]);
 
-  // Wall-clock synced countdown interval
   useEffect(() => {
     clearCountdownInterval();
 
@@ -757,7 +764,6 @@ const LobbyScreen = ({ navigation, route }) => {
     clearCountdownInterval,
   ]);
 
-  // Navigate non-host players as soon as the host commits gameStatus === 'playing'
   useEffect(() => {
     if (
       !currentUserIsHost &&
@@ -766,11 +772,14 @@ const LobbyScreen = ({ navigation, route }) => {
     ) {
       setIsGameStarting(true);
       if (Platform.OS === 'android') {
-        ToastAndroid.show('Game starting!', ToastAndroid.SHORT);
+        ToastAndroid.show(
+          isLiveTvRoom ? 'Live TV show starting!' : 'Game starting!',
+          ToastAndroid.SHORT
+        );
       }
       navigateToGame();
     }
-  }, [currentUserIsHost, gameState?.gameStatus, navigateToGame]);
+  }, [currentUserIsHost, gameState?.gameStatus, isLiveTvRoom, navigateToGame]);
 
   const handleEditName = (item) => {
     setEditingPlayer(item.id);
@@ -1156,8 +1165,14 @@ const LobbyScreen = ({ navigation, route }) => {
       <View style={styles.bottomContainer}>
         <View style={styles.nonHostGameInfo}>
           <View style={styles.nonHostHeader}>
-            <MaterialCommunityIcons name="information" size={18} color={ARCADE.cyan} />
-            <Text style={styles.nonHostTitle}>Host Game Settings</Text>
+            <MaterialCommunityIcons
+              name={isLiveTvRoom ? 'television-play' : 'information'}
+              size={18}
+              color={isLiveTvRoom ? ARCADE.magenta : ARCADE.cyan}
+            />
+            <Text style={styles.nonHostTitle}>
+              {isLiveTvRoom ? 'Live TV Stage Settings' : 'Host Game Settings'}
+            </Text>
           </View>
 
           <View style={styles.nonHostContent}>
@@ -1173,7 +1188,7 @@ const LobbyScreen = ({ navigation, route }) => {
                 <MaterialCommunityIcons name="cards" size={16} color={ARCADE.gold} />
                 <Text style={styles.nonHostLabel}>Pack</Text>
                 <Text style={styles.nonHostValue} numberOfLines={1}>
-                  {selectedPackName || 'Host Selecting...'}
+                  {selectedPackName || (isLiveTvRoom ? 'MC Selecting...' : 'Host Selecting...')}
                 </Text>
               </View>
             </View>
@@ -1207,7 +1222,11 @@ const LobbyScreen = ({ navigation, route }) => {
             <Animated.View style={{ transform: [{ rotate: spin }], marginRight: 8 }}>
               <MaterialCommunityIcons name="autorenew" size={18} color={ARCADE.gold} />
             </Animated.View>
-            <Text style={styles.nonHostWaitingText}>Ready! Waiting for host to start...</Text>
+            <Text style={styles.nonHostWaitingText}>
+              {isLiveTvRoom
+                ? 'Ready! Waiting for Live TV MC to start...'
+                : 'Ready! Waiting for host to start...'}
+            </Text>
           </View>
         ) : (
           <Animated.View style={{ transform: [{ scale: reminderPulseAnim }] }}>
@@ -1416,10 +1435,16 @@ const LobbyScreen = ({ navigation, route }) => {
         </TouchableOpacity>
 
         <View style={styles.titleContainer}>
-          <Text style={styles.title}>GAME LOBBY</Text>
-          <View style={styles.modePill}>
-            <Text style={styles.modePillText}>
-              {isChallenge ? '1V1 ARENA' : triviaDareVisible ? 'VIP • DARES UNLOCKED' : 'NEON ARCADE'}
+          <Text style={styles.title}>{isLiveTvRoom ? 'TV STAGE LOBBY' : 'GAME LOBBY'}</Text>
+          <View style={[styles.modePill, isLiveTvRoom && { borderColor: ARCADE.magenta }]}>
+            <Text style={[styles.modePillText, isLiveTvRoom && { color: ARCADE.magenta }]}>
+              {isChallenge
+                ? '1V1 ARENA'
+                : isLiveTvRoom
+                ? 'LIVE TV • DARES ON'
+                : triviaDareVisible
+                ? 'VIP • DARES UNLOCKED'
+                : 'NEON ARCADE'}
             </Text>
           </View>
         </View>
@@ -1460,7 +1485,9 @@ const LobbyScreen = ({ navigation, route }) => {
             {!isChallenge && (
               <View style={styles.playerCountBadge}>
                 <Text style={styles.playerCountText}>
-                  {playerArray.length}/{maxPlayersForMode}
+                  {isLiveTvRoom
+                    ? `${playerArray.length} ON STAGE`
+                    : `${playerArray.length}/${maxPlayersForMode}`}
                 </Text>
               </View>
             )}

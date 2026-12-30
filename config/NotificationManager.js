@@ -113,7 +113,7 @@ export class NotificationManager {
 
       await Notifications.scheduleNotificationAsync({
         content: {
-          title: '⚡ Ready Up! The Show Is Starting',
+          title: '📣 Ready Up! The Show Is Starting',
           body: roomCode
             ? `${hostName} is waiting for you to ready up in Room ${roomCode}!`
             : `${hostName} is waiting for you to ready up in the lobby!`,
@@ -186,7 +186,7 @@ export class NotificationManager {
 
       await Notifications.scheduleNotificationAsync({
         content: {
-          title: '🎯 Challenge Request!',
+          title: '⚔️ Challenge Request!',
           body: `${challengeData.fromUsername} challenged you to "${challengeData.packName}"`,
           data: {
             type: this.notificationTypes.CHALLENGE_RECEIVED,
@@ -213,7 +213,7 @@ export class NotificationManager {
 
       await Notifications.scheduleNotificationAsync({
         content: {
-          title: '⏰ Pending Challenge',
+          title: '⏳ Pending Challenge',
           body: `Don't forget! ${challengeData.fromUsername} is waiting for you to accept their challenge`,
           data: {
             type: this.notificationTypes.CHALLENGE_REMINDER,
@@ -343,7 +343,7 @@ export class NotificationManager {
               },
             }
           : {
-              title: '🎯 Challenge Request!',
+              title: '⚔️ Challenge Request!',
               body: `${data.fromUsername} challenged you to "${data.packName}"`,
               data: {
                 type: this.notificationTypes.CHALLENGE_RECEIVED,

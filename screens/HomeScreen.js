@@ -877,22 +877,31 @@ const HomeScreen = ({ navigation }) => {
     };
   }, []);
 
-  useEffect(() => {
+    useEffect(() => {
+    let active = true;
     const initAchievements = async () => {
       try {
-        await achievementTracker.loadStats();
-        await achievementTracker.trackNewSession();
-        const loaded = await loadAchievements(firebase);
-        setAchievements(loaded || []);
+        if (firebase?.isAuthenticated && firebase?.user?.uid) {
+          await achievementTracker.initializeWithFirebase(firebase);
+          const loaded = await loadAchievements(firebase);
+          if (active) setAchievements(loaded || []);
+        } else {
+          await achievementTracker.clearFirebaseState();
+          if (active) setAchievements([]);
+        }
       } catch (error) {
         console.error('Error initializing achievements:', error);
-        setAchievements([]);
+        if (active) setAchievements([]);
       } finally {
-        setAchievementTrackerInitialized(true);
+        if (active) setAchievementTrackerInitialized(true);
       }
     };
     initAchievements();
-  }, [firebase]);
+    return () => {
+      active = false;
+    };
+  }, [firebase?.user?.uid, firebase?.isAuthenticated]);
+
 
   useFocusEffect(
     useCallback(() => {

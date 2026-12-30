@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TriviaDARE — Welcome to the Live Stage!</title>
+
+  <!-- Google Fonts with crisp local fallbacks for offline/Pi use -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Firebase v9.22.2 Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+  <style>
+    :root {
+      --bg-deep: #12082E;
+      --bg-surface: #1B0D42;
+      --bg-card: #231154;
+      --bg-elevated: #2D176B;
+      --gold: #FFD700;
+      --cyan: #00E5FF;
+      --magenta: #FF2E93;
+      --mint: #00F5A0;
+      --amber: #FF9E00;
+      --text-primary: #FFFFFF;
+      --text-muted: #C4B5FD;
+      --border-soft: rgba(196, 181, 253, 0.24);
+      --font-sans: 'Outfit', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --font-display: 'Chakra Petch', 'Outfit', system-ui, sans-serif;
+      --safe-inset: 2.2vh;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #070216;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* =========================================
+       GAME SHOW STUDIO BACKDROP & SPOTLIGHTS
+    ========================================= */
+    .studio-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% -5%, rgba(92, 36, 212, 0.62) 0%, transparent 60%),
+        radial-gradient(circle at 12% 25%, rgba(0, 229, 255, 0.16), transparent 44%),
+        radial-gradient(circle at 88% 25%, rgba(255, 46, 147, 0.18), transparent 44%),
+        linear-gradient(180deg, #12082E 0%, #190B42 52%, #0B041E 100%);
+    }
+
+    .spotlight {
+      position: absolute;
+      top: -18%;
+      width: 36vw;
+      height: 135vh;
+      transform-origin: top center;
+      filter: blur(20px);
+      opacity: 0.26;
+      will-change: transform;
+    }
+
+    .spotlight.left {
+      left: 6%;
+      background: linear-gradient(180deg, rgba(0, 229, 255, 0.9) 0%, rgba(0, 229, 255, 0.14) 55%, transparent 88%);
+      clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+      animation: swayLeft 8.5s ease-in-out infinite alternate;
+    }
+
+    .spotlight.right {
+      right: 6%;
+      background: linear-gradient(180deg, rgba(255, 46, 147, 0.9) 0%, rgba(255, 46, 147, 0.14) 55%, transparent 88%);
+      clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+      animation: swayRight 9.8s ease-in-out infinite alternate;
+    }
+
+    .spotlight.center {
+      left: 50%;
+      margin-left: -18vw;
+      opacity: 0.16;
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.9) 0%, rgba(255, 215, 0, 0.1) 55%, transparent 85%);
+      clip-path: polygon(44% 0%, 56% 0%, 96% 100%, 4% 100%);
+      animation: pulseBeam 5.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes swayLeft  { 0% { transform: rotate(-20deg); } 100% { transform: rotate(15deg); } }
+    @keyframes swayRight { 0% { transform: rotate(20deg); }  100% { transform: rotate(-15deg); } }
+    @keyframes pulseBeam { 0% { opacity: 0.11; transform: scaleX(0.92); } 100% { opacity: 0.22; transform: scaleX(1.1); } }
+
+    .arcade-floor {
+      position: absolute;
+      left: -25%;
+      right: -25%;
+      bottom: -8%;
+      height: 38vh;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.2) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, rgba(255, 46, 147, 0.2) 1.5px, transparent 1.5px);
+      background-size: 64px 40px;
+      transform: perspective(420px) rotateX(64deg);
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, transparent 92%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, transparent 92%);
+    }
+
+    /* Always-On TV Safe Frame */
+    #app {
+      position: relative;
+      z-index: 1;
+      width: 100vw;
+      height: 100vh;
+      padding: var(--safe-inset);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-frame {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 215, 0, 0.35);
+      box-shadow: 0 0 42px rgba(0, 0, 0, 0.72);
+      position: relative;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stage-frame.panic-mode {
+      border-color: var(--magenta);
+      animation: panicPulse 0.65s infinite ease-in-out;
+    }
+
+    @keyframes panicPulse {
+      0%, 100% { box-shadow: 0 0 28px rgba(255, 46, 147, 0.45), inset 0 0 36px rgba(255, 46, 147, 0.18); }
+      50%      { box-shadow: 0 0 58px rgba(255, 46, 147, 0.95), inset 0 0 70px rgba(255, 46, 147, 0.42); }
+    }
+
+    /* =========================================
+       MARQUEE BULB RAILS
+    ========================================= */
+    .marquee-rail {
+      height: 22px;
+      background: linear-gradient(180deg, #09031A, #160A38);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 14px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .marquee-rail.bottom {
+      border-bottom: none;
+      border-top: 2px solid rgba(0, 229, 255, 0.42);
+    }
+
+    .bulb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      opacity: 0.3;
+      animation: bulbChase 1.35s infinite ease-in-out;
+    }
+
+    .bulb.c-gold    { background: var(--gold);    box-shadow: 0 0 12px var(--gold); }
+    .bulb.c-cyan    { background: var(--cyan);    box-shadow: 0 0 12px var(--cyan); }
+    .bulb.c-magenta { background: var(--magenta); box-shadow: 0 0 12px var(--magenta); }
+    .bulb.c-mint    { background: var(--mint);    box-shadow: 0 0 12px var(--mint); }
+
+    @keyframes bulbChase {
+      0%, 100% { opacity: 0.24; transform: scale(0.82); }
+      45%      { opacity: 1;    transform: scale(1.24); }
+    }
+
+    /* =========================================
+       TOP STUDIO CHROME BAR
+    ========================================= */
+    .top-bar {
+      height: 62px;
+      padding: 0 26px;
+      background: rgba(18, 8, 46, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-lockup { display: flex; align-items: center; gap: 14px; }
+
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .brand-logo .t-trivia { color: var(--cyan); text-shadow: 0 0 18px rgba(0, 229, 255, 0.7); }
+    .brand-logo .t-dare   { color: var(--magenta); text-shadow: 0 0 18px rgba(255, 46, 147, 0.75); }
+
+    .on-air-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: rgba(255, 46, 147, 0.2);
+      border: 1.5px solid var(--magenta);
+      color: #FFFFFF;
+      box-shadow: 0 0 16px rgba(255, 46, 147, 0.4);
+    }
+
+    .on-air-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--magenta);
+      box-shadow: 0 0 10px var(--magenta);
+      animation: onAirBlink 1.05s infinite ease-in-out;
+    }
+
+    @keyframes onAirBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    .top-meta { display: flex; align-items: center; gap: 10px; }
+
+    .room-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1.5px solid rgba(255, 215, 0, 0.6);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.06rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    .room-pill.visible { display: inline-flex; }
+    .room-pill span.lbl {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(14, 6, 36, 0.88);
+      border: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .status-dot.online  { background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+    .status-dot.offline { background: var(--magenta); box-shadow: 0 0 10px var(--magenta); }
+    .status-dot.demo    { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    .status-dot.attract { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+
+    .chrome-btn {
+      background: linear-gradient(180deg, var(--bg-elevated), var(--bg-card));
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .chrome-btn:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(0, 229, 255, 0.28); transform: translateY(-1px); }
+    .chrome-btn.sound-on { border-color: var(--mint); color: var(--mint); box-shadow: 0 0 12px rgba(0, 245, 160, 0.25); }
+    .chrome-btn.hidden { display: none; }
+
+    .auto-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .auto-timer {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 8px;
+      padding: 5px 8px;
+      min-width: 44px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .auto-timer.hidden { display: none; }
+    .chrome-btn.auto-active {
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.28);
+    }
+
+    /* =========================================
+       MAIN STAGE CONTAINER & OVERLAYS
+    ========================================= */
+    .stage-main {
+      flex: 1;
+      min-height: 0;
+      padding: 20px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .view {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      animation: fadeInView 0.3s ease-out;
+    }
+
+    .view.active { display: flex; }
+
+    @keyframes fadeInView {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* "NEW LEADER!" Takeover Banner */
+    .leader-banner {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 30;
+      background: linear-gradient(90deg, #B8860B, var(--gold), #FFF3A1, var(--gold), #B8860B);
+      color: #12082E;
+      padding: 14px 38px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.2vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 42px rgba(255, 215, 0, 0.75);
+      border: 3px solid #FFFFFF;
+      white-space: nowrap;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .leader-banner.show { transform: translateX(-50%) translateY(0); }
+
+    /* Answer Reveal & "Did You Know?" Overlay */
+    .reveal-overlay {
+      position: absolute;
+      inset: 16px 24px;
+      z-index: 25;
+      background: linear-gradient(160deg, rgba(22, 10, 56, 0.98), rgba(14, 6, 38, 0.99));
+      border: 3px solid var(--mint);
+      border-radius: 28px;
+      padding: 36px 48px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 48px rgba(0, 245, 160, 0.3);
+      animation: fadeInView 0.25s ease-out;
+    }
+
+    .reveal-overlay.show { display: flex; }
+
+    .reveal-kicker { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cyan); }
+    .reveal-prev-q { font-size: clamp(1.25rem, 1.9vw, 1.8rem); font-weight: 700; color: var(--text-muted); max-width: 48ch; }
+
+    .reveal-answer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 34px;
+      border-radius: 20px;
+      background: rgba(0, 245, 160, 0.18);
+      border: 3px solid var(--mint);
+      font-size: clamp(1.8rem, 3.2vw, 3rem);
+      font-weight: 900;
+      color: var(--mint);
+      box-shadow: 0 0 32px rgba(0, 245, 160, 0.35);
+    }
+
+    .reveal-dyk-box {
+      max-width: 58ch;
+      background: rgba(45, 23, 107, 0.72);
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      border-radius: 18px;
+      padding: 16px 26px;
+      font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+      line-height: 1.38;
+      color: var(--text-primary);
+    }
+
+    .reveal-dyk-box strong { color: var(--gold); font-family: var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; margin-right: 8px; }
+
+    .reveal-progress { width: 280px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; margin-top: 6px; }
+    .reveal-progress-fill { height: 100%; width: 100%; background: var(--mint); transform-origin: left; }
+
+    @keyframes shrinkBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+    /* =========================================
+       VIEW 1: FULL-SCREEN TV MARQUEE CONNECT
+    ========================================= */
+    #view-connect { align-items: center; justify-content: center; }
+
+    .marquee-sign {
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(76, 30, 180, 0.42), transparent 62%),
+        linear-gradient(165deg, rgba(35, 17, 84, 0.94), rgba(18, 8, 46, 0.96));
+      border: 3.5px solid var(--gold);
+      border-radius: 28px;
+      padding: clamp(22px, 3vh, 44px) clamp(24px, 4vw, 60px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 54px rgba(255, 215, 0, 0.24), inset 0 0 42px rgba(0, 229, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .marquee-sign::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 20px;
+      border: 2px dashed rgba(255, 215, 0, 0.38);
+      pointer-events: none;
+    }
+
+    .connect-kicker { font-family: var(--font-display); font-size: clamp(0.9rem, 1.25vw, 1.2rem); font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--mint); margin-bottom: 6px; }
+
+    .hero-show-logo {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 7.6vw, 6.4rem);
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      line-height: 0.96;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-show-logo .t-trivia { color: var(--cyan); text-shadow: 0 0 28px rgba(0, 229, 255, 0.8), 0 6px 0 #093D66; }
+    .hero-show-logo .t-dare   { color: var(--magenta); text-shadow: 0 0 28px rgba(255, 46, 147, 0.85), 0 6px 0 #6B0A3B; }
+
+    .hero-welcome { font-family: var(--font-display); font-size: clamp(1.5rem, 2.8vw, 2.6rem); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-shadow: 0 0 22px rgba(255, 215, 0, 0.65); margin-bottom: 10px; }
+    .connect-sub  { color: var(--text-muted); font-size: clamp(0.98rem, 1.4vw, 1.32rem); margin-bottom: clamp(16px, 2.5vh, 28px); }
+
+    .room-form { display: flex; flex-direction: column; gap: 16px; align-items: center; width: 100%; max-width: 660px; position: relative; z-index: 2; }
+
+    .room-input {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 4.6vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-indent: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: #0A041C;
+      border: 3.5px solid rgba(0, 229, 255, 0.7);
+      border-radius: 20px;
+      padding: 12px 20px;
+      outline: none;
+      box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 229, 255, 0.25);
+    }
+
+    .room-input::placeholder { color: rgba(196, 181, 253, 0.2); }
+    .room-input:focus { border-color: var(--gold); box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.75), 0 0 38px rgba(255, 215, 0, 0.45); }
+
+    .connect-actions { display: flex; gap: 14px; width: 100%; max-width: 640px; flex-wrap: wrap; justify-content: center; }
+
+    .btn-arcade {
+      padding: 14px 22px;
+      border-radius: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-arcade:active { transform: translateY(3px); }
+    .btn-primary {
+      flex: 1.2;
+      min-width: 150px;
+      background: linear-gradient(180deg, #3DF0FF 0%, #00B8E6 100%);
+      color: #09031C;
+      box-shadow: 0 6px 0 #006B8F, 0 12px 28px rgba(0, 229, 255, 0.4);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-attract {
+      flex: 1.2;
+      min-width: 165px;
+      background: linear-gradient(180deg, #FFE44D 0%, #E6A800 100%);
+      color: #12082E;
+      box-shadow: 0 6px 0 #8A6200, 0 12px 28px rgba(255, 215, 0, 0.38);
+    }
+    .btn-attract:hover { filter: brightness(1.08); }
+
+    .btn-demo {
+      flex: 1;
+      min-width: 140px;
+      background: linear-gradient(180deg, #FF4CA6 0%, #D91473 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #7A0740, 0 12px 28px rgba(255, 46, 147, 0.4);
+    }
+    .btn-demo:hover { filter: brightness(1.08); }
+
+    .connect-feedback { margin-top: 16px; min-height: 24px; font-size: clamp(0.9rem, 1.15vw, 1.1rem); font-weight: 700; color: var(--text-muted); }
+    .connect-feedback.error   { color: var(--magenta); }
+    .connect-feedback.waiting { color: var(--amber); }
+
+    .connect-hint { margin-top: 8px; font-size: 0.88rem; color: rgba(196, 181, 253, 0.68); }
+    .connect-hint code { background: rgba(12, 5, 32, 0.92); padding: 2px 8px; border-radius: 6px; color: var(--cyan); }
+
+    /* =========================================
+       VIEW 6: STANDALONE ATTRACT MODE (BAR TV)
+    ========================================= */
+    #view-attract { flex-direction: row; gap: 22px; }
+
+    .attract-main { flex: 1 1 70%; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+    .attract-cta-panel {
+      flex: 0 0 30%;
+      max-width: 430px;
+      min-width: 280px;
+      background: linear-gradient(170deg, rgba(45, 23, 107, 0.94), rgba(18, 8, 46, 0.96));
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 14px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), 0 0 32px rgba(255, 215, 0, 0.16);
+    }
+
+    .cta-kicker { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); }
+    .cta-headline { font-family: var(--font-display); font-size: clamp(1.5rem, 2.2vw, 2.15rem); font-weight: 700; line-height: 1.12; color: var(--gold); text-shadow: 0 0 16px rgba(255, 215, 0, 0.45); }
+
+    .cta-qr-frame {
+      background: #FFFFFF;
+      padding: 14px;
+      border-radius: 22px;
+      border: 4px solid var(--cyan);
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.4);
+    }
+
+    .cta-qr-frame img {
+      width: clamp(150px, 14vw, 210px);
+      height: clamp(150px, 14vw, 210px);
+      display: block;
+      border-radius: 8px;
+    }
+
+    .cta-copy { font-size: clamp(0.95rem, 1.25vw, 1.18rem); line-height: 1.35; color: var(--text-muted); font-weight: 600; }
+    .cta-store-badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+    .store-chip {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(0, 245, 160, 0.14);
+      border: 1.5px solid var(--mint);
+      color: var(--mint);
+      text-transform: uppercase;
+    }
+
+    /* Full-Screen Promo Interstitial Overlay */
+    .promo-overlay {
+      position: absolute;
+      inset: 14px 20px;
+      z-index: 26;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.2), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 46, 147, 0.22), transparent 50%),
+        linear-gradient(160deg, #1B0D42 0%, #100629 100%);
+      border: 3.5px solid var(--gold);
+      border-radius: 28px;
+      padding: 36px 48px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 56px rgba(255, 215, 0, 0.3);
+      animation: fadeInView 0.3s ease-out;
+    }
+
+    .promo-overlay.show { display: flex; }
+
+    .promo-left { flex: 1.25; display: flex; flex-direction: column; gap: 18px; }
+    .promo-title { font-family: var(--font-display); font-size: clamp(2.4rem, 4.4vw, 4rem); font-weight: 700; font-style: italic; line-height: 1.04; color: var(--gold); text-shadow: 0 0 26px rgba(255, 215, 0, 0.55); }
+    .promo-sub   { font-size: clamp(1.15rem, 1.7vw, 1.65rem); color: var(--text-muted); font-weight: 600; max-width: 38ch; }
+
+    .promo-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px; }
+    .promo-feat-card { background: rgba(35, 17, 84, 0.9); border: 2px solid var(--border-soft); border-radius: 18px; padding: 18px 16px; }
+    .promo-feat-card.c1 { border-color: var(--cyan); }
+    .promo-feat-card.c2 { border-color: var(--magenta); }
+    .promo-feat-card.c3 { border-color: var(--mint); }
+    .promo-feat-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+    .promo-feat-card.c1 .promo-feat-title { color: var(--cyan); }
+    .promo-feat-card.c2 .promo-feat-title { color: var(--magenta); }
+    .promo-feat-card.c3 .promo-feat-title { color: var(--mint); }
+    .promo-feat-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.3; }
+
+    .promo-right { flex: 0.75; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+    .promo-right .cta-qr-frame img { width: clamp(190px, 18vw, 260px); height: clamp(190px, 18vw, 260px); }
+    .promo-scan-label { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; letter-spacing: 0.14em; color: var(--mint); text-transform: uppercase; }
+
+    /* =========================================
+       SHARED PILLS, LOBBY, QUESTION, DARE, FINALE
+    ========================================= */
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; font-size: clamp(0.88rem, 1.2vw, 1.12rem); font-weight: 800; letter-spacing: 0.05em; background: var(--bg-elevated); border: 1.5px solid var(--border-soft); color: var(--text-primary); }
+    .pill.gold    { border-color: var(--gold); color: var(--gold); background: rgba(255, 215, 0, 0.14); }
+    .pill.cyan    { border-color: var(--cyan); color: var(--cyan); background: rgba(0, 229, 255, 0.14); }
+    .pill.magenta { border-color: var(--magenta); color: var(--magenta); background: rgba(255, 46, 147, 0.16); }
+    .pill.mint    { border-color: var(--mint); color: var(--mint); background: rgba(0, 245, 160, 0.14); }
+    .pill.amber   { border-color: var(--amber); color: var(--amber); background: rgba(255, 158, 0, 0.16); }
+
+    .section-title { font-family: var(--font-display); font-size: clamp(1.2rem, 1.65vw, 1.55rem); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+
+    #view-lobby { gap: 18px; }
+    .lobby-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: linear-gradient(135deg, rgba(35, 17, 84, 0.94), rgba(45, 23, 107, 0.88)); border: 3px solid var(--gold); border-radius: 24px; padding: 18px 30px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 38px rgba(255, 215, 0, 0.18); flex-shrink: 0; }
+    .lobby-left-group { display: flex; align-items: center; gap: 24px; }
+    .qr-card { background: #FFFFFF; padding: 8px; border-radius: 14px; border: 3px solid var(--cyan); box-shadow: 0 0 22px rgba(0, 229, 255, 0.35); display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+    .qr-card img { width: 96px; height: 96px; display: block; border-radius: 6px; }
+    .qr-caption { font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: #12082E; text-transform: uppercase; }
+    .lobby-code-label { font-family: var(--font-display); font-size: clamp(0.92rem, 1.25vw, 1.15rem); font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cyan); }
+    .lobby-code-value { font-family: var(--font-display); font-size: clamp(3.6rem, 6.2vw, 5.6rem); font-weight: 700; letter-spacing: 0.22em; line-height: 1; color: var(--gold); text-shadow: 0 0 34px rgba(255, 215, 0, 0.65), 0 5px 0 #705400; }
+    .lobby-info-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .lobby-ready-summary { font-family: var(--font-display); font-size: clamp(1.15rem, 1.7vw, 1.6rem); font-weight: 700; letter-spacing: 0.08em; color: var(--mint); }
+    .lobby-players-header { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; flex-shrink: 0; }
+    .contestant-stage { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; align-items: stretch; }
+    .podium-stand { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; background: linear-gradient(180deg, rgba(45, 23, 107, 0.92) 0%, rgba(23, 11, 58, 0.96) 68%, #0E0626 100%); border: 2.5px solid var(--border-soft); border-radius: 24px 24px 12px 12px; padding: 22px 18px 18px; text-align: center; overflow: hidden; }
+    .podium-stand::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: rgba(196, 181, 253, 0.4); }
+    .podium-stand::after  { content: ""; position: absolute; bottom: 0; left: 12%; right: 12%; height: 6px; border-radius: 6px 6px 0 0; background: rgba(0, 229, 255, 0.45); box-shadow: 0 0 18px rgba(0, 229, 255, 0.55); }
+    .podium-stand.is-ready { border-color: var(--mint); }
+    .podium-stand.is-ready::before { background: var(--mint); box-shadow: 0 0 18px var(--mint); }
+    .podium-stand.is-host  { border-color: var(--gold); }
+    .podium-stand.is-host::before  { background: var(--gold); box-shadow: 0 0 18px var(--gold); }
+    .podium-stand.is-offline { opacity: 0.5; border-style: dashed; }
+    .podium-slot-num { position: absolute; top: 16px; left: 16px; font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: rgba(196, 181, 253, 0.55); }
+    .avatar-circle { width: clamp(72px, 5.8vw, 102px); height: clamp(72px, 5.8vw, 102px); border-radius: 22px; background: linear-gradient(135deg, #4322A3, #1D0D4A); border: 3px solid var(--cyan); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: clamp(1.9rem, 2.8vw, 2.8rem); font-weight: 700; margin: auto 0 16px; position: relative; }
+    .podium-stand.is-host .avatar-circle { border-color: var(--gold); }
+    .conn-dot { position: absolute; bottom: -5px; right: -5px; width: 17px; height: 17px; border-radius: 50%; border: 3px solid var(--bg-card); background: var(--mint); }
+    .conn-dot.off { background: var(--magenta); }
+    .podium-player-name { font-size: clamp(1.35rem, 2vw, 2rem); font-weight: 900; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 12px; }
+    .badge-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 8px; }
+    .mini-badge { font-family: var(--font-display); font-size: clamp(0.8rem, 0.95vw, 0.96rem); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: 8px; }
+    .mini-badge.host    { background: rgba(255, 215, 0, 0.22); color: var(--gold); border: 1.5px solid var(--gold); }
+    .mini-badge.ready   { background: rgba(0, 245, 160, 0.22); color: var(--mint); border: 1.5px solid var(--mint); }
+    .mini-badge.waiting { background: rgba(196, 181, 253, 0.14); color: var(--text-muted); border: 1.5px solid rgba(196, 181, 253, 0.3); }
+    .mini-badge.offline { background: rgba(255, 46, 147, 0.22); color: var(--magenta); border: 1.5px solid var(--magenta); }
+
+    #view-question { flex-direction: row; gap: 22px; }
+    .question-main { flex: 1 1 70%; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+    .spotlight-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: linear-gradient(90deg, rgba(0, 229, 255, 0.26), rgba(35, 17, 84, 0.94)); border: 2.5px solid var(--cyan); border-radius: 18px; padding: 13px 22px; flex-shrink: 0; }
+    .spotlight-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .spotlight-tag { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #09041D; background: var(--cyan); padding: 5px 14px; border-radius: 8px; flex-shrink: 0; }
+    .spotlight-name { font-size: clamp(1.45rem, 2.2vw, 2.2rem); font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Smooth 60fps GPU-Accelerated Timer Bar */
+    .timer-row { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .timer-track { flex: 1; height: 18px; border-radius: 999px; background: #0B041E; border: 2px solid var(--border-soft); overflow: hidden; }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      will-change: transform;
+      background: linear-gradient(90deg, #00B8E6, var(--cyan));
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.65);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .timer-fill.warn  { background: linear-gradient(90deg, #FF7B00, var(--amber)); box-shadow: 0 0 16px rgba(255, 158, 0, 0.75); }
+    .timer-fill.panic { background: linear-gradient(90deg, #FF0055, var(--magenta)); box-shadow: 0 0 22px rgba(255, 46, 147, 0.95); }
+    .timer-readout { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; min-width: 60px; text-align: right; color: var(--cyan); font-variant-numeric: tabular-nums; }
+    .timer-readout.warn  { color: var(--amber); }
+    .timer-readout.panic { color: var(--magenta); animation: onAirBlink 0.55s infinite; }
+
+    .question-card { flex: 1; min-height: 0; background: linear-gradient(165deg, rgba(45, 23, 107, 0.95), rgba(27, 13, 66, 0.96)); border: 2.5px solid rgba(255, 215, 0, 0.48); border-radius: 24px; padding: clamp(22px, 2.8vw, 38px); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5); }
+    .question-pack-line { font-family: var(--font-display); font-size: clamp(0.92rem, 1.2vw, 1.15rem); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .question-text { font-size: clamp(1.8rem, 3vw, 2.95rem); font-weight: 800; line-height: 1.22; color: var(--text-primary); }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; flex-shrink: 0; }
+    .option-card { background: linear-gradient(180deg, #351C7E 0%, #200F52 100%); border: 2.5px solid var(--border-soft); border-radius: 18px; padding: 16px 22px; display: flex; align-items: center; gap: 16px; min-height: 88px; box-shadow: 0 6px 0 rgba(8, 3, 24, 0.88); }
+    .option-card.opt-a { border-color: rgba(0, 229, 255, 0.72); }
+    .option-card.opt-b { border-color: rgba(255, 46, 147, 0.72); }
+    .option-card.opt-c { border-color: rgba(255, 215, 0, 0.72); }
+    .option-card.opt-d { border-color: rgba(0, 245, 160, 0.72); }
+    .opt-letter { width: 52px; height: 52px; border-radius: 13px; font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #0B041E; }
+    .opt-a .opt-letter { background: var(--cyan); }
+    .opt-b .opt-letter { background: var(--magenta); color: #FFF; }
+    .opt-c .opt-letter { background: var(--gold); }
+    .opt-d .opt-letter { background: var(--mint); }
+    .opt-text { font-size: clamp(1.2rem, 1.85vw, 1.75rem); font-weight: 800; line-height: 1.22; }
+
+    .leaderboard-panel { flex: 0 0 30%; max-width: 430px; min-width: 280px; background: rgba(22, 10, 56, 0.92); border: 2px solid var(--border-soft); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .lb-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); }
+    .lb-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 2px; }
+    .lb-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--bg-card); border: 2px solid transparent; }
+    .lb-row.active-turn { background: rgba(0, 229, 255, 0.16); border-color: var(--cyan); }
+    .lb-rank { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; background: var(--bg-elevated); color: var(--text-muted); flex-shrink: 0; }
+    .lb-rank.r1 { background: var(--gold); color: #12082E; }
+    .lb-rank.r2 { background: #E2E8F0; color: #12082E; }
+    .lb-rank.r3 { background: var(--amber); color: #12082E; }
+    .lb-name-wrap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; }
+    .lb-conn { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); flex-shrink: 0; }
+    .lb-conn.off { background: var(--magenta); }
+    .lb-name { font-size: clamp(1.05rem, 1.35vw, 1.32rem); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .streak-flame { font-size: 1.05rem; flex-shrink: 0; }
+    .lb-score-wrap { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .lb-score { font-family: var(--font-display); font-size: clamp(1.25rem, 1.6vw, 1.65rem); font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .score-delta { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--mint); color: #09031C; animation: deltaPop 2.2s ease-out forwards; }
+    @keyframes deltaPop { 0% { opacity: 0; transform: translateY(8px) scale(0.75); } 18% { opacity: 1; transform: translateY(0) scale(1.12); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+
+    #view-dare { gap: 18px; }
+    .dare-shell { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 18px; }
+    .dare-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 30px; border-radius: 22px; background: repeating-linear-gradient(-45deg, rgba(255, 46, 147, 0.24), rgba(255, 46, 147, 0.24) 20px, rgba(255, 158, 0, 0.18) 20px, rgba(255, 158, 0, 0.18) 40px), rgba(27, 13, 66, 0.94); border: 3px solid var(--magenta); flex-shrink: 0; }
+    .dare-banner-left { display: flex; align-items: center; gap: 18px; }
+    .dare-pulse-badge { font-family: var(--font-display); font-size: clamp(1.3rem, 1.9vw, 1.8rem); font-weight: 700; font-style: italic; letter-spacing: 0.14em; text-transform: uppercase; background: var(--magenta); color: #FFF; padding: 10px 22px; border-radius: 14px; animation: darePulse 1.15s infinite ease-in-out; }
+    @keyframes darePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    .dare-performer-label { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); }
+    .dare-performer-name  { font-size: clamp(1.9rem, 3.2vw, 3rem); font-weight: 900; line-height: 1.04; }
+    .dare-prompt-card { flex: 1; min-height: 0; background: linear-gradient(160deg, var(--bg-card), #31116E); border: 3px solid var(--amber); border-radius: 26px; padding: clamp(24px, 3.5vw, 52px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .dare-prompt-kicker { font-family: var(--font-display); font-size: clamp(1rem, 1.35vw, 1.3rem); font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--amber); margin-bottom: 16px; }
+    .dare-prompt-text   { font-size: clamp(2.1rem, 4vw, 3.8rem); font-weight: 900; line-height: 1.18; max-width: 30ch; }
+    .dare-vote-box { background: rgba(22, 10, 56, 0.94); border: 2.5px solid var(--border-soft); border-radius: 22px; padding: 20px 28px; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
+    .vote-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .vote-title { font-family: var(--font-display); font-size: clamp(1.2rem, 1.8vw, 1.65rem); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); }
+    .vote-tallies { display: flex; gap: 18px; font-family: var(--font-display); font-size: clamp(1.2rem, 1.8vw, 1.65rem); font-weight: 700; }
+    .v-pass { color: var(--mint); } .v-fail { color: var(--magenta); } .v-total { color: var(--text-muted); }
+    .vote-bar-track { width: 100%; height: 34px; border-radius: 999px; background: #0B041E; border: 2px solid var(--border-soft); overflow: hidden; display: flex; }
+    .vote-bar-pass { height: 100%; background: linear-gradient(90deg, #00C982, var(--mint)); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .vote-bar-fail { height: 100%; background: linear-gradient(90deg, var(--magenta), #FF5E7E); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .voter-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .voter-chip { padding: 6px 14px; border-radius: 999px; font-size: 0.94rem; font-weight: 800; background: var(--bg-card); border: 1.5px solid var(--border-soft); color: var(--text-muted); }
+    .voter-chip.pass { background: rgba(0, 245, 160, 0.18); border-color: var(--mint); color: var(--mint); }
+    .voter-chip.fail { background: rgba(255, 46, 147, 0.18); border-color: var(--magenta); color: var(--magenta); }
+
+    #view-finale { position: relative; gap: 18px; }
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    .finale-header { text-align: center; flex-shrink: 0; position: relative; z-index: 3; }
+    .finale-kicker { font-family: var(--font-display); font-size: clamp(0.95rem, 1.3vw, 1.2rem); font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cyan); margin-bottom: 4px; }
+    .finale-title  { font-family: var(--font-display); font-size: clamp(2.4rem, 4.5vw, 4rem); font-weight: 700; font-style: italic; color: var(--gold); text-shadow: 0 0 34px rgba(255, 215, 0, 0.7), 0 5px 0 #705400; }
+    .finale-body { flex: 1; min-height: 0; display: flex; gap: 26px; align-items: stretch; position: relative; z-index: 3; }
+    .podium-stage { flex: 1.35; display: flex; align-items: flex-end; justify-content: center; gap: 20px; padding: 12px 12px 0; }
+    .podium-col { flex: 1; max-width: 280px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .podium-crown { font-size: 3rem; margin-bottom: 6px; animation: floatCrown 2.2s ease-in-out infinite; }
+    @keyframes floatCrown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .podium-winner-name  { font-size: clamp(1.35rem, 2.1vw, 2rem); font-weight: 900; margin-bottom: 4px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .podium-winner-score { font-family: var(--font-display); font-size: clamp(1.45rem, 2.2vw, 2.15rem); font-weight: 700; margin-bottom: 12px; }
+    .podium-block { width: 100%; border-radius: 22px 22px 0 0; display: flex; flex-direction: column; align-items: center; padding-top: 22px; font-family: var(--font-display); font-size: 3rem; font-weight: 700; border: 3px solid transparent; border-bottom: none; }
+    .podium-col.first .podium-winner-score  { color: var(--gold); }
+    .podium-col.first .podium-block  { height: clamp(185px, 29vh, 270px); background: linear-gradient(180deg, rgba(255, 215, 0, 0.38), rgba(35, 17, 84, 0.96)); border-color: var(--gold); color: var(--gold); }
+    .podium-col.second .podium-winner-score { color: var(--cyan); }
+    .podium-col.second .podium-block { height: clamp(136px, 21vh, 200px); background: linear-gradient(180deg, rgba(0, 229, 255, 0.3), rgba(35, 17, 84, 0.96)); border-color: var(--cyan); color: var(--cyan); }
+    .podium-col.third .podium-winner-score  { color: var(--amber); }
+    .podium-col.third .podium-block  { height: clamp(104px, 15vh, 150px); background: linear-gradient(180deg, rgba(255, 158, 0, 0.3), rgba(35, 17, 84, 0.96)); border-color: var(--amber); color: var(--amber); }
+    .finale-standings { flex: 0.95; min-width: 310px; background: rgba(22, 10, 56, 0.92); border: 2px solid var(--border-soft); border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .rematch-tag { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 6px; background: rgba(0, 245, 160, 0.2); color: var(--mint); border: 1px solid var(--mint); text-transform: uppercase; }
+
+    /* =========================================
+       LIVE BROADCAST HYPE TICKER
+    ========================================= */
+    .hype-ticker { height: 36px; background: #0D0524; border-top: 1px solid rgba(196, 181, 253, 0.2); display: flex; align-items: center; overflow: hidden; flex-shrink: 0; }
+    .ticker-badge { background: var(--gold); color: #12082E; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 0 16px; height: 100%; display: flex; align-items: center; flex-shrink: 0; z-index: 2; }
+    .ticker-track { flex: 1; overflow: hidden; white-space: nowrap; }
+    .ticker-content { display: inline-block; padding-left: 100%; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.1em; color: var(--text-primary); animation: tickerScroll 26s linear infinite; }
+    @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+    /* =========================================
+       DEMO CONTROL DOCK
+    ========================================= */
+    .demo-dock { display: none; position: fixed; bottom: 66px; left: 50%; transform: translateX(-50%); z-index: 40; background: rgba(16, 7, 42, 0.96); backdrop-filter: blur(12px); border: 2px solid var(--gold); border-radius: 999px; padding: 7px 14px; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.7); align-items: center; gap: 7px; flex-wrap: wrap; justify-content: center; max-width: 94vw; }
+    .demo-dock.visible { display: flex; }
+    .demo-dock-label { font-family: var(--font-display); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); padding: 0 6px; }
+    .dock-btn { background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-soft); border-radius: 999px; padding: 6px 12px; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: all 0.14s ease; }
+    .dock-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .dock-btn.active { background: var(--cyan); color: #0D0523; border-color: var(--cyan); }
+    .dock-btn.accent-gold:hover    { border-color: var(--gold); color: var(--gold); }
+    .dock-btn.accent-mint:hover    { border-color: var(--mint); color: var(--mint); }
+    .dock-btn.accent-magenta:hover { border-color: var(--magenta); color: var(--magenta); }
+    .dock-sep { width: 1px; height: 20px; background: var(--border-soft); margin: 0 2px; }
+
+    @media (max-width: 1020px) {
+      #view-question, #view-attract { flex-direction: column; }
+      .leaderboard-panel, .attract-cta-panel { flex: 0 0 auto; max-width: none; }
+      .finale-body { flex-direction: column; }
+      .lobby-hero { flex-direction: column; align-items: flex-start; }
+      .lobby-info-right { align-items: flex-start; }
+      .promo-overlay { flex-direction: column; overflow-y: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-backdrop" aria-hidden="true">
+    <div class="spotlight left"></div>
+    <div class="spotlight center"></div>
+    <div class="spotlight right"></div>
+    <div class="arcade-floor"></div>
+  </div>
+
+  <div id="app">
+    <div class="stage-frame" id="stage-frame">
+      <div class="marquee-rail" id="marquee-top" aria-hidden="true"></div>
+
+      <header class="top-bar">
+        <div class="brand-lockup">
+          <div class="brand-logo">
+            <span class="t-trivia">TRIVIA</span><span class="t-dare">DARE</span>
+          </div>
+          <span class="on-air-pill">
+            <span class="on-air-dot"></span>
+            LIVE STAGE
+          </span>
+        </div>
+
+        <div class="top-meta">
+          <div class="room-pill" id="top-room-pill">
+            <span class="lbl" id="top-room-lbl">ROOM</span>
+            <span id="top-room-code">----</span>
+          </div>
+
+          <div class="status-pill" id="conn-status-pill">
+            <span class="status-dot" id="conn-status-dot"></span>
+            <span id="conn-status-text">Connecting...</span>
+          </div>
+
+          <button class="chrome-btn hidden" id="btn-leave-room" type="button">Switch Room</button>
+
+          <div class="auto-group" id="auto-group">
+            <span class="auto-timer" id="auto-timer">60s</span>
+            <button class="chrome-btn" id="btn-auto" type="button" title="Launch Auto Attract Mode">Auto</button>
+          </div>
+
+          <button class="chrome-btn sound-on" id="btn-sound" type="button" title="Toggle Arcade SFX (M)">SFX: ON</button>
+          <button class="chrome-btn" id="btn-fullscreen" type="button" title="Toggle Fullscreen (F)">Fullscreen</button>
+        </div>
+      </header>
+
+      <main class="stage-main">
+        <!-- Floating "NEW LEADER!" Banner -->
+        <div class="leader-banner" id="leader-banner">👑 NEW LEADER: —</div>
+
+        <!-- Answer Reveal & "Did You Know?" Overlay -->
+        <div class="reveal-overlay" id="reveal-overlay">
+          <div class="reveal-kicker" id="reveal-kicker">Previous Round Answer</div>
+          <div class="reveal-prev-q" id="reveal-prev-q"></div>
+          <div class="reveal-answer-pill" id="reveal-answer-pill"></div>
+          <div class="reveal-dyk-box" id="reveal-dyk-box"></div>
+          <div class="reveal-progress"><div class="reveal-progress-fill" id="reveal-progress-fill"></div></div>
+        </div>
+
+        <!-- Full-Screen Promo Interstitial (Attract Mode) -->
+        <div class="promo-overlay" id="promo-overlay">
+          <div class="promo-left">
+            <div class="connect-kicker">Play At Your Table • iOS &amp; Android</div>
+            <h2 class="promo-title">THINK YOU'RE SMARTER THAN THE BAR?</h2>
+            <p class="promo-sub">Download TriviaDARE free and challenge your table to live trivia, 60-second Solo Blitz, and crowd-voted Dares.</p>
+            <div class="promo-features">
+              <div class="promo-feat-card c1">
+                <div class="promo-feat-title">Party Rooms</div>
+                <div class="promo-feat-desc">Instant 4-letter codes. Play together on your phones or on the big screen.</div>
+              </div>
+              <div class="promo-feat-card c2">
+                <div class="promo-feat-title">Dare Mode</div>
+                <div class="promo-feat-desc">Miss a question? Take the dare and let the whole table vote PASS or FAIL.</div>
+              </div>
+              <div class="promo-feat-card c3">
+                <div class="promo-feat-title">Solo Blitz</div>
+                <div class="promo-feat-desc">60 seconds on the clock. Chain streaks up to 3x and set the bar's high score.</div>
+              </div>
+            </div>
+          </div>
+          <div class="promo-right">
+            <div class="cta-qr-frame">
+              <img id="promo-qr-img" src="" alt="Download TriviaDARE" />
+            </div>
+            <div class="promo-scan-label">Scan To Download Free</div>
+          </div>
+        </div>
+
+        <!-- VIEW 1: CONNECT SCREEN -->
+        <section class="view active" id="view-connect">
+          <div class="marquee-sign">
+            <div class="connect-kicker">Late-Night Arcade Broadcast</div>
+            <div class="hero-show-logo">
+              <span class="t-trivia">TRIVIA</span><span class="t-dare">DARE</span>
+            </div>
+            <h1 class="hero-welcome">Welcome to the Live Stage!</h1>
+            <p class="connect-sub">Enter a 4-letter Room Code, launch from your Admin Dashboard, or start Attract Mode.</p>
+
+            <form class="room-form" id="connect-form" autocomplete="off">
+              <input
+                id="room-code-input"
+                class="room-input"
+                type="text"
+                maxlength="4"
+                placeholder="MKR6"
+                spellcheck="false"
+                aria-label="4-character Room Code"
+                autofocus
+              />
+
+              <div class="connect-actions">
+                <button class="btn-arcade btn-primary" id="btn-connect" type="submit">Go Live</button>
+                <button class="btn-arcade btn-attract" id="btn-start-attract" type="button">Attract Mode</button>
+                <button class="btn-arcade btn-demo" id="btn-start-demo" type="button">Demo Mode</button>
+              </div>
+            </form>
+
+            <div class="connect-feedback" id="connect-feedback">Authenticating with Firebase...</div>
+            <div class="connect-hint">
+              Listening on <code>VENUE_01</code> for instant Dashboard takeover &nbsp;•&nbsp; Auto-starts Attract Mode after 60s idle
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: LOBBY -->
+        <section class="view" id="view-lobby">
+          <div class="lobby-hero">
+            <div class="lobby-left-group">
+              <div class="qr-card" title="Scan to get TriviaDARE">
+                <img id="lobby-qr-img" src="" alt="Scan to play TriviaDARE" />
+                <span class="qr-caption">Scan To Play</span>
+              </div>
+              <div class="lobby-code-block">
+                <div class="lobby-code-label">Join The Show — Room Code</div>
+                <div class="lobby-code-value" id="lobby-room-code">----</div>
+              </div>
+            </div>
+
+            <div class="lobby-info-right">
+              <div class="meta-pills" id="lobby-meta-pills"></div>
+              <div class="lobby-ready-summary" id="lobby-ready-summary">Waiting for contestants...</div>
+            </div>
+          </div>
+
+          <div class="lobby-players-header">
+            <div class="section-title">Contestant Podiums</div>
+            <div class="section-title" id="lobby-player-count">0 Players</div>
+          </div>
+
+          <div class="contestant-stage" id="lobby-player-grid"></div>
+        </section>
+
+        <!-- VIEW 3: LIVE QUESTION STAGE -->
+        <section class="view" id="view-question">
+          <div class="question-main">
+            <div class="spotlight-bar">
+              <div class="spotlight-left">
+                <span class="spotlight-tag">SPOTLIGHT</span>
+                <div class="spotlight-name" id="q-active-player">—</div>
+              </div>
+              <div class="meta-pills" id="q-meta-pills"></div>
+            </div>
+
+            <div class="timer-row">
+              <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+              <div class="timer-readout" id="timer-readout">30s</div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-pack-line" id="q-pack-name">TRIVIADARE</div>
+              <div class="question-text" id="q-text">Waiting for next question...</div>
+            </div>
+
+            <div class="options-grid">
+              <div class="option-card opt-a"><div class="opt-letter">A</div><div class="opt-text" id="opt-a-text">—</div></div>
+              <div class="option-card opt-b"><div class="opt-letter">B</div><div class="opt-text" id="opt-b-text">—</div></div>
+              <div class="option-card opt-c"><div class="opt-letter">C</div><div class="opt-text" id="opt-c-text">—</div></div>
+              <div class="option-card opt-d"><div class="opt-letter">D</div><div class="opt-text" id="opt-d-text">—</div></div>
+            </div>
+          </div>
+
+          <aside class="leaderboard-panel">
+            <div class="lb-header">
+              <div class="section-title">Scoreboard</div>
+              <span class="pill gold" id="lb-round-pill">Q1</span>
+            </div>
+            <div class="lb-list" id="q-leaderboard-list"></div>
+          </aside>
+        </section>
+
+        <!-- VIEW 4: DARE & CROWD VOTING -->
+        <section class="view" id="view-dare">
+          <div class="dare-shell">
+            <div class="dare-banner">
+              <div class="dare-banner-left">
+                <div class="dare-pulse-badge">DARE TIME!</div>
+                <div>
+                  <div class="dare-performer-label">Center Stage</div>
+                  <div class="dare-performer-name" id="dare-player-name">—</div>
+                </div>
+              </div>
+              <div class="meta-pills" id="dare-meta-pills"></div>
+            </div>
+
+            <div class="dare-prompt-card">
+              <div class="dare-prompt-kicker">Complete The Dare To Win The Crowd</div>
+              <div class="dare-prompt-text" id="dare-prompt-text">Waiting for dare...</div>
+            </div>
+
+            <div class="dare-vote-box">
+              <div class="vote-header">
+                <div class="vote-title">Live Audience Vote</div>
+                <div class="vote-tallies">
+                  <span class="v-pass" id="vote-pass-count">PASS: 0</span>
+                  <span class="v-fail" id="vote-fail-count">FAIL: 0</span>
+                  <span class="v-total" id="vote-total-count">0 / 0 VOTED</span>
+                </div>
+              </div>
+              <div class="vote-bar-track">
+                <div class="vote-bar-pass" id="vote-bar-pass" style="width: 0%"></div>
+                <div class="vote-bar-fail" id="vote-bar-fail" style="width: 0%"></div>
+              </div>
+              <div class="voter-chips" id="dare-voter-chips"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: FINALE / PODIUM -->
+        <section class="view" id="view-finale">
+          <canvas id="confetti-canvas"></canvas>
+          <div class="finale-header">
+            <div class="finale-kicker" id="finale-pack-name">FINAL RESULTS</div>
+            <h2 class="finale-title">CHAMPIONS PODIUM</h2>
+          </div>
+          <div class="finale-body">
+            <div class="podium-stage" id="finale-podium"></div>
+            <aside class="finale-standings">
+              <div class="lb-header">
+                <div class="section-title">Final Standings</div>
+                <span class="pill mint" id="finale-player-count">0 Players</span>
+              </div>
+              <div class="lb-list" id="finale-standings-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 6: STANDALONE ATTRACT MODE (BAR TV) -->
+        <section class="view" id="view-attract">
+          <div class="attract-main">
+            <div class="spotlight-bar">
+              <div class="spotlight-left">
+                <span class="spotlight-tag">BAR TRIVIA</span>
+                <div class="spotlight-name" id="attract-category">POP CULTURE &amp; BAR CLASSICS</div>
+              </div>
+              <div class="meta-pills">
+                <span class="pill gold" id="attract-counter">Q1 / 8</span>
+                <span class="pill mint">PLAY ALONG!</span>
+              </div>
+            </div>
+
+            <div class="timer-row">
+              <div class="timer-track"><div class="timer-fill" id="attract-timer-fill"></div></div>
+              <div class="timer-readout" id="attract-timer-readout">20s</div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-pack-line">SHOUT YOUR ANSWER BEFORE THE CLOCK HITS ZERO!</div>
+              <div class="question-text" id="attract-q-text">Loading bar trivia...</div>
+            </div>
+
+            <div class="options-grid">
+              <div class="option-card opt-a"><div class="opt-letter">A</div><div class="opt-text" id="attract-opt-a">—</div></div>
+              <div class="option-card opt-b"><div class="opt-letter">B</div><div class="opt-text" id="attract-opt-b">—</div></div>
+              <div class="option-card opt-c"><div class="opt-letter">C</div><div class="opt-text" id="attract-opt-c">—</div></div>
+              <div class="option-card opt-d"><div class="opt-letter">D</div><div class="opt-text" id="attract-opt-d">—</div></div>
+            </div>
+          </div>
+
+          <aside class="attract-cta-panel">
+            <div>
+              <div class="cta-kicker">Play At Your Table</div>
+              <div class="cta-headline">GET TRIVIADARE FREE</div>
+            </div>
+            <div class="cta-qr-frame">
+              <img id="attract-qr-img" src="" alt="Scan to download TriviaDARE" />
+            </div>
+            <p class="cta-copy">Scan with your phone camera to download TriviaDARE &amp; host a party game right at your table!</p>
+            <div class="cta-store-badges">
+              <span class="store-chip">iOS App Store</span>
+              <span class="store-chip">Google Play</span>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <!-- Live Broadcast Hype Ticker -->
+      <div class="hype-ticker" aria-live="off">
+        <div class="ticker-badge">ON AIR</div>
+        <div class="ticker-track">
+          <div class="ticker-content" id="ticker-content">
+            TRIVIADARE LIVE STAGE &nbsp;★&nbsp; SCAN THE QR CODE TO DOWNLOAD FREE ON iOS &amp; ANDROID &nbsp;★&nbsp; CHALLENGE YOUR TABLE TO TRIVIA &amp; DARES
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-rail bottom" id="marquee-bottom" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Demo Control Dock -->
+  <div class="demo-dock" id="demo-dock">
+    <span class="demo-dock-label">Demo</span>
+    <button class="dock-btn" data-demo-view="lobby" type="button">1. Lobby</button>
+    <button class="dock-btn" data-demo-view="question" type="button">2. Question</button>
+    <button class="dock-btn" data-demo-view="dare" type="button">3. Dare</button>
+    <button class="dock-btn" data-demo-view="finale" type="button">4. Finale</button>
+    <button class="dock-btn accent-gold" id="demo-attract" type="button">5. Attract</button>
+    <div class="dock-sep"></div>
+    <button class="dock-btn" id="demo-next-q" type="button">Next Q</button>
+    <button class="dock-btn accent-gold" id="demo-score-burst" type="button">+250 / Leader</button>
+    <button class="dock-btn accent-magenta" id="demo-panic" type="button">5s Panic</button>
+    <button class="dock-btn accent-mint" id="demo-vote-pass" type="button">+ Pass</button>
+    <button class="dock-btn accent-magenta" id="demo-vote-fail" type="button">+ Fail</button>
+    <div class="dock-sep"></div>
+    <button class="dock-btn" id="demo-exit" type="button">Exit</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================
+      // 1. FIREBASE CONFIG & QR DESTINATION
+      // =========================================
+      const firebaseConfig = {
+        apiKey: "AIzaSyCtZ0DM_AJ4xCthLsdxIXTYGdOmdTDyqlQ",
+        authDomain: "triviadare-92612.firebaseapp.com",
+        databaseURL: "https://triviadare-92612-default-rtdb.firebaseio.com",
+        projectId: "triviadare-92612",
+        storageBucket: "triviadare-92612.firebasestorage.app",
+        messagingSenderId: "387771805925",
+        appId: "1:387771805925:web:372e4a956fb8cfbdd9e40c"
+      };
+
+      // Point this to your App Store / Google Play / Linktree landing page when ready
+      const QR_DOWNLOAD_URL = 'https://triviadare-92612.firebaseapp.com';
+
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.database();
+
+      // =========================================
+      // 2. BUILT-IN ATTRACT MODE BAR TRIVIA DECK
+      // =========================================
+      const ATTRACT_DECK = [
+        {
+          category: '90s & 2000s Movies',
+          q: 'Which 1999 sci-fi film popularized the "bullet-time" camera effect?',
+          A: 'Blade Runner', B: 'The Matrix', C: 'Minority Report', D: 'Dark City',
+          ans: 'B',
+          explanation: 'The Wachowskis used a rig of 120 still cameras in a circle to freeze and orbit Keanu Reeves mid-air.'
+        },
+        {
+          category: 'Food & Drink',
+          q: 'Which country is the birthplace of the Moscow Mule cocktail?',
+          A: 'Russia', B: 'United States', C: 'England', D: 'Poland',
+          ans: 'B',
+          explanation: 'It was invented in 1941 in Los Angeles by a vodka distributor and a pub owner trying to move surplus ginger beer.'
+        },
+        {
+          category: 'Music Icons',
+          q: 'Which band released the best-selling album "Rumours" in 1977?',
+          A: 'The Eagles', B: 'Fleetwood Mac', C: 'Pink Floyd', D: 'Queen',
+          ans: 'B',
+          explanation: 'Rumours has sold over 40 million copies worldwide despite being recorded while the band members were breaking up.'
+        },
+        {
+          category: 'Theme Parks & Florida',
+          q: 'What was the very first roller coaster to open at Walt Disney World in 1975?',
+          A: 'Big Thunder Mountain', B: 'Space Mountain', C: 'Barnstormer', D: 'Matterhorn Bobsleds',
+          ans: 'B',
+          explanation: 'Space Mountain opened in Magic Kingdom on January 15, 1975, and was the first indoor roller coaster in the dark.'
+        },
+        {
+          category: 'TV Classics',
+          q: 'What was the name of the coffee shop where the cast of "Friends" hung out?',
+          A: 'Café Nervosa', B: 'Luke’s Diner', C: 'Central Perk', D: 'Monk’s Café',
+          ans: 'C',
+          explanation: 'The iconic orange couch in Central Perk was originally found sitting in the Warner Bros. studio basement.'
+        },
+        {
+          category: 'Video Games',
+          q: 'Which iconic arcade character was originally named "Jumpman"?',
+          A: 'Sonic', B: 'Mario', C: 'Mega Man', D: 'Link',
+          ans: 'B',
+          explanation: 'Mario debuted as Jumpman in 1981’s Donkey Kong before being renamed after Nintendo of America’s landlord, Mario Segale.'
+        },
+        {
+          category: 'World Wonders',
+          q: 'Which planet in our solar system rotates on its side at a 98-degree tilt?',
+          A: 'Neptune', B: 'Saturn', C: 'Uranus', D: 'Venus',
+          ans: 'C',
+          explanation: 'Scientists believe an Earth-sized protoplanet slammed into Uranus billions of years ago, knocking it onto its side.'
+        },
+        {
+          category: 'Sports Legends',
+          q: 'How many dimples are on a standard regulation golf ball (on average)?',
+          A: '150 to 200', B: '300 to 500', C: '650 to 800', D: 'Over 1,000',
+          ans: 'B',
+          explanation: 'Most golf balls have between 300 and 500 dimples—they reduce aerodynamic drag so the ball flies nearly twice as far.'
+        }
+      ];
+
+      // =========================================
+      // 3. WEB AUDIO SYNTHESIZER (ZERO MP3s)
+      // =========================================
+      const sfx = {
+        enabled: true,
+        ctx: null,
+        unlock() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+        tone(freq, dur, type = 'triangle', vol = 0.14, delay = 0) {
+          if (!this.enabled) return;
+          this.unlock();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        },
+        playJoin()        { this.tone(523.25, 0.12, 'triangle', 0.14, 0); this.tone(659.25, 0.16, 'triangle', 0.14, 0.09); },
+        playNewQuestion() { this.tone(330, 0.11, 'sine', 0.13, 0); this.tone(440, 0.11, 'sine', 0.13, 0.08); this.tone(587.33, 0.16, 'triangle', 0.14, 0.16); },
+        playTick(panic)   { this.tone(panic ? 880 : 620, panic ? 0.09 : 0.06, 'square', panic ? 0.11 : 0.05, 0); },
+        playScore()       { this.tone(587.33, 0.1, 'triangle', 0.14, 0); this.tone(880, 0.2, 'triangle', 0.16, 0.08); },
+        playNewLeader()   { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.16, 'triangle', 0.16, i * 0.08)); },
+        playDareKlaxon()  { this.tone(240, 0.22, 'sawtooth', 0.12, 0); this.tone(320, 0.24, 'sawtooth', 0.13, 0.18); this.tone(240, 0.26, 'sawtooth', 0.12, 0.38); },
+        playVote(isPass)  {
+          if (isPass) { this.tone(660, 0.1, 'triangle', 0.14, 0); this.tone(990, 0.14, 'triangle', 0.14, 0.07); }
+          else { this.tone(220, 0.16, 'sawtooth', 0.11, 0); this.tone(165, 0.22, 'sawtooth', 0.11, 0.1); }
+        },
+        playFinale() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const delays = [0, 0.11, 0.22, 0.34, 0.5, 0.62];
+          notes.forEach((f, i) => this.tone(f, i === 5 ? 0.5 : 0.16, 'triangle', 0.16, delays[i]));
+        }
+      };
+
+      // =========================================
+      // 4. APPLICATION STATE
+      // =========================================
+      const state = {
+        authReady: false,
+        authError: null,
+        rtdbConnected: false,
+        mode: 'connect', // 'connect' | 'live' | 'demo' | 'attract'
+        venueId: null,
+        roomCode: null,
+        roomRef: null,
+        roomListener: null,
+        venueRef: null,
+        initialStageVersion: null,
+        currentView: 'connect',
+        demoScene: 'lobby',
+        demoData: null,
+
+        // Live Delta Trackers
+        prevScores: {},
+        streaks: {},
+        recentDeltas: {},
+        prevLeaderId: null,
+        prevPlayerCount: 0,
+        prevQuestionIndex: null,
+        prevQuestionObj: null,
+        prevPerformingDare: false,
+        prevStatus: null,
+        prevVotesCount: 0,
+
+        // Timers
+        timerInterval: null,
+        timerRemaining: 30,
+        timerTotal: 30,
+        revealTimeout: null,
+        leaderTimeout: null,
+        idleInterval: null,
+        idleRemaining: 60,
+        finaleReturnTimeout: null,
+
+        // Attract Mode Loop
+        attractIndex: 0,
+        attractInterval: null,
+        attractNextTimeout: null,
+        attractPromoTimeout: null,
+        attractRemaining: 20
+      };
+
+      const els = {
+        stageFrame: document.getElementById('stage-frame'),
+        topRoomPill: document.getElementById('top-room-pill'),
+        topRoomLbl: document.getElementById('top-room-lbl'),
+        topRoomCode: document.getElementById('top-room-code'),
+        statusDot: document.getElementById('conn-status-dot'),
+        statusText: document.getElementById('conn-status-text'),
+        btnLeaveRoom: document.getElementById('btn-leave-room'),
+        autoTimer: document.getElementById('auto-timer'),
+        btnAuto: document.getElementById('btn-auto'),
+        btnSound: document.getElementById('btn-sound'),
+        btnFullscreen: document.getElementById('btn-fullscreen'),
+
+        leaderBanner: document.getElementById('leader-banner'),
+        revealOverlay: document.getElementById('reveal-overlay'),
+        revealKicker: document.getElementById('reveal-kicker'),
+        revealPrevQ: document.getElementById('reveal-prev-q'),
+        revealAnswerPill: document.getElementById('reveal-answer-pill'),
+        revealDykBox: document.getElementById('reveal-dyk-box'),
+        revealProgressFill: document.getElementById('reveal-progress-fill'),
+        promoOverlay: document.getElementById('promo-overlay'),
+        promoQrImg: document.getElementById('promo-qr-img'),
+        tickerContent: document.getElementById('ticker-content'),
+
+        views: {
+          connect: document.getElementById('view-connect'),
+          lobby: document.getElementById('view-lobby'),
+          question: document.getElementById('view-question'),
+          dare: document.getElementById('view-dare'),
+          finale: document.getElementById('view-finale'),
+          attract: document.getElementById('view-attract')
+        },
+
+        connectForm: document.getElementById('connect-form'),
+        roomInput: document.getElementById('room-code-input'),
+        btnConnect: document.getElementById('btn-connect'),
+        btnStartAttract: document.getElementById('btn-start-attract'),
+        btnStartDemo: document.getElementById('btn-start-demo'),
+        connectFeedback: document.getElementById('connect-feedback'),
+
+        lobbyQrImg: document.getElementById('lobby-qr-img'),
+        lobbyRoomCode: document.getElementById('lobby-room-code'),
+        lobbyMetaPills: document.getElementById('lobby-meta-pills'),
+        lobbyReadySummary: document.getElementById('lobby-ready-summary'),
+        lobbyPlayerCount: document.getElementById('lobby-player-count'),
+        lobbyPlayerGrid: document.getElementById('lobby-player-grid'),
+
+        qActivePlayer: document.getElementById('q-active-player'),
+        qMetaPills: document.getElementById('q-meta-pills'),
+        timerFill: document.getElementById('timer-fill'),
+        timerReadout: document.getElementById('timer-readout'),
+        qPackName: document.getElementById('q-pack-name'),
+        qText: document.getElementById('q-text'),
+        optA: document.getElementById('opt-a-text'),
+        optB: document.getElementById('opt-b-text'),
+        optC: document.getElementById('opt-c-text'),
+        optD: document.getElementById('opt-d-text'),
+        lbRoundPill: document.getElementById('lb-round-pill'),
+        qLeaderboardList: document.getElementById('q-leaderboard-list'),
+
+        darePlayerName: document.getElementById('dare-player-name'),
+        dareMetaPills: document.getElementById('dare-meta-pills'),
+        darePromptText: document.getElementById('dare-prompt-text'),
+        votePassCount: document.getElementById('vote-pass-count'),
+        voteFailCount: document.getElementById('vote-fail-count'),
+        voteTotalCount: document.getElementById('vote-total-count'),
+        voteBarPass: document.getElementById('vote-bar-pass'),
+        voteBarFail: document.getElementById('vote-bar-fail'),
+        dareVoterChips: document.getElementById('dare-voter-chips'),
+
+        finalePackName: document.getElementById('finale-pack-name'),
+        finalePodium: document.getElementById('finale-podium'),
+        finalePlayerCount: document.getElementById('finale-player-count'),
+        finaleStandingsList: document.getElementById('finale-standings-list'),
+        confettiCanvas: document.getElementById('confetti-canvas'),
+
+        attractCategory: document.getElementById('attract-category'),
+        attractCounter: document.getElementById('attract-counter'),
+        attractTimerFill: document.getElementById('attract-timer-fill'),
+        attractTimerReadout: document.getElementById('attract-timer-readout'),
+        attractQText: document.getElementById('attract-q-text'),
+        attractOptA: document.getElementById('attract-opt-a'),
+        attractOptB: document.getElementById('attract-opt-b'),
+        attractOptC: document.getElementById('attract-opt-c'),
+        attractOptD: document.getElementById('attract-opt-d'),
+        attractQrImg: document.getElementById('attract-qr-img'),
+
+        demoDock: document.getElementById('demo-dock'),
+        demoAttract: document.getElementById('demo-attract'),
+        demoNextQ: document.getElementById('demo-next-q'),
+        demoScoreBurst: document.getElementById('demo-score-burst'),
+        demoPanic: document.getElementById('demo-panic'),
+        demoVotePass: document.getElementById('demo-vote-pass'),
+        demoVoteFail: document.getElementById('demo-vote-fail'),
+        demoExit: document.getElementById('demo-exit')
+      };
+
+      // =========================================
+      // 5. HELPERS
+      // =========================================
+      function buildMarqueeRails() {
+        const colors = ['c-gold', 'c-cyan', 'c-magenta', 'c-mint'];
+        const count = Math.max(24, Math.floor(window.innerWidth / 42));
+        ['marquee-top', 'marquee-bottom'].forEach((id, railIdx) => {
+          const rail = document.getElementById(id);
+          rail.innerHTML = '';
+          for (let i = 0; i < count; i++) {
+            const bulb = document.createElement('span');
+            bulb.className = 'bulb ' + colors[(i + railIdx * 2) % colors.length];
+            bulb.style.animationDelay = ((i % 4) * 0.22) + 's';
+            rail.appendChild(bulb);
+          }
+        });
+      }
+
+      function populateQrImages() {
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=${encodeURIComponent(QR_DOWNLOAD_URL)}`;
+        els.lobbyQrImg.src = qrSrc;
+        els.attractQrImg.src = qrSrc;
+        els.promoQrImg.src = qrSrc;
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function normalizeRoomCode(raw) {
+        return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+      }
+
+      function getRoomStatus(room) {
+        const raw = room.gameStatus || room.status || room.gameState || 'waiting';
+        const s = String(raw).toLowerCase().trim();
+        if (s === 'playing' || s === 'active' || s === 'in_progress' || s === 'started') return 'playing';
+        if (s === 'finished' || s === 'ended' || s === 'completed' || s === 'gameover' || s === 'game_over') return 'finished';
+        return 'waiting';
+      }
+
+      function getPackDisplay(gd) {
+        if (!gd) return 'TriviaDARE Pack';
+        return gd.packDisplayName || gd.packName || gd.packId || 'TriviaDARE Pack';
+      }
+
+      function getQuestionsArray(gd) {
+        if (!gd || !gd.questions) return [];
+        if (Array.isArray(gd.questions)) return gd.questions.filter(Boolean);
+        if (typeof gd.questions === 'object') {
+          return Object.keys(gd.questions).sort((a, b) => Number(a) - Number(b)).map((k) => gd.questions[k]).filter(Boolean);
+        }
+        return [];
+      }
+
+      function getPlayersList(room) {
+        const obj = room && room.players && typeof room.players === 'object' ? room.players : {};
+        return Object.entries(obj).map(([id, p]) => {
+          const safe = p && typeof p === 'object' ? p : {};
+          return {
+            id,
+            name: safe.name || 'Player',
+            score: Number(safe.score) || 0,
+            ready: Boolean(safe.ready),
+            isHost: Boolean(safe.isHost || (room.hostId && room.hostId === id)),
+            isConnected: safe.isConnected !== false,
+            rematchVote: Boolean(safe.rematchVote)
+          };
+        });
+      }
+
+      function sortByScore(players) {
+        return [...players].sort((a, b) => (b.score !== a.score ? b.score - a.score : a.name.localeCompare(b.name)));
+      }
+
+      function extractDareText(d) {
+        if (!d) return 'Performing a Mystery Dare!';
+        if (typeof d === 'string') return d;
+        if (typeof d === 'object') return d.text || d.dare || d.prompt || d.description || d.title || d['Dare Text'] || 'Performing a Mystery Dare!';
+        return String(d);
+      }
+
+      function parseVoteValue(v) {
+        if (v === true || v === 1 || v === 'true' || v === 'yes' || v === 'pass') return true;
+        if (v === false || v === 0 || v === 'false' || v === 'no' || v === 'fail') return false;
+        return null;
+      }
+
+      function getInitials(name) {
+        const parts = String(name || '?').trim().split(/\s+/);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return String(name || '?').slice(0, 2).toUpperCase();
+      }
+
+      function resolveCorrectAnswerText(q) {
+        if (!q) return '';
+        const raw = String(q['Correct Answer'] || q.correctAnswer || q.ans || '').trim();
+        const upper = raw.toUpperCase();
+        if (upper === 'A' || raw === 'Option A') return `A — ${q['Option A'] || q.optionA || q.A || ''}`;
+        if (upper === 'B' || raw === 'Option B') return `B — ${q['Option B'] || q.optionB || q.B || ''}`;
+        if (upper === 'C' || raw === 'Option C') return `C — ${q['Option C'] || q.optionC || q.C || ''}`;
+        if (upper === 'D' || raw === 'Option D') return `D — ${q['Option D'] || q.optionD || q.D || ''}`;
+        return raw || 'Answer Locked';
+      }
+
+      // =========================================
+      // 6. ATTRACT MODE (SMOOTH 60FPS TIMER)
+      // =========================================
+      function stopAttractLoop() {
+        if (state.attractInterval) {
+          cancelAnimationFrame(state.attractInterval);
+          state.attractInterval = null;
+        }
+        clearTimeout(state.attractNextTimeout);
+        clearTimeout(state.attractPromoTimeout);
+        els.promoOverlay.classList.remove('show');
+        els.revealOverlay.classList.remove('show');
+        els.stageFrame.classList.remove('panic-mode');
+      }
+
+      function renderAttractTimerUI(fraction, wholeSecs) {
+        els.attractTimerFill.style.transform = `scaleX(${Math.max(0, Math.min(1, fraction))})`;
+        els.attractTimerReadout.textContent = `${Math.max(0, wholeSecs)}s`;
+        const isPanic = wholeSecs > 0 && wholeSecs <= 5;
+        const isWarn = !isPanic && wholeSecs <= 10;
+        els.attractTimerFill.className = 'timer-fill' + (isPanic ? ' panic' : isWarn ? ' warn' : '');
+        els.attractTimerReadout.className = 'timer-readout' + (isPanic ? ' panic' : isWarn ? ' warn' : '');
+        els.stageFrame.classList.toggle('panic-mode', isPanic);
+      }
+
+      function runAttractQuestion() {
+        stopAttractLoop();
+        const item = ATTRACT_DECK[state.attractIndex % ATTRACT_DECK.length];
+        els.attractCategory.textContent = item.category.toUpperCase();
+        els.attractCounter.textContent = `Q${(state.attractIndex % ATTRACT_DECK.length) + 1} / ${ATTRACT_DECK.length}`;
+        els.attractQText.textContent = item.q;
+        els.attractOptA.textContent = item.A;
+        els.attractOptB.textContent = item.B;
+        els.attractOptC.textContent = item.C;
+        els.attractOptD.textContent = item.D;
+
+        const durationMs = 20000;
+        const startTime = performance.now();
+        let lastWhole = 20;
+        state.attractRemaining = 20;
+        renderAttractTimerUI(1, 20);
+
+        function tick(now) {
+          const elapsed = now - startTime;
+          const remainingMs = Math.max(0, durationMs - elapsed);
+          const fraction = remainingMs / durationMs;
+          const wholeSecs = Math.ceil(remainingMs / 1000);
+
+          state.attractRemaining = wholeSecs;
+          renderAttractTimerUI(fraction, wholeSecs);
+
+          if (wholeSecs !== lastWhole) {
+            lastWhole = wholeSecs;
+            if (wholeSecs > 0 && wholeSecs <= 5) sfx.playTick(true);
+          }
+
+          if (remainingMs > 0) {
+            state.attractInterval = requestAnimationFrame(tick);
+          } else {
+            state.attractInterval = null;
+            els.stageFrame.classList.remove('panic-mode');
+
+            triggerAnswerReveal(
+              { 'Question Text': item.q, 'Option A': item.A, 'Option B': item.B, 'Option C': item.C, 'Option D': item.D, 'Correct Answer': item.ans, explanation: item.explanation },
+              5000,
+              'Correct Answer'
+            );
+
+            state.attractNextTimeout = setTimeout(() => {
+              state.attractIndex = (state.attractIndex + 1) % ATTRACT_DECK.length;
+              if (state.attractIndex % 4 === 0) {
+                els.promoOverlay.classList.add('show');
+                state.attractPromoTimeout = setTimeout(() => {
+                  els.promoOverlay.classList.remove('show');
+                  if (state.mode === 'attract') runAttractQuestion();
+                }, 8000);
+              } else if (state.mode === 'attract') {
+                runAttractQuestion();
+              }
+            }, 5200);
+          }
+        }
+
+        state.attractInterval = requestAnimationFrame(tick);
+      }
+
+      function startAttractMode() {
+        stopIdleAttract();
+        clearTimeout(state.finaleReturnTimeout);
+        detachRoomListener();
+        resetTrackers();
+
+        state.mode = 'attract';
+        state.roomCode = null;
+        els.demoDock.classList.remove('visible');
+        els.topRoomLbl.textContent = state.venueId ? 'VENUE' : 'MODE';
+        els.topRoomCode.textContent = state.venueId || 'ATTRACT';
+        els.tickerContent.textContent =
+          'TRIVIADARE BAR TRIVIA   ★   SCAN THE QR CODE TO DOWNLOAD FREE ON iOS & ANDROID   ★   HOST A LIVE PARTY GAME AT YOUR TABLE   ★   TRIVIADARE BAR TRIVIA   ★   SCAN THE QR CODE TO DOWNLOAD FREE ON iOS & ANDROID';
+
+        showView('attract');
+        updateStatusChrome();
+        runAttractQuestion();
+      }
+
+      // =========================================
+      // 7. LIVE QUESTION TIMER (SMOOTH 60FPS) & OVERLAYS
+      // =========================================
+      function stopTimer() {
+        if (state.timerInterval) {
+          cancelAnimationFrame(state.timerInterval);
+          state.timerInterval = null;
+        }
+        els.stageFrame.classList.remove('panic-mode');
+      }
+
+      function renderTimerUI(fraction, wholeSecs) {
+        const frac = typeof fraction === 'number' ? fraction : state.timerRemaining / Math.max(1, state.timerTotal);
+        const secs = typeof wholeSecs === 'number' ? wholeSecs : state.timerRemaining;
+        els.timerFill.style.transform = `scaleX(${Math.max(0, Math.min(1, frac))})`;
+        els.timerReadout.textContent = `${Math.max(0, secs)}s`;
+        const isPanic = secs > 0 && secs <= 5;
+        const isWarn = !isPanic && secs <= 10;
+        els.timerFill.className = 'timer-fill' + (isPanic ? ' panic' : isWarn ? ' warn' : '');
+        els.timerReadout.className = 'timer-readout' + (isPanic ? ' panic' : isWarn ? ' warn' : '');
+        els.stageFrame.classList.toggle('panic-mode', isPanic);
+      }
+
+      function startQuestionTimer(seconds, startRemaining) {
+        stopTimer();
+        state.timerTotal = Number(seconds) || 30;
+        const initialSecs = typeof startRemaining === 'number' ? startRemaining : state.timerTotal;
+        const totalMs = state.timerTotal * 1000;
+        const startOffsetMs = (state.timerTotal - initialSecs) * 1000;
+        const startTime = performance.now() - startOffsetMs;
+        let lastWhole = Math.ceil(initialSecs);
+
+        state.timerRemaining = lastWhole;
+        renderTimerUI(initialSecs / state.timerTotal, lastWhole);
+
+        function tick(now) {
+          const elapsed = now - startTime;
+          const remainingMs = Math.max(0, totalMs - elapsed);
+          const fraction = remainingMs / totalMs;
+          const wholeSecs = Math.ceil(remainingMs / 1000);
+
+          state.timerRemaining = wholeSecs;
+          renderTimerUI(fraction, wholeSecs);
+
+          if (wholeSecs !== lastWhole) {
+            lastWhole = wholeSecs;
+            if (wholeSecs > 0 && wholeSecs <= 5) sfx.playTick(true);
+          }
+
+          if (remainingMs > 0) {
+            state.timerInterval = requestAnimationFrame(tick);
+          } else {
+            stopTimer();
+          }
+        }
+
+        state.timerInterval = requestAnimationFrame(tick);
+      }
+
+      function triggerLeaderBanner(name) {
+        els.leaderBanner.textContent = `👑 NEW LEADER: ${name}!`;
+        els.leaderBanner.classList.add('show');
+        sfx.playNewLeader();
+        clearTimeout(state.leaderTimeout);
+        state.leaderTimeout = setTimeout(() => els.leaderBanner.classList.remove('show'), 3200);
+      }
+
+      function triggerAnswerReveal(prevQ, durationMs = 3200, kicker = 'Previous Round Answer') {
+        if (!prevQ) return;
+        const ans = resolveCorrectAnswerText(prevQ);
+        if (!ans) return;
+
+        els.revealKicker.textContent = kicker;
+        els.revealPrevQ.textContent = prevQ['Question Text'] || prevQ.questionText || '';
+        els.revealAnswerPill.textContent = `✓ ${ans}`;
+
+        const exp = prevQ.explanation || prevQ.Explanation || '';
+        if (exp) {
+          els.revealDykBox.style.display = 'block';
+          els.revealDykBox.innerHTML = `<strong>Did You Know?</strong> ${escapeHtml(exp)}`;
+        } else {
+          els.revealDykBox.style.display = 'none';
+        }
+
+        els.revealProgressFill.style.animation = 'none';
+        void els.revealProgressFill.offsetWidth;
+        els.revealProgressFill.style.animation = `shrinkBar ${(durationMs / 1000).toFixed(1)}s linear forwards`;
+
+        els.revealOverlay.classList.add('show');
+        clearTimeout(state.revealTimeout);
+        state.revealTimeout = setTimeout(() => els.revealOverlay.classList.remove('show'), durationMs);
+      }
+
+      function updateTicker(roomCode, room, players) {
+        const gd = room.gameData || {};
+        const sorted = sortByScore(players);
+        const leader = sorted[0];
+        const parts = [
+          `ROOM ${roomCode}`,
+          `PACK: ${getPackDisplay(gd).toUpperCase()}`,
+          `MODE: ${(gd.gameMode || 'TriviaDare').toUpperCase()}`
+        ];
+        if (leader && leader.score > 0) parts.push(`CURRENT LEADER: ${leader.name.toUpperCase()} (${leader.score.toLocaleString()} PTS)`);
+        parts.push(`${players.length} CONTESTANTS ON STAGE`);
+        parts.push('DOWNLOAD TRIVIADARE FREE ON iOS & ANDROID');
+
+        const line = parts.join('   ★   ');
+        if (els.tickerContent.dataset.lastLine !== line) {
+          els.tickerContent.dataset.lastLine = line;
+          els.tickerContent.textContent = `${line}   ★   ${line}`;
+        }
+      }
+
+      function resetTrackers() {
+        state.prevScores = {};
+        state.streaks = {};
+        state.recentDeltas = {};
+        state.prevLeaderId = null;
+        state.prevPlayerCount = 0;
+        state.prevQuestionIndex = null;
+        state.prevQuestionObj = null;
+        state.prevPerformingDare = false;
+        state.prevStatus = null;
+        state.prevVotesCount = 0;
+        stopTimer();
+        stopAttractLoop();
+        els.leaderBanner.classList.remove('show');
+      }
+
+      function showView(viewName) {
+        state.currentView = viewName;
+        Object.entries(els.views).forEach(([key, el]) => el.classList.toggle('active', key === viewName));
+        const isStageActive = viewName !== 'connect';
+        els.topRoomPill.classList.toggle('visible', isStageActive);
+        els.btnLeaveRoom.classList.toggle('hidden', !isStageActive);
+        if (viewName !== 'question') stopTimer();
+        if (viewName === 'finale') startConfetti();
+        else stopConfetti();
+      }
+
+      function updateStatusChrome() {
+        els.btnAuto.classList.toggle('auto-active', state.mode === 'attract');
+
+        if (state.mode === 'attract') {
+          els.statusDot.className = 'status-dot attract';
+          els.statusText.textContent = state.venueId ? `Venue: ${state.venueId}` : 'Attract Mode';
+          return;
+        }
+        if (state.mode === 'demo') {
+          els.statusDot.className = 'status-dot demo';
+          els.statusText.textContent = 'Demo Preview';
+          return;
+        }
+        if (state.authError) {
+          els.statusDot.className = 'status-dot offline';
+          els.statusText.textContent = 'Auth Error';
+          return;
+        }
+        if (!state.authReady) {
+          els.statusDot.className = 'status-dot';
+          els.statusText.textContent = 'Authenticating...';
+          return;
+        }
+        if (state.rtdbConnected) {
+          els.statusDot.className = 'status-dot online';
+          els.statusText.textContent = state.mode === 'live' ? 'Live Sync' : 'Ready';
+        } else {
+          els.statusDot.className = 'status-dot';
+          els.statusText.textContent = 'Reconnecting...';
+        }
+      }
+
+      function setFeedback(msg, tone) {
+        els.connectFeedback.textContent = msg;
+        els.connectFeedback.className = 'connect-feedback' + (tone ? ' ' + tone : '');
+      }
+
+      // =========================================
+      // 8. LIVE RENDERERS
+      // =========================================
+      function processDeltas(room, status, players) {
+        const now = Date.now();
+        let someoneScored = false;
+
+        if (status === 'waiting' && state.prevPlayerCount > 0 && players.length > state.prevPlayerCount) sfx.playJoin();
+        state.prevPlayerCount = players.length;
+
+        players.forEach((p) => {
+          const prev = state.prevScores[p.id];
+          if (typeof prev === 'number' && p.score > prev) {
+            state.recentDeltas[p.id] = { diff: p.score - prev, expires: now + 2400 };
+            state.streaks[p.id] = (state.streaks[p.id] || 0) + 1;
+            someoneScored = true;
+          }
+          state.prevScores[p.id] = p.score;
+        });
+
+        const sorted = sortByScore(players);
+        const top = sorted[0];
+        if (status === 'playing' && top && top.score > 0) {
+          if (state.prevLeaderId && state.prevLeaderId !== top.id) triggerLeaderBanner(top.name);
+          else if (someoneScored) sfx.playScore();
+          state.prevLeaderId = top.id;
+        }
+
+        const performingDare = Boolean(room.performingDare);
+        if (status === 'playing' && performingDare && !state.prevPerformingDare) sfx.playDareKlaxon();
+        state.prevPerformingDare = performingDare;
+
+        if (performingDare && room.dareVotes && typeof room.dareVotes === 'object') {
+          const entries = Object.values(room.dareVotes);
+          if (entries.length > state.prevVotesCount) {
+            const lastVal = parseVoteValue(entries[entries.length - 1]);
+            if (lastVal !== null) sfx.playVote(lastVal);
+          }
+          state.prevVotesCount = entries.length;
+        } else {
+          state.prevVotesCount = 0;
+        }
+
+        if (status === 'finished' && state.prevStatus !== 'finished') {
+          sfx.playFinale();
+          if (state.venueId && state.mode === 'live') {
+            clearTimeout(state.finaleReturnTimeout);
+            state.finaleReturnTimeout = setTimeout(() => {
+              if (state.currentView === 'finale') startAttractMode();
+            }, 120000);
+          }
+        }
+        state.prevStatus = status;
+      }
+
+      function renderRoom(roomCode, room) {
+        els.topRoomLbl.textContent = 'ROOM';
+        els.topRoomCode.textContent = roomCode;
+        const status = getRoomStatus(room);
+        const performingDare = Boolean(room.performingDare);
+        const players = getPlayersList(room);
+
+        processDeltas(room, status, players);
+        updateTicker(roomCode, room, players);
+
+        if (status === 'waiting') { renderLobby(roomCode, room, players); showView('lobby'); }
+        else if (status === 'playing' && performingDare) { renderDare(roomCode, room, players); showView('dare'); }
+        else if (status === 'playing') { renderQuestion(roomCode, room, players); showView('question'); }
+        else if (status === 'finished') { renderFinale(roomCode, room, players); showView('finale'); }
+        else { renderLobby(roomCode, room, players); showView('lobby'); }
+      }
+
+      function renderLobby(roomCode, room, players) {
+        els.lobbyRoomCode.textContent = roomCode;
+        const gd = room.gameData || {};
+        const gameMode = gd.gameMode || 'TriviaDare';
+        const qCount = getQuestionsArray(gd).length;
+        els.lobbyMetaPills.innerHTML = [
+          `<span class="pill gold">${escapeHtml(getPackDisplay(gd))}</span>`,
+          `<span class="pill ${gameMode === 'TriviaONLY' ? 'cyan' : 'magenta'}">${escapeHtml(gameMode)}</span>`,
+          `<span class="pill cyan">${gd.timeLimit ? gd.timeLimit + 's Timer' : '30s Timer'}</span>`,
+          qCount ? `<span class="pill">${qCount} Questions</span>` : ''
+        ].join('');
+
+        const ordered = [...players].sort((a, b) => (a.isHost !== b.isHost ? (a.isHost ? -1 : 1) : a.name.localeCompare(b.name)));
+        const readyCount = ordered.filter((p) => p.ready || p.isHost).length;
+        els.lobbyPlayerCount.textContent = `${ordered.length} ${ordered.length === 1 ? 'Player' : 'Players'}`;
+        els.lobbyReadySummary.textContent = ordered.length ? `${readyCount} / ${ordered.length} LOCKED IN & READY` : 'Waiting for contestants to step up...';
+
+        if (!ordered.length) {
+          els.lobbyPlayerGrid.innerHTML = `<div class="podium-stand" style="grid-column:1/-1;justify-content:center;"><div class="podium-player-name" style="color:var(--text-muted);margin:0;">Open TriviaDARE on your phone and enter <span style="color:var(--gold);">${escapeHtml(roomCode)}</span></div></div>`;
+          return;
+        }
+
+        els.lobbyPlayerGrid.innerHTML = ordered.map((p, idx) => {
+          const isReady = p.ready || p.isHost;
+          return `
+            <div class="podium-stand ${isReady ? 'is-ready' : ''} ${p.isHost ? 'is-host' : ''} ${!p.isConnected ? 'is-offline' : ''}">
+              <span class="podium-slot-num">P${idx + 1}</span>
+              <div class="avatar-circle">${escapeHtml(getInitials(p.name))}<span class="conn-dot ${p.isConnected ? '' : 'off'}"></span></div>
+              <div class="podium-player-name">${escapeHtml(p.name)}</div>
+              <div class="badge-row">
+                ${p.isHost ? '<span class="mini-badge host">HOST</span>' : ''}
+                ${isReady ? '<span class="mini-badge ready">READY</span>' : '<span class="mini-badge waiting">JOINED</span>'}
+                ${!p.isConnected ? '<span class="mini-badge offline">OFFLINE</span>' : ''}
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderQuestion(roomCode, room, players) {
+        const gd = room.gameData || {};
+        const questions = getQuestionsArray(gd);
+        const rawIndex = Number(room.currentQuestionIndex) || 0;
+        const q = questions[Math.max(0, Math.min(rawIndex, Math.max(0, questions.length - 1)))] || null;
+        const stageMode = room.questionStage || 'active'; // 'standby' | 'active'
+
+        const activePlayer = players.find((p) => p.id === room.currentPlayerId);
+        els.qActivePlayer.textContent = activePlayer ? activePlayer.name : 'All Contestants';
+        els.qPackName.textContent = getPackDisplay(gd);
+        const totalQ = questions.length || '?';
+        const gameMode = gd.gameMode || 'TriviaDare';
+        els.qMetaPills.innerHTML = `<span class="pill gold">Round ${rawIndex + 1} of ${escapeHtml(totalQ)}</span><span class="pill ${gameMode === 'TriviaONLY' ? 'mint' : 'magenta'}">${escapeHtml(gameMode)}</span>`;
+        els.lbRoundPill.textContent = `Q${rawIndex + 1}/${totalQ}`;
+
+        // STANDBY MODE: Host-controlled pause before starting a question or while revealing answer
+        if (stageMode === 'standby') {
+          stopTimer();
+          renderTimerUI(1, gd.timeLimit || 30);
+          state.prevQuestionIndex = rawIndex;
+          state.prevQuestionObj = q;
+
+          if (room.revealCurrentAnswer && q) {
+            const ans = resolveCorrectAnswerText(q);
+            els.qText.textContent = `✓ ${ans}`;
+            els.optA.textContent = q.explanation || 'Waiting for host to queue the next round...';
+            els.optB.textContent = '—'; els.optC.textContent = '—'; els.optD.textContent = '—';
+          } else {
+            els.qText.textContent = `GET READY FOR ROUND ${rawIndex + 1}!`;
+            els.optA.textContent = 'Host is preparing the next question...';
+            els.optB.textContent = '—'; els.optC.textContent = '—'; els.optD.textContent = '—';
+          }
+        } else {
+          // ACTIVE MODE: Question is live on TV + 60fps countdown timer running
+          const justWentLive = state.prevQuestionIndex !== rawIndex || !state.timerInterval;
+          if (justWentLive) {
+            if (state.prevQuestionIndex !== null && state.prevQuestionIndex !== rawIndex && state.prevQuestionObj && !room.questionStage) {
+              triggerAnswerReveal(state.prevQuestionObj, 3200, 'Previous Round Answer');
+            }
+            sfx.playNewQuestion();
+            startQuestionTimer(gd.timeLimit || 30);
+            state.prevQuestionIndex = rawIndex;
+            state.prevQuestionObj = q;
+          }
+
+          if (q) {
+            els.qText.textContent = q['Question Text'] || q.questionText || q.question || 'Loading question...';
+            els.optA.textContent = q['Option A'] || q.optionA || '—';
+            els.optB.textContent = q['Option B'] || q.optionB || '—';
+            els.optC.textContent = q['Option C'] || q.optionC || '—';
+            els.optD.textContent = q['Option D'] || q.optionD || '—';
+          } else {
+            els.qText.textContent = 'Preparing next question...';
+            els.optA.textContent = '—'; els.optB.textContent = '—'; els.optC.textContent = '—'; els.optD.textContent = '—';
+          }
+        }
+
+        const now = Date.now();
+        els.qLeaderboardList.innerHTML = sortByScore(players).map((p, idx) => {
+          const rankClass = idx === 0 ? 'r1' : idx === 1 ? 'r2' : idx === 2 ? 'r3' : '';
+          const deltaObj = state.recentDeltas[p.id];
+          const showDelta = deltaObj && deltaObj.expires > now;
+          return `
+            <div class="lb-row ${p.id === room.currentPlayerId ? 'active-turn' : ''}">
+              <div class="lb-rank ${rankClass}">${idx + 1}</div>
+              <div class="lb-name-wrap">
+                <span class="lb-conn ${p.isConnected ? '' : 'off'}"></span>
+                <div class="lb-name">${escapeHtml(p.name)}</div>
+                ${(state.streaks[p.id] || 0) >= 2 ? '<span class="streak-flame">🔥</span>' : ''}
+              </div>
+              <div class="lb-score-wrap">
+                ${showDelta ? `<span class="score-delta">+${deltaObj.diff}</span>` : ''}
+                <div class="lb-score">${p.score.toLocaleString()}</div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderDare(roomCode, room, players) {
+        const darePlayerId = room.currentDarePlayerId || room.currentPlayerId;
+        const darePlayer = players.find((p) => p.id === darePlayerId);
+        els.darePlayerName.textContent = darePlayer ? darePlayer.name : 'Contestant';
+        els.darePromptText.textContent = extractDareText(room.currentDare);
+        els.dareMetaPills.innerHTML = `<span class="pill gold">${escapeHtml(getPackDisplay(room.gameData))}</span><span class="pill amber">CROWD DECIDES</span>`;
+
+        const votesObj = room.dareVotes && typeof room.dareVotes === 'object' ? room.dareVotes : {};
+        let passCount = 0, failCount = 0;
+        const voters = players.filter((p) => p.id !== darePlayerId);
+        const eligibleCount = Math.max(voters.length, Object.keys(votesObj).length);
+        Object.values(votesObj).forEach((v) => { const p = parseVoteValue(v); if (p === true) passCount++; else if (p === false) failCount++; });
+
+        const totalCast = passCount + failCount;
+        const passPct = totalCast > 0 ? Math.round((passCount / totalCast) * 100) : 0;
+        els.votePassCount.textContent = `PASS: ${passCount}`;
+        els.voteFailCount.textContent = `FAIL: ${failCount}`;
+        els.voteTotalCount.textContent = `${totalCast} / ${eligibleCount} VOTED`;
+        els.voteBarPass.style.width = `${passPct}%`;
+        els.voteBarFail.style.width = `${totalCast > 0 ? 100 - passPct : 0}%`;
+
+        els.dareVoterChips.innerHTML = voters.map((p) => {
+          const parsed = parseVoteValue(votesObj[p.id]);
+          if (parsed === true) return `<span class="voter-chip pass">✓ ${escapeHtml(p.name)}</span>`;
+          if (parsed === false) return `<span class="voter-chip fail">✕ ${escapeHtml(p.name)}</span>`;
+          return `<span class="voter-chip">… ${escapeHtml(p.name)}</span>`;
+        }).join('');
+      }
+
+      function renderFinale(roomCode, room, players) {
+        els.finalePackName.textContent = `${getPackDisplay(room.gameData)} — FINAL RESULTS`;
+        const sorted = sortByScore(players);
+        els.finalePlayerCount.textContent = `${sorted.length} ${sorted.length === 1 ? 'Player' : 'Players'}`;
+
+        const podiumOrder = [
+          { player: sorted[1], cls: 'second', label: '2ND' },
+          { player: sorted[0], cls: 'first',  label: '1ST', crown: true },
+          { player: sorted[2], cls: 'third',  label: '3RD' }
+        ].filter((slot) => Boolean(slot.player));
+
+        els.finalePodium.innerHTML = podiumOrder.map((slot) => `
+          <div class="podium-col ${slot.cls}">
+            ${slot.crown ? '<div class="podium-crown">👑</div>' : ''}
+            <div class="podium-winner-name">${escapeHtml(slot.player.name)}</div>
+            <div class="podium-winner-score">${slot.player.score.toLocaleString()} PTS</div>
+            <div class="podium-block">${slot.label}</div>
+          </div>`).join('');
+
+        els.finaleStandingsList.innerHTML = sorted.map((p, idx) => `
+          <div class="lb-row">
+            <div class="lb-rank ${idx === 0 ? 'r1' : idx === 1 ? 'r2' : idx === 2 ? 'r3' : ''}">${idx + 1}</div>
+            <div class="lb-name-wrap">
+              <div class="lb-name">${escapeHtml(p.name)}</div>
+              ${p.rematchVote ? '<span class="rematch-tag">REMATCH</span>' : ''}
+            </div>
+            <div class="lb-score">${p.score.toLocaleString()}</div>
+          </div>`).join('');
+      }
+
+      // =========================================
+      // 9. FIREBASE AUTH, VENUE CHANNEL & IDLE AUTO
+      // =========================================
+      function detachRoomListener() {
+        if (state.roomRef && state.roomListener) state.roomRef.off('value', state.roomListener);
+        state.roomRef = null;
+        state.roomListener = null;
+      }
+
+      function stopIdleAttract() {
+        if (state.idleInterval) {
+          clearInterval(state.idleInterval);
+          state.idleInterval = null;
+        }
+        els.autoTimer.classList.add('hidden');
+      }
+
+      function scheduleIdleAttract() {
+        stopIdleAttract();
+        if (state.mode !== 'connect') return;
+
+        state.idleRemaining = 60;
+        els.autoTimer.textContent = `${state.idleRemaining}s`;
+        els.autoTimer.classList.remove('hidden');
+
+        state.idleInterval = setInterval(() => {
+          if (state.mode !== 'connect') {
+            stopIdleAttract();
+            return;
+          }
+          state.idleRemaining = Math.max(0, state.idleRemaining - 1);
+          els.autoTimer.textContent = `${state.idleRemaining}s`;
+          if (state.idleRemaining === 0) {
+            stopIdleAttract();
+            startAttractMode();
+          }
+        }, 1000);
+      }
+
+      function subscribeToRoom(rawCode) {
+        const code = normalizeRoomCode(rawCode);
+        if (code.length !== 4) { setFeedback('Please enter a 4-character Room Code.', 'error'); return; }
+        if (!state.authReady)  { setFeedback('Waiting for anonymous Firebase Auth...', 'waiting'); return; }
+
+        stopIdleAttract();
+        sfx.unlock();
+        exitDemoMode(false);
+        detachRoomListener();
+        resetTrackers();
+
+        state.mode = 'live';
+        state.roomCode = code;
+        els.roomInput.value = code;
+        setFeedback(`Connecting to room ${code}...`, 'waiting');
+        updateStatusChrome();
+
+        const ref = db.ref('rooms/' + code);
+        state.roomRef = ref;
+        state.roomListener = ref.on(
+          'value',
+          (snapshot) => {
+            if (!snapshot.exists()) {
+              if (state.venueId) {
+                startAttractMode();
+                return;
+              }
+              setFeedback(`Room "${code}" not found yet — listening for host to create it...`, 'waiting');
+              if (state.currentView !== 'connect') showView('connect');
+              return;
+            }
+            setFeedback('', '');
+            renderRoom(code, snapshot.val() || {});
+          },
+          (err) => {
+            console.error('[Stage] RTDB error:', err);
+            setFeedback(`Read error for room ${code}: ${err.message}`, 'error');
+            if (state.venueId) startAttractMode();
+            else showView('connect');
+          }
+        );
+      }
+
+      function watchRemoteReload() {
+        db.ref('system/config/stageVersion').on('value', (snap) => {
+          const val = snap.val();
+          if (val === null || val === undefined) return;
+          if (state.initialStageVersion === null) {
+            state.initialStageVersion = String(val);
+          } else if (String(val) !== state.initialStageVersion) {
+            window.location.reload();
+          }
+        }, (err) => {
+  console.error('[Stage] Venue listener error:', err);
+  setFeedback(`Venue channel error: ${err.message}`, 'error');
+});
+
+      }
+
+      function leaveRoom() {
+        detachRoomListener();
+        exitDemoMode(false);
+        resetTrackers();
+        state.mode = 'connect';
+        state.roomCode = null;
+        els.demoDock.classList.remove('visible');
+        setFeedback(state.authReady ? `Ready (Listening on ${state.venueId || 'VENUE_01'}). Enter a Room Code or launch from Dashboard.` : 'Authenticating...', '');
+        showView('connect');
+        updateStatusChrome();
+        els.roomInput.focus();
+        scheduleIdleAttract();
+      }
+
+      function initFirebase() {
+        db.ref('.info/connected').on('value', (snap) => {
+          state.rtdbConnected = Boolean(snap.val());
+          updateStatusChrome();
+        });
+
+        auth.onAuthStateChanged((user) => {
+          if (user) {
+            state.authReady = true;
+            state.authError = null;
+            els.btnConnect.disabled = false;
+            updateStatusChrome();
+            watchRemoteReload();
+
+            const params = new URLSearchParams(window.location.search);
+            const venueParam = (params.get('venue') || '').trim();
+            const attractParam = params.get('attract');
+            const demoParam = params.get('demo');
+            const roomParam = normalizeRoomCode(params.get('room'));
+
+            // Always listen to the venue channel (defaults to VENUE_01) for instant Dashboard takeover
+                       // Always listen to the venue channel (defaults to VENUE_01) for instant Dashboard takeover
+            const targetVenue = venueParam || 'VENUE_01';
+            state.venueId = targetVenue;
+            if (!state.venueRef) {
+              state.venueRef = db.ref(`venues/${targetVenue}/activeRoomCode`);
+              state.venueRef.on('value', (snap) => {
+                const rawVal = snap.val();
+                console.log(`[Stage] venues/${targetVenue}/activeRoomCode =>`, rawVal);
+                const activeCode = normalizeRoomCode(rawVal);
+                if (activeCode.length === 4) {
+                  if (state.mode !== 'live' || state.roomCode !== activeCode) {
+                    subscribeToRoom(activeCode);
+                  }
+                } else if (state.mode === 'live' && state.venueId) {
+                  startAttractMode();
+                }
+              }, (err) => {
+                console.error('[Stage] Venue listener error:', err);
+                setFeedback(`Venue channel error: ${err.message}`, 'error');
+              });
+            }
+
+
+            if (venueParam) {
+              startAttractMode();
+            } else if (attractParam === '1' || attractParam === 'true') {
+              startAttractMode();
+            } else if (demoParam === '1' || demoParam === 'true') {
+              startDemoMode();
+            } else if (roomParam.length === 4) {
+              subscribeToRoom(roomParam);
+            } else if (state.mode === 'connect') {
+              setFeedback(`Connected (Listening on ${targetVenue}). Enter a Room Code or launch from Dashboard.`, '');
+              scheduleIdleAttract();
+            }
+          }
+        });
+
+                auth.setPersistence(firebase.auth.Auth.Persistence.NONE)
+          .then(() => auth.signInAnonymously())
+          .catch((err) => {
+
+          console.error('[Stage] Anonymous auth failed:', err);
+          state.authReady = false;
+          state.authError = err;
+          els.btnConnect.disabled = true;
+          updateStatusChrome();
+          setFeedback(`Firebase Auth failed: ${err.message}. Attract Mode & Demo Mode still work offline.`, 'error');
+          scheduleIdleAttract();
+        });
+      }
+
+      // =========================================
+      // 10. DEMO MODE & CONFETTI
+      // =========================================
+      function createDemoDataset() {
+        return {
+          gameStatus: 'waiting',
+          hostId: 'plr_ios_1001_a1',
+          currentPlayerId: 'plr_ios_1002_b2',
+          currentQuestionIndex: 0,
+          performingDare: false,
+          currentDarePlayerId: 'plr_android_1003_c3',
+          currentDare: 'Deliver a 15-second dramatic movie trailer voiceover for the drink in your hand!',
+          dareVotes: { plr_ios_1001_a1: true, plr_ios_1002_b2: true, plr_ios_1004_d4: false },
+          gameData: {
+            packDisplayName: '90s & 2000s Pop Culture',
+            packId: 'PopCulture90s',
+            gameMode: 'TriviaDare',
+            timeLimit: 30,
+            questions: [
+              {
+                'Question ID': 'Q1',
+                'Question Text': 'Which 1999 sci-fi film popularized the bullet-time camera effect?',
+                'Option A': 'Blade Runner', 'Option B': 'The Matrix', 'Option C': 'Minority Report', 'Option D': 'Dark City',
+                'Correct Answer': 'B',
+                explanation: 'The Wachowskis used a rig of 120 still cameras in a circle to freeze and orbit Keanu Reeves mid-air.'
+              },
+              {
+                'Question ID': 'Q2',
+                'Question Text': 'What was the name of the coffee shop where the cast of "Friends" hung out?',
+                'Option A': 'Café Nervosa', 'Option B': 'Luke’s Diner', 'Option C': 'Central Perk', 'Option D': 'Monk’s Café',
+                'Correct Answer': 'C',
+                explanation: 'The iconic orange couch in Central Perk was found in the Warner Bros. studio basement.'
+              }
+            ]
+          },
+          players: {
+            plr_ios_1001_a1:     { name: 'Mike (Host)', score: 1450, ready: true,  isHost: true,  isConnected: true,  rematchVote: true },
+            plr_ios_1002_b2:     { name: 'Sarah',       score: 1820, ready: true,  isHost: false, isConnected: true,  rematchVote: true },
+            plr_android_1003_c3: { name: 'Devon',       score: 1290, ready: true,  isHost: false, isConnected: true,  rematchVote: false },
+            plr_ios_1004_d4:     { name: 'Elena',       score: 1610, ready: true,  isHost: false, isConnected: true,  rematchVote: true },
+            plr_android_1005_e5: { name: 'Marcus',      score: 980,  ready: false, isHost: false, isConnected: false, rematchVote: false }
+          }
+        };
+      }
+
+      function renderDemoScene(scene) {
+        stopAttractLoop();
+        state.mode = 'demo';
+        state.demoScene = scene;
+        const d = state.demoData;
+        if (scene === 'lobby') { d.gameStatus = 'waiting'; d.performingDare = false; }
+        else if (scene === 'question') { d.gameStatus = 'playing'; d.performingDare = false; }
+        else if (scene === 'dare') { d.gameStatus = 'playing'; d.performingDare = true; }
+        else if (scene === 'finale') { d.gameStatus = 'finished'; d.performingDare = false; }
+
+        document.querySelectorAll('[data-demo-view]').forEach((btn) => btn.classList.toggle('active', btn.dataset.demoView === scene));
+        renderRoom('DEMO', d);
+      }
+
+      function startDemoMode() {
+        stopIdleAttract();
+        sfx.unlock();
+        detachRoomListener();
+        resetTrackers();
+        state.mode = 'demo';
+        state.roomCode = 'DEMO';
+        state.demoData = createDemoDataset();
+        els.demoDock.classList.add('visible');
+        updateStatusChrome();
+        renderDemoScene('lobby');
+      }
+
+      function exitDemoMode(returnToConnect) {
+        els.demoDock.classList.remove('visible');
+        if (returnToConnect) leaveRoom();
+      }
+
+      let confettiRAF = null, confettiPieces = [];
+      function startConfetti() {
+        const canvas = els.confettiCanvas, ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const palette = ['#FFD700', '#00E5FF', '#FF2E93', '#00F5A0', '#FF9E00', '#FFFFFF'];
+        confettiPieces = Array.from({ length: 110 }, () => ({
+          x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
+          w: 7 + Math.random() * 8, h: 10 + Math.random() * 10,
+          vx: (Math.random() - 0.5) * 2.2, vy: 2.2 + Math.random() * 3.4,
+          rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.14,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        }));
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (const p of confettiPieces) {
+            p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+            if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+          }
+          confettiRAF = requestAnimationFrame(tick);
+        }
+        stopConfetti();
+        confettiRAF = requestAnimationFrame(tick);
+      }
+
+      function stopConfetti() {
+        if (confettiRAF) { cancelAnimationFrame(confettiRAF); confettiRAF = null; }
+        const ctx = els.confettiCanvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, els.confettiCanvas.width, els.confettiCanvas.height);
+      }
+
+      function toggleSound() {
+        sfx.enabled = !sfx.enabled;
+        if (sfx.enabled) sfx.unlock();
+        els.btnSound.textContent = sfx.enabled ? 'SFX: ON' : 'SFX: OFF';
+        els.btnSound.classList.toggle('sound-on', sfx.enabled);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      }
+
+      // =========================================
+      // 11. EVENT LISTENERS
+      // =========================================
+      els.roomInput.addEventListener('input', () => {
+        els.roomInput.value = normalizeRoomCode(els.roomInput.value);
+        if (els.roomInput.value.length === 0) scheduleIdleAttract();
+        else stopIdleAttract();
+      });
+
+      els.connectForm.addEventListener('submit', (e) => { e.preventDefault(); subscribeToRoom(els.roomInput.value); });
+      els.btnStartAttract.addEventListener('click', () => { sfx.unlock(); startAttractMode(); });
+      els.btnAuto.addEventListener('click', () => { sfx.unlock(); startAttractMode(); });
+      els.btnStartDemo.addEventListener('click', startDemoMode);
+      els.btnLeaveRoom.addEventListener('click', leaveRoom);
+      els.btnSound.addEventListener('click', toggleSound);
+      els.btnFullscreen.addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('fullscreenchange', () => {
+        els.btnFullscreen.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen';
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.target === els.roomInput) return;
+        if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+        if (e.key === 'm' || e.key === 'M') toggleSound();
+      });
+
+      document.querySelectorAll('[data-demo-view]').forEach((btn) => {
+        btn.addEventListener('click', () => { sfx.unlock(); renderDemoScene(btn.dataset.demoView); });
+      });
+      els.demoAttract.addEventListener('click', () => { sfx.unlock(); startAttractMode(); });
+      els.demoNextQ.addEventListener('click', () => {
+        if (state.mode !== 'demo') return;
+        const d = state.demoData;
+        d.currentQuestionIndex = (d.currentQuestionIndex + 1) % d.gameData.questions.length;
+        const ids = Object.keys(d.players);
+        d.currentPlayerId = ids[(ids.indexOf(d.currentPlayerId) + 1) % ids.length];
+        renderDemoScene('question');
+      });
+      els.demoScoreBurst.addEventListener('click', () => {
+        if (state.mode !== 'demo') return;
+        const sorted = sortByScore(getPlayersList(state.demoData));
+        const challenger = sorted[1] || sorted[0];
+        if (challenger) { state.demoData.players[challenger.id].score += 250; renderDemoScene('question'); }
+      });
+      els.demoPanic.addEventListener('click', () => {
+        if (state.mode !== 'demo') return;
+        if (state.currentView !== 'question') renderDemoScene('question');
+        startQuestionTimer(state.timerTotal || 30, 6);
+      });
+
+      function addDemoVote(isPass) {
+        if (state.mode !== 'demo') return;
+        const d = state.demoData;
+        const eligible = Object.keys(d.players).filter((id) => id !== d.currentDarePlayerId);
+        const unvoted = eligible.find((id) => d.dareVotes[id] === undefined);
+        if (unvoted) d.dareVotes[unvoted] = isPass;
+        else d.dareVotes = { [eligible[0]]: isPass };
+        renderDemoScene('dare');
+      }
+      els.demoVotePass.addEventListener('click', () => addDemoVote(true));
+      els.demoVoteFail.addEventListener('click', () => addDemoVote(false));
+      els.demoExit.addEventListener('click', () => exitDemoMode(true));
+
+      window.addEventListener('resize', () => {
+        buildMarqueeRails();
+        if (state.currentView === 'finale') {
+          els.confettiCanvas.width = window.innerWidth;
+          els.confettiCanvas.height = window.innerHeight;
+        }
+      });
+
+      // Boot
+      buildMarqueeRails();
+      populateQrImages();
+      initFirebase();
+    })();
+  </script>
+</body>
+</html>
