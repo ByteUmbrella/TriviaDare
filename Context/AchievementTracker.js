@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ref, get, set } from 'firebase/database';
-import { unlockAchievementHelper, loadAchievements } from './AchievementModal';
+import { unlockAchievementHelper, loadAchievements } from './achievementStorage';
+
 
 const ACKED_ACHIEVEMENTS_KEY = '@triviadare_acked_achievements_v1';
 

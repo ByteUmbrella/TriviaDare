@@ -13,7 +13,8 @@
     "jsEngine": "hermes",
     "splash": {
       "image": "./assets/splash.png",
-      "resizeMode": "cover"
+      "resizeMode": "cover",
+      "backgroundColor": "#12082E"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -55,11 +56,12 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#12082E"
       },
       "splash": {
         "image": "./assets/splash.png",
-        "resizeMode": "cover"
+        "resizeMode": "cover",
+        "backgroundColor": "#12082E"
       },
       "package": "com.playsigns.triviadare",
       "versionCode": 1,

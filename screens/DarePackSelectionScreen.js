@@ -28,6 +28,8 @@ import * as Animatable from 'react-native-animatable';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, CommonActions } from '@react-navigation/native';
 import { debounce } from 'lodash';
+import { database } from '../config/firebaseConfig';
+import { useFirebase } from '../Context/multiplayer/FirebaseContext';
 import { useCustomDares } from '../Context/CustomDaresContext';
 import revenueCatManager, {
   PRODUCT_IDS,
@@ -267,8 +269,14 @@ const PackCard = memo(
 
 const DarePackSelectionScreen = ({ navigation }) => {
   const insets = useSafeAreaInsets();
-  const { addCustomDare, getCustomDares, getCustomDareCount, removeCustomDare } =
-    useCustomDares();
+  const firebase = useFirebase();
+  const {
+    addCustomDare,
+    getCustomDares,
+    getCustomDareCount,
+    removeCustomDare,
+    exportCustomDaresForReview,
+  } = useCustomDares();
 
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedPack, setSelectedPack] = useState(null);
@@ -332,6 +340,25 @@ const DarePackSelectionScreen = ({ navigation }) => {
       }, duration);
     },
     [scheduleTimer]
+  );
+
+  const syncPackToDashboardIfSignedIn = useCallback(
+    async (packName) => {
+      const authUser = firebase?.user;
+      if (!packName || !authUser || authUser.isAnonymous) return;
+
+      try {
+        await exportCustomDaresForReview(
+          database,
+          authUser,
+          packName,
+          firebase?.userProfile?.username
+        );
+      } catch {
+        // Non-blocking background sync; local dare is already saved
+      }
+    },
+    [exportCustomDaresForReview, firebase?.user, firebase?.userProfile?.username]
   );
 
   const checkPurchaseStates = useCallback(async () => {
@@ -609,6 +636,9 @@ const DarePackSelectionScreen = ({ navigation }) => {
         return;
       }
 
+      // Automatically sync to Admin Dashboard queue when signed in (no-op for guests)
+      syncPackToDashboardIfSignedIn(selectedPack.name);
+
       setCustomDareSuccess(true);
       setCustomDareText('');
       const newCount = await getCustomDareCount(selectedPack.name);
@@ -635,6 +665,7 @@ const DarePackSelectionScreen = ({ navigation }) => {
     getPreviewDares,
     scheduleTimer,
     selectedPack,
+    syncPackToDashboardIfSignedIn,
   ]);
 
   const handleEditDare = useCallback(
@@ -644,6 +675,7 @@ const DarePackSelectionScreen = ({ navigation }) => {
         await removeCustomDare(selectedPack.name, dare.id);
         const success = await addCustomDare(selectedPack.name, dare.text.trim());
         if (success) {
+          syncPackToDashboardIfSignedIn(selectedPack.name);
           const updatedDares = await getCustomDares(selectedPack.name);
           setCustomDares(updatedDares);
           setEditingDare(null);
@@ -652,7 +684,13 @@ const DarePackSelectionScreen = ({ navigation }) => {
         Alert.alert('Error', 'Failed to edit the dare. Please try again.');
       }
     },
-    [addCustomDare, getCustomDares, removeCustomDare, selectedPack]
+    [
+      addCustomDare,
+      getCustomDares,
+      removeCustomDare,
+      selectedPack,
+      syncPackToDashboardIfSignedIn,
+    ]
   );
 
   const handleConfirmDares = useCallback(() => {
@@ -1100,6 +1138,9 @@ const DarePackSelectionScreen = ({ navigation }) => {
 
               <Text style={styles.modalTitle}>Custom Dares</Text>
               <MarqueeBulbBar count={10} />
+              {selectedPack && (
+                <Text style={styles.modalSubtitle}>{selectedPack.name} Pack</Text>
+              )}
 
               {customDares.length === 0 ? (
                 <Text style={styles.noDaresText}>No custom dares yet</Text>

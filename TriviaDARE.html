@@ -129,12 +129,13 @@
         .status-indicator { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
         .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
 
-        .sub-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+        .sub-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); margin-bottom: 18px; flex-wrap: wrap; }
         .sub-tab {
             background: transparent; border: none; border-bottom: 2px solid transparent;
             color: var(--text-muted); font-family: var(--font-display); font-size: 0.92rem;
             font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
             padding: 10px 2px; cursor: pointer; transition: all 0.15s ease; margin-bottom: -1px;
+            display: inline-flex; align-items: center; gap: 7px;
         }
         .sub-tab:hover { color: var(--text); }
         .sub-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
@@ -392,7 +393,7 @@
         .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
         th { text-align: left; padding: 10px 12px; font-family: var(--font-display); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); border-bottom: 1.5px solid var(--border-strong); }
-        td { padding: 12px; border-bottom: 1px solid var(--border); }
+        td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
         tr:hover td { background: rgba(0, 229, 255, 0.05); }
         tr.selected-row td { background: rgba(255, 215, 0, 0.1); }
         .mono { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.08em; }
@@ -457,9 +458,13 @@
                     <button class="sub-tab active" id="sub-trivia" onclick="switchPackSection('trivia', this)">Trivia</button>
                     <button class="sub-tab" id="sub-triviadare_dare" onclick="switchPackSection('triviadare_dare', this)">TriviaDARE Dares</button>
                     <button class="sub-tab" id="sub-dare" onclick="switchPackSection('dare', this)">DaresONLY</button>
+                    <button class="sub-tab" id="sub-submissions" onclick="switchPackSection('submissions', this)">
+                        Custom Submissions
+                        <span class="badge badge-gold" id="pendingSubmissionsBadge" style="display:none;">0</span>
+                    </button>
                 </div>
 
-                <div class="toolbar">
+                <div class="toolbar" id="packGridToolbar">
                     <div class="filter-pills">
                         <button class="filter-pill active" id="pill-all" onclick="setSubFilter('all', this)">All</button>
                         <button class="filter-pill" id="pill-ota" onclick="setSubFilter('ota', this)">OTA Labeled</button>
@@ -470,6 +475,44 @@
 
                 <div class="pack-grid" id="packGridContainer">
                     <div class="page-sub">Loading packs...</div>
+                </div>
+
+                <div id="submissionsQueueView" class="surface" style="display:none;">
+                    <div class="surface-head">
+                        <div>
+                            <div class="surface-title">Player Custom Dare Submissions</div>
+                            <div class="page-sub">Isolated by pack so NSFW dares never mix into Family Friendly.</div>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <select id="subPackFilter" onchange="renderSubmissionsQueue()">
+                                <option value="">All Packs</option>
+                            </select>
+                            <select id="subStatusFilter" onchange="renderSubmissionsQueue()">
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                                <option value="all">All Statuses</option>
+                            </select>
+                            <input type="text" id="subSearchInput" placeholder="Search dare, pack, or @username..." oninput="renderSubmissionsQueue()" style="width:250px;">
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Pack</th>
+                                    <th>Custom Dare</th>
+                                    <th>Created By</th>
+                                    <th>Status</th>
+                                    <th>Submitted</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="submissionsTableBody">
+                                <tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Sign in as Admin to review player submissions.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
@@ -736,7 +779,6 @@
                     <button class="btn btn-ghost btn-sm" onclick="closeRoomControl()">Close Desk</button>
                 </div>
 
-                <!-- Show Controls: Lobby-first vs Active Game -->
                 <div class="override-controls">
                     <button class="btn btn-success btn-sm" id="ctrlStartBtn" onclick="overrideStartGame()">&#9654; Start Game</button>
                     <span id="ctrlGameStepButtons" style="display:none; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -749,7 +791,6 @@
                     <button class="btn btn-secondary btn-sm" onclick="overrideRematch()">Reset / Rematch</button>
                 </div>
 
-                <!-- Editable Room Settings (Editable Anytime Even After Room Creation) -->
                 <div class="live-settings-box">
                     <div style="font-size:0.74rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;">
                         Room Settings (Editable Anytime)
@@ -789,10 +830,8 @@
                     </div>
                 </div>
 
-                <!-- Lobby Banner OR Question Teleprompter (Hidden in Lobby) -->
                 <div class="mc-teleprompter" id="mcTeleprompter"></div>
 
-                <!-- Queued Dare Preview & Overrides (Hidden in Lobby) -->
                 <div class="dare-bar" id="mcDareControls" style="display:none;">
                     <div class="dare-bar-row" style="justify-content:space-between;">
                         <div style="font-size:0.74rem; font-weight:700; color:var(--red); text-transform:uppercase; letter-spacing:0.08em;">
@@ -815,7 +854,6 @@
                     </div>
                 </div>
 
-                <!-- Contestants & Manual Team Management -->
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
                     <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em;">Contestants / Teams (Phone Joiners + Manual)</div>
                 </div>
@@ -1009,6 +1047,8 @@
             { id: 'spicy', title: 'Spicy', category: 'dare', isPaid: true, isAdult: true, storeCategory: 'Adult', description: 'Turn up the heat with these daring challenges. 18+ only.', tags: ['spicy', 'adult'], localCover: 'assets/DaresOnly/spicy.jpg', localJson: 'Packs/DaresOnly/spicy.json' }
         ];
 
+        const MATURE_DARE_PACK_KEYS = new Set(['spicy', 'couples', 'bar', 'house_party', 'houseparty']);
+
         let currentManifest = { manifestVersion: 1, updatedAt: null, packs: [] };
         let mergedPacks = [];
         let activePackSection = 'trivia';
@@ -1019,6 +1059,9 @@
         let wsSection = 'trivia';
         let wsItems = [];
         let wsCoverFile = null;
+
+        let dareSubmissionsRef = null;
+        let dareSubmissionsFlat = [];
 
         let realUsers = [];
         let selectedUserId = null;
@@ -1046,7 +1089,8 @@
         function escapeHtml(str) {
             return String(str ?? '')
                 .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         function shuffleArray(arr) {
@@ -1152,7 +1196,11 @@
             document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
             document.getElementById(`tab-${tabId}`).classList.add('active');
             if (btn) btn.classList.add('active');
-            if (tabId === 'packs') { closePackWorkspace(); renderPackGrid(); }
+            if (tabId === 'packs') {
+                closePackWorkspace();
+                if (activePackSection === 'submissions') subscribeDareSubmissions();
+                else renderPackGrid();
+            }
             if (tabId === 'users') fetchRealUserData();
             if (tabId === 'rooms') { subscribeLiveRooms(); subscribeVenueRemote(); populateHostPackDropdown(); }
             if (tabId === 'releases') loadReleaseHistory();
@@ -1166,10 +1214,22 @@
             const subs = {
                 trivia: 'Click any pack to inspect its questions, edit answers, or publish an OTA update.',
                 triviadare_dare: 'Dare decks triggered during Trivia+Dare rounds (e.g., dares/dare.json).',
-                dare: 'Standalone party dare decks (Couples, Bar, House Party, Spicy, and custom OTA decks).'
+                dare: 'Standalone party dare decks (Couples, Bar, House Party, Spicy, and custom OTA decks).',
+                submissions: 'Review player-created dares grouped by pack, filter by creator username, and promote approved dares into packs.'
             };
-            document.getElementById('gridPageSub').textContent = subs[section];
-            renderPackGrid();
+            document.getElementById('gridPageSub').textContent = subs[section] || subs.trivia;
+
+            const isSubmissions = section === 'submissions';
+            document.getElementById('packGridToolbar').style.display = isSubmissions ? 'none' : 'flex';
+            document.getElementById('packGridContainer').style.display = isSubmissions ? 'none' : 'grid';
+            document.getElementById('submissionsQueueView').style.display = isSubmissions ? 'block' : 'none';
+
+            if (isSubmissions) {
+                subscribeDareSubmissions();
+                renderSubmissionsQueue();
+            } else {
+                renderPackGrid();
+            }
         }
 
         auth.onAuthStateChanged((user) => {
@@ -1177,6 +1237,7 @@
             if (user) {
                 btn.textContent = `${user.email.split('@')[0]} (Sign Out)`;
                 btn.onclick = () => auth.signOut().then(() => showToast('Signed out'));
+                subscribeDareSubmissions();
                 if (document.getElementById('tab-rooms').classList.contains('active')) {
                     subscribeLiveRooms();
                     subscribeVenueRemote();
@@ -1184,6 +1245,10 @@
             } else {
                 btn.textContent = 'Admin Sign In';
                 btn.onclick = openAuthModal;
+                if (dareSubmissionsRef) {
+                    dareSubmissionsRef.off();
+                    dareSubmissionsRef = null;
+                }
             }
         });
 
@@ -1255,7 +1320,7 @@
             }));
 
             updateSyncAllButton();
-            renderPackGrid();
+            if (activePackSection !== 'submissions') renderPackGrid();
             populateHostPackDropdown();
         }
 
@@ -1267,6 +1332,7 @@
         }
 
         function renderPackGrid() {
+            if (activePackSection === 'submissions') return;
             const q = (document.getElementById('packGridSearch').value || '').toLowerCase().trim();
             const list = mergedPacks.filter(p => {
                 if (p.category !== activePackSection) return false;
@@ -1300,6 +1366,165 @@
                         </div>
                     </div>`;
             }).join('');
+        }
+
+        function subscribeDareSubmissions() {
+            if (!auth.currentUser || dareSubmissionsRef) return;
+            dareSubmissionsRef = database.ref('customDareSubmissions');
+            dareSubmissionsRef.on('value', (snap) => {
+                const raw = snap.val() || {};
+                const rows = [];
+                Object.entries(raw).forEach(([packKey, bucket]) => {
+                    if (!bucket || typeof bucket !== 'object') return;
+                    Object.entries(bucket).forEach(([submissionId, item]) => {
+                        if (!item || typeof item !== 'object') return;
+                        rows.push({
+                            submissionId,
+                            packKey: item.packKey || packKey,
+                            packName: item.packName || packKey,
+                            text: item.text || '',
+                            creator: item.submittedByUsername || item.submittedBy || 'unknown',
+                            submittedBy: item.submittedBy || '',
+                            status: item.status || 'pending',
+                            submittedAt: item.submittedAt || item.createdAt || '',
+                            platform: item.platform || ''
+                        });
+                    });
+                });
+                rows.sort((a, b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0));
+                dareSubmissionsFlat = rows;
+
+                const pendingCount = rows.filter(r => r.status === 'pending').length;
+                const badge = document.getElementById('pendingSubmissionsBadge');
+                if (badge) {
+                    badge.style.display = pendingCount > 0 ? 'inline-flex' : 'none';
+                    badge.textContent = String(pendingCount);
+                }
+
+                const packSel = document.getElementById('subPackFilter');
+                if (packSel) {
+                    const prev = packSel.value;
+                    const keys = [...new Set(rows.map(r => r.packKey))].sort();
+                    packSel.innerHTML = `<option value="">All Packs</option>` +
+                        keys.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+                    if (keys.includes(prev)) packSel.value = prev;
+                }
+
+                renderSubmissionsQueue();
+            }, () => {
+                const tbody = document.getElementById('submissionsTableBody');
+                if (tbody) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--red);">Permission denied or Admin sign-in required.</td></tr>`;
+                }
+                dareSubmissionsRef = null;
+            });
+        }
+
+        function renderSubmissionsQueue() {
+            const tbody = document.getElementById('submissionsTableBody');
+            if (!tbody) return;
+            if (!auth.currentUser) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Sign in as Admin to review player submissions.</td></tr>`;
+                return;
+            }
+            const packFilter = document.getElementById('subPackFilter')?.value || '';
+            const statusFilter = document.getElementById('subStatusFilter')?.value || 'pending';
+            const q = (document.getElementById('subSearchInput')?.value || '').toLowerCase().trim();
+
+            const filtered = dareSubmissionsFlat.filter(r => {
+                if (packFilter && r.packKey !== packFilter) return false;
+                if (statusFilter !== 'all' && r.status !== statusFilter) return false;
+                if (q && ![r.text, r.packName, r.packKey, r.creator, r.submittedBy].some(v => String(v).toLowerCase().includes(q))) return false;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">No matching custom dare submissions.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => {
+                const badgeClass = r.status === 'approved' ? 'badge-green' : r.status === 'rejected' ? 'badge-red' : 'badge-gold';
+                const isMaturePack = MATURE_DARE_PACK_KEYS.has(r.packKey.toLowerCase());
+                const creatorLabel = r.creator.startsWith('@') ? r.creator : `@${r.creator}`;
+                return `
+                    <tr>
+                        <td>
+                            <span class="badge ${isMaturePack ? 'badge-red' : 'badge-blue'}">${escapeHtml(r.packName)}</span>
+                            <div class="mono page-sub" style="font-size:0.72rem; margin-top:4px;">${escapeHtml(r.packKey)}</div>
+                        </td>
+                        <td style="max-width:380px; font-weight:600;">${escapeHtml(r.text)}</td>
+                        <td>
+                            <div class="mono" style="color:var(--accent); font-size:0.8rem;">${escapeHtml(creatorLabel)}</div>
+                            ${r.platform ? `<div class="page-sub" style="font-size:0.72rem;">${escapeHtml(r.platform)}</div>` : ''}
+                        </td>
+                        <td><span class="badge ${badgeClass}">${escapeHtml(r.status)}</span></td>
+                        <td class="page-sub" style="font-size:0.78rem;">${r.submittedAt ? new Date(r.submittedAt).toLocaleString() : '—'}</td>
+                        <td>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button class="btn btn-success btn-sm" onclick="setSubmissionStatus('${escapeHtml(r.packKey)}', '${escapeHtml(r.submissionId)}', 'approved')">Approve</button>
+                                <button class="btn btn-secondary btn-sm" onclick="promoteSubmissionToWorkspace('${escapeHtml(r.packKey)}', '${escapeHtml(r.submissionId)}')">Edit in Pack</button>
+                                <button class="btn btn-amber btn-sm" onclick="setSubmissionStatus('${escapeHtml(r.packKey)}', '${escapeHtml(r.submissionId)}', 'rejected')">Reject</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteSubmission('${escapeHtml(r.packKey)}', '${escapeHtml(r.submissionId)}')">Delete</button>
+                            </div>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        async function setSubmissionStatus(packKey, submissionId, status) {
+            if (!requireAdmin('moderate submissions')) return;
+            try {
+                await database.ref(`customDareSubmissions/${packKey}/${submissionId}`).update({
+                    status,
+                    reviewedAt: new Date().toISOString(),
+                    reviewedBy: auth.currentUser.uid
+                });
+                showToast(`Marked submission ${status}`);
+            } catch (err) {
+                alert('Update failed: ' + err.message);
+            }
+        }
+
+        async function deleteSubmission(packKey, submissionId) {
+            if (!requireAdmin('delete submission')) return;
+            if (!confirm('Permanently delete this custom dare submission?')) return;
+            try {
+                await database.ref(`customDareSubmissions/${packKey}/${submissionId}`).remove();
+                showToast('Deleted submission');
+            } catch (err) {
+                alert('Delete failed: ' + err.message);
+            }
+        }
+
+        async function promoteSubmissionToWorkspace(packKey, submissionId) {
+            if (!requireAdmin('promote a dare')) return;
+            const item = dareSubmissionsFlat.find(r => r.packKey === packKey && r.submissionId === submissionId);
+            if (!item) return;
+
+            const normalizedKey = packKey.toLowerCase().replace(/[^a-z0-9]/g, '');
+            const targetPack = mergedPacks.find(p =>
+                p.id.toLowerCase() === packKey.toLowerCase() ||
+                p.id.toLowerCase().replace(/[^a-z0-9]/g, '') === normalizedKey
+            );
+
+            if (!targetPack) {
+                alert(`No matching bundled/OTA pack found for "${packKey}". Open the target dare pack manually to add it.`);
+                return;
+            }
+
+            await openPackWorkspace(targetPack.id);
+            if (!isDareMode()) {
+                alert(`"${targetPack.title}" is a trivia pack, not a dare pack.`);
+                return;
+            }
+
+            if (!wsItems.some(d => String(d).trim().toLowerCase() === item.text.trim().toLowerCase())) {
+                wsItems.unshift(item.text.trim());
+                renderWorkspaceItems();
+            }
+            await setSubmissionStatus(packKey, submissionId, 'approved');
+            showToast(`Added dare to "${targetPack.title}" — run Check Deck before publishing.`);
         }
 
         function showWorkspaceView() {
@@ -1365,7 +1590,9 @@
         }
 
         function openNewPackWorkspace() {
-            wsPack = null; wsCoverFile = null; wsSection = activePackSection; wsItems = [];
+            wsPack = null; wsCoverFile = null;
+            wsSection = activePackSection === 'submissions' ? 'dare' : activePackSection;
+            wsItems = [];
             fillWorkspaceForm({
                 id: '', title: '', desc: '', category: wsSection,
                 genre: wsSection === 'trivia' ? 'Movies' : wsSection === 'triviadare_dare' ? 'TriviaDARE' : 'Party',

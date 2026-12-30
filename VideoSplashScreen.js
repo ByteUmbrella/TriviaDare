@@ -1,18 +1,19 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
-  View,
   StyleSheet,
-  ActivityIndicator,
-  Text,
-  Platform,
   Image,
+  Pressable,
   useWindowDimensions,
 } from 'react-native';
 import { VideoView, useVideoPlayer } from 'expo-video';
 
+const VIDEO_TIMEOUT_MS = 4500;
+const STATIC_FALLBACK_MS = 2500;
+const ARCADE_BG = '#12082E';
+
 const VideoSplashScreen = ({ onFinish }) => {
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
-  const [isLoading, setIsLoading] = useState(true);
+  const [isVideoReady, setIsVideoReady] = useState(false);
   const [useStaticFallback, setUseStaticFallback] = useState(false);
 
   const finishedRef = useRef(false);
@@ -21,6 +22,7 @@ const VideoSplashScreen = ({ onFinish }) => {
 
   const player = useVideoPlayer(require('./assets/splash.mp4'), (instance) => {
     instance.loop = false;
+    instance.muted = true;
     instance.volume = 0;
   });
 
@@ -29,156 +31,124 @@ const VideoSplashScreen = ({ onFinish }) => {
     finishedRef.current = true;
     try {
       player?.pause?.();
-    } catch (e) {
-      // Ignore if already stopped
+    } catch {
+      // Player already released or paused
     }
     onFinishRef.current?.();
   }, [player]);
 
-  // Static fallback timer (4s)
   useEffect(() => {
     if (!useStaticFallback || finishedRef.current) return;
-
-    setIsLoading(false);
-    const timer = setTimeout(() => {
-      console.log('Static splash finished');
-      completeSplash();
-    }, 4000);
-
+    const timer = setTimeout(completeSplash, STATIC_FALLBACK_MS);
     return () => clearTimeout(timer);
   }, [useStaticFallback, completeSplash]);
 
-  // Video playback & listeners (attached once per player instance)
   useEffect(() => {
-    if (useStaticFallback || finishedRef.current) return;
-
-    console.log('Platform:', Platform.OS, 'Static fallback: false');
+    if (useStaticFallback || finishedRef.current || !player) return;
 
     let fallbackTimer;
-    let playingSub;
-    let finishSub;
-    let statusSub;
+    const subs = [];
 
     try {
-      playingSub = player.addListener('playingChange', (isPlaying) => {
-        console.log('Video playing:', isPlaying);
-        if (isPlaying) {
-          setIsLoading(false);
-        }
-      });
+      subs.push(
+        player.addListener('firstFrameRender', () => {
+          setIsVideoReady(true);
+        })
+      );
 
-      finishSub = player.addListener('playToEnd', () => {
-        console.log('Video finished - calling onFinish once');
-        clearTimeout(fallbackTimer);
-        completeSplash();
-      });
+      subs.push(
+        player.addListener('playingChange', (payload) => {
+          const playing =
+            typeof payload === 'boolean' ? payload : Boolean(payload?.isPlaying);
+          if (playing) setIsVideoReady(true);
+        })
+      );
 
-      statusSub = player.addListener('statusChange', (status) => {
-        console.log('Video status:', status);
-        if (status === 'error' && !finishedRef.current) {
-          console.log('Video error - switching to static');
+      subs.push(
+        player.addListener('statusChange', (payload) => {
+          const status = typeof payload === 'string' ? payload : payload?.status;
+          if (status === 'readyToPlay') {
+            setIsVideoReady(true);
+          } else if (status === 'error' && !finishedRef.current) {
+            clearTimeout(fallbackTimer);
+            setUseStaticFallback(true);
+          }
+        })
+      );
+
+      subs.push(
+        player.addListener('playToEnd', () => {
           clearTimeout(fallbackTimer);
-          setUseStaticFallback(true);
-        }
-      });
+          completeSplash();
+        })
+      );
 
       player.play();
 
       fallbackTimer = setTimeout(() => {
         if (!finishedRef.current) {
-          console.log('Video timeout - switching to static');
           setUseStaticFallback(true);
         }
-      }, 8000);
-    } catch (error) {
-      console.log('Video init error:', error);
+      }, VIDEO_TIMEOUT_MS);
+    } catch {
       setUseStaticFallback(true);
     }
 
     return () => {
-      playingSub?.remove();
-      finishSub?.remove();
-      statusSub?.remove();
+      subs.forEach((sub) => {
+        try {
+          sub?.remove?.();
+        } catch {
+          // Ignore cleanup errors on unmount
+        }
+      });
       clearTimeout(fallbackTimer);
     };
   }, [player, useStaticFallback, completeSplash]);
 
-  if (useStaticFallback) {
-    return (
-      <View style={[styles.container, { width: screenWidth, height: screenHeight }]}>
-        <Image
-          source={require('./assets/splash.jpg')}
-          style={[styles.staticImage, { width: screenWidth, height: screenHeight }]}
-          resizeMode="cover"
-          onError={(error) => console.log('Image load error:', error)}
-          onLoad={() => console.log('Static image loaded successfully')}
-        />
-        {isLoading && (
-          <View style={styles.loadingOverlay}>
-            <ActivityIndicator size="large" color="#ffffff" />
-            <Text style={styles.loadingText}>Loading...</Text>
-          </View>
-        )}
-      </View>
-    );
-  }
-
   return (
-    <View style={[styles.container, { width: screenWidth, height: screenHeight }]}>
-      <View style={[styles.backgroundLayer, { width: screenWidth, height: screenHeight }]} />
-      <VideoView
-        style={[{ width: screenWidth, height: screenHeight, backgroundColor: 'transparent', zIndex: 1 }]}
-        player={player}
-        allowsFullscreen={false}
-        allowsPictureInPicture={false}
-        contentFit="cover"
-        showsTimecodes={false}
-        nativeControls={false}
+    <Pressable
+      onPress={completeSplash}
+      style={[styles.container, { width: screenWidth, height: screenHeight }]}
+    >
+      <Image
+        source={require('./assets/splash.png')}
+        style={[styles.layer, { width: screenWidth, height: screenHeight }]}
+        resizeMode="cover"
       />
 
-      {isLoading && (
-        <View style={styles.loadingOverlay}>
-          <ActivityIndicator size="large" color="#ffffff" />
-          <Text style={styles.loadingText}>Loading...</Text>
-        </View>
+      {!useStaticFallback && (
+        <VideoView
+          style={[
+            styles.layer,
+            {
+              width: screenWidth,
+              height: screenHeight,
+              opacity: isVideoReady ? 1 : 0,
+              zIndex: 1,
+            },
+          ]}
+          player={player}
+          allowsFullscreen={false}
+          allowsPictureInPicture={false}
+          contentFit="cover"
+          showsTimecodes={false}
+          nativeControls={false}
+        />
       )}
-    </View>
+    </Pressable>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'black',
+    backgroundColor: ARCADE_BG,
   },
-  backgroundLayer: {
+  layer: {
     position: 'absolute',
     top: 0,
     left: 0,
-    backgroundColor: 'black',
-    zIndex: 0,
-  },
-  staticImage: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-  },
-  loadingOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 10,
-  },
-  loadingText: {
-    color: '#ffffff',
-    marginTop: 10,
-    fontSize: 16,
-    fontWeight: '500',
   },
 });
 
