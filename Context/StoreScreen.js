@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
   View,
   Text,
@@ -22,6 +22,7 @@ import PromoCodeManager from './PromoCode';
 import { useFirebase } from './multiplayer/FirebaseContext';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const ADMIN_LOOKUP_PIN = __DEV__ ? '0000' : '5639';
 
 const ARCADE = {
   bgDeep: '#12082E',
@@ -37,11 +38,16 @@ const ARCADE = {
   textMuted: '#C4B5FD',
 };
 
-const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
+const StoreScreen = ({
+  navigation,
+  isModal = false,
+  onRestorePurchases,
+  onRegisterSecretTap,
+}) => {
   const { user, isAuthenticated, unlockedPacks, grantUnlockedPack } = useFirebase();
 
   const [currentTab, setCurrentTab] = useState('trivia');
-  const [filterMode, setFilterMode] = useState('all'); // 'all' | 'unowned' | 'owned'
+  const [filterMode, setFilterMode] = useState('all');
   const [searchText, setSearchText] = useState('');
   const [loadingPurchases, setLoadingPurchases] = useState({});
   const [triviaCatalog, setTriviaCatalog] = useState([]);
@@ -73,9 +79,14 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
   const [isRedeemingPromo, setIsRedeemingPromo] = useState(false);
   const [showPromoSection, setShowPromoSection] = useState(false);
 
-  const [secretTapCount, setSecretTapCount] = useState(0);
+  const secretTapCountRef = useRef(0);
+  const secretTapTimerRef = useRef(null);
+  const scrollViewRef = useRef(null);
   const [showAdminPanel, setShowAdminPanel] = useState(false);
   const [adminPromoData, setAdminPromoData] = useState(null);
+  const [lookupPinInput, setLookupPinInput] = useState('');
+  const [lookupUnlocked, setLookupUnlocked] = useState(false);
+  const [lookupSearch, setLookupSearch] = useState('');
   const [devMockEnabled, setDevMockEnabled] = useState(revenueCatManager.isDevMockEnabled());
 
   const spinAnim = useRef(new Animated.Value(0)).current;
@@ -95,6 +106,12 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
   useEffect(() => {
     loadPurchaseStates();
   }, [unlockedPacks]);
+
+  useEffect(() => {
+    return () => {
+      if (secretTapTimerRef.current) clearTimeout(secretTapTimerRef.current);
+    };
+  }, []);
 
   const loadPurchaseStates = async () => {
     try {
@@ -124,7 +141,7 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
         subStatus || { isActive: false, hasSubscription: false, expiryDate: null, daysRemaining: 0 }
       );
     } catch (error) {
-      console.error('Error loading purchase states:', error);
+      if (__DEV__) console.error('Error loading purchase states:', error);
     } finally {
       setIsLoading(false);
     }
@@ -137,7 +154,6 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
 
   const handlePurchase = async (packId, packType = 'trivia') => {
     try {
-      // Everything Bundle stays on its existing non-consumable flow
       if (packType === 'bundle') {
         setLoadingPurchases((prev) => ({ ...prev, [packId]: true }));
         if (Platform.OS === 'android') setIsProcessingPurchase(true);
@@ -161,22 +177,17 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
           }
         );
 
-        if (!started) {
-          clearPurchaseLoading(packId);
-        }
+        if (!started) clearPurchaseLoading(packId);
         return;
       }
 
-      // v1.1 Sign-In Gate for generic consumable pack credits
       if (!isAuthenticated || !user || user.isAnonymous) {
         Alert.alert(
           'Sign In Required',
           'Sign in to your TriviaDARE account before unlocking a pack so it syncs permanently across all your devices.',
           [
             { text: 'Cancel', style: 'cancel' },
-            ...(navigation
-              ? [{ text: 'Sign In', onPress: () => navigation.navigate('SignIn') }]
-              : []),
+            ...(navigation ? [{ text: 'Sign In', onPress: () => navigation.navigate('SignIn') }] : []),
           ]
         );
         return;
@@ -205,11 +216,9 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
         },
       });
 
-      if (!started) {
-        clearPurchaseLoading(packId);
-      }
+      if (!started) clearPurchaseLoading(packId);
     } catch (error) {
-      console.error('Purchase error:', error);
+      if (__DEV__) console.error('Purchase error:', error);
       clearPurchaseLoading(packId);
       Alert.alert('Purchase Error', 'Something went wrong. Please try again.');
     }
@@ -244,7 +253,7 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
         if (Platform.OS === 'android') setIsProcessingPurchase(false);
       }
     } catch (error) {
-      console.error('Subscription purchase error:', error);
+      if (__DEV__) console.error('Subscription purchase error:', error);
       setIsLoadingSubscription(false);
       if (Platform.OS === 'android') setIsProcessingPurchase(false);
       Alert.alert('Subscription Error', 'Unable to start subscription.');
@@ -274,11 +283,15 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
       Alert.alert('Enter Code', 'Please enter a promo code first.');
       return;
     }
+    if (!isAuthenticated || !user || user.isAnonymous) {
+      Alert.alert('Sign In Required', 'Sign in to redeem a promo code to your account.');
+      return;
+    }
     setIsRedeemingPromo(true);
     try {
-      const result = await PromoCodeManager.redeemPromoCode(promoCode);
+      const result = await PromoCodeManager.redeemPromoCode(promoCode, user);
       if (result?.success) {
-        Alert.alert('Unlocked!', `${result.packName} is now available on this device.`);
+        Alert.alert('Unlocked!', `${result.packName} is now synced to your account.`);
         setPromoCode('');
         setShowPromoSection(false);
         await loadPurchaseStates();
@@ -290,21 +303,51 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
     }
   };
 
-  const handleSecretTap = async () => {
-    const next = secretTapCount + 1;
+  const handleSecretTap = useCallback(async () => {
+    if (secretTapTimerRef.current) clearTimeout(secretTapTimerRef.current);
+    secretTapTimerRef.current = setTimeout(() => {
+      secretTapCountRef.current = 0;
+    }, 2500);
+
+    const next = secretTapCountRef.current + 1;
     if (next >= 7) {
-      setSecretTapCount(0);
-      const [status, allCodes] = await Promise.all([
-        PromoCodeManager.getPromoUnlockStatus(),
-        Promise.resolve(PromoCodeManager.getAvailablePromoCodes()),
-      ]);
-      setAdminPromoData({ status, allCodes });
+      secretTapCountRef.current = 0;
+      const status = await PromoCodeManager.getPromoUnlockStatus();
+      setAdminPromoData({ status });
       setDevMockEnabled(revenueCatManager.isDevMockEnabled());
       setShowAdminPanel(true);
+      requestAnimationFrame(() => {
+        scrollViewRef.current?.scrollToEnd({ animated: true });
+      });
     } else {
-      setSecretTapCount(next);
+      secretTapCountRef.current = next;
+    }
+  }, []);
+
+  useEffect(() => {
+    onRegisterSecretTap?.(handleSecretTap);
+  }, [handleSecretTap, onRegisterSecretTap]);
+
+  const handleUnlockLookupPin = () => {
+    if (lookupPinInput.trim() === ADMIN_LOOKUP_PIN) {
+      setLookupUnlocked(true);
+      setLookupPinInput('');
+    } else {
+      Alert.alert('Invalid Code', 'Admin lookup PIN did not match.');
     }
   };
+
+  const lookupRows = useMemo(() => {
+    if (!lookupUnlocked) return [];
+    const q = lookupSearch.trim().toLowerCase();
+    return PromoCodeManager.getPromoCodesForLookup(true).filter(
+      (item) =>
+        !q ||
+        item.packName.toLowerCase().includes(q) ||
+        item.standardCode.toLowerCase().includes(q) ||
+        item.alwaysCode.toLowerCase().includes(q)
+    );
+  }, [lookupUnlocked, lookupSearch]);
 
   const ownedCount = useMemo(() => {
     const enabledTrivia = triviaCatalog.filter((p) => p.enabled !== false && p.hide !== 'coming_soon');
@@ -318,7 +361,6 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
     };
   }, [triviaCatalog, dareCatalog, purchasedPacks, purchasedDares]);
 
-  // True when user has full access via bundle, active pass, or owning every individual pack
   const ownsEverything = useMemo(() => {
     if (everythingBundlePurchased || subscriptionStatus.isActive) return true;
     const totalAvailable = ownedCount.triviaTotal + ownedCount.daresTotal;
@@ -329,7 +371,6 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
     );
   }, [everythingBundlePurchased, subscriptionStatus.isActive, ownedCount]);
 
-  // Unowned packs available for personalized "Recommended Next" spotlight
   const unownedPool = useMemo(() => {
     if (ownsEverything) return [];
     const unownedTrivia = triviaCatalog
@@ -338,7 +379,6 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
     const unownedDares = dareCatalog
       .filter((p) => !purchasedDares.includes(p.id))
       .map((p) => ({ ...p, packType: 'dares' }));
-
     const activePool = currentTab === 'trivia' ? unownedTrivia : unownedDares;
     return activePool.length > 0 ? activePool : [...unownedTrivia, ...unownedDares];
   }, [ownsEverything, currentTab, triviaCatalog, dareCatalog, purchasedPacks, purchasedDares]);
@@ -371,11 +411,7 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
           pack.category?.toLowerCase().includes(q)
         );
       })
-      .sort((a, b) => {
-        const aOwned = ownedIds.includes(a.id) ? 1 : 0;
-        const bOwned = ownedIds.includes(b.id) ? 1 : 0;
-        return aOwned - bOwned;
-      });
+      .sort((a, b) => (ownedIds.includes(a.id) ? 1 : 0) - (ownedIds.includes(b.id) ? 1 : 0));
   }, [
     currentTab,
     triviaCatalog,
@@ -430,18 +466,27 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
       )}
 
       <ScrollView
+        ref={scrollViewRef}
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Adaptive Pack Box Office: Hidden when user owns everything; suggests an unowned pack otherwise */}
+        {!isModal && (
+          <View style={styles.standaloneHeader}>
+            <TouchableOpacity
+              onPress={handleSecretTap}
+              activeOpacity={0.85}
+              style={styles.standaloneHeaderBtn}
+            >
+              <Ionicons name="cart" size={18} color={ARCADE.gold} />
+              <Text style={styles.standaloneHeaderTitle}>Store</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+
         {!ownsEverything && suggestedPack && (
-          <TouchableOpacity
-            activeOpacity={1}
-            onPress={handleSecretTap}
-            style={styles.heroCard}
-          >
+          <View style={styles.heroCard}>
             <LinearGradient
               colors={[ARCADE.bgElevated, ARCADE.bgCard]}
               start={{ x: 0, y: 0 }}
@@ -524,10 +569,9 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
                 </TouchableOpacity>
               </View>
             </LinearGradient>
-          </TouchableOpacity>
+          </View>
         )}
 
-        {/* Pass vs Bundle Comparison (hidden if user already owns everything) */}
         {!ownsEverything && (
           <View style={styles.passRow}>
             <TouchableOpacity
@@ -580,8 +624,7 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
           </View>
         )}
 
-        {/* Tab Switcher */}
-        <TouchableOpacity activeOpacity={1} onPress={handleSecretTap} style={styles.tabRow}>
+        <View style={styles.tabRow}>
           {[
             { id: 'trivia', label: `Trivia Decks (${ownedCount.triviaOwned}/${ownedCount.triviaTotal})` },
             { id: 'dares', label: `Dare Decks (${ownedCount.daresOwned}/${ownedCount.daresTotal})` },
@@ -601,9 +644,8 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
               </TouchableOpacity>
             );
           })}
-        </TouchableOpacity>
+        </View>
 
-        {/* Search + Ownership Filter */}
         <View style={styles.filterBar}>
           <View style={styles.searchBox}>
             <Ionicons name="search" size={14} color={ARCADE.textMuted} />
@@ -627,9 +669,7 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
                 style={[styles.filterChip, filterMode === f.id && styles.filterChipActive]}
                 onPress={() => setFilterMode(f.id)}
               >
-                <Text
-                  style={[styles.filterChipText, filterMode === f.id && styles.filterChipTextActive]}
-                >
+                <Text style={[styles.filterChipText, filterMode === f.id && styles.filterChipTextActive]}>
                   {f.label}
                 </Text>
               </TouchableOpacity>
@@ -637,7 +677,6 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
           </View>
         </View>
 
-        {/* Pack Cards */}
         <View style={styles.cardsList}>
           {visiblePacks.map((pack) => {
             const ownedList = currentTab === 'trivia' ? purchasedPacks : purchasedDares;
@@ -717,16 +756,13 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
           )}
         </View>
 
-        {/* Coming Soon */}
         {comingSoonPacks.length > 0 && (
           <View style={styles.comingSoonWrap}>
             <TouchableOpacity
               style={styles.comingSoonHeader}
               onPress={() => setShowComingSoonSection((prev) => !prev)}
             >
-              <Text style={styles.comingSoonTitle}>
-                Coming Soon ({comingSoonPacks.length})
-              </Text>
+              <Text style={styles.comingSoonTitle}>Coming Soon ({comingSoonPacks.length})</Text>
               <Ionicons
                 name={showComingSoonSection ? 'chevron-up' : 'chevron-down'}
                 size={15}
@@ -753,7 +789,6 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
           </View>
         )}
 
-        {/* Promo Code (hidden if user already owns everything) */}
         {!ownsEverything && (
           <View style={styles.promoWrap}>
             <TouchableOpacity
@@ -792,15 +827,57 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
           </View>
         )}
 
-        {/* Dev & Promo Diagnostics Panel (7-tap unlock) */}
         {showAdminPanel && adminPromoData && (
           <View style={styles.devPanel}>
             <View style={styles.devHeader}>
               <Text style={styles.devTitle}>Dev & Promo Diagnostics</Text>
-              <TouchableOpacity onPress={() => setShowAdminPanel(false)}>
+              <TouchableOpacity
+                onPress={() => {
+                  setShowAdminPanel(false);
+                  setLookupUnlocked(false);
+                }}
+              >
                 <Ionicons name="close" size={18} color={ARCADE.magenta} />
               </TouchableOpacity>
             </View>
+
+            {!lookupUnlocked ? (
+              <View style={styles.promoBody}>
+                <TextInput
+                  style={styles.promoInput}
+                  placeholder="Admin PIN"
+                  placeholderTextColor={ARCADE.textMuted}
+                  value={lookupPinInput}
+                  onChangeText={setLookupPinInput}
+                  keyboardType="number-pad"
+                  secureTextEntry
+                  maxLength={6}
+                />
+                <TouchableOpacity style={styles.promoBtn} onPress={handleUnlockLookupPin}>
+                  <Text style={styles.promoBtnText}>UNLOCK</Text>
+                </TouchableOpacity>
+              </View>
+            ) : (
+              <View style={styles.lookupBox}>
+                <TextInput
+                  style={styles.lookupSearchInput}
+                  placeholder="Search pack or code..."
+                  placeholderTextColor={ARCADE.textMuted}
+                  value={lookupSearch}
+                  onChangeText={setLookupSearch}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                />
+                {lookupRows.map((row) => (
+                  <View key={row.productId} style={styles.lookupRow}>
+                    <Text style={styles.lookupPack}>{row.packName}</Text>
+                    <Text style={styles.lookupCodes}>
+                      STD: {row.standardCode} ({row.standardMaxUses}) | ALL: {row.alwaysCode}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            )}
 
             {__DEV__ && (
               <TouchableOpacity
@@ -823,6 +900,7 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
                 await PromoCodeManager.resetPromoData();
                 await loadPurchaseStates();
                 setShowAdminPanel(false);
+                setLookupUnlocked(false);
               }}
             >
               <Text style={styles.devClearText}>Reset Device Promo Unlocks</Text>
@@ -831,7 +909,6 @@ const StoreScreen = ({ navigation, isModal = false, onRestorePurchases }) => {
         )}
       </ScrollView>
 
-      {/* Coming Soon Preview Modal */}
       <Modal
         visible={showComingSoonModal && Boolean(comingSoonPack)}
         transparent
@@ -865,6 +942,9 @@ const styles = StyleSheet.create({
   loadingText: { color: ARCADE.gold, fontSize: 14, fontWeight: '700' },
   scroll: { flex: 1 },
   scrollContent: { padding: 14, gap: 12, paddingBottom: 28 },
+  standaloneHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  standaloneHeaderBtn: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  standaloneHeaderTitle: { color: ARCADE.textPrimary, fontSize: 18, fontWeight: '900' },
   processingOverlay: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 50,
@@ -903,13 +983,7 @@ const styles = StyleSheet.create({
   },
   restoreChipText: { color: ARCADE.cyan, fontSize: 11, fontWeight: '800' },
   spotlightRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  spotlightThumb: {
-    width: 56,
-    height: 56,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: ARCADE.gold,
-  },
+  spotlightThumb: { width: 56, height: 56, borderRadius: 12, borderWidth: 1.5, borderColor: ARCADE.gold },
   spotlightCopy: { flex: 1, gap: 4 },
   spotlightBadges: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   typePill: {
@@ -948,13 +1022,7 @@ const styles = StyleSheet.create({
   passPrice: { color: ARCADE.textPrimary, fontSize: 13, fontWeight: '900' },
   passTitle: { color: ARCADE.textPrimary, fontSize: 14, fontWeight: '900' },
   passCopy: { color: ARCADE.textMuted, fontSize: 11, lineHeight: 15, flex: 1 },
-  passActionBtn: {
-    marginTop: 4,
-    backgroundColor: ARCADE.cyan,
-    borderRadius: 10,
-    paddingVertical: 8,
-    alignItems: 'center',
-  },
+  passActionBtn: { marginTop: 4, backgroundColor: ARCADE.cyan, borderRadius: 10, paddingVertical: 8, alignItems: 'center' },
   passActionText: { color: ARCADE.bgDeep, fontSize: 12, fontWeight: '900' },
   detailNoteCard: {
     backgroundColor: ARCADE.bgCard,
@@ -1011,13 +1079,7 @@ const styles = StyleSheet.create({
   },
   packCardOwned: { borderColor: 'rgba(52, 211, 153, 0.45)' },
   packCardMain: { flexDirection: 'row', alignItems: 'center', padding: 11, gap: 11 },
-  packThumb: {
-    width: 58,
-    height: 58,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(255,215,0,0.4)',
-  },
+  packThumb: { width: 58, height: 58, borderRadius: 12, borderWidth: 1, borderColor: 'rgba(255,215,0,0.4)' },
   packCopy: { flex: 1, gap: 3 },
   packTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   packName: { color: ARCADE.textPrimary, fontSize: 15, fontWeight: '900', flexShrink: 1 },
@@ -1073,30 +1135,13 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 158, 0, 0.4)',
     overflow: 'hidden',
   },
-  comingSoonHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 12,
-  },
+  comingSoonHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 12 },
   comingSoonTitle: { color: ARCADE.amber, fontSize: 13, fontWeight: '900' },
   comingSoonList: { paddingHorizontal: 12, paddingBottom: 10, gap: 6 },
-  soonRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    backgroundColor: ARCADE.bgDeep,
-    padding: 10,
-    borderRadius: 10,
-  },
+  soonRow: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: ARCADE.bgDeep, padding: 10, borderRadius: 10 },
   soonName: { color: ARCADE.textPrimary, fontSize: 12, fontWeight: '800' },
   soonBadge: { color: ARCADE.amber, fontSize: 11, fontWeight: '800' },
-  promoWrap: {
-    backgroundColor: ARCADE.bgSurface,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: ARCADE.bgElevated,
-    overflow: 'hidden',
-  },
+  promoWrap: { backgroundColor: ARCADE.bgSurface, borderRadius: 14, borderWidth: 1, borderColor: ARCADE.bgElevated, overflow: 'hidden' },
   promoToggle: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 12 },
   promoToggleText: { color: ARCADE.cyan, fontSize: 13, fontWeight: '800' },
   promoBody: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingBottom: 12 },
@@ -1107,6 +1152,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: ARCADE.cyan,
     paddingHorizontal: 12,
+    paddingVertical: 8,
     color: ARCADE.textPrimary,
     fontSize: 13,
   },
@@ -1122,6 +1168,20 @@ const styles = StyleSheet.create({
   },
   devHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   devTitle: { color: ARCADE.magenta, fontSize: 13, fontWeight: '900' },
+  lookupBox: { gap: 6 },
+  lookupSearchInput: {
+    backgroundColor: ARCADE.bgDeep,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: ARCADE.gold,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    color: ARCADE.textPrimary,
+    fontSize: 12,
+  },
+  lookupRow: { backgroundColor: ARCADE.bgDeep, borderRadius: 8, padding: 8, gap: 2 },
+  lookupPack: { color: ARCADE.textPrimary, fontSize: 12, fontWeight: '800' },
+  lookupCodes: { color: ARCADE.cyan, fontSize: 11, fontWeight: '700' },
   devClearBtn: { backgroundColor: ARCADE.bgDeep, padding: 10, borderRadius: 10, alignItems: 'center' },
   devClearText: { color: ARCADE.gold, fontSize: 12, fontWeight: '800' },
   modalBackdrop: {
@@ -1143,13 +1203,7 @@ const styles = StyleSheet.create({
   modalTitle: { color: ARCADE.gold, fontSize: 20, fontWeight: '900', textAlign: 'center' },
   modalBody: { color: ARCADE.textPrimary, fontSize: 14, lineHeight: 20, textAlign: 'center' },
   modalNote: { color: ARCADE.textMuted, fontSize: 12, lineHeight: 17, textAlign: 'center' },
-  modalCloseBtn: {
-    marginTop: 6,
-    backgroundColor: ARCADE.gold,
-    borderRadius: 12,
-    paddingVertical: 11,
-    alignItems: 'center',
-  },
+  modalCloseBtn: { marginTop: 6, backgroundColor: ARCADE.gold, borderRadius: 12, paddingVertical: 11, alignItems: 'center' },
   modalCloseText: { color: ARCADE.bgDeep, fontSize: 13, fontWeight: '900' },
 });
 

@@ -2,7 +2,7 @@
   "expo": {
     "name": "TriviaDare",
     "slug": "triviadare",
-    "version": "1.0.61",
+    "version": "1.1.0",
     "platforms": [
       "ios",
       "android"
@@ -10,29 +10,14 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "jsEngine": "hermes",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "cover",
-      "backgroundColor": "#12082E"
-    },
     "assetBundlePatterns": [
       "**/*"
     ],
-    "notification": {
-      "icon": "./assets/icon.png",
-      "color": "#ffffff",
-      "iosDisplayInForeground": true,
-      "androidMode": "default",
-      "androidCollapsedTitle": "New notification from TriviaDare"
-    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.playsigns.triviadare",
-      "buildNumber": "2",
-      "newArchEnabled": true,
+      "buildNumber": "3",
       "googleServicesFile": "./GoogleService-Info.plist",
-      "podfileConfig": "./ios-podfile-config.js",
       "usesAppleSignIn": true,
       "infoPlist": {
         "UIBackgroundModes": [
@@ -58,14 +43,8 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#12082E"
       },
-      "splash": {
-        "image": "./assets/splash.png",
-        "resizeMode": "cover",
-        "backgroundColor": "#12082E"
-      },
       "package": "com.playsigns.triviadare",
-      "versionCode": 1,
-      "newArchEnabled": true,
+      "versionCode": 2,
       "permissions": [
         "INTERNET"
       ],
@@ -81,13 +60,21 @@
       }
     },
     "owner": "playsigns",
-    "runtimeVersion": "1.0.0",
+    "runtimeVersion": "1.1.0",
     "updates": {
       "enabled": true,
       "url": "https://u.expo.dev/4560844b-ec55-4122-8d80-f779871717c3"
     },
     "plugins": [
       "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#12082E"
+        }
+      ],
       [
         "expo-build-properties",
         {

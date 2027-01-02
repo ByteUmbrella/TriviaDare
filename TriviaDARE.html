@@ -187,6 +187,30 @@
         .tab-panel { display: none; }
         .tab-panel.active { display: block; }
 
+        .overview-hero {
+            display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap;
+            padding:22px 24px; margin-bottom:18px; border:1px solid var(--border-strong); border-radius:16px;
+            background:linear-gradient(115deg, rgba(45,23,107,.9), rgba(16,7,42,.92));
+            box-shadow:0 14px 36px rgba(0,0,0,.22);
+        }
+        .overview-eyebrow { color:var(--accent); font:700 .72rem var(--font-display); letter-spacing:.16em; text-transform:uppercase; }
+        .overview-title { color:var(--gold); font:700 clamp(1.55rem,3vw,2.25rem) var(--font-display); letter-spacing:.035em; text-transform:uppercase; }
+        .overview-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; margin-bottom:18px; }
+        .overview-stat { min-height:126px; padding:16px; border:1px solid var(--border); border-radius:13px; background:rgba(27,13,66,.78); }
+        .overview-stat-top { display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--text-muted); font:700 .72rem var(--font-display); letter-spacing:.08em; text-transform:uppercase; }
+        .overview-stat-value { margin-top:10px; color:var(--text); font:700 2rem var(--font-display); line-height:1.1; }
+        .overview-stat-note { margin-top:6px; color:var(--text-dim); font-size:.76rem; }
+        .overview-columns { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr); gap:16px; }
+        .overview-action-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+        .overview-action { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 13px; border:1px solid var(--border); border-radius:10px; background:rgba(11,4,30,.38); color:var(--text); cursor:pointer; text-align:left; font:600 .84rem var(--font-sans); }
+        .overview-action:hover { border-color:var(--accent); background:rgba(0,229,255,.07); }
+        .overview-feed { display:flex; flex-direction:column; gap:9px; }
+        .overview-feed-item { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); font-size:.82rem; }
+        .overview-feed-item:last-child { border-bottom:0; }
+        @media (max-width:1050px) { .overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media (max-width:760px) { .overview-columns { grid-template-columns:1fr; } }
+        @media (max-width:520px) { .overview-grid { grid-template-columns:1fr 1fr; gap:9px; } .overview-stat { padding:12px; min-height:112px; } .overview-stat-value { font-size:1.55rem; } .overview-action-list { grid-template-columns:1fr; } }
+
         .page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
         .page-title {
             font-family: var(--font-display); font-size: 1.65rem; font-weight: 700;
@@ -404,7 +428,66 @@
         .modal-backdrop.open { display: flex; }
         .modal-box { width: 100%; max-width: 390px; background: #1B0D42; border: 2px solid var(--gold); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 0 40px rgba(255, 215, 0, 0.2); }
 
+
+        .promo-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+        @media (max-width: 960px) { .promo-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+        .promo-kpi {
+            background: linear-gradient(160deg, rgba(45, 23, 107, 0.85), rgba(16, 7, 42, 0.94));
+            border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px;
+        }
+        .promo-kpi-label { font-family: var(--font-display); font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+        .promo-kpi-val { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; margin-top: 4px; color: var(--gold); }
+        .promo-kpi-sub { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
+
         .toast { position: fixed; bottom: 22px; right: 22px; z-index: 300; background: #2D176B; border: 2px solid var(--gold); color: var(--text); padding: 12px 18px; border-radius: 12px; font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; display: none; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(255, 215, 0, 0.25); }
+
+
+        /* TriviaDARE dashboard v2: collapsible application sidebar */
+        .app-sidebar{position:fixed;left:0;top:66px;bottom:0;width:248px;z-index:90;padding:18px 13px;background:rgba(16,7,42,.97);border-right:1px solid var(--border-strong);box-shadow:10px 0 28px rgba(0,0,0,.24);overflow-y:auto;transition:width .2s ease,transform .2s ease}
+        .sidebar-caption{padding:8px 11px 10px;color:var(--text-dim);font:700 .66rem var(--font-display);letter-spacing:.16em;text-transform:uppercase}
+        .sidebar-nav{display:flex;flex-direction:column;gap:5px}
+        .sidebar-nav .nav-tab{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:11px 12px;font-size:.78rem;letter-spacing:.045em;border-radius:10px}
+        .sidebar-nav .nav-tab .side-icon{width:22px;flex:0 0 22px;text-align:center;font-size:1.05rem}
+        .sidebar-nav .nav-tab.active{background:linear-gradient(90deg,rgba(0,229,255,.14),rgba(45,23,107,.75));border-color:rgba(0,229,255,.34);color:var(--gold)}
+        .sidebar-nav .nav-tab[hidden]{display:none!important}
+        .sidebar-footer{margin-top:18px;padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(11,4,30,.55);font-size:.72rem;color:var(--text-dim)}
+        body.sidebar-collapsed .app-sidebar{width:76px}
+        body.sidebar-collapsed .sidebar-caption,body.sidebar-collapsed .sidebar-label,body.sidebar-collapsed .sidebar-footer{display:none}
+        body.sidebar-collapsed .sidebar-nav .nav-tab{justify-content:center;padding:12px 5px}
+        body.sidebar-collapsed .sidebar-nav .nav-tab .side-icon{width:auto;flex-basis:auto}
+        .sidebar-toggle{width:34px;height:34px;border-radius:9px;border:1px solid var(--border-strong);background:rgba(11,4,30,.65);color:var(--text);font-size:1.05rem;cursor:pointer}
+        .topbar{justify-content:flex-start}
+        .topbar .brand{min-width:220px}
+        .topbar-right{margin-left:auto}
+        .topbar .nav-tabs{display:none}
+        .container{margin-left:248px;max-width:none;padding:26px 28px 80px;transition:margin-left .2s ease}
+        body.sidebar-collapsed .container{margin-left:76px}
+        .stage-launch{display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:11px 22px;border-radius:999px;border:1.5px solid rgba(0,229,255,.75);background:linear-gradient(105deg,#00B8E6,#3B1C91 58%,#FF2E93);color:white;font:700 .83rem var(--font-display);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.28),0 0 22px rgba(0,229,255,.2);cursor:pointer;transition:transform .15s ease,filter .15s ease}
+        .stage-launch:hover{transform:translateY(-2px);filter:brightness(1.12)}
+        .stage-launch .stage-launch-mark{font-size:1.15rem}
+        .admin-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:16px}
+        .admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+        .admin-form-grid label,.task-form label{display:flex;flex-direction:column;gap:5px;color:var(--text-muted);font-size:.76rem;font-weight:700}
+        .admin-form-grid input,.admin-form-grid select,.task-form input,.task-form textarea{width:100%}
+        .permission-chip{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--border);background:rgba(11,4,30,.45);border-radius:999px;padding:5px 9px;color:var(--text-muted);font-size:.7rem;margin:3px}
+        .task-row{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+        .task-row:last-child{border-bottom:0}
+        .task-row input[type=checkbox]{margin-top:4px;accent-color:var(--green)}
+        .task-row.done .task-copy{text-decoration:line-through;opacity:.5}
+        .task-copy{flex:1;min-width:0}
+        .task-copy strong{display:block;font-size:.86rem}
+        .task-copy small{color:var(--text-dim);font-size:.72rem}
+        .task-delete{border:0;background:transparent;color:var(--magenta);font-size:1rem;cursor:pointer;padding:2px 6px}
+        .dashboard-note{padding:12px 14px;border:1px solid rgba(255,215,0,.35);border-radius:11px;background:rgba(255,215,0,.07);color:var(--text-muted);font-size:.78rem;margin-bottom:14px}
+        .widget-config{display:flex;gap:8px;flex-wrap:wrap}
+        .widget-config label{font-size:.75rem;color:var(--text-muted);display:flex;align-items:center;gap:6px}
+        .widget-config input{accent-color:var(--accent)}
+        .section-placeholder{padding:24px;border:1px dashed var(--border-strong);border-radius:12px;color:var(--text-muted);background:rgba(11,4,30,.35)}
+        @media(max-width:1050px){.app-sidebar{width:76px}.sidebar-caption,.sidebar-label,.sidebar-footer{display:none} .sidebar-nav .nav-tab{justify-content:center;padding:12px 5px}.sidebar-nav .nav-tab .side-icon{width:auto;flex-basis:auto}.container{margin-left:76px}.admin-layout{grid-template-columns:1fr}}
+        @media(max-width:680px){.app-sidebar{top:62px;width:0;padding:0;transform:translateX(-100%);border:0}.container,body.sidebar-collapsed .container{margin-left:0;padding:18px 13px 60px}.app-sidebar.mobile-open{width:248px;padding:16px 12px;transform:translateX(0);border-right:1px solid var(--border-strong)}.app-sidebar.mobile-open .sidebar-caption,.app-sidebar.mobile-open .sidebar-label,.app-sidebar.mobile-open .sidebar-footer{display:block}.app-sidebar.mobile-open .sidebar-nav .nav-tab{justify-content:flex-start;padding:11px 12px}.app-sidebar.mobile-open .sidebar-nav .nav-tab .side-icon{width:22px;flex-basis:22px}.topbar{padding:0 12px;min-height:62px;gap:8px}.topbar .brand{min-width:0;font-size:1.1rem}.brand-badge{display:none}.topbar-right{gap:5px}.topbar-right #linkFolderBtn{display:none}.status-indicator{display:none}.stage-launch{padding:10px 14px;font-size:.72rem}.admin-form-grid{grid-template-columns:1fr}}
+        @media(prefers-color-scheme:light){body.device-theme{--bg-body:#F4F2FA;--bg-surface:rgba(255,255,255,.94);--bg-card:#FFFFFF;--bg-elevated:#E9E4F6;--bg-input:#FFFFFF;--border:rgba(60,45,100,.16);--border-strong:rgba(60,45,100,.28);--text:#1D1730;--text-muted:#51476B;--text-dim:#746B8C}}
+        body.device-theme{background-color:var(--bg-body)}
+
     </style>
 
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
@@ -419,13 +502,7 @@
             <span class="brand-badge">Admin &amp; MC Studio</span>
         </div>
 
-        <nav class="nav-tabs">
-            <button class="nav-tab active" id="nav-packs" onclick="switchTab('packs', this)">Packs</button>
-            <button class="nav-tab" id="nav-users" onclick="switchTab('users', this)">Users</button>
-            <button class="nav-tab" id="nav-rooms" onclick="switchTab('rooms', this)">Live Stage &amp; MC</button>
-            <button class="nav-tab" id="nav-releases" onclick="switchTab('releases', this)">Releases</button>
-            <button class="nav-tab" id="nav-system" onclick="switchTab('system', this)">System</button>
-        </nav>
+        <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
 
         <div class="topbar-right">
             <button class="btn btn-ghost btn-sm" id="linkFolderBtn" onclick="linkLocalProjectFolder()">Link App Folder</button>
@@ -437,9 +514,92 @@
         </div>
     </header>
 
+    <aside class="app-sidebar" id="appSidebar" aria-label="Dashboard navigation">
+        <div class="sidebar-caption">Workspace</div>
+        <nav class="sidebar-nav">
+            <button class="nav-tab active" id="nav-overview" onclick="switchTab('overview', this)"><span class="side-icon">⌂</span><span class="sidebar-label">Overview</span></button>
+            <button class="nav-tab" id="nav-packs" onclick="switchTab('packs', this)"><span class="side-icon">▦</span><span class="sidebar-label">Game Packs</span></button>
+            <button class="nav-tab" id="nav-users" onclick="switchTab('users', this)"><span class="side-icon">◎</span><span class="sidebar-label">Players</span></button>
+            <button class="nav-tab" id="nav-rooms" onclick="switchTab('rooms', this)"><span class="side-icon">◉</span><span class="sidebar-label">Live Stage &amp; MC</span></button>
+            <button class="nav-tab" id="nav-releases" onclick="switchTab('releases', this)"><span class="side-icon">⇧</span><span class="sidebar-label">OTA Releases</span></button>
+            <button class="nav-tab" id="nav-reports" onclick="switchTab('reports', this)"><span class="side-icon">％</span><span class="sidebar-label">Reports &amp; Promos</span></button>
+            <div class="sidebar-caption">Administration</div>
+            <button class="nav-tab" id="nav-admins" onclick="switchTab('admins', this)"><span class="side-icon">♙</span><span class="sidebar-label">Admin Team</span></button>
+            <button class="nav-tab" id="nav-system" onclick="switchTab('system', this)"><span class="side-icon">⚙</span><span class="sidebar-label">System Settings</span></button>
+            <button class="nav-tab" id="nav-audit" onclick="switchTab('audit', this)"><span class="side-icon">☷</span><span class="sidebar-label">Audit Log</span></button>
+        </nav>
+        <div class="sidebar-footer">TriviaDARE Control Center<br><span id="sidebarRoleLabel">Role permissions load after sign-in</span></div>
+    </aside>
+
     <main class="container">
+        <!-- OVERVIEW: ADMIN LANDING PAGE -->
+        <section id="tab-overview" class="tab-panel active">
+            <div class="overview-hero">
+                <div>
+                    <div class="overview-eyebrow">TriviaDARE Control Center</div>
+                    <h1 class="overview-title">Dashboard Overview</h1>
+                    <p class="page-sub">A live snapshot of your packs, players, rooms, promotions, and releases.</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <a class="stage-launch" id="stageLaunchButton" href="Stage.HTML" target="_blank" rel="noopener"><span class="stage-launch-mark">▶</span> Live Stage and MC</a>
+                    <button class="btn btn-secondary" onclick="refreshOverviewData()">Refresh Overview</button>
+                    <span class="badge badge-muted" id="overviewUpdatedAt">Waiting for data</span>
+                </div>
+            </div>
+
+            <div class="overview-grid">
+                <div class="overview-stat"><div class="overview-stat-top"><span>Game Packs</span><span>▦</span></div><div class="overview-stat-value" id="ovPackCount">—</div><div class="overview-stat-note" id="ovPackNote">Bundled and OTA packs</div></div>
+                <div class="overview-stat"><div class="overview-stat-top"><span>OTA Packs</span><span>↗</span></div><div class="overview-stat-value" id="ovOtaCount">—</div><div class="overview-stat-note" id="ovOtaNote">Published to cloud</div></div>
+                <div class="overview-stat"><div class="overview-stat-top"><span>Registered Players</span><span>◎</span></div><div class="overview-stat-value" id="ovUserCount">—</div><div class="overview-stat-note">Firebase user profiles</div></div>
+                <div class="overview-stat"><div class="overview-stat-top"><span>Live Rooms</span><span>◉</span></div><div class="overview-stat-value" id="ovRoomCount">—</div><div class="overview-stat-note" id="ovRoomNote">Active in the last 24 hours</div></div>
+                <div class="overview-stat"><div class="overview-stat-top"><span>Pending Submissions</span><span>✦</span></div><div class="overview-stat-value" id="ovSubmissionCount">—</div><div class="overview-stat-note">Player-created dares awaiting review</div></div>
+                <div class="overview-stat"><div class="overview-stat-top"><span>Active Promo Codes</span><span>％</span></div><div class="overview-stat-value" id="ovPromoCount">—</div><div class="overview-stat-note">Non-archived active codes</div></div>
+                <div class="overview-stat"><div class="overview-stat-top"><span>OTA Releases</span><span>⇧</span></div><div class="overview-stat-value" id="ovReleaseCount">—</div><div class="overview-stat-note">Recorded release events</div></div>
+                <div class="overview-stat"><div class="overview-stat-top"><span>Manifest Version</span><span>⌁</span></div><div class="overview-stat-value" id="ovManifestVersion">1</div><div class="overview-stat-note">Current pack manifest</div></div>
+            </div>
+
+            <div class="overview-columns">
+                <div class="surface">
+                    <div class="surface-head"><div><div class="surface-title">Quick Actions</div><div class="page-sub">Jump directly into common admin workflows.</div></div></div>
+                    <div class="overview-action-list">
+                        <button class="overview-action" onclick="switchTab('packs', document.getElementById('nav-packs'))"><span>Manage Game Packs</span><span>→</span></button>
+                        <button class="overview-action" onclick="switchTab('users', document.getElementById('nav-users'))"><span>View Player Accounts</span><span>→</span></button>
+                        <button class="overview-action" onclick="switchTab('rooms', document.getElementById('nav-rooms'))"><span>Open Live Stage</span><span>→</span></button>
+                        <button class="overview-action" onclick="switchTab('reports', document.getElementById('nav-reports'))"><span>Manage Promo Codes</span><span>→</span></button>
+                        <button class="overview-action" onclick="switchTab('releases', document.getElementById('nav-releases'))"><span>Review OTA Releases</span><span>→</span></button>
+                        <button class="overview-action" onclick="switchTab('system', document.getElementById('nav-system'))"><span>System Configuration</span><span>→</span></button>
+                    </div>
+                </div>
+                <div class="surface">
+                    <div class="surface-head"><div><div class="surface-title">Recent Activity</div><div class="page-sub">Latest submissions and OTA release events.</div></div></div>
+                    <div class="overview-feed" id="overviewActivity"><div class="page-sub">Activity will appear as dashboard data loads.</div></div>
+                </div>
+            </div>
+            <div class="overview-columns" style="margin-top:16px">
+                <div class="surface">
+                    <div class="surface-head"><div><div class="surface-title">My Task List</div><div class="page-sub">Personal reminders saved on this device.</div></div><span class="badge badge-blue">Customizable</span></div>
+                    <div class="task-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><input id="newDashboardTask" type="text" placeholder="Add a reminder or note…" style="flex:1;min-width:180px"><button class="btn btn-primary" onclick="addDashboardTask()">Add Task</button></div>
+                    <div id="dashboardTaskList"><div class="page-sub">No tasks yet. Add a reminder to keep track of something to finish.</div></div>
+                </div>
+                <div class="surface">
+                    <div class="surface-head"><div><div class="surface-title">Customize Overview</div><div class="page-sub">Choose which metric cards appear on this device.</div></div></div>
+                    <div class="widget-config" id="overviewWidgetConfig">
+                        <label><input type="checkbox" checked data-widget="0" onchange="saveWidgetVisibility()"> Game Packs</label>
+                        <label><input type="checkbox" checked data-widget="1" onchange="saveWidgetVisibility()"> OTA Packs</label>
+                        <label><input type="checkbox" checked data-widget="2" onchange="saveWidgetVisibility()"> Players</label>
+                        <label><input type="checkbox" checked data-widget="3" onchange="saveWidgetVisibility()"> Live Rooms</label>
+                        <label><input type="checkbox" checked data-widget="4" onchange="saveWidgetVisibility()"> Submissions</label>
+                        <label><input type="checkbox" checked data-widget="5" onchange="saveWidgetVisibility()"> Promo Codes</label>
+                        <label><input type="checkbox" checked data-widget="6" onchange="saveWidgetVisibility()"> Releases</label>
+                        <label><input type="checkbox" checked data-widget="7" onchange="saveWidgetVisibility()"> Manifest</label>
+                    </div>
+                    <p class="page-sub" style="margin-top:12px">Appearance follows your device preference. Your widget visibility and task list are stored locally in this browser.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- TAB 1: PACKS -->
-        <section id="tab-packs" class="tab-panel active">
+        <section id="tab-packs" class="tab-panel">
             <div id="packsGridView">
                 <div class="page-header">
                     <div>
@@ -969,6 +1129,174 @@
                     <button class="btn btn-danger" onclick="clearHomeBanner()">Disable Banner</button>
                 </div>
             </div>
+
+
+
+        </section>
+
+        <!-- TAB 6: REPORTS & PROMO MANAGEMENT -->
+        <section id="tab-reports" class="tab-panel">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Reports &amp; Promo Management</h1>
+                    <p class="page-sub">Track estimated promotional revenue waived, manage multiple active codes per pack, and preserve every retired code for history.</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="loadPromoCodes()">Refresh Reports</button>
+            </div>
+            <div class="surface" style="margin-bottom:18px;">
+                <div class="surface-head">
+                    <div>
+                        <div class="surface-title">Reporting notes</div>
+                        <div class="page-sub">These are estimates based on promo redemption counters and configured pack list prices. They are not confirmed sales, cash receipts, or accounting revenue.</div>
+                    </div>
+                </div>
+                <div class="page-sub">Promo redemption counts are read from the existing <span class="mono">promoCodes/{code}/usedCount</span> values. Apple/Google proceeds and refunds will be added when store reporting is connected.</div>
+            </div>
+            <div class="surface">
+                <div class="surface-head">
+                    <div>
+                        <div class="surface-title">Promo Codes &amp; Estimated Revenue Waived</div>
+                        <div class="page-sub">Manage promo codes by pack. Retired codes stay in Firebase with their original redemption counts and dates.</div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <label class="page-sub" style="display:flex; align-items:center; gap:5px; font-size:0.78rem;">
+                            Store Cut %
+                            <input type="number" id="promoStoreFeePct" value="30" min="0" max="100" style="width:68px; padding:5px 8px;" onchange="renderPromoCodesTable()">
+                        </label>
+                        <button class="btn btn-secondary btn-sm" onclick="exportPromoFinancialCsv()">Export CSV</button>
+                        <button class="btn btn-amber btn-sm" onclick="seedDefaultPromoCodes()">Activate All Default Codes</button>
+                        <button class="btn btn-secondary btn-sm" onclick="loadPromoCodes()">Refresh</button>
+                    </div>
+                </div>
+
+                <div class="promo-kpi-grid">
+                    <div class="promo-kpi">
+                        <div class="promo-kpi-label">Total Redemptions</div>
+                        <div class="promo-kpi-val" id="promoKpiUses" style="color:var(--accent);">0</div>
+                        <div class="promo-kpi-sub" id="promoKpiCodesCount">0 codes configured</div>
+                    </div>
+                    <div class="promo-kpi">
+                        <div class="promo-kpi-label">Gross List Value Waived</div>
+                        <div class="promo-kpi-val" id="promoKpiGross">$0.00</div>
+                        <div class="promo-kpi-sub">List price before store cut</div>
+                    </div>
+                    <div class="promo-kpi">
+                        <div class="promo-kpi-label">Estimated Store Fee</div>
+                        <div class="promo-kpi-val" id="promoKpiFee" style="color:var(--text-muted);">$0.00</div>
+                        <div class="promo-kpi-sub">Apple / Google share</div>
+                    </div>
+                    <div class="promo-kpi">
+                        <div class="promo-kpi-label">Est. Net Value Waived</div>
+                        <div class="promo-kpi-val" id="promoKpiNet" style="color:var(--red);">$0.00</div>
+                        <div class="promo-kpi-sub">Estimated proceeds after store fee</div>
+                    </div>
+                </div>
+
+                <div class="surface" style="margin:14px 0; padding:14px;">
+                    <div class="surface-title" style="margin-bottom:8px;">Promo codes by pack</div>
+                    <div class="page-sub" style="margin-bottom:12px;">Each pack can have multiple active codes. Expand a pack to see active codes and its archived/disabled history.</div>
+                    <div id="promoPackGroups"><div class="page-sub">Sign in as Admin to load promo code history.</div></div>
+                </div>
+
+                <div id="promoEditNotice" class="page-sub" style="display:none; margin:10px 0; padding:10px 12px; border:1px solid var(--gold); border-radius:8px; color:var(--gold);"></div>
+                <div class="form-grid" style="margin-bottom:14px;">
+                    <div class="field">
+                        <label>Promo Code</label>
+                        <input type="text" id="promoCodeKey" placeholder="e.g. VOLD25" style="text-transform:uppercase; font-weight:700;">
+                    </div>
+                    <div class="field">
+                        <label>Target Pack</label>
+                        <select id="promoPackSelect"></select>
+                    </div>
+                    <div class="field">
+                        <label>Code Type</label>
+                        <select id="promoCodeType">
+                            <option value="standard">Standard (Max Uses)</option>
+                            <option value="always">Always Active (Unlimited)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Max Uses (0 = Unlimited)</label>
+                        <input type="number" id="promoMaxUses" value="20" min="0">
+                    </div>
+                    <div class="field">
+                        <label>Unit Value ($ USD)</label>
+                        <input type="number" id="promoUnitPrice" value="3.99" min="0" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label>Status &amp; Save</label>
+                        <div style="display:flex; gap:8px;">
+                            <select id="promoActive" style="flex:1;">
+                                <option value="true">Active</option>
+                                <option value="false">Disabled</option>
+                            </select>
+                            <button class="btn btn-primary" id="promoSaveBtn" onclick="savePromoCodeEntry()">Create Code</button>
+                            <button class="btn btn-ghost" id="promoCancelEditBtn" style="display:none;" onclick="cancelPromoEdit()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center;">
+                    <input type="text" id="promoSearchInput" placeholder="Search code or pack..." oninput="renderPromoCodesTable()" style="width:260px;">
+                    <select id="promoTypeFilter" onchange="renderPromoCodesTable()">
+                        <option value="all">All Types</option>
+                        <option value="standard">Standard</option>
+                        <option value="always">Always Active</option>
+                    </select>
+                    <select id="promoStatusFilter" onchange="renderPromoCodesTable()">
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="disabled">Disabled</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Pack</th>
+                                <th>Type</th>
+                                <th>Uses</th>
+                                <th>Gross Value Waived</th>
+                                <th>Est. Net Waived</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="promoCodesTableBody">
+                            <tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted);">Sign in as Admin to manage promo codes.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN TEAM: UI shell; provisioning is server-gated until secure Functions are deployed -->
+        <section id="tab-admins" class="tab-panel">
+            <div class="page-header"><div><h1 class="page-title">Admin Team</h1><p class="page-sub">Create staff accounts, assign roles, and control dashboard access.</p></div><span class="badge badge-gold">Owner / Authorized Admin</span></div>
+            <div class="dashboard-note"><strong>Secure account provisioning:</strong> staff accounts must be created through an authenticated Cloud Function. This interface is prepared, but account creation remains unavailable until the admin-management Functions and server-side role checks are deployed. Do not create staff by writing passwords or account records directly to Realtime Database.</div>
+            <div class="admin-layout">
+                <div class="surface">
+                    <div class="surface-head"><div><div class="surface-title">Staff Accounts</div><div class="page-sub">Dashboard-only staff access, separate from player accounts.</div></div><button class="btn btn-primary" id="inviteAdminBtn" onclick="showAdminProvisioningNotice()">+ Invite Staff</button></div>
+                    <div class="toolbar"><input id="adminSearchInput" type="text" placeholder="Search staff by name or email" oninput="filterAdminRows()"><select id="adminRoleFilter" onchange="filterAdminRows()"><option value="all">All roles</option><option>Owner</option><option>Administrator</option><option>Content Manager</option><option>Event Manager</option><option>Analyst</option><option>Custom</option></select></div>
+                    <div class="table-wrap"><table><thead><tr><th>Staff member</th><th>Role</th><th>Status</th><th>Access</th></tr></thead><tbody id="adminTeamRows"><tr><td colspan="4" class="page-sub">Staff directory will load when the secure admin-management endpoint is connected.</td></tr></tbody></table></div>
+                </div>
+                <div class="surface">
+                    <div class="surface-head"><div><div class="surface-title">Role Overview</div><div class="page-sub">Default role groups; custom permissions can override these.</div></div></div>
+                    <div class="permission-chip">Owner · unrestricted</div><div class="permission-chip">Administrator · configurable</div><div class="permission-chip">Content Manager · packs/content</div><div class="permission-chip">Event Manager · live events</div><div class="permission-chip">Analyst · read-only reporting</div><div class="permission-chip">Custom · selected permissions</div>
+                    <hr style="border:0;border-top:1px solid var(--border);margin:15px 0">
+                    <div class="surface-title" style="font-size:.9rem">Permission controls</div><p class="page-sub" style="margin:7px 0 12px">Access is assigned per dashboard section and action. Navigation items will disappear when a staff member lacks access.</p>
+                    <div class="permission-chip">View</div><div class="permission-chip">Create</div><div class="permission-chip">Edit</div><div class="permission-chip">Delete</div><div class="permission-chip">Publish</div><div class="permission-chip">Approve</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AUDIT LOG -->
+        <section id="tab-audit" class="tab-panel">
+            <div class="page-header"><div><h1 class="page-title">Audit Log</h1><p class="page-sub">A searchable history of administrative actions and approval decisions.</p></div><span class="badge badge-muted">Append-only target design</span></div>
+            <div class="dashboard-note">The audit viewer is ready as a dashboard section. Records must be written and queried by the secure server-side audit service; client-generated logs are not authoritative.</div>
+            <div class="surface"><div class="toolbar"><input type="text" id="auditSearch" placeholder="Search action, user, or target" oninput="filterAuditPlaceholder()"><select id="auditRange"><option>Last 24 hours</option><option>Last 7 days</option><option>Last 30 days</option><option>All time</option></select></div><div id="auditPlaceholder" class="section-placeholder">Audit events will appear here after the adminAudit Cloud Function and read endpoint are deployed.</div></div>
         </section>
     </main>
 
@@ -979,7 +1307,7 @@
                 <h3 style="font-size:1rem; font-weight:700;">Admin Sign In</h3>
                 <button class="btn btn-ghost btn-sm" onclick="closeAuthModal()">Close</button>
             </div>
-            <p class="page-sub">Sign in with your Firebase Admin account to publish, delete, grant packs, or host live rooms.</p>
+            <p class="page-sub">Sign in with your Firebase Admin account to manage packs, promo codes, and live rooms.</p>
             <div class="field"><label>Email</label><input type="email" id="adminEmail" placeholder="triviadare@gmail.com"></div>
             <div class="field"><label>Password</label><input type="password" id="adminPassword" placeholder="Password" onkeydown="if(event.key==='Enter') handleAdminSignIn()"></div>
             <button class="btn btn-primary" style="justify-content:center;" onclick="handleAdminSignIn()">Sign In</button>
@@ -1077,6 +1405,11 @@
         let queuedDaresByRoom = {};
         let revealedAnswersByRoom = {};
         let releaseHistory = [];
+        let overviewUsersLoaded = false;
+        let overviewSubmissionsLoaded = false;
+        let overviewRoomsLoaded = false;
+        let overviewPromosLoaded = false;
+        let overviewReleasesLoaded = false;
 
         function showToast(msg) {
             const el = document.getElementById('toast');
@@ -1191,11 +1524,54 @@
             if (count > 0) btn.textContent = `Save ${count} OTA to Local`;
         }
 
+        function renderOverview() {
+            const put = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+            const ota = mergedPacks.filter(p => p.isOTA);
+            const activeRooms = liveRooms.filter(r => !r.isStale);
+            const pending = dareSubmissionsFlat.filter(r => r.status === 'pending');
+            const activePromos = Object.entries(promoCodesMap).filter(([, c]) => c && typeof c === 'object' && promoStatus(c) === 'Active');
+            put('ovPackCount', mergedPacks.length || '0');
+            put('ovOtaCount', ota.length || '0');
+            put('ovUserCount', overviewUsersLoaded ? realUsers.length.toLocaleString() : (auth.currentUser ? 'Loading' : 'Sign in'));
+            put('ovRoomCount', overviewRoomsLoaded ? activeRooms.length.toLocaleString() : (auth.currentUser ? 'Loading' : 'Sign in'));
+            put('ovRoomNote', overviewRoomsLoaded ? `${liveRooms.length} total rooms · ${activeRooms.reduce((n,r) => n + r.playerCount, 0)} players` : 'Active in the last 24 hours');
+            put('ovSubmissionCount', !auth.currentUser ? 'Sign in' : overviewSubmissionsLoaded ? pending.length.toLocaleString() : 'Loading');
+            put('ovPromoCount', overviewPromosLoaded ? activePromos.length.toLocaleString() : (auth.currentUser ? 'Not loaded' : 'Sign in'));
+            put('ovReleaseCount', overviewReleasesLoaded ? releaseHistory.length.toLocaleString() : (auth.currentUser ? 'Not loaded' : 'Sign in'));
+            put('ovManifestVersion', currentManifest.manifestVersion || 1);
+            put('overviewUpdatedAt', `Updated ${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`);
+
+            const activity = document.getElementById('overviewActivity');
+            if (!activity) return;
+            const items = [];
+            dareSubmissionsFlat.slice(0, 4).forEach(r => items.push({time:r.submittedAt, label:`Submission · ${r.packName || r.packKey}`, detail:r.status || 'pending'}));
+            releaseHistory.slice(0, 4).forEach(r => items.push({time:r.pushedAt, label:`OTA ${r.action || 'release'} · ${r.packTitle || r.packId || 'Pack'}`, detail:r.channel || 'recorded'}));
+            items.sort((a,b) => new Date(b.time || 0) - new Date(a.time || 0));
+            activity.innerHTML = items.length ? items.slice(0,6).map(item => `<div class="overview-feed-item"><div><strong>${escapeHtml(item.label)}</strong><div class="page-sub">${escapeHtml(item.detail)}</div></div><span class="page-sub" style="white-space:nowrap;">${item.time ? escapeHtml(formatTimeAgo(new Date(item.time).getTime())) : '—'}</span></div>`).join('') : `<div class="page-sub">${auth.currentUser ? 'No recent activity is available yet.' : 'Sign in to load recent admin activity.'}</div>`;
+        }
+
+        async function refreshOverviewData() {
+            renderOverview();
+            if (!auth.currentUser) return;
+            const jobs = [];
+            if (!overviewUsersLoaded) jobs.push(fetchRealUserData());
+            if (!overviewRoomsLoaded) { subscribeLiveRooms(); }
+            if (!overviewPromosLoaded) jobs.push(loadPromoCodes());
+            if (!overviewReleasesLoaded) jobs.push(loadReleaseHistory());
+            if (activePackSection !== 'submissions') subscribeDareSubmissions();
+            await Promise.allSettled(jobs);
+            renderOverview();
+        }
+
         function switchTab(tabId, btn) {
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
-            document.getElementById(`tab-${tabId}`).classList.add('active');
+            const targetPanel = document.getElementById(`tab-${tabId}`);
+            if (!targetPanel) return;
+            targetPanel.classList.add('active');
             if (btn) btn.classList.add('active');
+            document.getElementById('appSidebar')?.classList.remove('mobile-open');
+            if (tabId === 'overview') refreshOverviewData();
             if (tabId === 'packs') {
                 closePackWorkspace();
                 if (activePackSection === 'submissions') subscribeDareSubmissions();
@@ -1205,6 +1581,7 @@
             if (tabId === 'rooms') { subscribeLiveRooms(); subscribeVenueRemote(); populateHostPackDropdown(); }
             if (tabId === 'releases') loadReleaseHistory();
             if (tabId === 'system') loadSystemConfig();
+            if (tabId === 'reports') loadPromoCodes();
         }
 
         function switchPackSection(section, btn) {
@@ -1236,15 +1613,20 @@
             const btn = document.getElementById('authBtn');
             if (user) {
                 btn.textContent = `${user.email.split('@')[0]} (Sign Out)`;
+                document.getElementById('sidebarRoleLabel').textContent = 'Signed in · permissions pending server validation';
                 btn.onclick = () => auth.signOut().then(() => showToast('Signed out'));
                 subscribeDareSubmissions();
+                refreshOverviewData();
                 if (document.getElementById('tab-rooms').classList.contains('active')) {
                     subscribeLiveRooms();
                     subscribeVenueRemote();
                 }
             } else {
                 btn.textContent = 'Admin Sign In';
+                document.getElementById('sidebarRoleLabel').textContent = 'Sign in to load dashboard access';
                 btn.onclick = openAuthModal;
+                overviewUsersLoaded = overviewSubmissionsLoaded = overviewRoomsLoaded = overviewPromosLoaded = overviewReleasesLoaded = false;
+                renderOverview();
                 if (dareSubmissionsRef) {
                     dareSubmissionsRef.off();
                     dareSubmissionsRef = null;
@@ -1322,6 +1704,7 @@
             updateSyncAllButton();
             if (activePackSection !== 'submissions') renderPackGrid();
             populateHostPackDropdown();
+            renderOverview();
         }
 
         function setSubFilter(filter, btn) {
@@ -1393,6 +1776,7 @@
                 });
                 rows.sort((a, b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0));
                 dareSubmissionsFlat = rows;
+                overviewSubmissionsLoaded = true;
 
                 const pendingCount = rows.filter(r => r.status === 'pending').length;
                 const badge = document.getElementById('pendingSubmissionsBadge');
@@ -1411,6 +1795,7 @@
                 }
 
                 renderSubmissionsQueue();
+                renderOverview();
             }, () => {
                 const tbody = document.getElementById('submissionsTableBody');
                 if (tbody) {
@@ -2144,8 +2529,10 @@
                 document.getElementById('kpiNewWeek').textContent = realUsers.filter(u => u.joinedDate && new Date(u.joinedDate).getTime() >= weekAgo).length;
                 document.getElementById('kpiTotalGames').textContent = realUsers.reduce((s, u) => s + u.games, 0).toLocaleString();
                 document.getElementById('kpiTotalUnlocks').textContent = `${migratedCount} / ${totalUnlocks}`;
+                overviewUsersLoaded = true;
                 renderUserList();
                 if (selectedUserId) selectUser(selectedUserId);
+                renderOverview();
             } catch {
                 showToast('Failed to load users');
             }
@@ -2558,6 +2945,7 @@
                     };
                 }).sort((a, b) => b.ts - a.ts);
 
+                overviewRoomsLoaded = true;
                 const totalPlayers = liveRooms.reduce((s, r) => s + r.playerCount, 0);
                 const activeCount = liveRooms.filter(r => !r.isStale).length;
                 const staleCount = liveRooms.filter(r => r.isStale).length;
@@ -2572,6 +2960,7 @@
                 cleanBtn.textContent = `Clean Stale (${staleCount})`;
 
                 renderRoomsTable();
+                renderOverview();
                 if (selectedRoomCode && rawRoomsMap[selectedRoomCode]) renderRoomControlPanel(selectedRoomCode);
                 else if (selectedRoomCode) closeRoomControl();
             }, () => {
@@ -3026,7 +3415,9 @@
             try {
                 const snap = await database.ref('ota_releases').once('value');
                 releaseHistory = Object.values(snap.val() || {}).sort((a, b) => new Date(b.pushedAt || 0) - new Date(a.pushedAt || 0));
+                overviewReleasesLoaded = true;
                 renderReleaseTable();
+                renderOverview();
             } catch {
                 showToast('Sign in as Admin to view release history');
             }
@@ -3125,7 +3516,488 @@
             catch (err) { alert('Failed: ' + err.message); }
         }
 
+
+        let promoCodesMap = {};
+        let lastPromoReportRows = [];
+        let promoReplaceSource = null;
+
+        const DEFAULT_PROMO_SEED = {
+            VOLD20: { packId: 'harrypotter', productId: 'HarryPotter1', packName: 'Harry Potter Pack', packType: 'trivia', codeType: 'standard', maxUses: 20, usedCount: 0, unitPrice: 3.99, active: true },
+            HPOTTER: { packId: 'harrypotter', productId: 'HarryPotter1', packName: 'Harry Potter Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            CAPT10: { packId: 'marvelcinamaticuniverse', productId: 'MarvelCinematicUniverse1', packName: 'Marvel Cinematic Universe Pack', packType: 'trivia', codeType: 'standard', maxUses: 10, usedCount: 0, unitPrice: 3.99, active: true },
+            AVENGERSASSEMBLE: { packId: 'marvelcinamaticuniverse', productId: 'MarvelCinematicUniverse1', packName: 'Marvel Cinematic Universe Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            JEDI25: { packId: 'starwars', productId: 'StarWars1', packName: 'Star Wars Pack', packType: 'trivia', codeType: 'standard', maxUses: 25, usedCount: 0, unitPrice: 3.99, active: true },
+            FORCE: { packId: 'starwars', productId: 'StarWars1', packName: 'Star Wars Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            DISNEY30: { packId: 'disneyanimatedmovies', productId: 'DisneyAnimatedMovies1', packName: 'Disney Animated Movies Pack', packType: 'trivia', codeType: 'standard', maxUses: 30, usedCount: 0, unitPrice: 3.99, active: true },
+            MAGIC: { packId: 'disneyanimatedmovies', productId: 'DisneyAnimatedMovies1', packName: 'Disney Animated Movies Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            LOTR15: { packId: 'thelordoftherings', productId: 'TheLordOfTheRings1', packName: 'The Lord of the Rings Pack', packType: 'trivia', codeType: 'standard', maxUses: 15, usedCount: 0, unitPrice: 3.99, active: true },
+            GANDALF: { packId: 'thelordoftherings', productId: 'TheLordOfTheRings1', packName: 'The Lord of the Rings Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            PIXAR40: { packId: 'pixar', productId: 'Pixar1', packName: 'Pixar Pack', packType: 'trivia', codeType: 'standard', maxUses: 40, usedCount: 0, unitPrice: 3.99, active: true },
+            TOYSTORY: { packId: 'pixar', productId: 'Pixar1', packName: 'Pixar Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            FRIENDS35: { packId: 'friends', productId: 'Friends1', packName: 'Friends Pack', packType: 'trivia', codeType: 'standard', maxUses: 35, usedCount: 0, unitPrice: 3.99, active: true },
+            CENTRAL: { packId: 'friends', productId: 'Friends1', packName: 'Friends Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            GAMER20: { packId: 'videogames', productId: 'VideoGames1', packName: 'Video Games Pack', packType: 'trivia', codeType: 'standard', maxUses: 20, usedCount: 0, unitPrice: 3.99, active: true },
+            PLAYER1: { packId: 'videogames', productId: 'VideoGames1', packName: 'Video Games Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            HIMYM25: { packId: 'howimetyourmother', productId: 'HowIMetYourMother1', packName: 'How I Met Your Mother Pack', packType: 'trivia', codeType: 'standard', maxUses: 25, usedCount: 0, unitPrice: 3.99, active: true },
+            LEGENDARY: { packId: 'howimetyourmother', productId: 'HowIMetYourMother1', packName: 'How I Met Your Mother Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            DUNDER10: { packId: 'theoffice', productId: 'TheOffice1', packName: 'The Office Pack', packType: 'trivia', codeType: 'standard', maxUses: 10, usedCount: 0, unitPrice: 3.99, active: true },
+            SCRANTON: { packId: 'theoffice', productId: 'TheOffice1', packName: 'The Office Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            PERK20: { packId: 'themepark', productId: 'ThemePark1', packName: 'Theme Park Pack', packType: 'trivia', codeType: 'standard', maxUses: 10, usedCount: 0, unitPrice: 3.99, active: true },
+            RIDES: { packId: 'themepark', productId: 'ThemePark1', packName: 'Theme Park Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            JUPITER: { packId: 'anime', productId: 'Anime1', packName: 'Anime Pack', packType: 'trivia', codeType: 'standard', maxUses: 50, usedCount: 0, unitPrice: 3.99, active: true },
+            OTAKU: { packId: 'anime', productId: 'Anime1', packName: 'Anime Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            SMART10: { packId: 'areyousmarterthana6thgrader', productId: 'AreYouSmarter1', packName: 'Are You Smarter Than A 6th Grader Pack', packType: 'trivia', codeType: 'standard', maxUses: 15, usedCount: 0, unitPrice: 3.99, active: true },
+            GENIUS: { packId: 'areyousmarterthana6thgrader', productId: 'AreYouSmarter1', packName: 'Are You Smarter Than A 6th Grader Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            SCARY20: { packId: 'hhnorlando', productId: 'HnnOrlando1', packName: 'Halloween Horror Nights Orlando Pack', packType: 'trivia', codeType: 'standard', maxUses: 25, usedCount: 0, unitPrice: 3.99, active: true },
+            HORROR: { packId: 'hhnorlando', productId: 'HnnOrlando1', packName: 'Halloween Horror Nights Orlando Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            SWIFT30: { packId: 'taylorswift', productId: 'TaylorSwift1', packName: 'Taylor Swift Pack', packType: 'trivia', codeType: 'standard', maxUses: 50, usedCount: 0, unitPrice: 3.99, active: true },
+            SWIFTIE: { packId: 'taylorswift', productId: 'TaylorSwift1', packName: 'Taylor Swift Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            GHIBLI15: { packId: 'studioghibli', productId: 'StudioGhibli1', packName: 'Studio Ghibli Pack', packType: 'trivia', codeType: 'standard', maxUses: 20, usedCount: 0, unitPrice: 3.99, active: true },
+            TOTORO: { packId: 'studioghibli', productId: 'StudioGhibli1', packName: 'Studio Ghibli Pack', packType: 'trivia', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            SPICY20: { packId: 'spicy', productId: 'DarePack3', packName: 'Spicy Dares Pack', packType: 'dares', codeType: 'standard', maxUses: 20, usedCount: 0, unitPrice: 3.99, active: true },
+            HOT: { packId: 'spicy', productId: 'DarePack3', packName: 'Spicy Dares Pack', packType: 'dares', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            PARTY25: { packId: 'houseparty', productId: 'DarePack2', packName: 'House Party Dares Pack', packType: 'dares', codeType: 'standard', maxUses: 25, usedCount: 0, unitPrice: 3.99, active: true },
+            LEGEND: { packId: 'houseparty', productId: 'DarePack2', packName: 'House Party Dares Pack', packType: 'dares', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            LOVE15: { packId: 'couples', productId: 'DarePack1', packName: 'Couples Dares Pack', packType: 'dares', codeType: 'standard', maxUses: 15, usedCount: 0, unitPrice: 3.99, active: true },
+            ROMANCE: { packId: 'couples', productId: 'DarePack1', packName: 'Couples Dares Pack', packType: 'dares', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            BAR30: { packId: 'bar', productId: 'DarePack4', packName: 'Bar Dares Pack', packType: 'dares', codeType: 'standard', maxUses: 30, usedCount: 0, unitPrice: 3.99, active: true },
+            DRINKS: { packId: 'bar', productId: 'DarePack4', packName: 'Bar Dares Pack', packType: 'dares', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 3.99, active: true },
+            BUNDLE100: { packId: 'everythingbundle1', productId: 'EverythingBundle1', packName: 'Everything Bundle', packType: 'bundle', codeType: 'standard', maxUses: 10, usedCount: 0, unitPrice: 49.99, active: true },
+            EVERYTHING: { packId: 'everythingbundle1', productId: 'EverythingBundle1', packName: 'Everything Bundle', packType: 'bundle', codeType: 'always', maxUses: 0, usedCount: 0, unitPrice: 49.99, active: true }
+        };
+
+        function getPromoUnitPrice(cfg) {
+            if (cfg && typeof cfg.unitPrice === 'number' && !Number.isNaN(cfg.unitPrice)) return cfg.unitPrice;
+            if (cfg?.packType === 'bundle' || cfg?.packId === 'everythingbundle1') return 49.99;
+            return 3.99;
+        }
+
+        function formatUsd(amount) {
+            return `$${Number(amount || 0).toFixed(2)}`;
+        }
+
+        function populatePromoPackDropdown() {
+            const sel = document.getElementById('promoPackSelect');
+            if (!sel) return;
+            const paidPacks = mergedPacks
+                .filter(p => p.isPaid !== false && (p.category === 'trivia' || p.category === 'dare'))
+                .sort((a, b) => a.title.localeCompare(b.title));
+
+            sel.innerHTML =
+                `<option value="everythingbundle1|Everything Bundle|bundle|49.99">Everything Bundle ($49.99)</option>` +
+                paidPacks.map(p => {
+                    const pType = p.category === 'dare' ? 'dares' : 'trivia';
+                    return `<option value="${escapeHtml(p.id)}|${escapeHtml(p.title)}|${pType}|3.99">${escapeHtml(p.title)} ($3.99)</option>`;
+                }).join('');
+
+            sel.onchange = () => {
+                const parts = (sel.value || '').split('|');
+                const priceInput = document.getElementById('promoUnitPrice');
+                if (priceInput && parts[3]) priceInput.value = parts[3];
+            };
+        }
+
+        async function loadPromoCodes() {
+            populatePromoPackDropdown();
+            if (!auth.currentUser) return;
+            try {
+                const snap = await database.ref('promoCodes').once('value');
+                promoCodesMap = snap.val() || {};
+                overviewPromosLoaded = true;
+                renderPromoCodesTable();
+                renderOverview();
+            } catch (err) {
+                document.getElementById('promoCodesTableBody').innerHTML =
+                    `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--red);">Could not load promo codes: ${escapeHtml(err.message)}</td></tr>`;
+            }
+        }
+
+        function renderPromoCodesTable() {
+            const tbody = document.getElementById('promoCodesTableBody');
+            if (!tbody) return;
+            const q = (document.getElementById('promoSearchInput')?.value || '').toLowerCase().trim();
+            const typeFilter = document.getElementById('promoTypeFilter')?.value || 'all';
+            const statusFilter = document.getElementById('promoStatusFilter')?.value || 'all';
+            const storeFeePct = Math.max(0, Math.min(100, parseFloat(document.getElementById('promoStoreFeePct')?.value) || 30));
+            const feeMultiplier = storeFeePct / 100;
+            const netMultiplier = 1 - feeMultiplier;
+
+            const allEntries = Object.entries(promoCodesMap).filter(([, cfg]) => cfg && typeof cfg === 'object');
+
+            let totalUses = 0;
+            let totalGross = 0;
+            allEntries.forEach(([, cfg]) => {
+                const used = Number(cfg.usedCount || 0);
+                const price = getPromoUnitPrice(cfg);
+                totalUses += used;
+                totalGross += used * price;
+            });
+            const totalFee = totalGross * feeMultiplier;
+            const totalNet = totalGross * netMultiplier;
+
+            document.getElementById('promoKpiUses').textContent = totalUses.toLocaleString();
+            document.getElementById('promoKpiCodesCount').textContent = `${allEntries.length} codes configured`;
+            document.getElementById('promoKpiGross').textContent = formatUsd(totalGross);
+            document.getElementById('promoKpiFee').textContent = formatUsd(totalFee);
+            document.getElementById('promoKpiNet').textContent = formatUsd(totalNet);
+
+            const filtered = allEntries
+                .filter(([code, cfg]) => {
+                    const isActive = promoStatus(cfg) === 'Active';
+                    const codeType = cfg.codeType === 'always' ? 'always' : 'standard';
+                    if (typeFilter !== 'all' && codeType !== typeFilter) return false;
+                    if (statusFilter === 'active' && !isActive) return false;
+                    if (statusFilter === 'disabled' && isActive) return false;
+                    if (q && !(
+                        code.toLowerCase().includes(q) ||
+                        String(cfg.packName || '').toLowerCase().includes(q) ||
+                        String(cfg.packId || '').toLowerCase().includes(q)
+                    )) return false;
+                    return true;
+                })
+                .sort((a, b) => (Number(b[1].usedCount || 0) - Number(a[1].usedCount || 0)) || a[0].localeCompare(b[0]));
+
+            lastPromoReportRows = filtered.map(([code, cfg]) => {
+                const used = Number(cfg.usedCount || 0);
+                const max = Number(cfg.maxUses || 0);
+                const unitPrice = getPromoUnitPrice(cfg);
+                const grossLost = used * unitPrice;
+                const netLost = grossLost * netMultiplier;
+                return {
+                    code,
+                    packName: cfg.packName || cfg.packId,
+                    packId: cfg.packId,
+                    codeType: cfg.codeType === 'always' ? 'always' : 'standard',
+                    usedCount: used,
+                    maxUses: max,
+                    unitPrice,
+                    grossLost,
+                    netLost,
+                    active: promoStatus(cfg) === 'Active',
+                    status: promoStatus(cfg),
+                    createdAt: cfg.createdAt || '',
+                    endedAt: cfg.archivedAt || cfg.disabledAt || cfg.expiredAt || ''
+                };
+            });
+
+            renderPromoPackGroups();
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted);">No promo codes match this filter. Use Add Missing Defaults to add unconfigured defaults.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = lastPromoReportRows.map(r => {
+                const usesLabel = r.codeType === 'always' ? `${r.usedCount} / ∞` : `${r.usedCount} / ${r.maxUses}`;
+                return `
+                    <tr>
+                        <td class="mono" style="color:var(--gold); font-size:0.92rem;">${escapeHtml(r.code)}</td>
+                        <td>
+                            <strong>${escapeHtml(r.packName)}</strong>
+                            <div class="mono page-sub" style="font-size:0.72rem;">${escapeHtml(r.packId)} @ ${formatUsd(r.unitPrice)}</div>
+                        </td>
+                        <td><span class="badge ${r.codeType === 'always' ? 'badge-blue' : 'badge-muted'}">${escapeHtml(r.codeType)}</span></td>
+                        <td class="mono" style="color:var(--accent);">${escapeHtml(usesLabel)}</td>
+                        <td class="mono">${formatUsd(r.grossLost)}</td>
+                        <td class="mono" style="color:var(--red);">${formatUsd(r.netLost)}</td>
+                        <td><span class="badge ${r.active ? 'badge-green' : 'badge-red'}">${r.active ? 'Active' : 'Disabled'}</span></td>
+                        <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                            ${r.active ? `<button class="btn btn-amber btn-sm" onclick="rotatePromoCode('${escapeHtml(r.code)}')">Edit / Replace</button>` : ''}
+                            <button class="btn btn-secondary btn-sm" onclick="togglePromoCodeActive('${escapeHtml(r.code)}')">${r.active ? 'Disable' : 'Re-enable'}</button>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function exportPromoFinancialCsv() {
+            if (!lastPromoReportRows.length) return alert('No promo code rows to export.');
+            const storeFeePct = Math.max(0, Math.min(100, parseFloat(document.getElementById('promoStoreFeePct')?.value) || 30));
+            const lines = [
+                'Code,Pack,Pack ID,Type,Uses,Max Uses,Unit Price USD,Gross Value Waived USD,Store Fee Pct,Estimated Net Value Waived USD,Status,Created At,Ended At',
+                ...lastPromoReportRows.map(r => [
+                    r.code,
+                    `"${String(r.packName).replace(/"/g, '""')}"`,
+                    r.packId,
+                    r.codeType,
+                    r.usedCount,
+                    r.maxUses,
+                    r.unitPrice.toFixed(2),
+                    r.grossLost.toFixed(2),
+                    storeFeePct,
+                    r.netLost.toFixed(2),
+                    r.status,
+                    r.createdAt,
+                    r.endedAt
+                ].join(','))
+            ];
+            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `triviadare_promo_lost_profit_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function promoDateLabel(value) {
+            if (!value) return 'Not recorded';
+            const d = new Date(value);
+            return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleDateString();
+        }
+
+        function promoStatus(cfg) {
+            if (cfg.archivedAt || cfg.status === 'archived') return 'Archived';
+            if (cfg.active === false) return 'Disabled';
+            return 'Active';
+        }
+
+        function renderPromoPackGroups() {
+            const host = document.getElementById('promoPackGroups');
+            if (!host) return;
+            const grouped = new Map();
+            (mergedPacks || []).filter(p => p.isPaid !== false).forEach(p => {
+                grouped.set(p.id, { packId: p.id, packName: p.title || p.id, codes: [] });
+            });
+            Object.entries(promoCodesMap || {}).forEach(([code, cfg]) => {
+                if (!cfg || typeof cfg !== 'object') return;
+                const id = cfg.packId || 'unassigned';
+                if (!grouped.has(id)) grouped.set(id, { packId: id, packName: cfg.packName || id, codes: [] });
+                grouped.get(id).codes.push({ code, cfg });
+            });
+            const packs = [...grouped.values()].sort((a,b) => a.packName.localeCompare(b.packName));
+            if (!packs.length) {
+                host.innerHTML = '<div class="page-sub">No paid packs or promo codes found.</div>';
+                return;
+            }
+            host.innerHTML = packs.map(pack => {
+                const active = pack.codes.filter(x => promoStatus(x.cfg) === 'Active');
+                const history = pack.codes.filter(x => promoStatus(x.cfg) !== 'Active');
+                const codeRows = list => list.length ? list.sort((a,b) => a.code.localeCompare(b.code)).map(({code,cfg}) => {
+                    const used = Number(cfg.usedCount || 0);
+                    const max = Number(cfg.maxUses || 0);
+                    const status = promoStatus(cfg);
+                    const useLabel = cfg.codeType === 'always' || max === 0 ? `${used} / Unlimited` : `${used} / ${max}`;
+                    const endedAt = cfg.archivedAt || cfg.disabledAt || cfg.expiredAt || '';
+                    return `<div style="display:grid; grid-template-columns:minmax(100px,1.2fr) minmax(80px,.8fr) minmax(110px,1fr) minmax(100px,1fr) auto; gap:10px; align-items:center; padding:10px 0; border-top:1px solid var(--border);">
+                        <div><strong class="mono" style="color:var(--gold);">${escapeHtml(code)}</strong><div class="page-sub" style="font-size:.72rem;">${cfg.codeType === 'always' ? 'Unlimited' : 'Capped'}</div></div>
+                        <div class="mono">${escapeHtml(useLabel)}</div>
+                        <div class="page-sub">Created: ${escapeHtml(promoDateLabel(cfg.createdAt))}</div>
+                        <div class="page-sub">${status === 'Active' ? 'Ends: Not recorded' : `${status}: ${escapeHtml(promoDateLabel(endedAt))}`}</div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                            ${status === 'Active' ? `<button class="btn btn-amber btn-sm" onclick="rotatePromoCode('${escapeHtml(code)}')">Edit / Replace</button>` : ''}
+                            <button class="btn btn-secondary btn-sm" onclick="togglePromoCodeActive('${escapeHtml(code)}')">${status === 'Active' ? 'Disable' : 'Re-enable'}</button>
+                        </div>
+                    </div>`;
+                }).join('') : '<div class="page-sub" style="padding:8px 0;">None</div>';
+                return `<details style="border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin:8px 0; background:rgba(11,4,30,.28);">
+                    <summary style="cursor:pointer; display:flex; justify-content:space-between; gap:12px; font-weight:700;">
+                        <span>${escapeHtml(pack.packName)} <span class="page-sub mono" style="font-size:.72rem;">(${escapeHtml(pack.packId)})</span></span>
+                        <span class="page-sub">${active.length} active · ${history.length} history</span>
+                    </summary>
+                    <div style="margin-top:12px;"><div class="page-sub" style="font-weight:700; color:var(--green);">ACTIVE CODES</div>${codeRows(active)}
+                    <div class="page-sub" style="font-weight:700; margin-top:14px; color:var(--text-muted);">CODE HISTORY</div>${codeRows(history)}</div>
+                </details>`;
+            }).join('');
+        }
+
+        function editPromoCode(oldCode) {
+            if (!requireAdmin('edit a promo code')) return;
+            const cfg = promoCodesMap[oldCode];
+            if (!cfg || promoStatus(cfg) !== 'Active') return alert('Only active promo codes can be edited.');
+            promoReplaceSource = oldCode;
+            const packSelect = document.getElementById('promoPackSelect');
+            const matching = [...packSelect.options].find(option => option.value.split('|')[0] === cfg.packId);
+            if (matching) packSelect.value = matching.value;
+            document.getElementById('promoCodeKey').value = '';
+            document.getElementById('promoCodeType').value = cfg.codeType === 'always' ? 'always' : 'standard';
+            document.getElementById('promoMaxUses').value = Number(cfg.maxUses || 0);
+            document.getElementById('promoUnitPrice').value = getPromoUnitPrice(cfg).toFixed(2);
+            document.getElementById('promoActive').value = 'true';
+            document.getElementById('promoEditNotice').style.display = 'block';
+            document.getElementById('promoEditNotice').textContent = `Replacing ${oldCode}: enter a new code below. Saving will archive ${oldCode} with its existing usage count and create a fresh code with the settings shown.`;
+            document.getElementById('promoSaveBtn').textContent = 'Archive Old & Create New';
+            document.getElementById('promoCancelEditBtn').style.display = 'inline-flex';
+            document.getElementById('promoCodeKey').focus();
+        }
+
+        function cancelPromoEdit() {
+            promoReplaceSource = null;
+            document.getElementById('promoEditNotice').style.display = 'none';
+            document.getElementById('promoSaveBtn').textContent = 'Create Code';
+            document.getElementById('promoCancelEditBtn').style.display = 'none';
+            document.getElementById('promoCodeKey').value = '';
+        }
+
+        async function savePromoCodeEntry() {
+            if (!requireAdmin(promoReplaceSource ? 'replace a promo code' : 'create a promo code')) return;
+            const code = (document.getElementById('promoCodeKey').value || '').trim().toUpperCase();
+            if (!/^[A-Z0-9_-]{3,20}$/.test(code)) return alert('Promo code must be 3-20 characters (letters, numbers, _ or -).');
+            const [packId, packName, packType] = (document.getElementById('promoPackSelect').value || '').split('|');
+            if (!packId) return alert('Select a target pack.');
+            if (promoCodesMap[code]) return alert(`The code ${code} already exists. Choose a new, unused code.`);
+            const oldCode = promoReplaceSource;
+            const oldCfg = oldCode ? promoCodesMap[oldCode] : null;
+            if (oldCode && (!oldCfg || promoStatus(oldCfg) !== 'Active')) return alert('The code being replaced is no longer active. Refresh and try again.');
+
+            const codeType = document.getElementById('promoCodeType').value;
+            const maxUses = codeType === 'always' ? 0 : Math.max(0, parseInt(document.getElementById('promoMaxUses').value, 10) || 0);
+            if (codeType === 'standard' && maxUses < 1) return alert('Standard codes need a maximum use count of at least 1. Choose Always Active for unlimited uses.');
+            const unitPrice = Math.max(0, parseFloat(document.getElementById('promoUnitPrice').value) || 0);
+            const active = document.getElementById('promoActive').value === 'true';
+            const knownProduct = Object.values(promoCodesMap).find(cfg => cfg && cfg.packId === packId && cfg.productId)?.productId;
+            const seededProduct = Object.values(DEFAULT_PROMO_SEED).find(cfg => cfg.packId === packId && cfg.productId)?.productId;
+            const productId = (oldCfg && oldCfg.productId) || knownProduct || seededProduct || packId;
+            const now = new Date().toISOString();
+            const newCfg = {
+                packId, productId, packName: packName || packId,
+                packType: packType || 'trivia', codeType, maxUses,
+                usedCount: 0, unitPrice, active, createdAt: now, updatedAt: now,
+                ...(oldCode ? { rotatedFrom: oldCode } : {})
+            };
+            try {
+                const updates = { [`promoCodes/${code}`]: newCfg };
+                if (oldCode) updates[`promoCodes/${oldCode}`] = {
+                    ...oldCfg, active: false, status: 'archived', archivedAt: now,
+                    replacementCode: code, updatedAt: now
+                };
+                await database.ref().update(updates);
+                cancelPromoEdit();
+                showToast(oldCode ? `Archived ${oldCode}; created ${code}` : `Created promo code ${code}`);
+                await loadPromoCodes();
+            } catch (err) { alert('Failed to save promo code: ' + err.message); }
+        }
+
+        async function rotatePromoCode(oldCode) {
+            editPromoCode(oldCode);
+        }
+
+        async function togglePromoCodeActive(code) {
+            if (!requireAdmin('change promo code status')) return;
+            const existing = promoCodesMap[code];
+            if (!existing) return;
+            const isActive = promoStatus(existing) === 'Active';
+            if (existing.archivedAt && !isActive) return alert('Archived codes cannot be re-enabled. Replace them with a new code to preserve the audit history.');
+            const now = new Date().toISOString();
+            try {
+                const updates = { active: !isActive, updatedAt: now };
+                if (isActive) updates.disabledAt = now;
+                else { updates.enabledAt = now; updates.disabledAt = null; }
+                await database.ref(`promoCodes/${code}`).update(updates);
+                showToast(`${code} is now ${isActive ? 'Disabled' : 'Active'}`);
+                await loadPromoCodes();
+            } catch (err) { alert('Update failed: ' + err.message); }
+        }
+
+        async function seedDefaultPromoCodes() {
+            if (!requireAdmin('activate the default promo codes')) return;
+            const total = Object.keys(DEFAULT_PROMO_SEED).length;
+            if (!confirm(`Create any missing default promo codes and activate existing non-archived defaults? This will make the full default set available for beta testing. Existing usage counts and creation dates will be preserved. Archived codes will remain archived so their history is not erased. (${total} default codes)`)) return;
+            try {
+                const now = new Date().toISOString();
+                const updates = {};
+                let created = 0, reactivated = 0, alreadyActive = 0, archived = 0;
+                Object.entries(DEFAULT_PROMO_SEED).forEach(([code, cfg]) => {
+                    const existing = promoCodesMap[code];
+                    if (!existing) {
+                        updates[`promoCodes/${code}`] = { ...cfg, active: true, createdAt: now, updatedAt: now };
+                        created++;
+                        return;
+                    }
+                    if (existing.archivedAt || existing.status === 'archived') {
+                        archived++;
+                        return;
+                    }
+                    if (promoStatus(existing) === 'Active') {
+                        alreadyActive++;
+                        return;
+                    }
+                    updates[`promoCodes/${code}`] = {
+                        active: true,
+                        status: null,
+                        disabledAt: null,
+                        enabledAt: now,
+                        updatedAt: now
+                    };
+                    reactivated++;
+                });
+                const changed = Object.keys(updates).length;
+                if (changed) await database.ref().update(updates);
+                await loadPromoCodes();
+                const summary = `Created ${created}; reactivated ${reactivated}; already active ${alreadyActive}; archived and preserved ${archived}.`;
+                showToast(`Default promo setup complete. ${summary}`);
+                alert(`Default promo setup complete.\n\n${summary}\n\nUsage counts and creation dates were preserved. Archived codes were not altered.`);
+            } catch (err) { alert('Promo activation failed: ' + err.message); }
+        }
+
+
+        // Dashboard preferences and personal task list are device-local by design.
+        function toggleSidebar() {
+            const sidebar = document.getElementById('appSidebar');
+            if (window.matchMedia('(max-width: 680px)').matches) sidebar.classList.toggle('mobile-open');
+            else document.body.classList.toggle('sidebar-collapsed');
+        }
+        function dashboardStorageGet(key, fallback) {
+            try { const raw = localStorage.getItem('triviadare.dashboard.' + key); return raw ? JSON.parse(raw) : fallback; }
+            catch { return fallback; }
+        }
+        function dashboardStorageSet(key, value) {
+            try { localStorage.setItem('triviadare.dashboard.' + key, JSON.stringify(value)); }
+            catch (err) { console.warn('Could not save dashboard preference', err); }
+        }
+        let dashboardTasks = dashboardStorageGet('tasks', []);
+        function renderDashboardTasks() {
+            const host = document.getElementById('dashboardTaskList');
+            if (!host) return;
+            if (!dashboardTasks.length) { host.innerHTML = '<div class="page-sub">No tasks yet. Add a reminder to keep track of something to finish.</div>'; return; }
+            host.innerHTML = dashboardTasks.map((task, i) => `<div class="task-row ${task.done ? 'done' : ''}"><input type="checkbox" ${task.done ? 'checked' : ''} aria-label="Complete task" onchange="toggleDashboardTask(${i})"><div class="task-copy"><strong>${escapeHtml(task.text)}</strong><small>Added ${new Date(task.createdAt).toLocaleString()}</small></div><button class="task-delete" onclick="deleteDashboardTask(${i})" aria-label="Delete task">✕</button></div>`).join('');
+        }
+        function addDashboardTask() {
+            const input = document.getElementById('newDashboardTask');
+            const value = (input.value || '').trim();
+            if (!value) return;
+            dashboardTasks.unshift({ text: value, done: false, createdAt: Date.now() });
+            dashboardStorageSet('tasks', dashboardTasks); input.value = ''; renderDashboardTasks();
+        }
+        document.addEventListener('keydown', (event) => { if (event.key === 'Enter' && document.activeElement?.id === 'newDashboardTask') addDashboardTask(); });
+        function toggleDashboardTask(index) { if (!dashboardTasks[index]) return; dashboardTasks[index].done = !dashboardTasks[index].done; dashboardStorageSet('tasks', dashboardTasks); renderDashboardTasks(); }
+        function deleteDashboardTask(index) { dashboardTasks.splice(index, 1); dashboardStorageSet('tasks', dashboardTasks); renderDashboardTasks(); }
+        function saveWidgetVisibility() {
+            const values = [...document.querySelectorAll('#overviewWidgetConfig input[data-widget]')].map(el => el.checked);
+            dashboardStorageSet('widgets', values); applyWidgetVisibility(values);
+        }
+        function applyWidgetVisibility(values) {
+            document.querySelectorAll('.overview-grid .overview-stat').forEach((el, i) => { if (values[i] !== undefined) el.style.display = values[i] ? '' : 'none'; });
+            document.querySelectorAll('#overviewWidgetConfig input[data-widget]').forEach((el, i) => { if (values[i] !== undefined) el.checked = values[i]; });
+        }
+        function showAdminProvisioningNotice() {
+            alert('Staff account creation is intentionally gated until the secure Cloud Functions for admin invitations, role assignment, and permission checks are deployed. This prevents the dashboard from creating staff accounts without server-side authorization.');
+        }
+        function filterAdminRows() {
+            const q = (document.getElementById('adminSearchInput')?.value || '').toLowerCase();
+            const role = document.getElementById('adminRoleFilter')?.value || 'all';
+            document.querySelectorAll('#adminTeamRows tr').forEach(row => {
+                const matchText = row.textContent.toLowerCase().includes(q);
+                const matchRole = role === 'all' || row.textContent.includes(role);
+                row.style.display = matchText && matchRole ? '' : 'none';
+            });
+        }
+        function filterAuditPlaceholder() {
+            const q = (document.getElementById('auditSearch')?.value || '').trim();
+            const host = document.getElementById('auditPlaceholder');
+            if (host && q) host.textContent = 'Audit search will become available when the secure audit query endpoint is deployed.';
+        }
+        function applyDeviceTheme() {
+            const preference = dashboardStorageGet('theme', 'device');
+            document.body.classList.toggle('device-theme', preference === 'device');
+        }
+        function initializeDashboardV2() {
+            renderDashboardTasks();
+            applyDeviceTheme();
+            applyWidgetVisibility(dashboardStorageGet('widgets', [true,true,true,true,true,true,true,true]));
+        }
+
         refreshAllPacks();
+        renderOverview();
+        initializeDashboardV2();
     </script>
 </body>
 </html>

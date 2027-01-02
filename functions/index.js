@@ -10,6 +10,14 @@ admin.initializeApp();
 // Secret for RevenueCat REST API verification (injected securely by Firebase)
 const RC_SECRET_KEY = defineSecret('REVENUECAT_SECRET_API_KEY');
 
+const ADMIN_UID = 'm5DBiHF0WbRkv6cIea87Zu2SMNC2';
+
+const ALLOWED_ORIGINS = new Set([
+  'https://triviadare-92612.firebaseapp.com',
+  'https://triviadare-92612.web.app',
+  'http://localhost:8080',
+]);
+
 const FREE_BASIC_PACKS = new Set([
   'entertainment',
   'science',
@@ -21,8 +29,45 @@ const FREE_BASIC_PACKS = new Set([
   'technology',
 ]);
 
+function setCorsHeaders(req, res) {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.set('Access-Control-Allow-Origin', origin);
+    res.set('Vary', 'Origin');
+  }
+  res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+}
+
+function normalizePromoCode(raw) {
+  if (typeof raw !== 'string') return '';
+  return raw.trim().toUpperCase();
+}
+
+function isValidPromoCodeFormat(code) {
+  return /^[A-Z0-9_-]{3,20}$/.test(code);
+}
+
+async function verifyBearerToken(req, { requireNonAnonymous = false } = {}) {
+  const authHeader = req.headers.authorization || '';
+  if (!authHeader.startsWith('Bearer ')) {
+    return { error: 'Unauthorized', status: 401 };
+  }
+
+  const decoded = await admin.auth().verifyIdToken(authHeader.split('Bearer ')[1]);
+  if (!decoded?.uid) {
+    return { error: 'Unauthorized', status: 401 };
+  }
+
+  if (requireNonAnonymous && decoded?.firebase?.sign_in_provider === 'anonymous') {
+    return { error: 'Sign in with a non-anonymous account to redeem promo codes.', status: 403 };
+  }
+
+  return { decoded };
+}
+
 // ============================================================================
-// v1.1 ENTITLEMENT VERIFICATION & ROOM AUTHORIZATION
+// v1.1 ENTITLEMENT VERIFICATION, PROMO CODES & ROOM AUTHORIZATION
 // ============================================================================
 
 // Verifies a generic $3.99 consumable purchase against RevenueCat's REST API
@@ -31,13 +76,11 @@ exports.verifyAndGrantPackPurchase = onRequest(
   { secrets: [RC_SECRET_KEY], cors: true },
   async (req, res) => {
     try {
-      const authHeader = req.headers.authorization || '';
-      if (!authHeader.startsWith('Bearer ')) {
-        return res.status(401).json({ success: false, error: 'Unauthorized' });
+      const authResult = await verifyBearerToken(req, { requireNonAnonymous: true });
+      if (authResult.error) {
+        return res.status(authResult.status).json({ success: false, error: authResult.error });
       }
-
-      const decoded = await admin.auth().verifyIdToken(authHeader.split('Bearer ')[1]);
-      const uid = decoded.uid;
+      const uid = authResult.decoded.uid;
 
       const { packId, productId, store, transactionId } = req.body || {};
       if (!packId || !productId || !transactionId) {
@@ -94,6 +137,173 @@ exports.verifyAndGrantPackPurchase = onRequest(
     } catch (err) {
       logger.error('verifyAndGrantPackPurchase error:', err);
       return res.status(500).json({ success: false, error: err.message });
+    }
+  }
+);
+
+// Atomically validates & redeems a promo code server-side, enforcing usage caps
+// and writing users/{uid}/unlockedPacks + users/{uid}/promoRedemptions.
+exports.redeemPromoCode = onRequest(
+  { region: 'us-central1', cors: false },
+  async (req, res) => {
+    setCorsHeaders(req, res);
+    if (req.method === 'OPTIONS') return res.status(204).send('');
+    if (req.method !== 'POST') {
+      return res.status(405).json({ success: false, error: 'Method not allowed' });
+    }
+
+    try {
+      const authResult = await verifyBearerToken(req, { requireNonAnonymous: true });
+      if (authResult.error) {
+        return res.status(authResult.status).json({ success: false, error: authResult.error });
+      }
+      const uid = authResult.decoded.uid;
+
+      const code = normalizePromoCode(req.body?.code);
+      if (!isValidPromoCodeFormat(code)) {
+        return res.status(400).json({ success: false, error: 'Invalid promo code format' });
+      }
+
+      const db = admin.database();
+      const redemptionRef = db.ref(`users/${uid}/promoRedemptions/${code}`);
+      const existingRedemption = await redemptionRef.once('value');
+      if (existingRedemption.exists()) {
+        return res.status(409).json({
+          success: false,
+          error: 'You have already redeemed this promo code.',
+        });
+      }
+
+      const codeRef = db.ref(`promoCodes/${code}`);
+      let promoMeta = null;
+
+      const txResult = await codeRef.transaction((current) => {
+        if (!current || typeof current !== 'object') return current;
+        if (current.active === false) return;
+        if (current.expiresAt && Date.now() > Number(current.expiresAt)) return;
+
+        const codeType = current.codeType === 'always' ? 'always' : 'standard';
+        const usedCount = Number(current.usedCount || 0);
+        const maxUses = Number(current.maxUses || 0);
+
+        if (codeType === 'standard' && maxUses > 0 && usedCount >= maxUses) {
+          return;
+        }
+
+        promoMeta = {
+          packId: current.packId,
+          productId: current.productId || current.packId,
+          packName: current.packName || current.packId,
+          packType: current.packType || 'trivia',
+          codeType,
+        };
+
+        return {
+          ...current,
+          usedCount: usedCount + 1,
+          lastRedeemedAt: new Date().toISOString(),
+        };
+      });
+
+      if (!txResult.committed || !txResult.snapshot.exists() || !promoMeta?.packId) {
+        const snap = await codeRef.once('value');
+        if (!snap.exists()) {
+          return res.status(404).json({ success: false, error: 'Invalid promo code' });
+        }
+        const val = snap.val() || {};
+        if (val.active === false) {
+          return res.status(400).json({ success: false, error: 'This promo code is inactive.' });
+        }
+        if (val.expiresAt && Date.now() > Number(val.expiresAt)) {
+          return res.status(400).json({ success: false, error: 'This promo code has expired.' });
+        }
+        return res.status(409).json({ success: false, error: 'Promo code usage limit reached' });
+      }
+
+      const nowIso = new Date().toISOString();
+      const updates = {
+        [`users/${uid}/unlockedPacks/${promoMeta.packId}`]: true,
+        [`users/${uid}/promoRedemptions/${code}`]: {
+          code,
+          packId: promoMeta.packId,
+          productId: promoMeta.productId,
+          packName: promoMeta.packName,
+          packType: promoMeta.packType,
+          codeType: promoMeta.codeType,
+          redeemedAt: nowIso,
+        },
+      };
+
+      if (promoMeta.packType === 'bundle') {
+        updates[`users/${uid}/unlockedPacks/everythingbundle1`] = true;
+        updates[`users/${uid}/unlockedPacks/EverythingBundle1`] = true;
+      }
+
+      await db.ref().update(updates);
+      logger.info('Redeemed promo code:', { uid, code, packId: promoMeta.packId });
+
+      return res.status(200).json({
+        success: true,
+        code,
+        packId: promoMeta.packId,
+        productId: promoMeta.productId,
+        packName: promoMeta.packName,
+        packType: promoMeta.packType,
+        codeType: promoMeta.codeType,
+      });
+    } catch (err) {
+      logger.error('redeemPromoCode error:', err);
+      return res.status(500).json({ success: false, error: 'Failed to redeem promo code' });
+    }
+  }
+);
+
+// Admin-only helper to seed/update promoCodes in RTDB
+exports.seedPromoCodes = onRequest(
+  { region: 'us-central1', cors: false },
+  async (req, res) => {
+    setCorsHeaders(req, res);
+    if (req.method === 'OPTIONS') return res.status(204).send('');
+    if (req.method !== 'POST') {
+      return res.status(405).json({ success: false, error: 'Method not allowed' });
+    }
+
+    try {
+      const authResult = await verifyBearerToken(req, { requireNonAnonymous: true });
+      if (authResult.error) {
+        return res.status(authResult.status).json({ success: false, error: authResult.error });
+      }
+      if (authResult.decoded.uid !== ADMIN_UID) {
+        return res.status(403).json({ success: false, error: 'Admin access required' });
+      }
+
+      const codes = req.body?.codes;
+      if (!codes || typeof codes !== 'object') {
+        return res.status(400).json({ success: false, error: 'Expected { codes: { ... } }' });
+      }
+
+      const updates = {};
+      for (const [rawCode, cfg] of Object.entries(codes)) {
+        const code = normalizePromoCode(rawCode);
+        if (!isValidPromoCodeFormat(code) || !cfg?.packId) continue;
+        updates[`promoCodes/${code}`] = {
+          packId: String(cfg.packId),
+          productId: String(cfg.productId || cfg.packId),
+          packName: String(cfg.packName || cfg.packId),
+          packType: String(cfg.packType || 'trivia'),
+          codeType: cfg.codeType === 'always' ? 'always' : 'standard',
+          maxUses: Number(cfg.maxUses || 0),
+          usedCount: Number(cfg.usedCount || 0),
+          active: cfg.active !== false,
+          expiresAt: cfg.expiresAt || null,
+        };
+      }
+
+      await admin.database().ref().update(updates);
+      return res.status(200).json({ success: true, seededCount: Object.keys(updates).length });
+    } catch (err) {
+      logger.error('seedPromoCodes error:', err);
+      return res.status(500).json({ success: false, error: 'Failed to seed promo codes' });
     }
   }
 );
@@ -161,7 +371,6 @@ exports.authorizeRoomPack = onRequest({ cors: true }, async (req, res) => {
 // EXISTING PUSH NOTIFICATION TRIGGERS
 // ============================================================================
 
-// Friend Request Notification - triggers when a new friend request is created
 exports.onFriendRequestCreated = onValueCreated('/friendRequests/{requestId}', async (event) => {
   const requestId = event.params.requestId;
   const requestData = event.data.val();
@@ -186,7 +395,7 @@ exports.onFriendRequestCreated = onValueCreated('/friendRequests/{requestId}', a
     const message = {
       token: deviceToken,
       notification: {
-        title: '👥 New Friend Request',
+        title: 'New Friend Request',
         body: `${requestData.fromUsername} wants to be your friend`,
       },
       data: {
@@ -219,7 +428,6 @@ exports.onFriendRequestCreated = onValueCreated('/friendRequests/{requestId}', a
   }
 });
 
-// Challenge Notification - triggers when a new challenge is created
 exports.onChallengeCreated = onValueCreated('/challenges/{challengeId}', async (event) => {
   const challengeId = event.params.challengeId;
   const challengeData = event.data.val();
@@ -244,7 +452,7 @@ exports.onChallengeCreated = onValueCreated('/challenges/{challengeId}', async (
     const message = {
       token: deviceToken,
       notification: {
-        title: '🎯 Challenge Request!',
+        title: 'Challenge Request!',
         body: `${challengeData.fromUsername} challenged you to "${challengeData.packName}"`,
       },
       data: {
@@ -279,7 +487,6 @@ exports.onChallengeCreated = onValueCreated('/challenges/{challengeId}', async (
   }
 });
 
-// Challenge Response Notification - triggers when challenge status changes
 exports.onChallengeStatusChanged = onValueUpdated('/challenges/{challengeId}/status', async (event) => {
   const challengeId = event.params.challengeId;
   const oldStatus = event.data.before.val();
@@ -318,7 +525,7 @@ exports.onChallengeStatusChanged = onValueUpdated('/challenges/{challengeId}/sta
     const message = {
       token: deviceToken,
       notification: {
-        title: newStatus === 'accepted' ? '🎮 Challenge Accepted!' : '❌ Challenge Declined',
+        title: newStatus === 'accepted' ? 'Challenge Accepted!' : 'Challenge Declined',
         body:
           newStatus === 'accepted'
             ? `${challengeData.toUsername} accepted your challenge!`
@@ -355,7 +562,6 @@ exports.onChallengeStatusChanged = onValueUpdated('/challenges/{challengeId}/sta
   }
 });
 
-// Test function
 exports.helloWorld = onRequest((request, response) => {
   logger.info('Hello logs!');
   response.send('Hello from Firebase! Notifications are working!');

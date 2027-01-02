@@ -471,6 +471,7 @@ const ResultsScreen = () => {
   const [showRematchOption] = useState(true);
   const [resultsMusic, setResultsMusic] = useState(null);
   const [isFocused, setIsFocused] = useState(true);
+  const [isSharing, setIsSharing] = useState(false);
 
   const scheduleTimer = useCallback((fn, ms) => {
     const id = setTimeout(() => {
@@ -827,9 +828,12 @@ const ResultsScreen = () => {
   }, [audioVolume, getEffectiveVolume, isAudioEnabled, isFocused, isGloballyMuted, screenId, settingsLoaded]);
 
   const handleShareResults = useCallback(async () => {
+    if (isSharing) return;
+    const winner = sortedPlayers[0];
+    if (!winner) return;
+
+    setIsSharing(true);
     try {
-      const winner = sortedPlayers[0];
-      if (!winner) return;
       const winnerName = winner.player || winner.name || 'Winner';
       const packLabel = getPackName(packStats, route.params);
       const storeLinks = getAppStoreLinks();
@@ -844,8 +848,10 @@ const ResultsScreen = () => {
       vibrateSafely(50);
     } catch {
       Alert.alert('Error', 'Could not share results. Please try again.');
+    } finally {
+      setIsSharing(false);
     }
-  }, [isMultiplayer, packStats, playerData, route.params, sortedPlayers]);
+  }, [isMultiplayer, isSharing, packStats, playerData, route.params, sortedPlayers]);
 
   useEffect(() => {
     Animated.spring(scaleAnim, {
@@ -876,11 +882,18 @@ const ResultsScreen = () => {
 
   const renderShareButton = () => (
     <Animatable.View animation="pulse" iterationCount={3} duration={2200}>
-      <TouchableOpacity style={styles.shareButton} onPress={handleShareResults} activeOpacity={0.8}>
+      <TouchableOpacity
+        style={[styles.shareButton, isSharing && { opacity: 0.65 }]}
+        onPress={handleShareResults}
+        disabled={isSharing}
+        activeOpacity={0.8}
+      >
         <LinearGradient colors={[ARCADE.cyan, '#0284C7']} style={styles.shareGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
           <View style={styles.shareContent}>
             <Ionicons name="share-social" size={22} color={ARCADE.bgDeep} />
-            <Text style={styles.shareButtonText}>Share Scorecard</Text>
+            <Text style={styles.shareButtonText}>
+              {isSharing ? 'Preparing Scorecard...' : 'Share Scorecard'}
+            </Text>
           </View>
         </LinearGradient>
       </TouchableOpacity>

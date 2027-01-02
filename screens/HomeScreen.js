@@ -757,6 +757,7 @@ const HomeScreen = ({ navigation }) => {
 
   const inputRef = useRef(null);
   const backgroundMusicRef = useRef(null);
+  const storeSecretTapRef = useRef(null);
 
   const titleOpacity = useRef(new Animated.Value(0)).current;
   const titleScale = useRef(new Animated.Value(0.92)).current;
@@ -877,7 +878,7 @@ const HomeScreen = ({ navigation }) => {
     };
   }, []);
 
-    useEffect(() => {
+  useEffect(() => {
     let active = true;
     const initAchievements = async () => {
       try {
@@ -901,7 +902,6 @@ const HomeScreen = ({ navigation }) => {
       active = false;
     };
   }, [firebase?.user?.uid, firebase?.isAuthenticated]);
-
 
   useFocusEffect(
     useCallback(() => {
@@ -2272,9 +2272,15 @@ const HomeScreen = ({ navigation }) => {
                   ]}
                 >
                   <View style={[styles.modalHeaderBar, { borderBottomColor: accentColor, padding: s(14) }]}>
-                    <Text style={[styles.modalHeaderTitle, { color: accentColor, fontSize: f(21) }]}>
-                      🛒 Store
-                    </Text>
+                    <TouchableOpacity
+                      onPress={() => storeSecretTapRef.current?.()}
+                      activeOpacity={0.8}
+                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                    >
+                      <Text style={[styles.modalHeaderTitle, { color: accentColor, fontSize: f(21) }]}>
+                        🛒 Store
+                      </Text>
+                    </TouchableOpacity>
                     <TouchableOpacity
                       onPress={() => setStoreModalVisible(false)}
                       style={[styles.modalClosePill, { borderColor: accentColor }]}
@@ -2283,7 +2289,13 @@ const HomeScreen = ({ navigation }) => {
                     </TouchableOpacity>
                   </View>
                   <View style={{ flex: 1 }}>
-                    <StoreScreen navigation={navigation} isModal={true} />
+                    <StoreScreen
+                      navigation={navigation}
+                      isModal={true}
+                      onRegisterSecretTap={(fn) => {
+                        storeSecretTapRef.current = fn;
+                      }}
+                    />
                   </View>
                 </View>
               </TouchableOpacity>

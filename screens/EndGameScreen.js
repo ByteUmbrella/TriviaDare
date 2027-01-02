@@ -406,6 +406,7 @@ const EndGameScreen = ({ navigation, route }) => {
 
   const [accolades, setAccolades] = useState([]);
   const [cardAnims, setCardAnims] = useState([]);
+  const [isSharing, setIsSharing] = useState(false);
   const spotlightAnim = useRef(new Animated.Value(0.4)).current;
   const scorecardRef = useRef(null);
   const achievementsSyncedRef = useRef(false);
@@ -522,9 +523,12 @@ const EndGameScreen = ({ navigation, route }) => {
   );
 
   const handleShareScorecard = useCallback(async () => {
+    if (isSharing) return;
+    const winner = accolades[0];
+    if (!winner) return;
+
+    setIsSharing(true);
     try {
-      const winner = accolades[0];
-      if (!winner) return;
       const fallbackMessage = `TriviaDARE — ${packName || 'DaresOnly'} Finale\n\n${accolades
         .map((p, i) => `${i + 1}. ${p.player}: ${p.totalCompleted} dares (${p.accolade})`)
         .join('\n')}\n\niOS: https://apps.apple.com/us/app/triviadare/id6741808172 | Android: https://bit.ly/triviadare-android`;
@@ -532,8 +536,10 @@ const EndGameScreen = ({ navigation, route }) => {
       await shareScorecardImage(scorecardRef, fallbackMessage);
     } catch {
       Alert.alert('Error', 'Could not share scorecard. Please try again.');
+    } finally {
+      setIsSharing(false);
     }
-  }, [accolades, packName]);
+  }, [accolades, isSharing, packName]);
 
   const getAnimatedCardStyle = (index) => {
     const anim = cardAnims[index];
@@ -722,8 +728,9 @@ const EndGameScreen = ({ navigation, route }) => {
         <View style={styles.footerActionsWrap}>
           {leader && (
             <TouchableOpacity
-              style={styles.shareButton}
+              style={[styles.shareButton, isSharing && { opacity: 0.65 }]}
               onPress={handleShareScorecard}
+              disabled={isSharing}
               activeOpacity={0.85}
             >
               <LinearGradient
@@ -743,7 +750,7 @@ const EndGameScreen = ({ navigation, route }) => {
                     isMaturePack && { color: '#FFFFFF' },
                   ]}
                 >
-                  Share Scorecard
+                  {isSharing ? 'Preparing Scorecard...' : 'Share Scorecard'}
                 </Text>
               </LinearGradient>
             </TouchableOpacity>
